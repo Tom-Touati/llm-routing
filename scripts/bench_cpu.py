@@ -50,8 +50,23 @@ def bench_server(bin_path: str, path: str, threads: int, n_prompt: int, n_gen: i
     import requests
 
     t0 = time.time()
-    proc = subprocess.Popen([bin_path, "-m", path, "--port", str(port), "-ngl", "0", "-t", str(threads), "-c", "4096",
-                             "--parallel", "1"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if bin_path.startswith("docker:"):  # e.g. docker:ghcr.io/ggml-org/llama.cpp:server-cuda, GPU hidden
+        import os
+
+        image = bin_path[len("docker:"):]
+        subprocess.run(["docker", "rm", "-f", "llmr_bench"], capture_output=True)
+        subprocess.run(["docker", "run", "-d", "--name", "llmr_bench", "--gpus", "all", "-e", "CUDA_VISIBLE_DEVICES=",
+                        "-p", f"127.0.0.1:{port}:{port}", "-v", f"{os.path.realpath(path)}:/model.gguf:ro", image,
+                        "-m", "/model.gguf", "--port", str(port), "--host", "0.0.0.0", "-ngl", "0", "-t", str(threads),
+                        "-c", "4096", "--parallel", "1", "--cache-ram", "0"], check=True, capture_output=True)
+
+        class _P:
+            def terminate(self):
+                subprocess.run(["docker", "rm", "-f", "llmr_bench"], capture_output=True)
+        proc = _P()
+    else:
+        proc = subprocess.Popen([bin_path, "-m", path, "--port", str(port), "-ngl", "0", "-t", str(threads), "-c", "4096",
+                                 "--parallel", "1"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         for _ in range(300):
             try:
