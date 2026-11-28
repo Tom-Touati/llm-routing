@@ -52,7 +52,10 @@ def load_judgements(judge_dir=None, judge_id: str | None = None) -> pd.DataFrame
 
 
 def _emb_cache_path(name: str, backend: str) -> Path:
-    safe = name.replace("/", "__")
+    # Server-backed embedders are named "<label>@<url>": the URL is not part of the identity, and
+    # characters like ':' are invalid in Windows filenames.
+    label = name.split("@", 1)[0]
+    safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in label.replace("/", "__"))
     return repo_path("data", "cache", f"emb_{backend}_{safe}.npz")
 
 
