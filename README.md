@@ -38,6 +38,19 @@ llm-router run questions.txt --mode fast --out transcript.jsonl
 llm-router run questions.txt --route-only   # decisions only, no generation
 ```
 
+Laptop notes:
+
+* With 16 GB RAM, add `--preload` so all five models stay in memory (about 7.5 GB of weights), and
+  answers don't wait for a model to load. With 8 GB, use `--max-resident 2`: models load on demand,
+  and the CLI reports load time separately from answer time.
+* Run `llm-router bench` once on the demo machine. It measures each model's CPU speed and writes
+  `artifacts/cpu_profile.json`, which the latency predictions use. The shipped profile was measured
+  on a 3-thread server CPU, so a modern laptop is usually faster.
+* The prebuilt `llama-cpp-python` CPU wheel needs AVX2; it crashes with ILLEGAL_INSTRUCTION on older
+  CPUs. On such a machine, build it from source (`pip install llama-cpp-python --no-binary :all:`),
+  or download a llama.cpp release, run `python scripts/start_servers.py --bin <path to llama-server>`,
+  and pass `--backend server --server-urls artifacts/server_urls.json`.
+
 Input files can be `.txt` (questions separated by blank lines, or one per line), `.jsonl`
 (`question` field), `.json` (a list) or `.csv` (`question` column).
 
@@ -65,6 +78,35 @@ question ──► embed (bge-small, ONNX) + text features ──► quality / d
 * An **out-of-distribution guard** shrinks predictions toward the per-arm averages when a question
   looks unlike anything in training. Routing then degrades to "best single model for this mode"
   instead of trusting an extrapolation.
+
+## Results
+
+Full report: [reports/test/results.md](reports/test/results.md). Pre-registration:
+[reports/prereg.md](reports/prereg.md), committed before the test split was opened.
+
+* **The benchmark:**
+  - 3,426 questions from 20 public datasets, grouped into 8 internal-tool use cases;
+  - five models answered every question: Qwen3 0.6B, 1.7B and 4B, Qwen2.5-Coder 1.5B and Granite 4.2 3B;
+  - answers were graded automatically, or by a 20B judge for summaries and rewrites.
+* **Pre-registered claim (test split, 479 questions):** the validation-selected router (cluster
+  routing, 64 clusters) against trained topic routing:
+  - **+0.002 AUC, 95% CI −0.008 to +0.011. Not significant.**
+* **Exploratory, not claimed:**
+  - kNN with topic fallback: +0.010, CI +0.000 to +0.020;
+  - kNN on the 0.6B model's own hidden states: +0.009, CI −0.005 to +0.023.
+* **Supporting evidence:**
+  - our router is ahead in 4 of 5 split seeds;
+  - it wins on triage/extraction and drafting, and ties on the other six use cases;
+  - kNN's lead grows with training data (+0.004 at 240 questions, +0.010 at 2,400);
+  - the shuffled-label control shows no gain.
+* **Rivals that lose clearly:**
+  - RouteLLM's released classifier, −0.11;
+  - a confidence cascade, −0.10.
+* **Rivals that match topic routing:** Arch-Router as topic picker, −0.005.
+* **Headroom:** a perfect per-question oracle reaches 0.79 AUC, against 0.62 for topic routing.
+
+The shipped router is the pre-registered selection (cluster routing). Its modes are fitted on
+validation data.
 
 ## Reproducing the research
 
