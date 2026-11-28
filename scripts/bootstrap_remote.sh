@@ -22,7 +22,7 @@ uv pip install -q --python .venv/bin/python -e ".[research,dev,demo]" nltk langd
 
 # --- llama.cpp server
 IMAGE=ghcr.io/ggml-org/llama.cpp:server-cuda
-if docker info 2>/dev/null | grep -q nvidia; then
+if docker info 2>/dev/null | grep nvidia >/dev/null; then
   docker image inspect $IMAGE >/dev/null 2>&1 || docker pull -q $IMAGE
   echo "llama.cpp: docker $IMAGE"
   docker run --rm --gpus all --entrypoint /app/llama-server $IMAGE --version 2>&1 | tail -2 || true
