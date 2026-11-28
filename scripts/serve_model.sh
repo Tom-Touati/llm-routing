@@ -10,7 +10,11 @@ mkdir -p $ROOT/runs/logs
 MODEL=$ROOT/models/$MID.gguf
 [ -e "$MODEL" ] || { echo "missing $MODEL" >&2; exit 2; }
 REAL=$(readlink -f "$MODEL")
-ARGS="--port $PORT --host 0.0.0.0 -ngl $NGL --parallel $PAR -c $((PAR * CTX)) --jinja --flash-attn on --cont-batching --metrics"
+# One unified KV pool shared by all slots (sized to real usage, not PAR x worst case), q8_0 entries.
+# Dense models with full attention would otherwise need PAR*CTX tokens of f16 KV (~19 GB for 48 slots).
+KV_BUDGET=${KV_BUDGET:-98304}
+TOTAL=$((PAR * CTX)); [ $TOTAL -gt $KV_BUDGET ] && TOTAL=$KV_BUDGET
+ARGS="--port $PORT --host 0.0.0.0 -ngl $NGL --parallel $PAR -c $TOTAL --kv-unified -ctk q8_0 -ctv q8_0 --jinja --flash-attn on --cont-batching --metrics"
 NAME=llmr_$(echo "$MID" | tr -c 'a-zA-Z0-9_\n' '_')
 IMAGE=ghcr.io/ggml-org/llama.cpp:server-cuda
 if docker info 2>/dev/null | grep -q nvidia; then
