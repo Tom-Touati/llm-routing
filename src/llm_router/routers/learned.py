@@ -17,8 +17,10 @@ from .tokens import TokenModel
 
 
 class KNNRouter(QualityRouter):
-    def __init__(self, k: int = 32, temperature: float = 0.05, shrink: float = 2.0, use_hand: bool = False):
+    def __init__(self, k: int = 32, temperature: float = 0.05, shrink: float = 2.0, use_hand: bool = False,
+                 ood_guard: bool = True):
         super().__init__(TokenModel("knn"))
+        self.ood_guard = ood_guard
         self.k, self.temperature, self.shrink, self.use_hand = k, temperature, shrink, use_hand
         self.name = f"knn[k={k}]"
 
@@ -50,8 +52,10 @@ class KNNRouter(QualityRouter):
 
 
 class MLPRouter(QualityRouter):
-    def __init__(self, hidden: tuple[int, ...] = (256,), alpha: float = 1e-3, use_hand: bool = True, seed: int = 0):
+    def __init__(self, hidden: tuple[int, ...] = (256,), alpha: float = 1e-3, use_hand: bool = True, seed: int = 0,
+                 ood_guard: bool = True):
         super().__init__(TokenModel("knn"))
+        self.ood_guard = ood_guard
         self.hidden, self.alpha, self.use_hand, self.seed = hidden, alpha, use_hand, seed
         self.name = f"mlp{list(hidden)}"
 
@@ -76,8 +80,10 @@ class MLPRouter(QualityRouter):
 
 
 class MFRouter(QualityRouter):
-    def __init__(self, dim: int = 32, epochs: int = 60, lr: float = 3e-3, l2: float = 1e-4, batch: int = 256, seed: int = 0):
+    def __init__(self, dim: int = 32, epochs: int = 60, lr: float = 3e-3, l2: float = 1e-4, batch: int = 256, seed: int = 0,
+                 ood_guard: bool = True):
         super().__init__(TokenModel("knn"))
+        self.ood_guard = ood_guard
         self.dim, self.epochs, self.lr, self.l2, self.batch, self.seed = dim, epochs, lr, l2, batch, seed
         self.name = f"mf[d={dim}]"
 
@@ -124,8 +130,9 @@ class MFRouter(QualityRouter):
 
 
 class EnsembleRouter(QualityRouter):
-    def __init__(self, members: list[QualityRouter], name: str | None = None):
+    def __init__(self, members: list[QualityRouter], name: str | None = None, ood_guard: bool = True):
         super().__init__(TokenModel("knn"))
+        self.ood_guard = ood_guard
         self.members = members
         self.name = name or "ensemble[" + "+".join(m.name for m in members) + "]"
 

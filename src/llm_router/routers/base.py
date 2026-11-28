@@ -84,6 +84,8 @@ class QualityRouter:
 
         return copy.deepcopy(self)
 
+    ood_guard: bool = False
+
     def fit(self, data: RouterData) -> "QualityRouter":
         self.arm_ids = list(data.arm_ids)
         self._fit_target(data, data.Q)
@@ -93,13 +95,51 @@ class QualityRouter:
             self._depth_router = self.clone()
             self._depth_router._depth_router = None
             self._depth_router._fit_target(data, data.D)
+        if self.ood_guard:
+            self._fit_ood(data)
         return self
+
+    # --- out-of-distribution guard -------------------------------------------------------
+    # A prompt unlike anything in training gets a prediction shrunk toward the arm averages,
+    # so routing degrades gracefully to "best single arm for this mode" instead of trusting an
+    # extrapolation. The gate is calibrated on training data only: s0 is a low quantile of
+    # each training prompt's nearest-neighbour similarity.
+    def _fit_ood(self, data: RouterData, max_ref: int = 20000, seed: int = 0):
+        rng = np.random.default_rng(seed)
+        idx = rng.choice(len(data), min(len(data), max_ref), replace=False)
+        self.ood_ref_ = data.emb[idx]
+        probe = self.ood_ref_[: min(2000, len(idx))]
+        sims = probe @ self.ood_ref_.T
+        sims[np.arange(len(probe)), np.arange(len(probe))] = -np.inf
+        nn = sims.max(axis=1)
+        self.ood_s0_ = float(np.quantile(nn, 0.02))
+        self.ood_tau_ = float(max(0.01, (np.quantile(nn, 0.5) - self.ood_s0_) / 3))
+        self.ood_prior_q_ = nan_col_mean(data.Q)
+        self.ood_prior_d_ = nan_col_mean(data.D) if data.D is not None else None
+
+    def ood_gate(self, data: RouterData) -> np.ndarray | None:
+        if not self.ood_guard or not hasattr(self, "ood_ref_"):
+            return None
+        maxsim = (data.emb @ self.ood_ref_.T).max(axis=1)
+        return 1 / (1 + np.exp(-(maxsim - self.ood_s0_) / self.ood_tau_))
 
     def predict(self, data: RouterData) -> Prediction:
         q, q_std = self._predict_target(data)
         depth = self._depth_router._predict_target(data)[0] if self._depth_router is not None else None
-        return Prediction(q=np.clip(q, 0, 1), tokens=self.token_model.predict(data), q_std=q_std,
-                          depth=None if depth is None else np.clip(depth, 0, 1))
+        g = self.ood_gate(data)
+        extras = {}
+        if g is not None:
+            gg = g[:, None]
+            q = gg * q + (1 - gg) * self.ood_prior_q_[None, :]
+            if depth is not None and self.ood_prior_d_ is not None:
+                depth = gg * depth + (1 - gg) * self.ood_prior_d_[None, :]
+            q_std = (q_std if q_std is not None else 0.0) + (1 - gg) * 0.25
+            extras["in_distribution"] = g
+        tokens = self.token_model.predict(data)
+        if g is not None and getattr(self.token_model, "global_", None) is not None:
+            tokens = np.expm1(g[:, None] * np.log1p(tokens) + (1 - g[:, None]) * self.token_model.global_[None, :])
+        return Prediction(q=np.clip(q, 0, 1), tokens=tokens, q_std=q_std,
+                          depth=None if depth is None else np.clip(depth, 0, 1), extras=extras)
 
     def save(self, path: str | Path) -> None:
         Path(path).parent.mkdir(parents=True, exist_ok=True)

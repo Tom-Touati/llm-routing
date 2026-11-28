@@ -1,0 +1,67 @@
+# Internal AI-tool use cases of a large company. Exemplars feed the zero-shot semantic-category
+# baseline (semantic-router style) and are written independently of the benchmark data.
+use_cases:
+  developer:
+    description: Developer assistant - writing, fixing and explaining code and SQL
+    exemplars:
+      - Write a Python function that removes duplicates from a list while keeping order.
+      - Why does this code throw a KeyError and how do I fix it?
+      - Write a SQL query that returns the top 5 customers by total spend.
+      - Refactor this function to be more readable.
+      - How do I read a CSV file into a dataframe and group by a column?
+  knowledge_qa_context:
+    description: Answering questions over a provided document, policy or knowledge-base article
+    exemplars:
+      - "Based on the policy below, how many vacation days do new employees get? Passage: ..."
+      - "Using the following article, who approved the budget? Article: ..."
+      - "According to this document, what is the deadline for submitting expenses?"
+      - "Read the passage and tell me which team owns the service."
+      - "Here is our onboarding guide. What should I do on my first day?"
+  summarization:
+    description: Summarising meetings, chats, tickets and email threads
+    exemplars:
+      - Summarize this meeting transcript in three bullet points.
+      - "Give me a short summary of this conversation between support and the customer: ..."
+      - TL;DR of this email thread please.
+      - Write the minutes for this call, including decisions and action items.
+      - Summarize the key points of this incident report.
+  triage_extraction:
+    description: Classifying, routing and extracting structured data from messages and documents
+    exemplars:
+      - "Which department should handle this ticket: 'my card was charged twice'?"
+      - Classify the intent of this customer message.
+      - Extract the invoice number, total amount and due date as JSON.
+      - Pull the names, dates and locations out of this text.
+      - Is this email a complaint, a question or a feature request?
+  analyst:
+    description: Numeric, tabular and financial reasoning
+    exemplars:
+      - If revenue grew from 4.2M to 5.1M, what is the percentage increase?
+      - "Using this table, which region had the highest margin in Q3?"
+      - A train travels 120 km in 1.5 hours. What is its average speed?
+      - Compute the year-over-year change in operating expenses from these figures.
+      - How many units do we need to sell to break even?
+  tool_calling:
+    description: Agent requests that should be turned into function or API calls
+    exemplars:
+      - "Book a meeting room for 4 people tomorrow at 10am. Available tools: book_room(...)"
+      - Get the weather forecast for Berlin for the next 3 days using the API.
+      - Create a Jira ticket with title 'Login bug' and priority high.
+      - Look up the order status for order 12345.
+      - Convert 250 USD to EUR using the currency tool.
+  drafting_rewriting:
+    description: Drafting and rewriting text - emails, announcements, tone and grammar edits
+    exemplars:
+      - Rewrite this email to sound more polite and professional.
+      - Draft a short announcement about the new office opening, under 100 words.
+      - Fix the grammar in this paragraph.
+      - Paraphrase this sentence to be more concise.
+      - Write a cover note for the quarterly report, without using any commas.
+  general_knowledge:
+    description: General knowledge and reasoning questions
+    exemplars:
+      - What is the capital of Australia?
+      - Explain the difference between mitosis and meiosis.
+      - Who wrote 'One Hundred Years of Solitude'?
+      - Which planet has the most moons?
+      - Why does ice float on water?

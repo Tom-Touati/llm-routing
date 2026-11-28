@@ -1,9 +1,10 @@
 """End-to-end comparison of router families under one protocol.
 
 1. Each family gets the same small hyper-parameter grid budget, tuned on validation by the
-   normalised area under its quality-latency envelope (AUC).
+   normalised area under its quality-latency curve (AUC).
 2. The selected configuration is refit on train+val (every family alike).
-3. On test: envelopes, AUC, gap recovered vs no-routing and vs the strongest *basic* router
+3. On test: path curves (each lam is a policy fixed before seeing test labels; no hull or max
+   over test outcomes, see curves.path_curve), AUC, gap recovered vs no-routing and vs the strongest *basic* router
    (chosen on validation, never on test), matched-latency comparisons with paired permutation
    tests, stratified paired bootstrap CIs, per-use-case breakdown and calibration.
 """
@@ -53,11 +54,9 @@ def default_specs(centroids: dict | None = None, fast: bool = False) -> list[Rou
     return specs
 
 
-def _envelope_auc(ps: C.PolicySet, singles: C.PolicySet, lo: float, hi: float, w=None) -> float:
-    allp = ps.concat(singles)
-    lat, q = allp.means(w)
-    x, y, _ = C.envelope(lat, q)
-    return C.area(x, y, lo, hi)
+def _path_auc(ps: C.PolicySet, lo: float, hi: float, w=None) -> float:
+    x, y, _ = C.path_curve(ps, w)
+    return C.path_area(x, y, lo, hi)
 
 
 def router_policies(router: QualityRouter, data: RouterData, pool: Pool, mask=None, lams=C.LAM_GRID) -> tuple[C.PolicySet, object, np.ndarray]:
@@ -84,7 +83,7 @@ def tune_family(spec: RouterSpec, train: RouterData, val: RouterData, pool: Pool
     for make in spec.configs:
         r = make().fit(train)
         ps, _, _ = router_policies(r, val, pool, mask)
-        auc = _envelope_auc(ps, singles, lo, hi)
+        auc = _path_auc(ps, lo, hi)
         grid.append({"name": r.name, "val_auc": auc})
         if best is None or auc > best[1]:
             best = (make, auc)
@@ -107,7 +106,7 @@ def run_comparison(train: RouterData, val: RouterData, test: RouterData, pool: P
             ps_v, _, _ = router_policies(ens, val, pool, mask)
             tuned.append(TunedRouter("ensemble", False, True,
                                      EnsembleRouter([m.router.clone() for m in members], name="ensemble"),
-                                     _envelope_auc(ps_v, singles_v, lo_v, hi_v)))
+                                     _path_auc(ps_v, lo_v, hi_v)))
 
     fit_data = concat_data(train, val) if refit_on_trainval else train
     for t in tuned:
@@ -126,20 +125,19 @@ def run_comparison(train: RouterData, val: RouterData, test: RouterData, pool: P
     fam_ps, preds = {}, {}
     for t in tuned:
         ps, pred, lat_hat = router_policies(t.router, test, pool, mask)
-        fam_ps[t.family] = ps.concat(singles, name=t.family)
+        ps.name = t.family
+        fam_ps[t.family] = ps
         preds[t.family] = (pred, lat_hat)
     if test.conf is not None and np.isfinite(test.conf).any():
-        order = list(np.argsort(singles.means()[0]))
+        order = list(np.argsort(C.single_arm_policies(fit_data.Q, fit_data.L, fit_data.arm_ids).means()[0]))
         casc = CascadeModel(order).fit(fit_data.conf)
-        fam_ps["cascade"] = casc.simulate(test.Q, test.L, test.conf).concat(singles, name="cascade")
+        fam_ps["cascade"] = casc.simulate(test.Q, test.L, test.conf)
 
-    nr = fam_ps["no_routing"]
-    oracle_all = oracle.concat(singles, name="oracle")
+    oracle_all = oracle
 
     def auc_of(ps, w=None):
-        lat, q = ps.means(w)
-        x, y, _ = C.envelope(lat, q)
-        return C.area(x, y, lo, hi)
+        x, y, _ = C.path_curve(ps, w)
+        return C.path_area(x, y, lo, hi)
 
     point = {f: auc_of(ps) for f, ps in fam_ps.items()}
     point["oracle"] = auc_of(oracle_all)
@@ -170,11 +168,11 @@ def run_comparison(train: RouterData, val: RouterData, test: RouterData, pool: P
     for tname, tl in targets.items():
         if not (lo < tl <= hi):
             continue
-        q_base, l_base, _ = C.mixture_at_latency(fam_ps[strongest_basic], tl)
+        q_base, l_base, _ = C.path_mixture_at_latency(fam_ps[strongest_basic], tl)
         for f, ps in fam_ps.items():
             if f == strongest_basic:
                 continue
-            q_f, l_f, info = C.mixture_at_latency(ps, tl)
+            q_f, l_f, info = C.path_mixture_at_latency(ps, tl)
             d = q_f - q_base
             key = f"{f}|{tname}"
             pvals[key] = paired_permutation_pvalue(d, seed=seed)
@@ -191,8 +189,7 @@ def run_comparison(train: RouterData, val: RouterData, test: RouterData, pool: P
     best_single_lat = float(single_lat[int(np.argmax(single_q))])
     latency_at_best_quality = {}
     for f, ps in list(fam_ps.items()) + [("oracle", oracle_all)]:
-        lat, q = ps.means()
-        x, y, _ = C.envelope(lat, q)
+        x, y, _ = C.path_curve(ps)
         reach = np.flatnonzero(y >= best_single_q - 1e-12)
         if len(reach):
             j = reach[0]
@@ -207,9 +204,8 @@ def run_comparison(train: RouterData, val: RouterData, test: RouterData, pool: P
         slo, shi = C.latency_range(sub_singles)
         def sub_auc(ps, w=None):
             sp = C.PolicySet(ps.name, ps.Qsel[:, m], ps.Lsel[:, m], ps.labels)
-            lat, q = sp.means(w)
-            x, y, _ = C.envelope(lat, q)
-            return C.area(x, y, slo, shi)
+            x, y, _ = C.path_curve(sp, w)
+            return C.path_area(x, y, slo, shi)
         Wm = W[:, m]
         row = {"n": int(m.sum())}
         for f in fam_ps:
@@ -231,9 +227,8 @@ def run_comparison(train: RouterData, val: RouterData, test: RouterData, pool: P
 
     curves_out = {}
     for f, ps in list(fam_ps.items()) + [("oracle", oracle_all)]:
-        lat, q = ps.means()
-        x, y, _ = C.envelope(lat, q)
-        curves_out[f] = {"points_lat": lat.tolist(), "points_q": q.tolist(), "env_lat": x.tolist(), "env_q": y.tolist()}
+        x, y, _ = C.path_curve(ps)
+        curves_out[f] = {"lat": x.tolist(), "q": y.tolist()}
 
     return {
         "arms": test.arm_ids,

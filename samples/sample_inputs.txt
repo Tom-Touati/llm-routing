@@ -1,0 +1,23 @@
+What is the capital of Canada?
+
+Write a Python function that returns the n-th Fibonacci number using memoization.
+
+Our team had 1,240 support tickets in March and 1,550 in April. By what percentage did the ticket volume grow, and if growth continues at the same rate, roughly how many tickets should we expect in May?
+
+Summarize this conversation in two sentences:
+Dana: Hi Mark, the vendor says the server migration slips to next Friday.
+Mark: That clashes with the quarter-end freeze. Can they do Wednesday?
+Dana: I asked. Wednesday works if we approve overtime for their team.
+Mark: Fine, approve it, but cap it at 10 hours. Please tell finance.
+
+Classify the intent of this customer message as one of: card_lost, refund_request, billing_question, account_access. Message: "I was charged twice for the same subscription this month, can you help?"
+
+Rewrite this email to sound more professional: "hey, the report is late again, need it by tomorrow or we're in trouble."
+
+Explain the difference between a process and a thread, and when you would use each.
+
+A warehouse ships 3 kinds of boxes: small boxes weigh 2 kg, medium 5 kg and large 9 kg. A truck carries 14 small, 9 medium and 6 large boxes. What is the total weight, and how many more medium boxes could it take before reaching 200 kg?
+
+Extract the invoice number, the total amount and the due date from this text as JSON: "Invoice INV-20931 from Northwind Ltd. Amount due: $4,812.50. Please pay by 15 January 2027."
+
+Prove that the square root of 2 is irrational.

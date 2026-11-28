@@ -127,6 +127,49 @@ def mixture_at_latency(ps: PolicySet, target: float, w: np.ndarray | None = None
     return qv, lv, {"v1": ps.labels[v1], "v2": ps.labels[v2], "mix": float(mix)}
 
 
+# ----------------------------------------------------------------------------- unbiased path curves
+# The concave envelope above selects points by their *test* quality, which flatters any family
+# with many noisy policies (a shuffled-label router gains ~1.5 points from selection alone on
+# synthetic data). For test-set reporting we therefore use the *path*: every lam value is a
+# policy fixed before seeing test labels, the curve is the piecewise-linear interpolation of
+# those points ordered by latency, and mixing (to hit an exact latency) uses latency only.
+
+def path_curve(ps: PolicySet, w: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    lat, q = ps.means(w)
+    order = np.lexsort((q * 0, lat))  # sort by latency only (ties keep input order)
+    return lat[order], q[order], order
+
+
+def path_area(x: np.ndarray, y: np.ndarray, lo: float, hi: float, n: int = 256) -> float:
+    """Mean quality over latency budgets in [lo, hi]; a budget below the cheapest policy gets that
+    policy's quality (it is the closest available operating point), above the most expensive the last."""
+    grid = np.linspace(lo, hi, n)
+    return float(np.interp(grid, x, y, left=y[0], right=y[-1]).mean())
+
+
+def path_value(x: np.ndarray, y: np.ndarray, at) -> np.ndarray:
+    return np.interp(at, x, y, left=np.nan, right=y[-1])
+
+
+def path_mixture_at_latency(ps: PolicySet, target: float, w: np.ndarray | None = None):
+    """Per-prompt expected outcomes of the random mix of the two path policies whose mean latencies
+    bracket `target` (chosen by latency alone)."""
+    x, y, order = path_curve(ps, w)
+    if target <= x[0]:
+        v1 = v2 = order[0]
+        mix = 0.0
+    elif target >= x[-1]:
+        v1 = v2 = order[-1]
+        mix = 0.0
+    else:
+        j = int(np.searchsorted(x, target))
+        v1, v2 = order[j - 1], order[j]
+        mix = 0.0 if x[j] == x[j - 1] else (target - x[j - 1]) / (x[j] - x[j - 1])
+    qv = (1 - mix) * ps.Qsel[v1] + mix * ps.Qsel[v2]
+    lv = (1 - mix) * ps.Lsel[v1] + mix * ps.Lsel[v2]
+    return qv, lv, {"v1": ps.labels[v1], "v2": ps.labels[v2], "mix": float(mix)}
+
+
 def latency_range(singles: PolicySet) -> tuple[float, float]:
     lat, _ = singles.means()
     return float(lat.min()), float(lat.max())

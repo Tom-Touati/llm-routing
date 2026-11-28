@@ -69,6 +69,7 @@ class FeatureLogisticRouter(QualityRouter):
         default_tokens = TokenModel("mean") if features in ("length", "keywords") else TokenModel("knn")
         super().__init__(token_model or default_tokens)
         self.features, self.C = features, C
+        self.ood_guard = features in ("emb", "emb+hand")
         self.name = f"logreg[{features}]"
 
     def _X(self, data: RouterData) -> np.ndarray:
