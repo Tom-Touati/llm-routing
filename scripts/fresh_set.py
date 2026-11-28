@@ -69,7 +69,8 @@ def fresh(url: str, per_use_case: int, batches: int = 3, generator: str = "judge
         for attempt in range(3):
             res = be.generate([{"role": "user", "content": FRESH_PROMPT.format(desc=spec["description"], n=n,
                                                                               style_hint=STYLE_HINTS[b % 3])}],
-                              max_tokens=6000, temperature=0.8, seed=100 * b + attempt, logprobs=False)
+                              max_tokens=8000, temperature=0.8, seed=100 * b + attempt, logprobs=False,
+                              template_kwargs={"reasoning_effort": "low"})
             items = _json_list(res.text)
             if items:
                 return uc, items
@@ -106,7 +107,7 @@ def paraphrase(url: str, n: int, split_seed: int = 13):
 
     def work(r):
         res = be.generate([{"role": "user", "content": PARA_PROMPT.format(q=r["user"])}], max_tokens=3000,
-                          temperature=0.7, logprobs=False)
+                          temperature=0.7, logprobs=False, template_kwargs={"reasoning_effort": "low"})
         items = _json_list(res.text) or []
         return {"id": r["id"], "use_case": r["use_case"], "original": r["user"],
                 "paraphrases": [p for p in items if isinstance(p, str)][:2]}

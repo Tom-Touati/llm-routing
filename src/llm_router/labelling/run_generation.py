@@ -35,6 +35,9 @@ def label_arm(arm_id: str, url: str, bench: str, out_dir: str, workers: int = 16
     arm = pool.arm(arm_id)
     out = f"{out_dir}/{arm_id}.jsonl"
     done = {k[0] for k in done_keys(out, ("prompt_id",))}
+    if arm.subset_file:
+        sub = {l.strip() for l in open(repo_path(arm.subset_file), encoding="utf-8") if l.strip()}
+        ids = sub if ids is None else (ids & sub)
     recs = [r for r in read_jsonl(bench) if r["id"] not in done and (ids is None or r["id"] in ids)]
     if limit:
         recs = recs[:limit]
@@ -50,7 +53,7 @@ def label_arm(arm_id: str, url: str, bench: str, out_dir: str, workers: int = 16
         for attempt in range(retries):
             try:
                 g = backend.generate(messages_for(rec), max_tokens=arm.max_tokens, temperature=arm.temperature,
-                                     thinking=arm.thinking)
+                                     thinking=arm.thinking, logprobs=arm.logprobs)
                 gr = grade(rec["grader"], g.text, rec["gold"])
                 return {"prompt_id": rec["id"], "arm": arm_id, "text": g.text, "reasoning": g.extras.get("reasoning", ""),
                         "prompt_tokens": g.prompt_tokens, "completion_tokens": g.completion_tokens,

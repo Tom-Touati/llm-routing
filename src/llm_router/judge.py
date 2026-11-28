@@ -111,7 +111,8 @@ def run(judge_id: str, url: str, mode: str, arms: list[str], n_per_usecase: int,
         msgs = judge_messages(rec["user"], g["text"], references_for(rec))
         for attempt in range(3):
             try:
-                res = backend.generate(msgs, max_tokens=1024, temperature=0.0, thinking=False, logprobs=False)
+                res = backend.generate(msgs, max_tokens=2048, temperature=0.0, thinking=False, logprobs=False,
+                                       template_kwargs={"reasoning_effort": "low"})
                 j = parse_judgement(res.text)
                 if j:
                     return {"prompt_id": rec["id"], "arm": g["arm"], "judge": judge_id, "mode": mode,

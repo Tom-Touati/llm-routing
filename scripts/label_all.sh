@@ -8,8 +8,8 @@ cd $ROOT
 BENCH=${1:-data/benchmark.jsonl}; shift || true
 bash scripts/detect_machine.sh >/dev/null
 VRAM=$(jq .vram_mb ~/machine_profile.json)
-if   [ "$VRAM" -ge 22000 ]; then PAR=32
-elif [ "$VRAM" -ge 14000 ]; then PAR=24
+if   [ "$VRAM" -ge 22000 ]; then PAR=64
+elif [ "$VRAM" -ge 14000 ]; then PAR=48
 else PAR=8; fi
 PY=$ROOT/.venv/bin/python
 # model -> arms, from configs/models.yaml
@@ -26,7 +26,7 @@ PY
 PORT=8090
 for line in "${PAIRS[@]}"; do
   read -r MID ARMS MAXTOK <<< "$line"
-  CTX=$((8192 + MAXTOK))
+  CTX=$((3072 + MAXTOK))
   P=$PAR; [ "$MAXTOK" -gt 1024 ] && P=$((PAR / 2))
   bash scripts/serve_model.sh "$MID" $PORT $P $CTX || { echo "skip $MID (server failed)"; continue; }
   for ARM in ${ARMS//,/ }; do

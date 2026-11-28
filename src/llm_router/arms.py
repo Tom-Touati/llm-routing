@@ -29,6 +29,8 @@ class Arm:
     max_tokens: int = 768
     temperature: float = 0.0
     deep_capable: bool = False
+    logprobs: bool = False          # request token logprobs while labelling (cascade signal; halves throughput)
+    subset_file: str | None = None  # label only these prompt ids (expensive arms)
     tags: list[str] = field(default_factory=list)
 
 

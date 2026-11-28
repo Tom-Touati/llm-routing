@@ -129,7 +129,8 @@ def cmd_h2h(a):
             for _ in range(2):
                 try:
                     v = _verdict(be.generate([{"role": "system", "content": H2H_SYSTEM}, {"role": "user", "content": msg}],
-                                             max_tokens=1500, temperature=0.0, logprobs=False).text)
+                                             max_tokens=2048, temperature=0.0, logprobs=False,
+                                             template_kwargs={"reasoning_effort": "low"}).text)
                 except Exception:
                     v = None
                 if v:

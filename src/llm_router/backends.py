@@ -39,11 +39,16 @@ def _logprob_stats(lps: list[float]) -> tuple[float | None, float | None]:
 class ServerBackend:
     def __init__(self, base_url: str, model_name: str = "default", timeout: float = 600.0):
         import requests
+        from requests.adapters import HTTPAdapter
 
         self.base_url = base_url.rstrip("/")
         self.model_name = model_name
         self.timeout = timeout
         self.session = requests.Session()
+        # Labelling uses up to ~64 concurrent requests; the default pool (10) would serialise them.
+        adapter = HTTPAdapter(pool_connections=4, pool_maxsize=128)
+        self.session.mount("http://", adapter)
+        self.session.mount("https://", adapter)
 
     def health(self) -> bool:
         try:
@@ -53,11 +58,12 @@ class ServerBackend:
             return False
 
     def generate(self, messages: list[dict], max_tokens: int = 768, temperature: float = 0.0,
-                 thinking: bool = False, logprobs: bool = True, seed: int = 0) -> GenResult:
+                 thinking: bool = False, logprobs: bool = True, seed: int = 0,
+                 template_kwargs: dict | None = None) -> GenResult:
         body = {
             "model": self.model_name, "messages": messages, "max_tokens": max_tokens,
             "temperature": temperature, "seed": seed, "logprobs": logprobs,
-            "chat_template_kwargs": {"enable_thinking": thinking},
+            "chat_template_kwargs": {"enable_thinking": thinking, **(template_kwargs or {})},
         }
         t0 = time.time()
         r = self.session.post(f"{self.base_url}/v1/chat/completions", json=body, timeout=self.timeout)

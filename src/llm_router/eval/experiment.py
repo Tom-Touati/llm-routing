@@ -129,9 +129,15 @@ def run_comparison(train: RouterData, val: RouterData, test: RouterData, pool: P
         fam_ps[t.family] = ps
         preds[t.family] = (pred, lat_hat)
     if test.conf is not None and np.isfinite(test.conf).any():
-        order = list(np.argsort(C.single_arm_policies(fit_data.Q, fit_data.L, fit_data.arm_ids).means()[0]))
-        casc = CascadeModel(order).fit(fit_data.conf)
-        fam_ps["cascade"] = casc.simulate(test.Q, test.L, test.conf)
+        # Cascade over the arms that carry a confidence signal (cheapest first), escalating to the
+        # arm with the best training quality as the final fallback.
+        tr_lat, tr_q = C.single_arm_policies(fit_data.Q, fit_data.L, fit_data.arm_ids).means()
+        has_conf = [a for a in range(len(test.arm_ids)) if np.isfinite(fit_data.conf[:, a]).mean() > 0.9]
+        final = int(np.argmax(tr_q))
+        order = [a for a in sorted(has_conf, key=lambda a: tr_lat[a]) if a != final] + [final]
+        if len(order) >= 2:
+            casc = CascadeModel(order).fit(fit_data.conf)
+            fam_ps["cascade"] = casc.simulate(test.Q, test.L, test.conf)
 
     oracle_all = oracle
 

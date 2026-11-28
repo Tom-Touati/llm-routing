@@ -12,8 +12,8 @@ case "${1:-}" in
   push)
     tar -C "$ROOT" -czf - --exclude=.venv --exclude=.git --exclude=models --exclude=runs \
         --exclude='*.pyc' --exclude=__pycache__ src scripts configs tests pyproject.toml README.md samples docs \
-        data/benchmark.jsonl $( [ -f "$ROOT/data/fresh_set.jsonl" ] && echo data/fresh_set.jsonl ) 2>/dev/null \
-      | $SSH "$HOST" 'mkdir -p ~/llm_routing && tar -xzf - -C ~/llm_routing && chmod +x ~/llm_routing/scripts/*.sh'
+        data/benchmark.jsonl data/pilot_ids.txt data/think_subset.txt $( [ -f "$ROOT/data/fresh_set.jsonl" ] && echo data/fresh_set.jsonl ) 2>/dev/null \
+      | $SSH "$HOST" 'mkdir -p ~/llm_routing && tar -xzf - -C ~/llm_routing && sed -i "s/$//" ~/llm_routing/scripts/*.sh && chmod +x ~/llm_routing/scripts/*.sh'
     echo pushed ;;
   pull)
     $SSH "$HOST" 'cd ~/llm_routing && tar -czf - --ignore-failed-read runs/labels runs/judge runs/logs/*.txt data/*.jsonl data/*.parquet artifacts reports 2>/dev/null' \

@@ -15,7 +15,10 @@ NAME=llmr_$(echo "$MID" | tr -c 'a-zA-Z0-9_\n' '_')
 IMAGE=ghcr.io/ggml-org/llama.cpp:server-cuda
 if docker info 2>/dev/null | grep -q nvidia; then
   docker rm -f "$NAME" >/dev/null 2>&1 || true
-  docker run -d --name "$NAME" --gpus all -p 127.0.0.1:$PORT:$PORT -v "$REAL":/model.gguf:ro $IMAGE \
+  mkdir -p ~/.nv_cache
+  # Persist the CUDA JIT cache: without it every container start recompiles kernels for the GPU (~2 min).
+  docker run -d --name "$NAME" --gpus all -p 127.0.0.1:$PORT:$PORT -v "$REAL":/model.gguf:ro \
+    -v ~/.nv_cache:/root/.nv -e CUDA_CACHE_MAXSIZE=4294967296 $IMAGE \
     -m /model.gguf $ARGS >/dev/null
   alive() { [ "$(docker inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null)" = "true" ]; }
   logs() { docker logs --tail 40 "$NAME" 2>&1; }
