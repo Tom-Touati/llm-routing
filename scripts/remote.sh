@@ -16,7 +16,7 @@ case "${1:-}" in
       | $SSH "$HOST" 'mkdir -p ~/llm_routing && tar -xzf - -C ~/llm_routing && sed -i "s/$//" ~/llm_routing/scripts/*.sh && chmod +x ~/llm_routing/scripts/*.sh'
     echo pushed ;;
   pull)
-    $SSH "$HOST" 'cd ~/llm_routing && tar -czf - --ignore-failed-read runs/labels runs/judge runs/logs/*.txt data/*.jsonl data/*.parquet artifacts reports 2>/dev/null' \
+    $SSH "$HOST" 'cd ~/llm_routing && tar -czf - --ignore-failed-read runs/labels runs/judge runs/facets data/external runs/logs/*.txt runs/logs/*.log data/*.jsonl data/*.parquet artifacts reports 2>/dev/null' \
       | tar -xzf - -C "$ROOT" && echo pulled ;;
   sh)
     shift; $SSH "$HOST" "cd ~/llm_routing 2>/dev/null || true; $*" ;;
