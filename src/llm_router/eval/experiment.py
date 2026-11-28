@@ -17,7 +17,7 @@ import numpy as np
 
 from ..arms import Pool
 from ..policy import predicted_latency
-from ..routers import (ArmMeanRouter, CategoryTableRouter, EnsembleRouter, FeatureLogisticRouter, KNNRouter,
+from ..routers import (AbilityKNNRouter, ArmMeanRouter, CategoryTableRouter, EnsembleRouter, FeatureLogisticRouter, KNNRouter,
                        MFRouter, MLPRouter, QualityRouter, RouterData)
 from . import curves as C
 from .cascade import CascadeModel
@@ -33,23 +33,41 @@ class RouterSpec:
     note: str = ""
 
 
-def default_specs(centroids: dict | None = None, fast: bool = False) -> list[RouterSpec]:
+def default_specs(centroids: dict | None = None, fast: bool = False, external: dict | None = None) -> list[RouterSpec]:
+    """Router families. Basic = rule-based and topic routing (plus no routing); every family gets
+    a small hyper-parameter grid tuned on validation. `external` adds published routers whose
+    per-prompt outputs were precomputed (see routers/external.py)."""
+    from ..routers import TopicRouter
+
+    sm = (1.0, 5.0, 20.0)
     specs = [
         RouterSpec("no_routing", True, [ArmMeanRouter], note="arm averages only; traces single arms and random mixes"),
-        RouterSpec("length", True, [lambda c=c: FeatureLogisticRouter("length", C=c) for c in (0.1, 1.0, 10.0)]),
-        RouterSpec("keyword_rules", True, [lambda c=c: FeatureLogisticRouter("keywords", C=c) for c in (0.1, 1.0, 10.0)]),
-        RouterSpec("category_oracle", True, [lambda s=s: CategoryTableRouter("true", smoothing=s) for s in (1.0, 5.0, 20.0)],
-                   deployable=False, note="perfect use-case classification + best arm per use case (upper bound)"),
+        RouterSpec("rules_length", True, [lambda c=c: FeatureLogisticRouter("length", C=c) for c in (0.1, 1.0, 10.0)],
+                   note="prompt length -> per-model success (data-tuned length rule)"),
+        RouterSpec("rules_keywords", True, [lambda c=c: FeatureLogisticRouter("keywords", C=c) for c in (0.1, 1.0, 10.0)],
+                   note="regex keyword rules + length -> per-model success (data-tuned rules)"),
+        RouterSpec("topic_trained", True, [lambda s=s, c=c: TopicRouter("trained", smoothing=s, C=c) for s in sm for c in (0.3, 3.0)],
+                   note="trained topic classifier + best-model-per-topic table (production-style topic routing)"),
+        RouterSpec("topic_gold", True, [lambda s=s: TopicRouter("gold", smoothing=s) for s in sm], deployable=False,
+                   note="true topic + best-model-per-topic table (upper bound for any topic router)"),
     ]
     if centroids:
-        specs.append(RouterSpec("semantic_category", True,
-                                [lambda s=s: CategoryTableRouter("zeroshot", centroids=centroids, smoothing=s) for s in (1.0, 5.0, 20.0)]))
-    ks = (16, 32) if fast else (8, 16, 32, 64)
+        specs.append(RouterSpec("topic_zeroshot", True, [lambda s=s: TopicRouter("zeroshot", centroids=centroids, smoothing=s) for s in sm],
+                                note="exemplar-centroid topic recognition (semantic-router style) + table"))
+    for fam, mk in (external or {}).items():
+        specs.append(RouterSpec(fam, True, [mk], note="published router, untuned"))
+    ks = (16, 32) if fast else (16, 32, 64)
     specs += [
-        RouterSpec("knn", False, [lambda k=k, t=t: KNNRouter(k=k, temperature=t) for k in ks for t in (0.03, 0.1)]),
+        RouterSpec("knn", False, [lambda k=k, t=t, sh=sh: KNNRouter(k=k, temperature=t, shrink=sh, prior="topic")
+                                  for k in ks for t in (0.03, 0.1) for sh in (2.0, 8.0)]),
+        RouterSpec("knn_global_prior", False, [lambda k=k, t=t: KNNRouter(k=k, temperature=t, prior="global") for k in ks for t in (0.03, 0.1)],
+                   note="ablation: kNN shrunk to the global arm mean instead of the topic estimate"),
         RouterSpec("logreg_emb", False, [lambda c=c: FeatureLogisticRouter("emb+hand", C=c) for c in ((0.3, 1.0) if fast else (0.1, 0.3, 1.0, 3.0))]),
         RouterSpec("mlp", False, [lambda h=h, a=a: MLPRouter(hidden=h, alpha=a) for h in ((256,),) + (() if fast else ((512, 128),)) for a in (1e-3, 1e-2)]),
         RouterSpec("mf", False, [lambda d=d: MFRouter(dim=d, epochs=20 if fast else 60) for d in ((16,) if fast else (16, 64))]),
+        RouterSpec("ability_knn", False, [lambda d=d, k=k: AbilityKNNRouter(dim=d, k=k, epochs=20 if fast else 60)
+                                          for d in ((16,) if fast else (16, 32)) for k in ((32,) if fast else (16, 32, 64))],
+                   note="kNN in a learned ability space (close when the same models succeed on them)"),
     ]
     return specs
 
@@ -92,7 +110,7 @@ def tune_family(spec: RouterSpec, train: RouterData, val: RouterData, pool: Pool
 
 def run_comparison(train: RouterData, val: RouterData, test: RouterData, pool: Pool, specs: list[RouterSpec],
                    B: int = 1000, seed: int = 0, ensemble: bool = True, mask=None, refit_on_trainval: bool = True,
-                   latency_targets: dict[str, float] | None = None) -> dict:
+                   latency_targets: dict[str, float] | None = None, rival: str | None = "topic_trained") -> dict:
     tuned = [tune_family(s, train, val, pool, mask) for s in specs]
 
     # Ensemble of the tuned learned families (built from their selected configs).
@@ -115,6 +133,10 @@ def run_comparison(train: RouterData, val: RouterData, test: RouterData, pool: P
     # Pre-registered roles, all decided on validation.
     basic_deployable = [t for t in tuned if t.basic and t.deployable and t.family != "no_routing"]
     strongest_basic = max(basic_deployable, key=lambda t: t.val_auc).family if basic_deployable else "no_routing"
+    sb_val = strongest_basic
+    # Pre-registered rival (default: trained topic routing). All "vs rival" numbers use it.
+    if rival and rival in {t.family for t in tuned}:
+        strongest_basic = rival
     learned = [t for t in tuned if not t.basic]
     selected = max(learned, key=lambda t: t.val_auc).family if learned else None
 
@@ -160,8 +182,8 @@ def run_comparison(train: RouterData, val: RouterData, test: RouterData, pool: P
         summary[f] = {
             "auc": point[f], "auc_ci": ci(boot[f]),
             "gain_vs_no_routing": point[f] - point["no_routing"], "gain_vs_no_routing_ci": ci(d_nr),
-            "gain_vs_strongest_basic": point[f] - point[strongest_basic], "gain_vs_strongest_basic_ci": ci(d_sb),
-            "p_boot_le_strongest_basic": float((d_sb <= 0).mean()),
+            "gain_vs_rival": point[f] - point[strongest_basic], "gain_vs_rival_ci": ci(d_sb),
+            "p_boot_le_rival": float((d_sb <= 0).mean()),
             "gap_recovered": C.gap_recovered(point[f], point["no_routing"], point["oracle"]),
             "gap_recovered_ci": ci((boot[f] - boot["no_routing"]) / np.maximum(boot["oracle"] - boot["no_routing"], 1e-9)),
         }
@@ -183,7 +205,7 @@ def run_comparison(train: RouterData, val: RouterData, test: RouterData, pool: P
             key = f"{f}|{tname}"
             pvals[key] = paired_permutation_pvalue(d, seed=seed)
             matched[key] = {"family": f, "target": tname, "latency_s": tl, "quality": float(q_f.mean()),
-                            "basic_quality": float(q_base.mean()), "diff": float(d.mean()),
+                            "rival_quality": float(q_base.mean()), "diff": float(d.mean()),
                             "diff_ci": ci([np.dot(W[b], d) / W[b].sum() for b in range(min(B, 500))]),
                             "cohens_dz": cohens_dz(d), "p": pvals[key], "policy": info}
     adj = holm(pvals)
@@ -221,7 +243,7 @@ def run_comparison(train: RouterData, val: RouterData, test: RouterData, pool: P
                 continue
             diffs = np.array([sub_auc(fam_ps[f], Wm[b]) - sub_auc(fam_ps[strongest_basic], Wm[b]) for b in range(min(B, 300))])
             lo_ci, hi_ci = ci(diffs)
-            row[f"{f}_vs_basic"] = {"diff": row[f] - row[strongest_basic], "ci": (lo_ci, hi_ci),
+            row[f"{f}_vs_rival"] = {"diff": row[f] - row[strongest_basic], "ci": (lo_ci, hi_ci),
                                     "verdict": "win" if lo_ci > 0 else ("loss" if hi_ci < 0 else "tie")}
         per_uc[str(uc)] = row
 
@@ -242,7 +264,7 @@ def run_comparison(train: RouterData, val: RouterData, test: RouterData, pool: P
         "latency_range": [lo, hi],
         "single_arms": {lab: {"latency_s": float(l), "quality": float(q)} for lab, l, q in zip(singles.labels, single_lat, single_q)},
         "tuning": {t.family: {"basic": t.basic, "deployable": t.deployable, "val_auc": t.val_auc, "selected": t.router.name, "grid": t.grid} for t in tuned},
-        "strongest_basic": strongest_basic,
+        "rival": strongest_basic, "strongest_basic_on_val": sb_val,
         "selected_learned": selected,
         "summary": summary,
         "oracle_auc": point["oracle"],

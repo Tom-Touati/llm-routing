@@ -51,16 +51,27 @@ def load_judgements(judge_dir=None, judge_id: str | None = None) -> pd.DataFrame
     return df
 
 
+def _emb_cache_path(name: str, backend: str) -> Path:
+    safe = name.replace("/", "__")
+    return repo_path("data", "cache", f"emb_{backend}_{safe}.npz")
+
+
 def embed_cached(ids: list[str], texts: list[str], name: str, backend: str) -> np.ndarray:
-    cache = repo_path("data", "cache")
-    cache.mkdir(parents=True, exist_ok=True)
-    key = hashlib.sha1((name + backend + "\n".join(ids)).encode()).hexdigest()[:16]
-    path = cache / f"emb_{key}.npy"
+    """Per-prompt embedding cache (one .npz per embedder), so any subset reuses earlier work."""
+    path = _emb_cache_path(name, backend)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    have: dict[str, np.ndarray] = {}
     if path.exists():
-        return np.load(path)
-    emb = Embedder(name, backend).encode(texts)
-    np.save(path, emb)
-    return emb
+        z = np.load(path, allow_pickle=False)
+        have = dict(zip(z["ids"].tolist(), z["emb"]))
+    missing = [(i, t) for i, t in zip(ids, texts) if i not in have]
+    if missing:
+        new = Embedder(name, backend).encode([t for _, t in missing])
+        for (i, _), v in zip(missing, new):
+            have[i] = v
+        all_ids = list(have)
+        np.savez(path, ids=np.asarray(all_ids), emb=np.stack([have[i] for i in all_ids]))
+    return np.stack([have[i] for i in ids]).astype(np.float32)
 
 
 def build_router_data(pool: Pool | None = None, arm_ids: list[str] | None = None, bench=None, label_dir=None,

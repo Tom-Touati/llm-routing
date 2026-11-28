@@ -102,7 +102,7 @@ def regret_and_flip(router, test, pool, mode: ModeConfig, largest_idx: int) -> d
 
 
 def run(stage: str, arms=None, quick=False, synthetic=False, B=1000, out_dir=None, quality_source="auto+judge",
-        seeds=(13, 21, 34, 55, 89)):
+        seeds=(13, 21, 34, 55, 89), embedder=None, families=None):
     t_start = time.time()
     if synthetic:
         from llm_router.synthetic import make_synthetic
@@ -113,10 +113,14 @@ def run(stage: str, arms=None, quick=False, synthetic=False, B=1000, out_dir=Non
         from llm_router.matrix import build_router_data
 
         pool = load_pool(arm_ids=arms)
-        data, _ = build_router_data(pool, arms or pool.arm_ids, quality_source=quality_source)
+        if embedder:
+            pool.embedder = {"name": embedder[0], "backend": embedder[1]}
+        data, _ = build_router_data(pool, arms or pool.arm_ids, quality_source=quality_source, embedder=embedder)
         cents = centroids_for(pool)
     B = 200 if quick else B
     specs = default_specs(cents, fast=quick)
+    if families:
+        specs = [x for x in specs if x.family in families]
     split = split_assign(data.ids, [f"{u}|{s}" for u, s in zip(data.use_case, data.source)], seed=seeds[0])
     dup = near_duplicates(data.emb, split, 0.95)
     keep = ~dup
@@ -152,9 +156,9 @@ def run(stage: str, arms=None, quick=False, synthetic=False, B=1000, out_dir=Non
     tuned = {t.family: t for t in main.pop("_tuned")}
     res["main"] = main
     sel = main["selected_learned"]
-    sb = main["strongest_basic"]
+    sb = main["rival"]
     print(f"  selected={sel} strongest_basic={sb} "
-          f"gain={main['summary'][sel]['gain_vs_strongest_basic']:.4f} ci={main['summary'][sel]['gain_vs_strongest_basic_ci']}", flush=True)
+          f"gain={main['summary'][sel]['gain_vs_rival']:.4f} ci={main['summary'][sel]['gain_vs_rival_ci']}", flush=True)
 
     # Save the selected configurations (fitted on train+val) for packaging and extra validation.
     if not synthetic:
@@ -191,7 +195,7 @@ def run(stage: str, arms=None, quick=False, synthetic=False, B=1000, out_dir=Non
         r = run_comparison(pool_all.subset(np.flatnonzero(sp == "train")), pool_all.subset(np.flatnonzero(sp == "val")),
                            pool_all.subset(np.flatnonzero(sp == "test")), pool,
                            [x for x in specs if x.family in (sel, sb, "no_routing")], B=100, seed=s, ensemble=False)
-        rep.append({"seed": s, "gain_vs_basic": r["summary"][sel]["gain_vs_strongest_basic"] if sel in r["summary"] else None,
+        rep.append({"seed": s, "gain_vs_basic": r["summary"][sel]["gain_vs_rival"] if sel in r["summary"] else None,
                     "gain_vs_no_routing": r["summary"].get(sel, {}).get("gain_vs_no_routing")})
     res["repeated_splits"] = rep
 
@@ -203,12 +207,12 @@ def run(stage: str, arms=None, quick=False, synthetic=False, B=1000, out_dir=Non
         sp = split_assign(rest.ids, rest.use_case, seed=seeds[0], frac=(0.85, 0.15, 0.0))
         r = run_comparison(rest.subset(np.flatnonzero(sp == "train")), rest.subset(np.flatnonzero(sp == "val")),
                            pool_all.subset(te_idx), pool,
-                           [x for x in specs if x.family in (sel, "no_routing", "length", "keyword_rules", "semantic_category")],
+                           [x for x in specs if x.family in (sel, "no_routing", "rules_length", "rules_keywords", "topic_zeroshot", "topic_trained")],
                            B=200, seed=0, ensemble=False)
         s = r["summary"]
-        lo.append({"held_out": str(g), "n": int(len(te_idx)), "strongest_basic": r["strongest_basic"],
+        lo.append({"held_out": str(g), "n": int(len(te_idx)), "rival": r["rival"],
                    "gain_vs_no_routing": s[sel]["gain_vs_no_routing"], "gain_vs_no_routing_ci": s[sel]["gain_vs_no_routing_ci"],
-                   "gain_vs_basic": s[sel]["gain_vs_strongest_basic"], "gain_vs_basic_ci": s[sel]["gain_vs_strongest_basic_ci"]})
+                   "gain_vs_rival": s[sel]["gain_vs_rival"], "gain_vs_rival_ci": s[sel]["gain_vs_rival_ci"]})
     res["leave_one_use_case_out"] = lo
 
     # 6. learning curve
@@ -262,8 +266,11 @@ def main():
     ap.add_argument("--quality-source", default="auto+judge", choices=["auto+judge", "auto_only", "judge_only"])
     ap.add_argument("--B", type=int, default=1000)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--embedder", nargs=2, metavar=("NAME", "BACKEND"))
+    ap.add_argument("--families", nargs="*")
     a = ap.parse_args()
-    res, _ = run(a.stage, a.arms, a.quick, a.synthetic, a.B, quality_source=a.quality_source)
+    res, _ = run(a.stage, a.arms, a.quick, a.synthetic, a.B, quality_source=a.quality_source,
+                 embedder=tuple(a.embedder) if a.embedder else None, families=a.families)
     name = a.stage + ("_synthetic" if a.synthetic else "") + (f"_{a.tag}" if a.tag else "")
     out = ROOT / "reports" / name
     out.mkdir(parents=True, exist_ok=True)

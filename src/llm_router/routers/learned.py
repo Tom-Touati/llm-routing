@@ -13,21 +13,30 @@ import numpy as np
 from sklearn.neural_network import MLPRegressor
 
 from .base import QualityRouter, RouterData, nan_col_mean
+from .baselines import TopicModel, topic_table
 from .tokens import TokenModel
 
 
 class KNNRouter(QualityRouter):
+    """prior='topic': neighbours are shrunk toward the *topic-level* estimate of a trained topic
+    classifier instead of the global arm mean. With few or dissimilar neighbours the router
+    therefore behaves like topic routing, and departs from it only where similar past prompts
+    show a different pattern (e.g. easy vs hard maths)."""
+
     def __init__(self, k: int = 32, temperature: float = 0.05, shrink: float = 2.0, use_hand: bool = False,
-                 ood_guard: bool = True):
+                 ood_guard: bool = True, prior: str = "topic"):
         super().__init__(TokenModel("knn"))
         self.ood_guard = ood_guard
-        self.k, self.temperature, self.shrink, self.use_hand = k, temperature, shrink, use_hand
-        self.name = f"knn[k={k}]"
+        self.k, self.temperature, self.shrink, self.use_hand, self.prior = k, temperature, shrink, use_hand, prior
+        self.name = f"knn[k={k},prior={prior}]"
 
     def _fit_target(self, data, Y):
         self.emb_ = data.emb
         self.Y_ = Y
         self.prior_ = nan_col_mean(Y)
+        if self.prior == "topic":
+            self.topic_ = TopicModel("trained").fit(data)
+            self.topic_table_, _ = topic_table(data, Y, self.topic_.classes_, smoothing=5.0)
 
     def _predict_target(self, data):
         sims = data.emb @ self.emb_.T
@@ -37,6 +46,11 @@ class KNNRouter(QualityRouter):
         w = np.exp((s - s.max(axis=1, keepdims=True)) / self.temperature)  # (n, k)
         q = np.empty((len(data), self.Y_.shape[1]))
         sd = np.empty_like(q)
+        rows = getattr(self, "prior_rows_", None)
+        if rows is not None:
+            prior, self.prior_rows_ = rows, None
+        else:
+            prior = (self.topic_.proba(data) @ self.topic_table_) if self.prior == "topic" else np.tile(self.prior_, (len(data), 1))
         for a in range(self.Y_.shape[1]):
             y = self.Y_[nn, a]
             ok = np.isfinite(y)
@@ -46,7 +60,7 @@ class KNNRouter(QualityRouter):
             # Normalise weights so that shrink is measured in "effective neighbours".
             n_eff = wsum ** 2 / np.maximum((wa ** 2).sum(axis=1), 1e-12)
             mean = (wa * ya).sum(axis=1) / np.maximum(wsum, 1e-12)
-            q[:, a] = (n_eff * mean + self.shrink * self.prior_[a]) / (n_eff + self.shrink)
+            q[:, a] = (n_eff * mean + self.shrink * prior[:, a]) / (n_eff + self.shrink)
             sd[:, a] = np.sqrt(q[:, a] * (1 - q[:, a]) / (n_eff + self.shrink + 1))
         return q, sd
 
@@ -148,3 +162,45 @@ class EnsembleRouter(QualityRouter):
         spread = np.std([o[0] for o in outs], axis=0)
         sd = np.sqrt(np.mean(stds, axis=0) ** 2 + spread ** 2) if stds else spread
         return q, sd
+
+
+def _with_emb(data, emb):
+    from dataclasses import replace
+
+    return replace(data, emb=emb.astype(np.float32))
+
+
+class AbilityKNNRouter(QualityRouter):
+    """kNN in a learned *ability space* instead of the raw semantic space.
+
+    A matrix-factorisation model (as in RouteLLM / EmbedLLM) learns a projection P of the question
+    embedding such that <P x, v_model> predicts whether each model answers correctly. Two questions
+    are then close when the models are expected to succeed or fail on them in the same way, not
+    merely when they are about the same thing. Neighbours are found by cosine similarity of P x;
+    their observed outcomes are shrunk toward a topic-level prior computed from the semantic view.
+    """
+
+    def __init__(self, dim: int = 32, k: int = 32, temperature: float = 0.05, shrink: float = 2.0,
+                 epochs: int = 60, ood_guard: bool = True):
+        super().__init__(TokenModel("knn"))
+        self.ood_guard = ood_guard
+        self.dim, self.k, self.temperature, self.shrink, self.epochs = dim, k, temperature, shrink, epochs
+        self.name = f"ability_knn[d={dim},k={k}]"
+
+    def _project(self, emb):
+        h = emb @ self.mf_.P_
+        return h / np.maximum(np.linalg.norm(h, axis=1, keepdims=True), 1e-8)
+
+    def _fit_target(self, data, Y):
+        self.mf_ = MFRouter(dim=self.dim, epochs=self.epochs, ood_guard=False)
+        self.mf_.arm_ids = list(data.arm_ids)
+        self.mf_._fit_target(data, Y)
+        self.topic_ = TopicModel("trained").fit(data)
+        self.topic_table_, _ = topic_table(data, Y, self.topic_.classes_, smoothing=5.0)
+        self.knn_ = KNNRouter(k=self.k, temperature=self.temperature, shrink=self.shrink, ood_guard=False, prior="global")
+        self.knn_.arm_ids = list(data.arm_ids)
+        self.knn_._fit_target(_with_emb(data, self._project(data.emb)), Y)
+
+    def _predict_target(self, data):
+        self.knn_.prior_rows_ = self.topic_.proba(data) @ self.topic_table_
+        return self.knn_._predict_target(_with_emb(data, self._project(data.emb)))

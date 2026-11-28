@@ -13,7 +13,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-# Reference palette (dataviz skill): slot 1 blue = ours, slot 2 orange = strongest basic, muted ink for references.
+# Reference palette (dataviz skill): slot 1 blue = ours, slot 2 orange = pre-registered rival (trained topic routing), muted ink for references.
 OURS, BASIC, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
 INK, INK2, MUTED, GRID, AXIS, SURFACE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7", "#fcfcfb"
 
@@ -25,8 +25,10 @@ plt.rcParams.update({
     "axes.titleweight": "bold", "axes.titlecolor": INK, "axes.titlelocation": "left",
 })
 
-PRETTY = {"no_routing": "No routing (arm averages)", "length": "Length heuristic", "keyword_rules": "Keyword rules",
-          "semantic_category": "Semantic category", "category_oracle": "Category (gold labels)", "knn": "kNN",
+PRETTY = {"no_routing": "No routing (arm averages)", "rules_length": "Rules: prompt length", "rules_keywords": "Rules: keywords",
+          "topic_zeroshot": "Topic routing (zero-shot)", "topic_trained": "Topic routing (trained)",
+          "topic_gold": "Topic routing (true topics, upper bound)", "routellm_bert": "RouteLLM BERT (published)",
+          "topic_archrouter": "Arch-Router topics (published)", "knn_global_prior": "kNN, global prior (ablation)", "knn": "kNN + topic prior",
           "logreg_emb": "Logistic (embeddings)", "mlp": "MLP", "mf": "Matrix factorisation", "ensemble": "Ensemble",
           "cascade": "Logprob cascade", "oracle": "Oracle"}
 
@@ -37,12 +39,17 @@ def pretty(f):
 
 def fig_curves(r, out):
     m = r["main"]
-    sel, sb = m["selected_learned"], m["strongest_basic"]
+    sel, sb = m["selected_learned"], m["rival"]
     fig, ax = plt.subplots(figsize=(7.2, 4.4))
     c = m["curves"]
     ax.plot(c["oracle"]["lat"], c["oracle"]["q"], color=MUTED, lw=1.2, ls=":", label="Oracle (upper bound)")
     ax.plot(c["no_routing"]["lat"], c["no_routing"]["q"], color=MUTED, lw=1.5, ls="--", label=pretty("no_routing"))
-    ax.plot(c[sb]["lat"], c[sb]["q"], color=BASIC, lw=2, label=f"Strongest basic: {pretty(sb)}")
+    rules = max([f for f in ("rules_length", "rules_keywords") if f in m["summary"]], key=lambda f: m["summary"][f]["auc"], default=None)
+    if rules:
+        ax.plot(c[rules]["lat"], c[rules]["q"], color=AQUA, lw=1.5, label=f"Best rules: {pretty(rules)}")
+    if "topic_gold" in c:
+        ax.plot(c["topic_gold"]["lat"], c["topic_gold"]["q"], color=BASIC, lw=1.2, ls="--", label=pretty("topic_gold"))
+    ax.plot(c[sb]["lat"], c[sb]["q"], color=BASIC, lw=2, label=f"Rival: {pretty(sb)}")
     ax.plot(c[sel]["lat"], c[sel]["q"], color=OURS, lw=2, label=f"Ours: {pretty(sel)}")
     for lab, v in m["single_arms"].items():
         ax.plot(v["latency_s"], v["quality"], "o", ms=7, color=INK2, mec=SURFACE, mew=2, zorder=5)
@@ -61,7 +68,7 @@ def fig_curves(r, out):
 def fig_per_use_case(r, out):
     m = r["main"]
     sel = m["selected_learned"]
-    rows = [(uc, v[f"{sel}_vs_basic"]) for uc, v in m["per_use_case"].items() if f"{sel}_vs_basic" in v]
+    rows = [(uc, v[f"{sel}_vs_rival"]) for uc, v in m["per_use_case"].items() if f"{sel}_vs_rival" in v]
     rows.sort(key=lambda t: t[1]["diff"])
     fig, ax = plt.subplots(figsize=(7.2, 0.45 * len(rows) + 1.3))
     for i, (uc, v) in enumerate(rows):
@@ -75,7 +82,7 @@ def fig_per_use_case(r, out):
     ax.legend(handles=[Patch(color=OURS, label="ours wins (CI > 0)"), Patch(color=AXIS, label="tie (CI spans 0)"),
                        Patch(color=BASIC, label="basic wins (CI < 0)")], fontsize=8, loc="lower right")
     ax.set_yticks(range(len(rows)), [u for u, _ in rows])
-    ax.set_xlabel(f"AUC gain of {pretty(sel)} over {pretty(m['strongest_basic'])} (95% bootstrap CI)")
+    ax.set_xlabel(f"AUC gain of {pretty(sel)} over {pretty(m['rival'])} (95% bootstrap CI)")
     ax.set_title("Where the learned router wins, ties or loses")
     ax.grid(axis="y", visible=False)
     fig.tight_layout()
@@ -90,7 +97,7 @@ def fig_modes(r, out):
     for ax, key, lab in ((axes[0], "quality", "Mean quality"), (axes[1], "latency_mean_s", "Mean latency (s)")):
         xs = range(len(modes))
         ax.bar([x - 0.19 for x in xs], [ours[m][key] for m in modes], width=0.36, color=OURS, label="Ours")
-        ax.bar([x + 0.19 for x in xs], [basic[m][key] for m in modes], width=0.36, color=BASIC, label="Strongest basic")
+        ax.bar([x + 0.19 for x in xs], [basic[m][key] for m in modes], width=0.36, color=BASIC, label="Topic routing (trained)")
         ax.set_xticks(list(xs), modes)
         ax.set_title(lab)
         ax.grid(axis="x", visible=False)
@@ -105,7 +112,7 @@ def fig_learning(r, out):
     lc = r.get("learning_curve")
     if not lc:
         return
-    sel, sb = r["main"]["selected_learned"], r["main"]["strongest_basic"]
+    sel, sb = r["main"]["selected_learned"], r["main"]["rival"]
     fig, ax = plt.subplots(figsize=(6, 3.6))
     n = [p["n_train"] for p in lc]
     for f, color, ls in ((sel, OURS, "-"), (sb, BASIC, "-"), ("no_routing", MUTED, "--")):
@@ -146,30 +153,30 @@ def fmt_ci(c):
 
 def write_md(r, out):
     m = r["main"]
-    sel, sb = m["selected_learned"], m["strongest_basic"]
+    sel, sb = m["selected_learned"], m["rival"]
     L = [f"# Results ({r['stage']})", "",
          f"Arms: {', '.join(r['arms'])}. Prompts: train {m['n']['train']}, val {m['n']['val']}, eval {m['n']['test']} "
          f"({r['near_duplicates_dropped']} near-duplicates removed). Quality source: {r['quality_source']}.", "",
-         f"**Selected learned router (on validation): {pretty(sel)}. Strongest basic router (on validation): {pretty(sb)}.**", "",
+         f"**Selected learned router (on validation): {pretty(sel)}. Pre-registered rival: {pretty(sb)}** (strongest basic on validation: {pretty(m.get('strongest_basic_on_val', sb))}).", "",
          "![curves](curves.png)", "", "## Router families (eval split)", "",
-         "| family | AUC | 95% CI | gain vs no routing | gain vs strongest basic | 95% CI | gap to oracle recovered |",
+         "| family | AUC | 95% CI | gain vs no routing | gain vs rival | 95% CI | gap to oracle recovered |",
          "|---|---|---|---|---|---|---|"]
     for f, v in sorted(m["summary"].items(), key=lambda kv: -kv[1]["auc"]):
-        L.append(f"| {pretty(f)}{' (not deployable)' if f == 'category_oracle' else ''} | {v['auc']:.4f} | {fmt_ci(v['auc_ci'])} | "
-                 f"{v['gain_vs_no_routing']:+.4f} | {v['gain_vs_strongest_basic']:+.4f} | {fmt_ci(v['gain_vs_strongest_basic_ci'])} | "
+        L.append(f"| {pretty(f)}{' (not deployable)' if f == 'topic_gold' else ''} | {v['auc']:.4f} | {fmt_ci(v['auc_ci'])} | "
+                 f"{v['gain_vs_no_routing']:+.4f} | {v['gain_vs_rival']:+.4f} | {fmt_ci(v['gain_vs_rival_ci'])} | "
                  f"{v['gap_recovered']:.1%} |")
-    L += [f"| Oracle | {m['oracle_auc']:.4f} | | | | | 100% |", "", "## Matched-latency comparisons vs the strongest basic router", "",
-          "| router | at latency of | quality | basic | diff | 95% CI | dz | p (Holm) |", "|---|---|---|---|---|---|---|---|"]
+    L += [f"| Oracle | {m['oracle_auc']:.4f} | | | | | 100% |", "", "## Matched-latency comparisons vs the rival", "",
+          "| router | at latency of | quality | rival | diff | 95% CI | dz | p (Holm) |", "|---|---|---|---|---|---|---|---|"]
     for k, v in m["matched_latency"].items():
-        if v["family"] in (sel, "ensemble", "knn", "cascade", "no_routing"):
+        if v["family"] in (sel, "ensemble", "knn", "cascade", "topic_gold", "rules_keywords", "routellm_bert", "topic_archrouter"):
             L.append(f"| {pretty(v['family'])} | {v['target'].replace('at_latency_of_', '')} ({v['latency_s']:.1f}s) | {v['quality']:.3f} | "
-                     f"{v['basic_quality']:.3f} | {v['diff']:+.3f} | {fmt_ci(v['diff_ci'])} | {v['cohens_dz']:.2f} | {v['p_holm']:.4f} |")
+                     f"{v['rival_quality']:.3f} | {v['diff']:+.3f} | {fmt_ci(v['diff_ci'])} | {v['cohens_dz']:.2f} | {v['p_holm']:.4f} |")
     lm = m["latency_to_match_best_single"]
     L += ["", f"Latency needed to match the best single arm (quality {lm['best_single_quality']:.3f} at {lm['best_single_latency_s']:.1f}s): "
           + ", ".join(f"{pretty(f)} {v['latency_s']:.1f}s ({v['saving']:.0%} saved)" for f, v in lm.items()
                       if isinstance(v, dict) and f in (sel, sb, "no_routing", "oracle", "cascade")), "",
           "## Per use case", "", "![per use case](per_use_case.png)", "", "## Modes", "", "![modes](modes.png)", "",
-          "| mode | ours quality | ours latency | basic quality | basic latency | ours within budget | basic within budget |", "|---|---|---|---|---|---|---|"]
+          "| mode | ours quality | ours latency | topic quality | topic latency | ours within budget | topic within budget |", "|---|---|---|---|---|---|---|"]
     for mode in r["modes"]["ours"]:
         o, b = r["modes"]["ours"][mode], r["modes"]["basic"][mode]
         wb = lambda x: f"{x['share_within_budget']:.0%}" if "share_within_budget" in x else ""
@@ -180,7 +187,7 @@ def write_md(r, out):
           f"{rg['ours']['share_better_than_largest']:.1%}; quality {rg['ours']['quality_delta_vs_largest']:+.3f} vs always-largest at "
           f"{rg['ours']['latency_saving_vs_largest']:.0%} less latency.", ""]
     if "repeated_splits" in r:
-        L += ["## Robustness", "", "Repeated splits (gain vs strongest basic): " + ", ".join(
+        L += ["## Robustness", "", "Repeated splits (gain vs rival): " + ", ".join(
             f"{x['gain_vs_basic']:+.4f}" for x in r["repeated_splits"] if x["gain_vs_basic"] is not None), "",
               f"Shuffled-label control: gain vs no routing {r['shuffled_control']['gain_vs_no_routing']:+.4f} "
               f"CI {fmt_ci(r['shuffled_control']['ci'])} (should include 0).", "",

@@ -95,37 +95,89 @@ class FeatureLogisticRouter(QualityRouter):
         return np.column_stack([_predict_soft(m, Xs) for m in self.models_]), None
 
 
-class CategoryTableRouter(QualityRouter):
-    """Category -> per-arm mean quality table (with smoothing toward the global arm mean).
+class TopicModel:
+    """Assigns each prompt a probability over topics (the 8 internal use cases).
 
-    category_source='zeroshot' needs `centroids`: {category: unit vector} built from a handful
-    of exemplar utterances per category (configs/use_cases.yaml), as semantic-router does.
+    kind='zeroshot': nearest exemplar centroid (semantic-router style; no labelled data)
+    kind='trained' : logistic regression on embeddings, trained on the labelled topics (production-style)
+    kind='gold'    : the true topic (upper bound for any topic router; not deployable)
     """
 
-    def __init__(self, category_source: str = "zeroshot", centroids: dict[str, np.ndarray] | None = None,
-                 smoothing: float = 5.0):
-        super().__init__(TokenModel("mean"))
-        self.category_source, self.centroids, self.smoothing = category_source, centroids, smoothing
-        self.uses_true_use_case = category_source == "true"
-        self.name = f"category[{category_source}]"
+    def __init__(self, kind: str = "trained", centroids: dict | None = None, C: float = 1.0,
+                 external: dict | None = None):
+        self.kind, self.centroids, self.C, self.external = kind, centroids, C, external
 
-    def categorize(self, data: RouterData) -> np.ndarray:
-        if self.category_source == "true":
-            return np.asarray(data.use_case)
-        names = list(self.centroids)
-        C = np.stack([self.centroids[k] for k in names])
-        return np.asarray(names)[np.argmax(data.emb @ C.T, axis=1)]
+    def fit(self, data: RouterData) -> "TopicModel":
+        self.classes_ = sorted(set(map(str, data.use_case)))
+        if self.kind == "trained":
+            self.clf_ = LogisticRegression(C=self.C, max_iter=3000).fit(data.emb, np.asarray(data.use_case, dtype=str))
+        elif self.kind == "zeroshot":
+            if not self.centroids:
+                raise ValueError("zeroshot topic model needs centroids")
+        return self
+
+    def proba(self, data: RouterData) -> np.ndarray:
+        idx = {c: i for i, c in enumerate(self.classes_)}
+        n, K = len(data), len(self.classes_)
+        if self.kind == "trained":
+            P = np.zeros((n, K))
+            pp = self.clf_.predict_proba(data.emb)
+            for j, c in enumerate(self.clf_.classes_):
+                P[:, idx[c]] = pp[:, j]
+            return P
+        if self.kind == "gold":
+            labels = [str(u) for u in data.use_case]
+        elif self.kind == "external":  # precomputed labels (e.g. Arch-Router); unknown / "other" -> uniform
+            labels = [str(self.external.get(str(i), "other")) for i in data.ids]
+        else:
+            names = [k for k in self.centroids if k in idx]
+            Cm = np.stack([self.centroids[k] for k in names])
+            labels = [names[i] for i in np.argmax(data.emb @ Cm.T, axis=1)]
+        P = np.full((n, K), 1.0 / K)
+        for i, lab in enumerate(labels):
+            if lab in idx:
+                P[i] = 0.0
+                P[i, idx[lab]] = 1.0
+        return P
+
+    def predict(self, data: RouterData) -> np.ndarray:
+        return np.asarray(self.classes_)[np.argmax(self.proba(data), axis=1)]
+
+
+def topic_table(data: RouterData, Y: np.ndarray, classes: list[str], smoothing: float) -> tuple[np.ndarray, np.ndarray]:
+    """(K, A) per-topic mean quality from the training data's TRUE topics, smoothed toward the arm mean."""
+    glob = nan_col_mean(Y)
+    T = np.empty((len(classes), Y.shape[1]))
+    uc = np.asarray(data.use_case, dtype=str)
+    for k, c in enumerate(classes):
+        Yc = Y[uc == c]
+        cnt = np.isfinite(Yc).sum(axis=0)
+        T[k] = (np.nansum(Yc, axis=0) + smoothing * glob) / (cnt + smoothing)
+    return T, glob
+
+
+class TopicRouter(QualityRouter):
+    """Topic routing: recognise the prompt's topic, then use each arm's average quality on that
+    topic (the "best model per task type" table). All variants share the same table, built from
+    the training data's true topics; they differ only in how a new prompt's topic is recognised.
+    Predictions mix the table rows by topic probability (soft), which is never worse than argmax
+    in expectation and makes the trained variant as strong as it can be."""
+
+    def __init__(self, kind: str = "trained", centroids: dict | None = None, smoothing: float = 5.0, C: float = 1.0,
+                 external: dict | None = None, name: str | None = None):
+        super().__init__(TokenModel("mean"))
+        self.kind, self.smoothing = kind, smoothing
+        self.topic = TopicModel(kind, centroids, C, external)
+        self.uses_true_use_case = kind == "gold"
+        self.name = name or f"topic[{kind}]"
 
     def _fit_target(self, data, Y):
-        cats = self.categorize(data)
-        self.global_ = nan_col_mean(Y)
-        self.table_ = {}
-        for c in np.unique(cats):
-            Yc = Y[cats == c]
-            cnt = np.isfinite(Yc).sum(axis=0)
-            s = np.nansum(Yc, axis=0)
-            self.table_[c] = (s + self.smoothing * self.global_) / (cnt + self.smoothing)
+        self.topic.fit(data)
+        self.table_, self.global_ = topic_table(data, Y, self.topic.classes_, self.smoothing)
 
     def _predict_target(self, data):
-        cats = self.categorize(data)
-        return np.stack([self.table_.get(c, self.global_) for c in cats]), None
+        return self.topic.proba(data) @ self.table_, None
+
+
+# Backwards-compatible name used in earlier reports.
+CategoryTableRouter = TopicRouter

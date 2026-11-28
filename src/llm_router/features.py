@@ -78,6 +78,13 @@ class Embedder:
             self._model = SentenceTransformer(self.name, device="cpu")
         elif self.backend == "hashing":
             self._model = "hashing"
+        elif self.backend == "server":
+            # name = "<label>@<base_url>": an OpenAI-compatible /v1/embeddings endpoint, e.g. llama-server
+            # started with --embeddings --pooling mean on one of the routed LLMs (the model's own view).
+            import requests
+
+            self._model = requests.Session()
+            self._url = self.name.split("@", 1)[1].rstrip("/")
         else:
             raise ValueError(self.backend)
 
@@ -87,6 +94,13 @@ class Embedder:
             embs = np.asarray(list(self._model.embed(texts, batch_size=batch_size)), dtype=np.float32)
         elif self.backend == "sentence_transformers":
             embs = self._model.encode(texts, batch_size=batch_size, normalize_embeddings=True, convert_to_numpy=True)
+        elif self.backend == "server":
+            out = []
+            for i in range(0, len(texts), 16):
+                r = self._model.post(f"{self._url}/v1/embeddings", json={"input": [t[:6000] for t in texts[i:i + 16]]}, timeout=600)
+                r.raise_for_status()
+                out += [d["embedding"] for d in sorted(r.json()["data"], key=lambda d: d["index"])]
+            embs = np.asarray(out, dtype=np.float32)
         else:
             embs = np.stack([_hash_embed(t) for t in texts])
         norms = np.linalg.norm(embs, axis=1, keepdims=True)
