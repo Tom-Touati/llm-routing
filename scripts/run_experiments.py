@@ -132,7 +132,7 @@ def regret_and_flip(router, test, pool, mode: ModeConfig, largest_idx: int) -> d
 
 
 def run(stage: str, arms=None, quick=False, synthetic=False, B=1000, out_dir=None, quality_source="auto+judge",
-        seeds=(13, 21, 34, 55, 89), embedder=None, families=None):
+        seeds=(13, 21, 34, 55, 89), embedder=None, families=None, tag: str = ""):
     t_start = time.time()
     if synthetic:
         from llm_router.synthetic import make_synthetic
@@ -217,7 +217,7 @@ def run(stage: str, arms=None, quick=False, synthetic=False, B=1000, out_dir=Non
 
     # Save the selected configurations (fitted on train+val) for packaging and extra validation.
     if not synthetic:
-        cand = ROOT / "artifacts" / "candidates" / stage
+        cand = ROOT / "artifacts" / "candidates" / (stage + (f"_{tag}" if tag else ""))  # tagged runs never overwrite main candidates
         cand.mkdir(parents=True, exist_ok=True)
         tuned[sel].router.save(cand / "ours.pkl")
         tuned[sb].router.save(cand / "basic.pkl")
@@ -333,7 +333,7 @@ def main():
     ap.add_argument("--families", nargs="*")
     a = ap.parse_args()
     res, _ = run(a.stage, a.arms, a.quick, a.synthetic, a.B, quality_source=a.quality_source,
-                 embedder=tuple(a.embedder) if a.embedder else None, families=a.families)
+                 embedder=tuple(a.embedder) if a.embedder else None, families=a.families, tag=a.tag)
     name = a.stage + ("_synthetic" if a.synthetic else "") + (f"_{a.tag}" if a.tag else "")
     out = ROOT / "reports" / name
     out.mkdir(parents=True, exist_ok=True)
