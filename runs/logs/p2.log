@@ -1,0 +1,8 @@
+usage: throughput_probe.py [-h] --url URL [--conc CONC [CONC ...]] [--n N]
+                           [--max-tokens MAX_TOKENS]
+throughput_probe.py: error: unrecognized arguments: --no-logprobs
+usage: throughput_probe.py [-h] --url URL [--conc CONC [CONC ...]] [--n N]
+                           [--max-tokens MAX_TOKENS]
+throughput_probe.py: error: unrecognized arguments: --no-logprobs
+conc= 32      380 tok/s   1.53 req/s  mean_out=248
+PDONE

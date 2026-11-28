@@ -1,1 +1,5 @@
 main comparison…
+C:\Users\tomto\workspaces\llm_routing\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+  selected=knn strongest_basic=topic_trained gain=-0.0049 ci=(-0.018168888370369923, 0.014020287883973777)
+wrote C:\Users\tomto\workspaces\llm_routing\reports\dev_prelim_qwen3_bgesmall\results.json in 683s

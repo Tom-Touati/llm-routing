@@ -1,0 +1,7 @@
+== qwen2.5-coder-1.5b (parallel 32)
+conc= 32      390 tok/s   1.56 req/s  mean_out=251
+gpu_sm_max: 28
+== qwen3.5-0.8b (parallel 32)
+conc= 32      276 tok/s   1.08 req/s  mean_out=256
+gpu_sm_max: 0
+== qwen3.5-2b (parallel 32)

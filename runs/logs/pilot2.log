@@ -1,0 +1,76 @@
+server qwen3-0.6b died:
+warn: LLAMA_ARG_PORT environment variable is set, but will be overwritten by command line argument --port
+warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host
+0.00.153.594 I srv  llama_server: initializing ...
+0.00.153.618 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.155.858 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.159.233 I srv    load_model: loading model '/model.gguf'
+0.00.617.621 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.00.768.359 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.949.314 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 18816.00 MiB on device 0: cudaMalloc failed: out of memory
+0.02.949.335 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 19730006016
+0.02.958.987 E llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache
+0.02.959.001 E cmn  common_init_: failed to create context with model '/model.gguf'
+0.02.959.007 E cmn  common_init_: failed to create context with model '/model.gguf'
+0.02.959.013 E srv    load_model: failed to create_context with model '/model.gguf'
+0.02.959.043 I srv    operator(): operator(): cleaning up before exit...
+0.02.960.588 E srv  server_run_i: exiting due to model loading error
+skip qwen3-0.6b (server failed)
+server qwen3-1.7b died:
+warn: LLAMA_ARG_PORT environment variable is set, but will be overwritten by command line argument --port
+warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host
+0.00.156.040 I srv  llama_server: initializing ...
+0.00.156.069 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.158.108 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.161.490 I srv    load_model: loading model '/model.gguf'
+0.00.602.411 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.00.742.672 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.08.495.221 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 18816.00 MiB on device 0: cudaMalloc failed: out of memory
+0.08.495.236 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 19730006016
+0.08.500.049 E llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache
+0.08.500.062 E cmn  common_init_: failed to create context with model '/model.gguf'
+0.08.500.067 E cmn  common_init_: failed to create context with model '/model.gguf'
+0.08.500.072 E srv    load_model: failed to create_context with model '/model.gguf'
+0.08.500.099 I srv    operator(): operator(): cleaning up before exit...
+0.08.501.647 E srv  server_run_i: exiting due to model loading error
+skip qwen3-1.7b (server failed)
+server qwen3-4b died:
+warn: LLAMA_ARG_PORT environment variable is set, but will be overwritten by command line argument --port
+warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host
+0.00.154.098 I srv  llama_server: initializing ...
+0.00.154.123 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.156.183 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.158.660 I srv    load_model: loading model '/model.gguf'
+0.00.604.487 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.00.755.767 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.18.625.702 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 15552.00 MiB on device 0: cudaMalloc failed: out of memory
+0.18.625.719 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 16307453952
+0.18.628.090 E llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache
+0.18.628.105 E cmn  common_init_: failed to create context with model '/model.gguf'
+0.18.628.111 E cmn  common_init_: failed to create context with model '/model.gguf'
+0.18.628.116 E srv    load_model: failed to create_context with model '/model.gguf'
+0.18.628.147 I srv    operator(): operator(): cleaning up before exit...
+0.18.629.179 E srv  server_run_i: exiting due to model loading error
+skip qwen3-4b (server failed)
+server qwen2.5-coder-1.5b ready on 8090
+[qwen2.5-coder-1.5b] 0 done, 200 to go
+[qwen2.5-coder-1.5b] 200/200  1.87 prompts/s
+[qwen2.5-coder-1.5b] finished 200 in 107s
+server granite-4.2-3b died:
+warn: LLAMA_ARG_PORT environment variable is set, but will be overwritten by command line argument --port
+warn: LLAMA_ARG_HOST environment variable is set, but will be overwritten by command line argument --host
+0.00.153.562 I srv  llama_server: initializing ...
+0.00.153.587 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.155.598 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.158.912 I srv    load_model: loading model '/model.gguf'
+0.00.482.988 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort
+0.17.223.573 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 13440.00 MiB on device 0: cudaMalloc failed: out of memory
+0.17.223.588 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 14092861440
+0.17.226.998 E llama_init_from_model: failed to initialize the context: failed to allocate buffer for kv cache
+0.17.227.011 E cmn  common_init_: failed to create context with model '/model.gguf'
+0.17.227.017 E cmn  common_init_: failed to create context with model '/model.gguf'
+0.17.227.022 E srv    load_model: failed to create_context with model '/model.gguf'
+0.17.227.051 I srv    operator(): operator(): cleaning up before exit...
+0.17.228.832 E srv  server_run_i: exiting due to model loading error
+skip granite-4.2-3b (server failed)
+LABEL_ALL_DONE

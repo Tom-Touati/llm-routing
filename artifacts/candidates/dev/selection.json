@@ -1,0 +1,12 @@
+{
+ "ours": "knn",
+ "ours_config": "knn[k=32,prior=topic]",
+ "basic": "topic_trained",
+ "basic_config": "topic[trained]",
+ "arms": [
+  "qwen3-0.6b",
+  "qwen3-1.7b",
+  "qwen3-4b"
+ ],
+ "split_seed": 13
+}

@@ -44,10 +44,71 @@ REQUIREMENT_TYPES = {
 }
 VERDICTS = ("addressed", "partial", "missed")
 
-DECOMP_SYSTEM = """You analyse requests sent to an AI assistant. Break the request into the 1-5 distinct requirements a correct, complete answer must satisfy. Include explicit format or length instructions as their own requirement. Do not invent requirements the request does not make.
-For each requirement give a short description and exactly one type from this list:
-""" + "\n".join(f"- {k}: {v}" for k, v in REQUIREMENT_TYPES.items()) + """
-Reply with only JSON: {"requirements": [{"id": "r1", "text": "...", "type": "..."}]}"""
+ANSWER_TYPES = ["number", "short_fact", "choice", "code", "sql", "json", "function_call", "label", "summary",
+                "rewritten_text", "explanation", "list", "other"]
+
+# One call per question produces a fixed-format "question card": the typed requirements (for
+# skill profiles) plus descriptive fields that characterise what a good answer needs. The card is
+# written WITHOUT seeing any reference answer ("expected_answer" is the annotator's own sketch),
+# so using it as a representation cannot leak gold labels.
+DECOMP_SYSTEM = """You analyse requests sent to an AI assistant and write a structured "question card".
+1. requirements: the 1-5 distinct requirements a correct, complete answer must satisfy. Include explicit format or length instructions as their own requirement. Do not invent requirements. Give each a short description and exactly one type from:
+""" + "
+".join(f"- {k}: {v}" for k, v in REQUIREMENT_TYPES.items()) + """
+2. topics: 1-4 short topic phrases.
+3. knowledge_fields: 1-4 fields of knowledge or expertise needed.
+4. answer_type: one of """ + ", ".join(ANSWER_TYPES) + """.
+5. expected_answer: your own brief sketch of a correct answer (at most 40 words).
+6. useful_when: one sentence on the situation where this answer is useful.
+7. likely_pitfalls: one sentence on likely mistakes, confusions or hallucinations when answering.
+8. difficulty: 1 (trivial) to 5 (expert, multi-step).
+9. language: the language of the request (ISO code).
+Reply with only JSON:
+{"requirements": [{"id": "r1", "text": "...", "type": "..."}], "topics": [], "knowledge_fields": [], "answer_type": "", "expected_answer": "", "useful_when": "", "likely_pitfalls": "", "difficulty": 1, "language": "en"}"""
+
+CARD_FIELDS = ["topics", "knowledge_fields", "answer_type", "expected_answer", "useful_when", "likely_pitfalls", "difficulty", "language"]
+
+
+def parse_card(text: str) -> dict:
+    """Descriptive card fields (missing or malformed fields become None)."""
+    obj = _json_obj(text) or {}
+    card = {}
+    for f in CARD_FIELDS:
+        v = obj.get(f)
+        if f in ("topics", "knowledge_fields"):
+            v = [str(x)[:80] for x in v][:4] if isinstance(v, list) else None
+        elif f == "difficulty":
+            try:
+                v = min(5, max(1, int(v)))
+            except (TypeError, ValueError):
+                v = None
+        elif f == "answer_type":
+            v = str(v).strip().lower() if v else None
+            v = v if v in ANSWER_TYPES else ("other" if v else None)
+        else:
+            v = str(v)[:400] if v else None
+        card[f] = v
+    return card
+
+
+def card_text(card: dict, requirements: list[dict] | None, question: str | None = None, missing: set[str] | None = None) -> str:
+    """Serialise a card for embedding. Fields in `missing` are written as 'missing' (field dropout,
+    so a representation can be trained to work when only part of the card is available)."""
+    missing = missing or set()
+    parts = []
+    if question is not None:
+        parts.append(f"question: {question if 'question' not in missing else 'missing'}")
+    if requirements is not None:
+        req = "; ".join(f"{r['type']}: {r['text']}" for r in requirements)
+        parts.append(f"requirements: {req if 'requirements' not in missing else 'missing'}")
+    for f in CARD_FIELDS:
+        v = card.get(f)
+        if isinstance(v, list):
+            v = ", ".join(v)
+        parts.append(f"{f}: {'missing' if f in missing or v in (None, '') else v}")
+    return "
+".join(parts)
+
 
 GRADE_SYSTEM = """You grade an AI assistant's answer requirement by requirement. For each listed requirement decide:
 - verdict: "addressed" (fully and correctly met), "partial" (attempted but incomplete or partly wrong) or "missed" (absent or wrong)
@@ -131,10 +192,11 @@ def run_decompose(url: str, workers: int, judge_id: str):
     def work(rec):
         for attempt in range(3):
             try:
-                reqs = parse_decomposition(_call(be, DECOMP_SYSTEM, request_text(rec), 1536))
+                raw = _call(be, DECOMP_SYSTEM, request_text(rec), 2048)
+                reqs = parse_decomposition(raw)
                 if reqs:
                     return {"prompt_id": rec["id"], "use_case": rec["use_case"], "judge": judge_id,
-                            "requirements": reqs, "n_requirements": len(reqs), "ts": time.time()}
+                            "requirements": reqs, "n_requirements": len(reqs), "card": parse_card(raw), "ts": time.time()}
             except Exception:
                 time.sleep(2 * (attempt + 1))
         return None

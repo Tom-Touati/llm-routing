@@ -1,0 +1,8 @@
+server qwen3.5-0.8b ready on 8090
+[qwen3.5-0.8b] 0 done, 200 to go
+[qwen3.5-0.8b] 200/200  0.83 prompts/s
+[qwen3.5-0.8b] finished 200 in 241s
+server qwen3.5-2b ready on 8090
+[qwen3.5-2b] 0 done, 200 to go
+[qwen3.5-2b] 200/200  1.37 prompts/s
+[qwen3.5-2b] finished 200 in 146s

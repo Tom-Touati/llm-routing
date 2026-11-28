@@ -19,8 +19,19 @@ from .base import QualityRouter, RouterData, nan_col_mean
 from .tokens import TokenModel
 
 
+_ALIASES = {"strong_win": ("strong_win", "score"), "route": ("route",)}
+
+
 def load_scores(path, key: str) -> dict:
-    return {r["prompt_id"]: r[key] for r in read_jsonl(path)}
+    """{prompt id: value}. Accepts both row formats written by the two runner versions
+    ({prompt_id, strong_win|route} and {id, score|route})."""
+    out = {}
+    for r in read_jsonl(path):
+        pid = r.get("prompt_id", r.get("id"))
+        val = next((r[k] for k in _ALIASES.get(key, (key,)) if k in r), None)
+        if pid is not None and val is not None:
+            out[pid] = val
+    return out
 
 
 class RouteLLMBertRouter(QualityRouter):

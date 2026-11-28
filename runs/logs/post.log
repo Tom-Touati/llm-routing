@@ -1,0 +1,15 @@
+granite parallel run over 2026-11-28T21:09:41+00:00
+server qwen2.5-coder-1.5b ready on 8090
+[qwen2.5-coder-1.5b] 1800 done, 1626 to go
+[qwen2.5-coder-1.5b] 200/1626  1.88 prompts/s
+[qwen2.5-coder-1.5b] 400/1626  2.35 prompts/s
+[qwen2.5-coder-1.5b] 600/1626  2.68 prompts/s
+[qwen2.5-coder-1.5b] 800/1626  2.99 prompts/s
+[qwen2.5-coder-1.5b] 1000/1626  3.18 prompts/s
+[qwen2.5-coder-1.5b] 1200/1626  3.59 prompts/s
+[qwen2.5-coder-1.5b] 1400/1626  3.81 prompts/s
+[qwen2.5-coder-1.5b] 1600/1626  4.22 prompts/s
+[qwen2.5-coder-1.5b] finished 1626 in 386s
+server granite-4.2-3b ready on 8090
+[granite-4.2-3b] 3426 done, 0 to go
+[granite-4.2-3b] finished 0 in 0s

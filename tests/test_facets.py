@@ -21,3 +21,18 @@ def test_parse_grades_requires_every_requirement():
     assert items[1]["verdict"] == "missed" and items[1]["hallucinated"] is True
     assert parse_grades(text, ["r1", "r2", "r3"]) is None
     assert parse_grades('{"items": [{"id": "r1", "verdict": "great"}]}', ["r1"]) is None
+
+
+def test_parse_card_and_card_text_dropout():
+    from llm_router.facets import card_text, parse_card
+
+    raw = '{"requirements": [{"id": "r1", "text": "Compute growth", "type": "arithmetic"}], "topics": ["finance"],' \
+          ' "knowledge_fields": ["accounting"], "answer_type": "Number", "expected_answer": "about 25%",' \
+          ' "useful_when": "budget review", "likely_pitfalls": "confusing percent and points", "difficulty": "3", "language": "en"}'
+    card = parse_card(raw)
+    assert card["answer_type"] == "number" and card["difficulty"] == 3 and card["topics"] == ["finance"]
+    reqs = [{"id": "r1", "text": "Compute growth", "type": "arithmetic"}]
+    full = card_text(card, reqs, question="How much did revenue grow?")
+    dropped = card_text(card, reqs, question="How much did revenue grow?", missing={"expected_answer", "topics"})
+    assert "about 25%" in full and "expected_answer: missing" in dropped and "topics: missing" in dropped
+    assert parse_card("garbage")["topics"] is None

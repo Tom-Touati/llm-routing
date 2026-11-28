@@ -1,0 +1,3 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+got   gpt-oss-20b <- ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf (12.11 GB)
+got   phi-4 <- unsloth/phi-4-GGUF/phi-4-Q4_K_M.gguf (8.89 GB)

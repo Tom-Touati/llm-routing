@@ -1,0 +1,20 @@
+server granite-4.2-3b ready on 8091
+[granite-4.2-3b] 200 done, 3226 to go
+[granite-4.2-3b] 200/3226  2.51 prompts/s
+[granite-4.2-3b] 400/3226  1.80 prompts/s
+[granite-4.2-3b] 600/3226  2.15 prompts/s
+[granite-4.2-3b] 800/3226  1.95 prompts/s
+[granite-4.2-3b] 1000/3226  2.13 prompts/s
+[granite-4.2-3b] 1200/3226  2.20 prompts/s
+[granite-4.2-3b] 1400/3226  2.10 prompts/s
+[granite-4.2-3b] 1600/3226  2.04 prompts/s
+[granite-4.2-3b] 1800/3226  1.87 prompts/s
+[granite-4.2-3b] 2000/3226  1.80 prompts/s
+[granite-4.2-3b] 2200/3226  1.75 prompts/s
+[granite-4.2-3b] 2400/3226  1.73 prompts/s
+[granite-4.2-3b] 2600/3226  1.75 prompts/s
+[granite-4.2-3b] 2800/3226  1.81 prompts/s
+[granite-4.2-3b] 3000/3226  1.81 prompts/s
+[granite-4.2-3b] 3200/3226  1.90 prompts/s
+[granite-4.2-3b] finished 3226 in 1700s
+GRANITE_DONE
