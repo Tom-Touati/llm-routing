@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Workstation-side helpers (Git Bash). Host/key overridable via env.
 #   scripts/remote.sh push            copy code + configs to the box (no data, no venv)
-#   scripts/remote.sh pull            copy results (runs/, data/, artifacts/, reports/) back
+#   scripts/remote.sh pull            copy raw outputs back (labels, judge, facets, external router outputs, logs)
 #   scripts/remote.sh sh '<command>'  run a command in ~/llm_routing
 set -euo pipefail
 HOST=${LLMR_HOST:-ubuntu@ec2-32-197-64-64.compute-1.amazonaws.com}
@@ -16,7 +16,7 @@ case "${1:-}" in
       | $SSH "$HOST" 'mkdir -p ~/llm_routing && tar -xzf - -C ~/llm_routing && sed -i "s/$//" ~/llm_routing/scripts/*.sh && chmod +x ~/llm_routing/scripts/*.sh'
     echo pushed ;;
   pull)
-    $SSH "$HOST" 'cd ~/llm_routing && tar -czf - --ignore-failed-read runs/labels runs/judge runs/facets data/external runs/logs/*.txt runs/logs/*.log data/*.jsonl data/*.parquet artifacts reports 2>/dev/null' \
+    $SSH "$HOST" 'cd ~/llm_routing && tar -czf - --ignore-failed-read runs/labels runs/judge runs/facets data/external runs/logs/*.txt runs/logs/*.log 2>/dev/null' \
       | tar -xzf - -C "$ROOT" && echo pulled ;;
   sh)
     shift; $SSH "$HOST" "cd ~/llm_routing 2>/dev/null || true; $*" ;;
