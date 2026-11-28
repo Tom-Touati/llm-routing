@@ -60,10 +60,15 @@ class Embedder:
     reported results.
     """
 
-    def __init__(self, name: str = "BAAI/bge-small-en-v1.5", backend: str = "fastembed", cache_dir: str | None = None):
+    def __init__(self, name: str = "BAAI/bge-small-en-v1.5", backend: str = "fastembed", cache_dir: str | None = None,
+                 center: np.ndarray | None = None, n_threads: int | None = None):
         self.name, self.backend = name, backend
         self._model = None
         self.cache_dir = cache_dir
+        # Optional centring vector (train mean of the unit-normalised embeddings). Mean-pooled LLM hidden
+        # states share a large common direction; removing it makes cosine similarity informative.
+        self.center = None if center is None else np.asarray(center, dtype=np.float32)
+        self.n_threads = n_threads
 
     def _load(self):
         if self._model is not None:
@@ -85,6 +90,17 @@ class Embedder:
 
             self._model = requests.Session()
             self._url = self.name.split("@", 1)[1].rstrip("/")
+        elif self.backend == "llamacpp":
+            # name = "<label>@<model id or .gguf path>": the same mean-pooled hidden state as the
+            # llama-server --embeddings --pooling mean endpoint used offline, computed in-process on CPU.
+            from llama_cpp import LLAMA_POOLING_TYPE_MEAN, Llama
+
+            from .io_utils import repo_path
+
+            target = self.name.split("@", 1)[1]
+            path = target if target.endswith(".gguf") else str(repo_path("models", f"{target}.gguf"))
+            self._model = Llama(model_path=path, embedding=True, pooling_type=LLAMA_POOLING_TYPE_MEAN,
+                                n_ctx=8192, n_batch=8192, n_ubatch=8192, n_threads=self.n_threads, verbose=False)
         else:
             raise ValueError(self.backend)
 
@@ -101,10 +117,16 @@ class Embedder:
                 r.raise_for_status()
                 out += [d["embedding"] for d in sorted(r.json()["data"], key=lambda d: d["index"])]
             embs = np.asarray(out, dtype=np.float32)
+        elif self.backend == "llamacpp":
+            embs = np.asarray([self._model.embed(t[:6000]) for t in texts], dtype=np.float32)
         else:
             embs = np.stack([_hash_embed(t) for t in texts])
         norms = np.linalg.norm(embs, axis=1, keepdims=True)
-        return (embs / np.maximum(norms, 1e-8)).astype(np.float32)
+        embs = embs / np.maximum(norms, 1e-8)
+        if self.center is not None:
+            embs = embs - self.center[None, :]
+            embs = embs / np.maximum(np.linalg.norm(embs, axis=1, keepdims=True), 1e-8)
+        return embs.astype(np.float32)
 
 
 def _hash_embed(text: str, dim: int = 256) -> np.ndarray:
