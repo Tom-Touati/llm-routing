@@ -419,11 +419,11 @@ def grade_sql_exec(output: str, gold: dict) -> Grade:
 # ----------------------------------------------------------------------------- IFEval (official checkers)
 
 def grade_ifeval(output: str, gold: dict) -> Grade:
-    """Instruction-level strict accuracy using the official checkers vendored in lm-eval."""
+    """Instruction-level strict accuracy using the official IFEval checkers (vendored)."""
     try:
-        from lm_eval.tasks.ifeval.utils import process_results
-    except Exception:
-        return Grade(None, {"pending": "lm_eval not installed"})
+        from .ifeval_vendor.utils import process_results
+    except Exception as e:
+        return Grade(None, {"pending": f"ifeval checkers unavailable: {e!r}"[:200]})
     doc = {"key": gold["key"], "prompt": gold["prompt"], "instruction_id_list": gold["instruction_id_list"],
            "kwargs": gold["kwargs"]}
     res = process_results(doc, [strip_thinking(output)])

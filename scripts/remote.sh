@@ -4,14 +4,15 @@
 #   scripts/remote.sh pull            copy results (runs/, data/, artifacts/, reports/) back
 #   scripts/remote.sh sh '<command>'  run a command in ~/llm_routing
 set -euo pipefail
-HOST=${LLMR_HOST:-ubuntu@13.219.182.98}
+HOST=${LLMR_HOST:-ubuntu@ec2-32-197-64-64.compute-1.amazonaws.com}
 KEY=${LLMR_KEY:-$HOME/.ssh/tom_aws.pem}
 SSH="ssh -i $KEY -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ConnectTimeout=15"
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 case "${1:-}" in
   push)
-    tar -C "$ROOT" -czf - --exclude=.venv --exclude=.git --exclude=models --exclude=runs --exclude='data/*.jsonl' \
-        --exclude='*.pyc' --exclude=__pycache__ src scripts configs tests pyproject.toml README.md samples docs 2>/dev/null \
+    tar -C "$ROOT" -czf - --exclude=.venv --exclude=.git --exclude=models --exclude=runs \
+        --exclude='*.pyc' --exclude=__pycache__ src scripts configs tests pyproject.toml README.md samples docs \
+        data/benchmark.jsonl $( [ -f "$ROOT/data/fresh_set.jsonl" ] && echo data/fresh_set.jsonl ) 2>/dev/null \
       | $SSH "$HOST" 'mkdir -p ~/llm_routing && tar -xzf - -C ~/llm_routing && chmod +x ~/llm_routing/scripts/*.sh'
     echo pushed ;;
   pull)

@@ -32,6 +32,6 @@ for line in "${PAIRS[@]}"; do
   for ARM in ${ARMS//,/ }; do
     $PY -m llm_router.labelling.run_generation --arm "$ARM" --url http://127.0.0.1:$PORT --bench "$BENCH" --workers $P "$@"
   done
-  kill "$(cat runs/logs/server_$MID.pid)" 2>/dev/null; sleep 3
+  bash scripts/stop_model.sh "$MID"; sleep 3
 done
 echo LABEL_ALL_DONE
