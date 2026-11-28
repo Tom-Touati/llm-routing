@@ -14,7 +14,9 @@ REAL=$(readlink -f "$MODEL")
 # Dense models with full attention would otherwise need PAR*CTX tokens of f16 KV (~19 GB for 48 slots).
 KV_BUDGET=${KV_BUDGET:-98304}
 TOTAL=$((PAR * CTX)); [ $TOTAL -gt $KV_BUDGET ] && TOTAL=$KV_BUDGET
-ARGS="--port $PORT --host 0.0.0.0 -ngl $NGL --parallel $PAR -c $TOTAL --kv-unified -ctk q8_0 -ctv q8_0 --jinja --flash-attn on --cont-batching --metrics"
+# --cache-ram: llama-server's host-RAM prompt cache defaults to ~8 GB per server, which OOM-killed
+# servers on the 15 GB box when two ran side by side. 1 GB is plenty for labelling.
+ARGS="--port $PORT --host 0.0.0.0 -ngl $NGL --parallel $PAR -c $TOTAL --kv-unified -ctk q8_0 -ctv q8_0 --jinja --flash-attn on --cont-batching --metrics --cache-ram ${CACHE_RAM_MIB:-1024}"
 NAME=llmr_$(echo "$MID" | tr -c 'a-zA-Z0-9_\n' '_')
 IMAGE=ghcr.io/ggml-org/llama.cpp:server-cuda
 if docker info 2>/dev/null | grep -q nvidia; then

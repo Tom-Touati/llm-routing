@@ -9,6 +9,9 @@ docker ps -q | xargs -r docker rm -f >/dev/null; rm -f runs/logs/server_*.pid
 ARMS_MAIN="qwen3-0.6b qwen3-1.7b qwen3-4b qwen2.5-coder-1.5b granite-4.2-3b"
 ARMS_ALL="$ARMS_MAIN qwen3-4b-think"
 
+# Short GPU step for the representation work-stream (~3-5 min, GPU otherwise empty here).
+bash scripts/embed_hidden.sh || echo "embed_hidden failed (non-fatal)"
+
 KV_BUDGET=65536 bash scripts/serve_model.sh gpt-oss-20b 8099 16 6144 || exit 1
 $PY -m llm_router.judge --judge-id gpt-oss-20b --url http://127.0.0.1:8099 --prompts-filter judge_reference --n-per-usecase 0 --arms $ARMS_ALL --workers 16
 $PY -m llm_router.judge --judge-id gpt-oss-20b --url http://127.0.0.1:8099 --prompts-filter validation --n-per-usecase 25 --arms qwen3-0.6b qwen3-1.7b qwen3-4b --workers 16
