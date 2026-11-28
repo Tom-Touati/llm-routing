@@ -10,6 +10,7 @@ Realised latency = the arm's CPU profile applied to its real prompt and output t
 from __future__ import annotations
 
 import glob
+import os
 import hashlib
 from pathlib import Path
 
@@ -30,7 +31,7 @@ def load_benchmark(path=None) -> pd.DataFrame:
 def load_labels(arm_ids: list[str], label_dir=None) -> pd.DataFrame:
     frames = []
     for arm in arm_ids:
-        p = Path(label_dir or repo_path("runs", "labels")) / f"{arm}.jsonl"
+        p = Path(label_dir or os.environ.get("LLMR_LABEL_DIR") or repo_path("runs", "labels")) / f"{arm}.jsonl"
         rows = list(read_jsonl(p))
         if rows:
             frames.append(pd.DataFrame(rows))
