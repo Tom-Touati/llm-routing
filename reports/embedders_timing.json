@@ -1,0 +1,9 @@
+{
+ "BAAI/bge-small-en-v1.5": {
+  "backend": "fastembed",
+  "dim": 384,
+  "single_question_ms": 230.7,
+  "batch_total_s": 2620.9,
+  "n": 6641
+ }
+}

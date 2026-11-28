@@ -104,7 +104,7 @@ def build_router_data(pool: Pool | None = None, arm_ids: list[str] | None = None
     ids = [i for i in Qp.index if i in bdf.index]
     graders = bdf.loc[ids, "grader"]
     judged = graders.isin(["judge_reference"]).values
-    Q = Qp.loc[ids].to_numpy(dtype=float)
+    Q = np.array(Qp.loc[ids].to_numpy(dtype=float), copy=True)  # writable (pandas CoW returns read-only views)
     Jc_al = Jc.reindex(index=ids).to_numpy(dtype=float)
     if quality_source in ("auto+judge",):
         Q[judged] = Jc_al[judged]

@@ -13,8 +13,15 @@ ARMS_ALL="$ARMS_MAIN qwen3-4b-think"
 bash scripts/embed_hidden.sh || echo "embed_hidden failed (non-fatal)"
 
 KV_BUDGET=65536 bash scripts/serve_model.sh gpt-oss-20b 8099 16 6144 || exit 1
+# Priority order: (1) scores the main comparison needs, (2) requirement breakdown (router
+# feature + diagnostics), (3) judge validation, (4) requirement-level grading, (5) depth.
 $PY -m llm_router.judge --judge-id gpt-oss-20b --url http://127.0.0.1:8099 --prompts-filter judge_reference --n-per-usecase 0 --arms $ARMS_ALL --workers 16
+echo JUDGE_REFERENCE_DONE
+$PY -m llm_router.facets decompose --url http://127.0.0.1:8099 --workers 16
+echo DECOMPOSE_DONE
 $PY -m llm_router.judge --judge-id gpt-oss-20b --url http://127.0.0.1:8099 --prompts-filter validation --n-per-usecase 25 --arms qwen3-0.6b qwen3-1.7b qwen3-4b --workers 16
+$PY -m llm_router.facets grade --url http://127.0.0.1:8099 --n-per-usecase 50 --arms $ARMS_MAIN --workers 16
+echo FACET_GRADE_DONE
 $PY -m llm_router.judge --judge-id gpt-oss-20b --url http://127.0.0.1:8099 --prompts-filter depth_subset --n-per-usecase 30 --arms $ARMS_ALL --workers 16
 bash scripts/stop_model.sh gpt-oss-20b
 echo JUDGE_A_DONE
