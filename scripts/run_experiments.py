@@ -148,7 +148,11 @@ def run(stage: str, arms=None, quick=False, synthetic=False, B=1000, out_dir=Non
         # Main comparison: the arms labelled on every prompt (thinking arms are on a subset only).
         arms = arms or [a.id for a in pool.arms if not a.deep_capable]
         data, _ = build_router_data(pool, arms, quality_source=quality_source, embedder=embedder)
-        cents = centroids_for(pool)
+        try:
+            cents = centroids_for(pool)
+        except Exception as e:  # e.g. a server-backed embedder that is not reachable from here
+            print(f"zero-shot topic centroids unavailable ({type(e).__name__}); topic_zeroshot skipped", flush=True)
+            cents = None
     B = 200 if quick else B
     external = {}
     if not synthetic:
