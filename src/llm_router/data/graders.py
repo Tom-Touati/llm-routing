@@ -256,7 +256,9 @@ def extract_json(output: str) -> Any:
     blocks = re.findall(r"```(?:json)?\s*\n(.*?)```", text, re.DOTALL)
     for cand in blocks + [text]:
         cand = cand.strip()
-        for opener, closer in (("[", "]"), ("{", "}")):
+        firsts = {o: cand.find(o) for o in "[{"}
+        order = sorted((("[", "]"), ("{", "}")), key=lambda oc: firsts[oc[0]] if firsts[oc[0]] != -1 else 1e9)
+        for opener, closer in order:
             start = cand.find(opener)
             end = cand.rfind(closer)
             if start != -1 and end > start:

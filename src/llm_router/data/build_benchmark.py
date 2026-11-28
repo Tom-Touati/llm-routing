@@ -283,6 +283,7 @@ def build(out: str, scale: float = 1.0, only: list[str] | None = None) -> list[d
         cfg = dcfgs[name]
         ds = _load(cfg)
         recs = [r for r in ADAPTERS[name](ds, cfg) if len(r["user"]) + len(r["system"]) <= max_chars + 6000 and len(r["user"]) <= max_chars]
+        recs = list({r["id"]: r for r in reversed(recs)}.values())[::-1]  # some sources repeat ids (TriviaQA)
         picked = sample_records(recs, int(round(n * scale)), seed)
         print(f"{name:32s} available={len(recs):6d} picked={len(picked)}")
         allrecs += picked
