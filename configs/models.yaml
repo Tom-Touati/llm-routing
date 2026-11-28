@@ -1,0 +1,38 @@
+# Candidate pool. `file` is a glob resolved against the repo listing at download time.
+# Labelling runs over every arm; the shipped demo pool is a subset chosen by measured
+# complementarity (see reports/results.md). Loadability in llama.cpp is checked on the
+# research box before labelling (scripts/check_models.py); fallbacks are listed below.
+
+embedder:
+  name: BAAI/bge-small-en-v1.5
+  backend: fastembed
+
+models:
+  - {id: qwen3.5-0.8b, repo: unsloth/Qwen3.5-0.8B-GGUF, file: "*Q4_K_M.gguf", params_b: 0.8, family: qwen3.5, license: apache-2.0}
+  - {id: qwen3.5-2b,   repo: unsloth/Qwen3.5-2B-GGUF,   file: "*Q4_K_M.gguf", params_b: 2.0, family: qwen3.5, license: apache-2.0}
+  - {id: qwen3.5-4b,   repo: unsloth/Qwen3.5-4B-GGUF,   file: "*Q4_K_M.gguf", params_b: 4.0, family: qwen3.5, license: apache-2.0}
+  - {id: qwen2.5-coder-1.5b, repo: Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF, file: "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf", params_b: 1.5, family: qwen2.5-coder, license: apache-2.0}
+  - {id: granite-4.2-3b, repo: ibm-granite/granite-4.2-3b-GGUF, file: "*Q4_K_M.gguf", params_b: 3.0, family: granite, license: apache-2.0}
+
+fallback_models:
+  - {id: qwen3-0.6b, repo: unsloth/Qwen3-0.6B-GGUF, file: "*Q4_K_M.gguf", params_b: 0.6, family: qwen3, license: apache-2.0}
+  - {id: qwen3-1.7b, repo: unsloth/Qwen3-1.7B-GGUF, file: "*Q4_K_M.gguf", params_b: 1.7, family: qwen3, license: apache-2.0}
+  - {id: qwen3-4b,   repo: Qwen/Qwen3-4B-GGUF,      file: "*Q4_K_M.gguf", params_b: 4.0, family: qwen3, license: apache-2.0}
+  - {id: smollm3-3b, repo: ggml-org/SmolLM3-3B-GGUF, file: "*Q4_K_M.gguf", params_b: 3.0, family: smollm3, license: apache-2.0}
+
+# Arms = model + generation settings. deep_capable arms (thinking on) are only used by `deep` mode
+# unless a mode lists them explicitly.
+arms:
+  - {id: qwen3.5-0.8b,       model: qwen3.5-0.8b,       thinking: false, max_tokens: 768}
+  - {id: qwen3.5-2b,         model: qwen3.5-2b,         thinking: false, max_tokens: 768}
+  - {id: qwen3.5-4b,         model: qwen3.5-4b,         thinking: false, max_tokens: 768}
+  - {id: qwen2.5-coder-1.5b, model: qwen2.5-coder-1.5b, thinking: false, max_tokens: 768}
+  - {id: granite-4.2-3b,     model: granite-4.2-3b,     thinking: false, max_tokens: 768}
+  - {id: qwen3.5-4b-think,   model: qwen3.5-4b,         thinking: true,  max_tokens: 2048, deep_capable: true}
+
+# Offline only: judging open-ended answers, ceiling reference, validation. Chosen per GPU size.
+judges:
+  - {id: gpt-oss-20b, repo: ggml-org/gpt-oss-20b-GGUF, file: "*mxfp4*.gguf", min_vram_gb: 15, role: judge_a}
+  - {id: phi-4,       repo: unsloth/phi-4-GGUF,        file: "*Q4_K_M.gguf", min_vram_gb: 11, role: judge_b}
+  - {id: mistral-small-3.2-24b, repo: unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF, file: "*Q4_K_M.gguf", min_vram_gb: 20, role: judge_b_large}
+  - {id: gemma-4-31b, repo: unsloth/gemma-4-31B-it-GGUF, file: "*Q4_K_M.gguf", min_vram_gb: 23, role: ceiling}

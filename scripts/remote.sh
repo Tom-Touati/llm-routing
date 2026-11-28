@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Workstation-side helpers (Git Bash). Host/key overridable via env.
+#   scripts/remote.sh push            copy code + configs to the box (no data, no venv)
+#   scripts/remote.sh pull            copy results (runs/, data/, artifacts/, reports/) back
+#   scripts/remote.sh sh '<command>'  run a command in ~/llm_routing
+set -euo pipefail
+HOST=${LLMR_HOST:-ubuntu@13.219.182.98}
+KEY=${LLMR_KEY:-$HOME/.ssh/tom_aws.pem}
+SSH="ssh -i $KEY -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ConnectTimeout=15"
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+case "${1:-}" in
+  push)
+    tar -C "$ROOT" -czf - --exclude=.venv --exclude=.git --exclude=models --exclude=runs --exclude='data/*.jsonl' \
+        --exclude='*.pyc' --exclude=__pycache__ src scripts configs tests pyproject.toml README.md samples docs 2>/dev/null \
+      | $SSH "$HOST" 'mkdir -p ~/llm_routing && tar -xzf - -C ~/llm_routing && chmod +x ~/llm_routing/scripts/*.sh'
+    echo pushed ;;
+  pull)
+    $SSH "$HOST" 'cd ~/llm_routing && tar -czf - --ignore-failed-read runs/labels runs/judge runs/logs/*.txt data/*.jsonl data/*.parquet artifacts reports 2>/dev/null' \
+      | tar -xzf - -C "$ROOT" && echo pulled ;;
+  sh)
+    shift; $SSH "$HOST" "cd ~/llm_routing 2>/dev/null || true; $*" ;;
+  *) echo "usage: $0 push|pull|sh <cmd>"; exit 1 ;;
+esac

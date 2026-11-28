@@ -1,0 +1,25 @@
+# How many prompts to draw from each dataset (deterministic sample, seed below).
+# Sized for ~6k prompts; scale with `--scale` after the throughput test on the research box.
+seed: 13
+max_user_chars: 7000   # drop prompts whose user turn is longer (small-model context + CPU latency)
+sample:
+  mbpp: 500
+  gretel_text_to_sql: 400
+  squad_v2: 300
+  squad_v1: 150
+  hotpotqa_distractor: 300
+  dialogsum: 350
+  samsum: 300
+  meetingbank: 100
+  banking77: 350
+  liquid_structured_extraction: 250
+  gsm8k: 500
+  finqa: 250
+  wikitablequestions: 300
+  bfcl_v3_ast: 450
+  xlam_function_calling: 300
+  ifeval: 541
+  coedit_rewriting: 300
+  mmlu: 450
+  arc_challenge: 250
+  triviaqa_nocontext: 300

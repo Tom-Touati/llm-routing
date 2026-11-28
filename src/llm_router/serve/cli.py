@@ -1,0 +1,216 @@
+"""Command-line demo.
+
+  llm-router run samples/sample_inputs.txt [--mode balanced] [--compare-modes] [--vs-basic] [--route-only]
+  llm-router ask "How do I reverse a linked list in Python?" --compare-modes
+  llm-router chat                       interactive; type ':mode deep' to switch modes, ':q' to quit
+  llm-router bench                      measure this machine's CPU speed per model (latency model)
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+from rich.console import Console
+from rich.panel import Panel
+from rich.table import Table
+from rich.text import Text
+
+console = Console()
+MODES = ["fast", "balanced", "accurate", "deep"]
+
+
+def read_questions(path: str) -> list[str]:
+    p = Path(path)
+    raw = p.read_text(encoding="utf-8-sig")
+    if p.suffix == ".jsonl":
+        out = []
+        for line in raw.splitlines():
+            if line.strip():
+                o = json.loads(line)
+                out.append(o.get("question") or o.get("prompt") or o.get("text") or o.get("input"))
+        return [q for q in out if q]
+    if p.suffix == ".json":
+        o = json.loads(raw)
+        items = o if isinstance(o, list) else o.get("questions", [])
+        return [i if isinstance(i, str) else (i.get("question") or i.get("prompt")) for i in items]
+    if p.suffix == ".csv":
+        rows = list(csv.DictReader(raw.splitlines()))
+        key = next((k for k in (rows[0].keys() if rows else []) if k.lower() in ("question", "prompt", "text", "input")), None)
+        return [r[key] for r in rows if key and r[key].strip()]
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", raw) if b.strip()]
+    if len(blocks) <= 1:
+        blocks = [l.strip() for l in raw.splitlines() if l.strip()]
+    return [re.sub(r"^\s*(?:Q?\d+[\.\):]|[-*•])\s+", "", b) for b in blocks]
+
+
+def decision_table(rq, engine) -> Table:
+    e = rq.explanation
+    t = Table(show_header=True, header_style="bold", box=None, pad_edge=False)
+    t.add_column("arm")
+    t.add_column("pred. quality", justify="right")
+    if e.depth is not None and rq.mode == "deep":
+        t.add_column("pred. depth", justify="right")
+    t.add_column("pred. latency", justify="right")
+    for a in engine.arm_ids:
+        mark = "→ " if a == rq.arm else "  "
+        style = "bold green" if a == rq.arm else ""
+        row = [Text(mark + a, style=style), f"{e.q[a]:.2f}"]
+        if e.depth is not None and rq.mode == "deep":
+            row.append(f"{e.depth[a]:.2f}")
+        row.append(f"{e.latency_s[a]:.1f}s")
+        t.add_row(*row)
+    return t
+
+
+def show_route(rq, engine, idx: int | None = None):
+    head = f"[bold]Q{idx}[/bold] " if idx is not None else ""
+    console.print(Panel(Text(rq.text[:1200]), title=f"{head}question", title_align="left", border_style="cyan"))
+    console.print(decision_table(rq, engine))
+    line = f"[bold]mode[/bold]={rq.mode}  [bold]selected[/bold]=[green]{rq.arm}[/green]  ({rq.explanation.reason})  routing {rq.route_ms:.0f} ms"
+    if rq.basic_arm:
+        same = "same" if rq.basic_arm == rq.arm else "differs"
+        line += f"\n[dim]basic router ({engine.meta.get('basic_name', 'basic')}) would pick {rq.basic_arm} ({same})[/dim]"
+    console.print(line)
+
+
+def answer(engine, rq) -> dict:
+    console.print(f"[bold green]{rq.arm}[/bold green] answering…")
+    t0 = time.time()
+    first = None
+    parts = []
+    for piece in engine.stream_answer(rq.arm, rq.text, rq.mode):
+        if first is None:
+            first = time.time() - t0
+        parts.append(piece)
+        console.print(piece, end="", markup=False, highlight=False, soft_wrap=True)
+    total = time.time() - t0
+    console.print()
+    pred = rq.explanation.latency_s[rq.arm]
+    console.print(f"[dim]latency {total:.1f}s (predicted {pred:.1f}s), first token {first or 0:.1f}s[/dim]\n")
+    return {"answer": "".join(parts), "latency_s": total, "predicted_latency_s": pred}
+
+
+def handle(engine, text: str, args, idx=None) -> list[dict]:
+    records = []
+    modes = MODES if args.compare_modes else [args.mode]
+    if args.compare_modes:
+        console.print(Panel(Text(text[:1200]), title=f"Q{idx} question" if idx else "question", title_align="left", border_style="cyan"))
+        t = Table(box=None, header_style="bold")
+        for c in ("mode", "selected arm", "pred. quality", "pred. latency", "why"):
+            t.add_column(c)
+        routed = []
+        for m in modes:
+            rq = engine.route(text, m, with_basic=args.vs_basic)
+            routed.append(rq)
+            t.add_row(m, f"[green]{rq.arm}[/green]", f"{rq.explanation.q[rq.arm]:.2f}", f"{rq.explanation.latency_s[rq.arm]:.1f}s",
+                      rq.explanation.reason)
+        console.print(t)
+        targets = routed if args.answer_all_modes else [r for r in routed if r.mode == args.mode]
+    else:
+        rq = engine.route(text, args.mode, with_basic=args.vs_basic)
+        show_route(rq, engine, idx)
+        targets = [rq]
+    for rq in targets:
+        rec = {"question": text, "mode": rq.mode, "arm": rq.arm, "reason": rq.explanation.reason,
+               "pred_quality": rq.explanation.q, "pred_latency_s": rq.explanation.latency_s, "basic_arm": rq.basic_arm}
+        if not args.route_only:
+            if args.compare_modes:
+                console.print(f"[bold]{rq.mode}[/bold] →", end=" ")
+            rec.update(answer(engine, rq))
+        records.append(rec)
+    return records
+
+
+def build_engine(args):
+    from .engine import RouterEngine
+
+    urls = json.loads(Path(args.server_urls).read_text()) if args.server_urls else None
+    with console.status("loading router…"):
+        eng = RouterEngine(args.artifact_dir, backend=args.backend, server_urls=urls, n_threads=args.threads)
+    console.print(f"[dim]router: {eng.meta.get('router_name')} | arms: {', '.join(eng.arm_ids)} | "
+                  f"trained on {eng.meta.get('n_train', '?')} labelled prompts[/dim]")
+    if args.preload and not args.route_only:
+        with console.status("loading models…"):
+            eng.warm_up()
+    return eng
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="llm-router")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("run", "ask", "chat"):
+        p = sub.add_parser(name)
+        if name == "run":
+            p.add_argument("file")
+        if name == "ask":
+            p.add_argument("question")
+        p.add_argument("--mode", default="balanced", choices=MODES)
+        p.add_argument("--compare-modes", action="store_true", help="show the decision under every mode")
+        p.add_argument("--answer-all-modes", action="store_true", help="with --compare-modes, also generate in every mode")
+        p.add_argument("--vs-basic", action="store_true", help="also show the strongest basic router's pick")
+        p.add_argument("--route-only", action="store_true", help="show routing decisions without generating")
+        p.add_argument("--out", help="write a JSONL transcript")
+        p.add_argument("--artifact-dir")
+        p.add_argument("--backend", default="auto", choices=["auto", "llama_cpp", "server"])
+        p.add_argument("--server-urls", help="JSON file {model_id: url} when using llama-server")
+        p.add_argument("--threads", type=int)
+        p.add_argument("--preload", action="store_true", help="load all models before the first question")
+    b = sub.add_parser("bench")
+    b.add_argument("--threads", type=int, default=None)
+    b.add_argument("--server-bin")
+    args = ap.parse_args(argv)
+
+    if args.cmd == "bench":
+        import subprocess
+
+        root = Path(__file__).resolve().parents[3]
+        cmd = [sys.executable, str(root / "scripts" / "bench_cpu.py")]
+        if args.threads:
+            cmd += ["--threads", str(args.threads)]
+        if args.server_bin:
+            cmd += ["--server-bin", args.server_bin]
+        sys.exit(subprocess.call(cmd))
+
+    engine = build_engine(args)
+    records = []
+    if args.cmd == "run":
+        qs = read_questions(args.file)
+        console.print(f"[bold]{len(qs)} questions from {args.file}[/bold]\n")
+        for i, q in enumerate(qs, 1):
+            records += handle(engine, q, args, i)
+    elif args.cmd == "ask":
+        records += handle(engine, args.question, args)
+    else:
+        console.print("[bold]interactive mode[/bold]: type a question; ':mode <fast|balanced|accurate|deep>', ':compare', ':q'")
+        while True:
+            try:
+                q = console.input(f"[bold cyan]{args.mode}>[/bold cyan] ").strip()
+            except (EOFError, KeyboardInterrupt):
+                break
+            if not q:
+                continue
+            if q in (":q", ":quit", "exit"):
+                break
+            if q.startswith(":mode"):
+                m = q.split()[-1]
+                if m in MODES:
+                    args.mode = m
+                continue
+            if q == ":compare":
+                args.compare_modes = not args.compare_modes
+                console.print(f"compare modes: {args.compare_modes}")
+                continue
+            records += handle(engine, q, args)
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as f:
+            for r in records:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+if __name__ == "__main__":
+    main()

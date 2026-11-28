@@ -1,0 +1,368 @@
+# Evaluation datasets for the LLM-routing benchmark, one entry per dataset.
+# Checked 2026-11-28 against the Hugging Face Hub API (gated flag, card license)
+# and datasets-server (/size, /first-rows, /parquet, /statistics, /filter).
+# Every entry is ungated and has parquet/json data files (no loading script).
+# Load with: datasets.load_dataset(hf_id, config, split=split)
+
+# ---------------------------------------------------------------- developer
+- name: mbpp
+  use_case: developer
+  hf_id: google-research-datasets/mbpp
+  config: full
+  split: test
+  n_rows: 500
+  license: CC-BY-4.0
+  grader: code_exec
+  fields:
+    question: text
+    tests: test_list
+    test_setup: test_setup_code
+    challenge_tests: challenge_test_list
+    reference: code
+    id: task_id
+  notes: "test_list is a list of 'assert f(...) == ...' strings. Put test_list[0] (or at least the function name) in the prompt so the model uses the right name. test_setup_code is usually ''. Run code + asserts in a sandboxed subprocess with a timeout. The 'sanitized' config (test=257 rows) names the prompt column 'prompt' and has test_imports instead of test_setup_code."
+
+- name: mbpp_plus
+  use_case: developer
+  hf_id: evalplus/mbppplus
+  config: default
+  split: test
+  n_rows: 378
+  license: Apache-2.0
+  grader: code_exec
+  fields:
+    question: prompt
+    tests: test
+    example_tests: test_list
+    test_imports: test_imports
+    reference: code
+    id: task_id
+  notes: "EvalPlus version of MBPP, so it overlaps MBPP and you should pick one of the two. 'test' is a complete Python test script (it imports numpy and has many extra inputs plus an assertion helper). Run it after the candidate code. Show test_list[0] in the prompt for the function name. Some tests are slow, so use a generous timeout (about 20 s)."
+
+- name: gretel_text_to_sql
+  use_case: developer
+  hf_id: gretelai/synthetic_text_to_sql
+  config: default
+  split: test
+  n_rows: 5851
+  license: Apache-2.0
+  grader: code_exec
+  fields:
+    question: sql_prompt
+    context: sql_context
+    reference: sql
+    explanation: sql_explanation
+    category: sql_complexity
+    domain: domain
+  notes: "Grade by execution match in sqlite3 (in memory): run sql_context (CREATE TABLE + INSERT INTO statements separated by ';') with executescript, then compare the result set of the predicted SQL and the gold SQL, ignoring row order. Synthetic data with some MySQL dialect: about 225 gold queries use DATE_SUB/CURDATE/NOW()/INTERVAL. Pre-filter offline to rows where the gold query starts with SELECT (5211), sql_context contains INSERT INTO (4429), and the gold query runs in sqlite without error."
+
+# ---------------------------------------------------------------- knowledge_qa_context
+- name: squad_v2
+  use_case: knowledge_qa_context
+  hf_id: rajpurkar/squad_v2
+  config: squad_v2
+  split: validation
+  n_rows: 11873
+  license: CC-BY-SA-4.0
+  grader: squad_f1
+  fields:
+    context: context
+    question: question
+    answer: answers
+    id: id
+  notes: "answers is a dict {text: [str], answer_start: [int]} with several reference spans. When answers.text is empty the question cannot be answered from the passage, so tell the model to reply with a fixed token (e.g. 'unanswerable') and score that as correct. Use max EM/F1 over the reference texts with the official SQuAD normalisation."
+
+- name: squad_v1
+  use_case: knowledge_qa_context
+  hf_id: rajpurkar/squad
+  config: plain_text
+  split: validation
+  n_rows: 10570
+  license: CC-BY-SA-4.0
+  grader: squad_f1
+  fields:
+    context: context
+    question: question
+    answer: answers
+    id: id
+  notes: "answers is a dict {text: [str], answer_start: [int]}. Every question has an answer. Use max EM/F1 over answers.text."
+
+- name: hotpotqa_distractor
+  use_case: knowledge_qa_context
+  hf_id: hotpotqa/hotpot_qa
+  config: distractor
+  split: validation
+  n_rows: 7405
+  license: CC-BY-SA-4.0
+  grader: squad_f1
+  fields:
+    question: question
+    answer: answer
+    context: context
+    supporting_facts: supporting_facts
+    category: type
+    difficulty: level
+    id: id
+  notes: "Multi-hop QA with 10 paragraphs (2 gold + 8 distractors). context is a dict {title: [str], sentences: [[str]]}. Build the passage as one block per title: the title followed by ''.join(sentences[i]). answer is a single string, often 'yes'/'no' for comparison questions. Score with SQuAD EM/F1. The test split has no answers, so use validation."
+
+# ---------------------------------------------------------------- summarization
+- name: dialogsum
+  use_case: summarization
+  hf_id: knkarthick/dialogsum
+  config: default
+  split: test
+  n_rows: 1500
+  license: CC-BY-NC-SA-4.0
+  grader: judge_reference
+  fields:
+    context: dialogue
+    reference: summary
+    topic: topic
+    id: id
+  notes: "The test split holds 500 unique dialogues with 3 reference summaries each, one row per (dialogue, reference). ids look like test_<n>_<k> with k in 1..3. Group by the test_<n> prefix to get 500 prompts with 3 references. Speakers appear as '#Person1#', '#Person2#'. The license is non-commercial. Unofficial mirror (no canonical org repo exists)."
+
+- name: samsum
+  use_case: summarization
+  hf_id: knkarthick/samsum
+  config: default
+  split: test
+  n_rows: 819
+  license: CC-BY-NC-ND-4.0
+  grader: judge_reference
+  fields:
+    context: dialogue
+    reference: summary
+    id: id
+  notes: "Messenger-style chat summarisation. The original Samsung/samsum (and the 'samsum' alias) now returns 401 (gated, removed or private), so this is a community mirror with the same 14731/818/819 splits. Dialogue lines are 'Name: text' separated by newlines and can contain tokens such as <file_gif>. The license is non-commercial and no-derivatives."
+
+- name: meetingbank
+  use_case: summarization
+  hf_id: huuuyeah/meetingbank
+  config: default
+  split: test
+  n_rows: 862
+  license: CC-BY-NC-SA-4.0
+  grader: judge_reference
+  fields:
+    context: transcript
+    reference: summary
+    id: uid
+  notes: "City-council meeting segments (transcript) with a short reference summary of the agenda item. Transcripts can run to several thousand words, so truncate them to the small models' context window or filter by length. Data is json files and loads directly. The license is non-commercial. QMSum was rejected: in pszemraj/qmsum-cleaned the test outputs are empty and the split has fewer than 300 rows, ccdv/qmsum is not accessible, and tau/scrolls is script-based."
+
+# ---------------------------------------------------------------- triage_extraction
+- name: banking77
+  use_case: triage_extraction
+  hf_id: PolyAI/banking77
+  config: default
+  split: test
+  n_rows: 3080
+  license: CC-BY-4.0
+  grader: label_match
+  fields:
+    question: text
+    label: label
+    label_names: label
+  notes: "label is a ClassLabel with 77 names. Get them from ds.features['label'].names, e.g. 11 -> 'card_arrival'. Give the model the full list of names and match the normalised predicted name against names[label]. mteb/banking77 (test=3076) is an alternative with a ready label_text column."
+
+- name: clinc150
+  use_case: triage_extraction
+  hf_id: clinc/clinc_oos
+  config: plus
+  split: test
+  n_rows: 5500
+  license: CC-BY-3.0
+  grader: label_match
+  fields:
+    question: text
+    label: intent
+    label_names: intent
+  notes: "intent is a ClassLabel with 151 names (150 in-scope intents plus 'oos'). Get them from ds.features['intent'].names, where 'oos' is index 42. The test split has 4500 in-scope rows and 1000 oos rows. Giving 151 labels in one prompt is long for small models, so consider sending candidate subsets or reporting in-scope and oos accuracy separately."
+
+- name: liquid_structured_extraction
+  use_case: triage_extraction
+  hf_id: LiquidAI/structured-extraction
+  config: default
+  split: test
+  n_rows: 500
+  license: Apache-2.0
+  grader: json_match
+  fields:
+    context: document
+    instruction: schema
+    reference: extraction
+    category: doc_type
+    language: language
+    id: id
+  notes: "Business documents (invoices, support tickets, IT incident reports, meeting invites, payslips and 25 other doc_types, about 17 each) with a JSON Schema string (schema) and the gold JSON object as a string (extraction). Parse both with json.loads and compare field by field: exact match after normalising whitespace and case, with null meaning not present. Report per-field accuracy and whole-object exact match. Multilingual: 253/500 rows are 'en' and the rest cover 15 other languages, so filter language == 'en' if you want English only. There is also a split named test_unseen (300 rows); judging by the name it is a held-out variant, but I have not checked what it contains."
+
+# ---------------------------------------------------------------- analyst
+- name: gsm8k
+  use_case: analyst
+  hf_id: openai/gsm8k
+  config: main
+  split: test
+  n_rows: 1319
+  license: MIT
+  grader: numeric
+  fields:
+    question: question
+    answer: answer
+  notes: "answer is a worked solution with calculator annotations like <<16-3-4=9>> and ends with '#### <number>'. The gold value is the text after '####' with commas removed. Extract the last number from the model output."
+
+- name: finqa
+  use_case: analyst
+  hf_id: ChanceFocus/flare-finqa
+  config: default
+  split: test
+  n_rows: 1147
+  license: "not declared on card (upstream FinQA: MIT)"
+  grader: numeric
+  fields:
+    question: query
+    raw_question: text
+    answer: answer
+    id: id
+  notes: "query is a ready-made prompt: instruction + 'Context:' (pre_text, table rows as text, post_text) + 'Question: ...' + 'Answer:'. text is the bare question. answer is a numeric string such as '94.0'. Percentages are stored as decimals, e.g. 0.14464 for 14.464%, so accept x or x/100 with a relative tolerance of about 1% and normalise rounding. Prompts are long (mean about 4.1k chars, max about 9.2k). Same rows as the FinQA test set (1147). The other parquet mirror, dreamerdeo/finqa, has a finqa.py loading script."
+
+- name: wikitablequestions
+  use_case: analyst
+  hf_id: lighteval/wikitablequestions
+  config: default
+  split: test
+  n_rows: 4344
+  license: "not declared on card (upstream WTQ: CC-BY-SA-4.0)"
+  grader: exact_match
+  fields:
+    question: question
+    answer: answers
+    context: table_md
+    table: table
+    id: id
+  notes: "IMPORTANT: the 'test' split of this mirror has 18486 rows and also contains the train/dev questions (ids 'nt-*'). Filter id.startswith('nu-') to get the official 4344-row test set (count verified with the /filter API). answers is a list of strings, sometimes more than one. Match all of them as a set after normalisation, comparing numbers numerically. table_md is a markdown rendering of the table, and table is {header: [str], rows: [[str]], name: str}. stanfordnlp/wikitablequestions is script-based and does not load."
+
+# ---------------------------------------------------------------- tool_calling
+- name: bfcl_v3_ast
+  use_case: tool_calling
+  hf_id: llamastack/bfcl_v3
+  config: default
+  split: train
+  n_rows: 2351
+  license: "not declared on card (upstream BFCL: Apache-2.0)"
+  grader: function_call
+  fields:
+    question: turns
+    tools: tools
+    functions: functions
+    gold_call: ground_truth
+    category: test_category
+    language: language
+    id: id
+  notes: "Parquet copy of Berkeley Function Calling Leaderboard v3 (4441 rows in total). The official gorilla-llm repo has no files that datasets can load. n_rows counts only the single-turn AST categories: test_category in {simple 400, multiple 200, parallel 200, parallel_multiple 200, live_simple 258, live_multiple 1053, live_parallel 16, live_parallel_multiple 24}. Skip multi_turn_* (needs the BFCL executor) and use irrelevance/live_irrelevance (1122) only as an abstention check, since their ground_truth is empty. java/javascript rows are in their own categories. All columns are JSON strings, so parse them with json.loads. turns is [[{role, content}, ...]], where the first message is a system prompt asking for Python-call syntax '[f(a=1)]'. Replace it with your own prompt if you want JSON output. tools is OpenAI-format schemas and functions is BFCL-format. ground_truth is the BFCL possible-answer format: [{func_name: {arg: [acceptable values...]}}], where '' in the list means the argument is optional. A call is correct if the names match and each argument value is in its acceptable list."
+
+- name: xlam_function_calling
+  use_case: tool_calling
+  hf_id: argilla/apigen-function-calling
+  config: default
+  split: train
+  n_rows: 60000
+  license: CC-BY-4.0
+  grader: function_call
+  fields:
+    question: query
+    tools: tools
+    gold_call: answers
+    source: origin
+    id: id
+  notes: "The official Salesforce/xlam-function-calling-60k is gated (gated='auto', requires accepting terms). This parquet dataset contains the same 60000 xLAM rows (origin == 'xLAM') plus 49402 synthetic distilabel rows (origin == 'distilabel'). Filter origin == 'xLAM' and sample a held-out subset (no official test split; this is training data, so it may be contaminated for some models). tools and answers are JSON strings. answers is a list of {name, arguments} (often parallel calls). tools is a list of {name, description, parameters}, where parameters maps argument name to {type, description, default} (xLAM style, not JSON Schema). Grade as an order-insensitive multiset match of (name, arguments). lockon/xlam-function-calling-60k is an ungated json mirror of only the 60k rows."
+
+- name: hermes_function_calling
+  use_case: tool_calling
+  hf_id: NousResearch/hermes-function-calling-v1
+  config: func_calling_singleturn
+  split: train
+  n_rows: 1893
+  license: Apache-2.0
+  grader: function_call
+  fields:
+    question: conversations
+    tools: tools
+    gold_call: conversations
+    category: category
+    id: id
+  notes: "conversations is a list of {from, value} with from in system/human/gpt. Use the human turn as the user message and 'tools' (JSON string, OpenAI format [{type: function, function: {name, description, parameters}}]) as the schemas. The gold answer is the final 'gpt' turn and contains one or more '<tool_call> {\"name\": ..., \"arguments\": {...}} </tool_call>' blocks. Regex out each block and json.loads it. The system turn already embeds the tools in Hermes format. Train split only: this is SFT data, so no official held-out set."
+
+# ---------------------------------------------------------------- drafting_rewriting
+- name: ifeval
+  use_case: drafting_rewriting
+  hf_id: google/IFEval
+  config: default
+  split: train
+  n_rows: 541
+  license: Apache-2.0
+  grader: ifeval
+  fields:
+    instruction: prompt
+    instruction_ids: instruction_id_list
+    kwargs: kwargs
+    id: key
+  notes: "Rule-graded instruction following. instruction_id_list (e.g. 'punctuation:no_comma', 'length_constraints:number_words') lines up with kwargs (a list of dicts, one per instruction, where unused keys are null; drop the nulls before passing them to the checker). Use the official checkers from google-research/instruction_following_eval (also vendored in lm-evaluation-harness under tasks/ifeval). Report prompt-level and instruction-level strict/loose accuracy. The only split is named 'train' but it is the eval set."
+
+- name: coedit_rewriting
+  use_case: drafting_rewriting
+  hf_id: grammarly/coedit
+  config: default
+  split: validation
+  n_rows: 1712
+  license: Apache-2.0
+  grader: judge_reference
+  fields:
+    instruction: src
+    reference: tgt
+    category: task
+    id: _id
+  notes: "src already includes the edit instruction as a prefix, e.g. 'Paraphrase this sentence: ...', so send it as-is. tgt is the single reference rewrite. The validation split has neutralize 700, paraphrase 527 and gec 485. Grade with a judge against the reference. For gec, exact match / GLEU against tgt also works. Data is json files and loads directly."
+
+# ---------------------------------------------------------------- general_knowledge
+- name: mmlu
+  use_case: general_knowledge
+  hf_id: cais/mmlu
+  config: all
+  split: test
+  n_rows: 14042
+  license: MIT
+  grader: mc_letter
+  fields:
+    question: question
+    choices: choices
+    answer: answer
+    category: subject
+  notes: "choices is a list of 4 strings. answer is a ClassLabel int 0-3 with names ['A','B','C','D'], so the gold letter is 'ABCD'[answer]. Per-subject configs (57) also exist, and 'dev' (5 per subject) provides few-shot examples."
+
+- name: arc_challenge
+  use_case: general_knowledge
+  hf_id: allenai/ai2_arc
+  config: ARC-Challenge
+  split: test
+  n_rows: 1172
+  license: CC-BY-SA-4.0
+  grader: mc_letter
+  fields:
+    question: question
+    choices: choices
+    answer: answerKey
+    id: id
+  notes: "choices is a dict {text: [str], label: [str]}. Present the options as label + text and compare the predicted label with answerKey. Some rows have 3 or 5 options, and a few use numeric labels '1'-'4' instead of 'A'-'D', so always use the row's own labels."
+
+- name: triviaqa_nocontext
+  use_case: general_knowledge
+  hf_id: mandarjoshi/trivia_qa
+  config: rc.nocontext
+  split: validation
+  n_rows: 17944
+  license: "unknown on card (upstream TriviaQA: Apache-2.0)"
+  grader: exact_match
+  fields:
+    question: question
+    answer: answer
+    id: question_id
+  notes: "Closed-book: entity_pages and search_results are empty in rc.nocontext. answer is a dict, so match the normalised prediction against answer.normalized_aliases (list; also answer.aliases / answer.value). The test split has no answers, so use validation. A 1-2k random subsample is usually enough."
