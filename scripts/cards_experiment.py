@@ -55,7 +55,7 @@ except Exception:
 MAIN_ARMS = ["qwen3-0.6b", "qwen3-1.7b", "qwen3-4b", "qwen2.5-coder-1.5b", "granite-4.2-3b"]
 TEXT_FIELDS = ["requirements", "topics", "knowledge_fields", "expected_answer", "useful_when", "likely_pitfalls"]
 GROUPS = TEXT_FIELDS + ["structured"]
-FAMILIES = ["no_routing", "topic_trained", "topic_gold", "knn", "logreg_emb", "mlp"]
+FAMILIES = ["no_routing", "topic_trained", "topic_gold", "knn", "logreg_emb"]
 
 
 def unit(X):
@@ -141,11 +141,12 @@ def distill(q_tr, Y_tr, q_other, folds=5, alpha=10.0, seed=0):
 
 def summarise(res):
     m = res["main"]
-    learned = {f: v for f, v in m["summary"].items() if f in ("knn", "logreg_emb", "mlp")}
     sel = m["selected_learned"]
     out = {"selected": sel, "rival_auc": m["summary"]["topic_trained"]["auc"],
-           "topic_gold_vs_rival": m["summary"]["topic_gold"]["gain_vs_rival"]}
-    for f, v in learned.items():
+           "topic_gold_vs_rival": m["summary"].get("topic_gold", {}).get("gain_vs_rival")}
+    for f, v in m["summary"].items():
+        if f not in ("knn", "logreg_emb", "mlp"):
+            continue
         out[f] = {"auc": v["auc"], "gain_vs_rival": v["gain_vs_rival"], "ci": v["gain_vs_rival_ci"]}
     return out
 
@@ -156,11 +157,21 @@ def main():
     ap.add_argument("--quality-source", default="auto_only")
     ap.add_argument("--B", type=int, default=200)
     ap.add_argument("--dropout", type=float, default=0.3)
-    ap.add_argument("--skip-ablation", action="store_true")
+    ap.add_argument("--ablation", action="store_true", help="also run the per-field ablation (slow)")
+    ap.add_argument("--embed-only", action="store_true", help="only embed card fields of the rows present (pre-warm cache)")
+    ap.add_argument("--families", nargs="*", default=FAMILIES)
     ap.add_argument("--decomp", default=str(ROOT / "runs" / "facets" / "decomp.jsonl"))
     a = ap.parse_args()
     t0 = time.time()
-    rows = {r["prompt_id"]: r for r in read_jsonl(a.decomp) if r.get("card")}
+    rows = {}
+    for r in read_jsonl(a.decomp):  # latest row per prompt wins (re-runs / judge swaps)
+        if r.get("card"):
+            rows[r["prompt_id"]] = r
+    if a.embed_only:
+        ids = sorted(rows)
+        embed_fields(ids, rows, *a.embedder)
+        print(f"cached card-field embeddings for {len(ids)} prompts")
+        return
     pool = load_pool(arm_ids=MAIN_ARMS)
     pool.embedder = {"name": a.embedder[0], "backend": a.embedder[1]}
     data, _ = build_router_data(pool, MAIN_ARMS, quality_source=a.quality_source, embedder=tuple(a.embedder))
@@ -179,7 +190,7 @@ def main():
     I = {"tr": tr_all[inner == "train"], "va": tr_all[inner == "val"], "te": np.flatnonzero((split == "val") & nd)}
     q = data.emb
     sub = lambda idx, rep: replace(data.subset(idx), emb=rep[idx] if rep.shape[0] == len(data) else rep, emb_q=q[idx])
-    specs = [s for s in default_specs(None, fast=True) if s.family in FAMILIES]
+    specs = [s for s in default_specs(None, fast=True) if s.family in set(a.families) | {"no_routing", "topic_trained"}]
 
     def run(name, rep_tr, rep_va, rep_te):
         tr = replace(data.subset(I["tr"]), emb=rep_tr, emb_q=q[I["tr"]])
@@ -203,7 +214,7 @@ def main():
     oof, (dva, dte) = distill(q[I["tr"]], full[I["tr"]], [q[I["va"]], q[I["te"]]])
     out["conditions"]["c_distilled_card"] = run("c", oof, dva, dte)
     out["conditions"]["c_drop_train"] = run("c_drop", full_drop[I["tr"]], dva, dte)
-    if not a.skip_ablation:
+    if a.ablation:
         for g in GROUPS:
             rep = build_rep(q, fields, S, [x for x in GROUPS if x != g])
             out["conditions"][f"e_minus_{g}"] = run(f"-{g}", rep[I["tr"]], rep[I["va"]], rep[I["te"]])
