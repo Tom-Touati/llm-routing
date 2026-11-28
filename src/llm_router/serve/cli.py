@@ -81,6 +81,11 @@ def show_route(rq, engine, idx: int | None = None):
 def answer(engine, rq) -> dict:
     used = engine.answer_arm(rq.arm, rq.mode)
     note = " (thinking enabled for deep mode)" if used != rq.arm else ""
+    t_load = time.time()
+    engine._backend_for(used)  # load the model now if it is not resident, so load time isn't counted as answer time
+    load_s = time.time() - t_load
+    if load_s > 0.5:
+        console.print(f"[dim]loaded {used} in {load_s:.1f}s (not resident yet; use --preload to load all models up front)[/dim]")
     console.print(f"[bold green]{used}[/bold green] answering{note}…")
     t0 = time.time()
     first = None

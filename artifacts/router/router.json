@@ -1,0 +1,106 @@
+{
+  "router_name": "cluster[k=64,s=20.0]",
+  "router_family": "cluster",
+  "basic_name": "topic[trained]",
+  "basic_family": "topic_trained",
+  "arm_ids": [
+    "qwen3-0.6b",
+    "qwen3-1.7b",
+    "qwen3-4b",
+    "qwen2.5-coder-1.5b",
+    "granite-4.2-3b"
+  ],
+  "n_train": 3426,
+  "data_hash": "2321d80fba3c",
+  "modes": {
+    "fast": {
+      "name": "fast",
+      "kind": "budget",
+      "lam": 0.001,
+      "budget_s": 4.723122891107882,
+      "beta": 1.0,
+      "w_depth": 0.5,
+      "allowed_arms": null,
+      "notes": "product budget 11.81s; safety factor 0.4 on predicted latency; target 90% within budget"
+    },
+    "balanced": {
+      "name": "balanced",
+      "kind": "tradeoff",
+      "lam": 0.014555191994613722,
+      "budget_s": 5.0,
+      "beta": 1.0,
+      "w_depth": 0.5,
+      "allowed_arms": null,
+      "notes": "knee of validation curve"
+    },
+    "accurate": {
+      "name": "accurate",
+      "kind": "conservative",
+      "lam": 0.0001,
+      "budget_s": 5.0,
+      "beta": 0.0,
+      "w_depth": 0.5,
+      "allowed_arms": null,
+      "notes": ""
+    },
+    "deep": {
+      "name": "deep",
+      "kind": "depth",
+      "lam": 0.0001,
+      "budget_s": 5.0,
+      "beta": 1.0,
+      "w_depth": 0.5,
+      "allowed_arms": null,
+      "notes": ""
+    }
+  },
+  "basic_modes": {
+    "fast": {
+      "name": "fast",
+      "kind": "budget",
+      "lam": 0.001,
+      "budget_s": 4.723122891107882,
+      "beta": 1.0,
+      "w_depth": 0.5,
+      "allowed_arms": null,
+      "notes": "product budget 11.81s; safety factor 0.4 on predicted latency; target 90% within budget"
+    },
+    "balanced": {
+      "name": "balanced",
+      "kind": "tradeoff",
+      "lam": 0.014555191994613722,
+      "budget_s": 5.0,
+      "beta": 1.0,
+      "w_depth": 0.5,
+      "allowed_arms": null,
+      "notes": "knee of validation curve"
+    },
+    "accurate": {
+      "name": "accurate",
+      "kind": "conservative",
+      "lam": 0.0001,
+      "budget_s": 5.0,
+      "beta": 0.0,
+      "w_depth": 0.5,
+      "allowed_arms": null,
+      "notes": ""
+    },
+    "deep": {
+      "name": "deep",
+      "kind": "depth",
+      "lam": 0.0001,
+      "budget_s": 5.0,
+      "beta": 1.0,
+      "w_depth": 0.5,
+      "allowed_arms": null,
+      "notes": ""
+    }
+  },
+  "mode_fit": {
+    "fast_budget_s": 11.807807227769704
+  },
+  "embedder": {
+    "name": "BAAI/bge-small-en-v1.5",
+    "backend": "fastembed"
+  }
+}

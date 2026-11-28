@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import json
 import sys
 from pathlib import Path
@@ -34,7 +35,7 @@ def main():
     cand = ROOT / "artifacts" / "candidates" / a.stage
     sel = json.loads((cand / "selection.json").read_text())
     pool = load_pool(arm_ids=sel["arms"])
-    data, _ = build_router_data(pool, sel["arms"])
+    data, _ = build_router_data(pool, sel["arms"], judge_id=os.environ.get("LLMR_JUDGE_ID", "gpt-oss-20b"))
     split = split_assign(data.ids, [f"{u}|{s}" for u, s in zip(data.use_case, data.source)], seed=sel["split_seed"])
     keep = ~near_duplicates(data.emb, split, 0.95)
     tr = data.subset(np.flatnonzero((split == "train") & keep))
