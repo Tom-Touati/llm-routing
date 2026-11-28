@@ -37,7 +37,8 @@ class RoutedQuestion:
 
 class RouterEngine:
     def __init__(self, artifact_dir: str | Path | None = None, backend: str = "auto", models_dir: str | Path | None = None,
-                 server_urls: dict[str, str] | None = None, n_threads: int | None = None):
+                 server_urls: dict[str, str] | None = None, n_threads: int | None = None,
+                 max_resident: int = 0, n_ctx: int = 4096):
         self.dir = Path(artifact_dir or repo_path("artifacts", "router"))
         meta = json.loads((self.dir / "router.json").read_text())
         self.meta = meta
@@ -51,7 +52,11 @@ class RouterEngine:
         self.deep_capable = [self.pool.arm(a).deep_capable for a in self.arm_ids]
         self.backend_kind, self.models_dir = backend, Path(models_dir or repo_path("models"))
         self.server_urls, self.n_threads = server_urls or {}, n_threads
-        self._loaded: dict[str, object] = {}
+        from collections import OrderedDict
+
+        self._loaded: "OrderedDict[str, object]" = OrderedDict()
+        self.max_resident, self.n_ctx = max_resident, n_ctx
+        self.full_pool = load_pool()  # includes thinking variants used by `deep` mode
 
     # ------------------------------------------------------------------ routing
     def _features(self, text: str) -> RouterData:
@@ -80,9 +85,14 @@ class RouterEngine:
 
     # ------------------------------------------------------------------ generation
     def _backend_for(self, arm_id: str):
-        model_id = self.pool.arm(arm_id).model
+        model_id = self.full_pool.arm(arm_id).model
         if model_id in self._loaded:
+            self._loaded.move_to_end(model_id)
             return self._loaded[model_id]
+        # Low-RAM laptops: keep only the most recently used models in memory.
+        while self.max_resident and len(self._loaded) >= self.max_resident:
+            _, old = self._loaded.popitem(last=False)
+            del old
         kind = self.backend_kind
         if kind == "auto":
             kind = "server" if model_id in self.server_urls else "llama_cpp"
@@ -93,16 +103,26 @@ class RouterEngine:
         else:
             from ..backends import LlamaCppBackend
 
-            be = LlamaCppBackend(str(self.models_dir / f"{model_id}.gguf"), n_threads=self.n_threads)
+            be = LlamaCppBackend(str(self.models_dir / f"{model_id}.gguf"), n_ctx=self.n_ctx, n_threads=self.n_threads)
         self._loaded[model_id] = be
         return be
 
     def warm_up(self) -> None:
-        for a in self.arm_ids:
+        for a in self.arm_ids[: self.max_resident or None]:
             self._backend_for(a)
 
+    def answer_arm(self, arm_id: str, mode: str) -> str:
+        """`deep` mode upgrades the chosen model to its thinking variant when one is configured."""
+        if mode == "deep":
+            base = self.full_pool.arm(arm_id)
+            for a in self.full_pool.arms:
+                if a.model == base.model and a.thinking and a.deep_capable:
+                    return a.id
+        return arm_id
+
     def stream_answer(self, arm_id: str, text: str, mode: str = "balanced"):
-        arm = self.pool.arm(arm_id)
+        arm_id = self.answer_arm(arm_id, mode)
+        arm = self.full_pool.arm(arm_id)
         system = DEEP_SYSTEM if mode == "deep" else DEMO_SYSTEM
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": text}]
         max_tokens = arm.max_tokens if mode != "fast" else min(arm.max_tokens, 384)

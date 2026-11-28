@@ -79,7 +79,9 @@ def show_route(rq, engine, idx: int | None = None):
 
 
 def answer(engine, rq) -> dict:
-    console.print(f"[bold green]{rq.arm}[/bold green] answering…")
+    used = engine.answer_arm(rq.arm, rq.mode)
+    note = " (thinking enabled for deep mode)" if used != rq.arm else ""
+    console.print(f"[bold green]{used}[/bold green] answering{note}…")
     t0 = time.time()
     first = None
     parts = []
@@ -131,7 +133,8 @@ def build_engine(args):
 
     urls = json.loads(Path(args.server_urls).read_text()) if args.server_urls else None
     with console.status("loading router…"):
-        eng = RouterEngine(args.artifact_dir, backend=args.backend, server_urls=urls, n_threads=args.threads)
+        eng = RouterEngine(args.artifact_dir, backend=args.backend, server_urls=urls, n_threads=args.threads,
+                           max_resident=args.max_resident, n_ctx=args.ctx)
     console.print(f"[dim]router: {eng.meta.get('router_name')} | arms: {', '.join(eng.arm_ids)} | "
                   f"trained on {eng.meta.get('n_train', '?')} labelled prompts[/dim]")
     if args.preload and not args.route_only:
@@ -160,6 +163,8 @@ def main(argv=None):
         p.add_argument("--server-urls", help="JSON file {model_id: url} when using llama-server")
         p.add_argument("--threads", type=int)
         p.add_argument("--preload", action="store_true", help="load all models before the first question")
+        p.add_argument("--max-resident", type=int, default=0, help="keep at most N models in RAM (0 = all); use 2-3 on 8 GB laptops")
+        p.add_argument("--ctx", type=int, default=4096, help="context window per loaded model")
     b = sub.add_parser("bench")
     b.add_argument("--threads", type=int, default=None)
     b.add_argument("--server-bin")
