@@ -18,8 +18,9 @@ Test stage (exploratory secondary, pre-declared in reports/prereg_exploratory_hi
 on the research instance, by the session that owns the test run):
   python scripts/repr_experiment.py --stage test --conditions hidden --quality-source auto+judge --B 1000 --families knn
 """
-import subprocess
 from __future__ import annotations
+
+import subprocess
 
 import argparse
 import json
