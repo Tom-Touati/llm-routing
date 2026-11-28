@@ -53,8 +53,7 @@ ANSWER_TYPES = ["number", "short_fact", "choice", "code", "sql", "json", "functi
 # so using it as a representation cannot leak gold labels.
 DECOMP_SYSTEM = """You analyse requests sent to an AI assistant and write a structured "question card".
 1. requirements: the 1-5 distinct requirements a correct, complete answer must satisfy. Include explicit format or length instructions as their own requirement. Do not invent requirements. Give each a short description and exactly one type from:
-""" + "
-".join(f"- {k}: {v}" for k, v in REQUIREMENT_TYPES.items()) + """
+""" + "\n".join(f"- {k}: {v}" for k, v in REQUIREMENT_TYPES.items()) + """
 2. topics: 1-4 short topic phrases.
 3. knowledge_fields: 1-4 fields of knowledge or expertise needed.
 4. answer_type: one of """ + ", ".join(ANSWER_TYPES) + """.
@@ -106,8 +105,7 @@ def card_text(card: dict, requirements: list[dict] | None, question: str | None 
         if isinstance(v, list):
             v = ", ".join(v)
         parts.append(f"{f}: {'missing' if f in missing or v in (None, '') else v}")
-    return "
-".join(parts)
+    return "\n".join(parts)
 
 
 GRADE_SYSTEM = """You grade an AI assistant's answer requirement by requirement. For each listed requirement decide:
