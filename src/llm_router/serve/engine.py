@@ -21,8 +21,13 @@ from ..io_utils import repo_path
 from ..policy import DEFAULT_MODES, ModeConfig, arm_mask, decide, explain, predicted_latency
 from ..routers.base import QualityRouter, RouterData
 
-DEMO_SYSTEM = "You are a helpful assistant for employees of a large company. Answer accurately and clearly."
-DEEP_SYSTEM = DEMO_SYSTEM + " Think the problem through and give a thorough, well-structured answer."
+# Concise by default: the router's length (and so latency) predictions were learned on benchmark
+# answers, which are compact; a generic "be helpful" prompt makes small models write long essays.
+DEMO_SYSTEM = ("You are a helpful assistant for employees of a large company. Answer accurately and concisely: "
+               "give the answer first, then only the explanation that is needed. For code, give the code with at most "
+               "two sentences of explanation.")
+DEEP_SYSTEM = ("You are a helpful assistant for employees of a large company. Think the problem through and give a "
+               "thorough, well-structured answer.")
 
 
 @dataclass
