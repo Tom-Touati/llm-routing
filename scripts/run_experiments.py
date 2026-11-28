@@ -156,6 +156,16 @@ def run(stage: str, arms=None, quick=False, synthetic=False, B=1000, out_dir=Non
     print(f"  selected={sel} strongest_basic={sb} "
           f"gain={main['summary'][sel]['gain_vs_strongest_basic']:.4f} ci={main['summary'][sel]['gain_vs_strongest_basic_ci']}", flush=True)
 
+    # Save the selected configurations (fitted on train+val) for packaging and extra validation.
+    if not synthetic:
+        cand = ROOT / "artifacts" / "candidates" / stage
+        cand.mkdir(parents=True, exist_ok=True)
+        tuned[sel].router.save(cand / "ours.pkl")
+        tuned[sb].router.save(cand / "basic.pkl")
+        (cand / "selection.json").write_text(json.dumps({"ours": sel, "ours_config": tuned[sel].router.name,
+                                                         "basic": sb, "basic_config": tuned[sb].router.name,
+                                                         "arms": data.arm_ids, "split_seed": seeds[0]}, indent=1))
+
     # modes (fitted on val with a train-only router; evaluated on the eval split)
     router_tr = tuned[sel].router.clone().fit(tr)
     modes, info = fit_modes(router_tr, va, pool)

@@ -145,9 +145,10 @@ def main():
     ap.add_argument("--arms", nargs="*", default=["all"])
     ap.add_argument("--n-per-usecase", type=int, default=150)
     ap.add_argument("--workers", type=int, default=16)
+    ap.add_argument("--bench", help="prompt file (default data/benchmark.jsonl; data/fresh_set.jsonl for the blind set)")
     a = ap.parse_args()
     arms = load_pool().arm_ids if a.arms == ["all"] else a.arms
-    run(a.judge_id, a.url, a.prompts_filter, arms, a.n_per_usecase, a.workers)
+    run(a.judge_id, a.url, a.prompts_filter, arms, a.n_per_usecase, a.workers, bench_path=a.bench)
 
 
 if __name__ == "__main__":
