@@ -115,10 +115,26 @@ def run(stage: str, arms=None, quick=False, synthetic=False, B=1000, out_dir=Non
         pool = load_pool(arm_ids=arms)
         if embedder:
             pool.embedder = {"name": embedder[0], "backend": embedder[1]}
-        data, _ = build_router_data(pool, arms or pool.arm_ids, quality_source=quality_source, embedder=embedder)
+        # Main comparison: the arms labelled on every prompt (thinking arms are on a subset only).
+        arms = arms or [a.id for a in pool.arms if not a.deep_capable]
+        data, _ = build_router_data(pool, arms, quality_source=quality_source, embedder=embedder)
         cents = centroids_for(pool)
     B = 200 if quick else B
-    specs = default_specs(cents, fast=quick)
+    external = {}
+    if not synthetic:
+        from llm_router.routers import TopicRouter
+        from llm_router.routers.external import RouteLLMBertRouter, load_scores
+
+        p = ROOT / "data" / "external" / "routellm_bert.jsonl"
+        if p.exists():
+            sc = load_scores(p, "strong_win")
+            external["routellm_bert"] = lambda sc=sc: RouteLLMBertRouter(sc)
+        p = ROOT / "data" / "external" / "arch_router.jsonl"
+        if p.exists():
+            labels = load_scores(p, "route")
+            external["topic_archrouter"] = lambda labels=labels: TopicRouter("external", external=labels, smoothing=5.0,
+                                                                              name="topic[arch-router]")
+    specs = default_specs(cents, fast=quick, external=external)
     if families:
         specs = [x for x in specs if x.family in families]
     split = split_assign(data.ids, [f"{u}|{s}" for u, s in zip(data.use_case, data.source)], seed=seeds[0])
