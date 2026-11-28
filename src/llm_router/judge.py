@@ -68,13 +68,29 @@ def _hash_frac(s: str) -> float:
     return int(hashlib.sha1(s.encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
 
 
+def _id_file(name: str) -> set[str] | None:
+    p = repo_path("data", name)
+    return {l.strip() for l in open(p, encoding="utf-8") if l.strip()} if p.exists() else None
+
+
 def select_prompts(bench: list[dict], mode: str, n_per_usecase: int) -> list[dict]:
+    """judge_reference: open-ended prompts (all if n_per_usecase <= 0, else a per-use-case cap)
+    validation:      auto-graded prompts, to measure judge-vs-grader agreement
+    depth_subset:    prompts of the thinking-arm subset (depth labels for `deep` mode)"""
+    labelled = _id_file("main_ids.txt")
+    if labelled is not None:
+        bench = [r for r in bench if r["id"] in labelled or r["id"].startswith("fresh:")]
     if mode == "judge_reference":
-        return [r for r in bench if r["grader"] == "judge_reference"]
+        bench = [r for r in bench if r["grader"] == "judge_reference"]
+        if n_per_usecase <= 0:
+            return bench
+    elif mode == "validation":
+        bench = [r for r in bench if r["grader"] not in ("judge_reference",)]
+    elif mode == "depth_subset":
+        sub = _id_file("think_subset.txt") or set()
+        bench = [r for r in bench if r["id"] in sub]
     by_uc: dict[str, list[dict]] = {}
     for r in sorted(bench, key=lambda r: _hash_frac("judge:" + r["id"])):
-        if mode == "validation" and r["grader"] in ("judge_reference",):
-            continue
         by_uc.setdefault(r["use_case"], []).append(r)
     return [r for rs in by_uc.values() for r in rs[:n_per_usecase]]
 

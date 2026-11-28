@@ -181,20 +181,30 @@ class AbilityKNNRouter(QualityRouter):
     """
 
     def __init__(self, dim: int = 32, k: int = 32, temperature: float = 0.05, shrink: float = 2.0,
-                 epochs: int = 60, ood_guard: bool = True):
+                 epochs: int = 60, ood_guard: bool = True, projector: str = "mf"):
         super().__init__(TokenModel("knn"))
         self.ood_guard = ood_guard
         self.dim, self.k, self.temperature, self.shrink, self.epochs = dim, k, temperature, shrink, epochs
-        self.name = f"ability_knn[d={dim},k={k}]"
+        self.projector = projector  # 'mf': linear projection; 'mlp': hidden layer of an MLP success predictor
+        self.name = f"ability_knn[{projector},d={dim},k={k}]"
 
     def _project(self, emb):
-        h = emb @ self.mf_.P_
+        if self.projector == "mlp":
+            m = self.mlp_.model_
+            h = np.maximum(emb @ m.coefs_[0] + m.intercepts_[0], 0.0)  # ReLU hidden layer = learned ability features
+        else:
+            h = emb @ self.mf_.P_
         return h / np.maximum(np.linalg.norm(h, axis=1, keepdims=True), 1e-8)
 
     def _fit_target(self, data, Y):
-        self.mf_ = MFRouter(dim=self.dim, epochs=self.epochs, ood_guard=False)
-        self.mf_.arm_ids = list(data.arm_ids)
-        self.mf_._fit_target(data, Y)
+        if self.projector == "mlp":
+            self.mlp_ = MLPRouter(hidden=(self.dim,), alpha=1e-3, use_hand=False, ood_guard=False)
+            self.mlp_.arm_ids = list(data.arm_ids)
+            self.mlp_._fit_target(data, Y)
+        else:
+            self.mf_ = MFRouter(dim=self.dim, epochs=self.epochs, ood_guard=False)
+            self.mf_.arm_ids = list(data.arm_ids)
+            self.mf_._fit_target(data, Y)
         self.topic_ = TopicModel("trained").fit(data)
         self.topic_table_, _ = topic_table(data, Y, self.topic_.classes_, smoothing=5.0)
         self.knn_ = KNNRouter(k=self.k, temperature=self.temperature, shrink=self.shrink, ood_guard=False, prior="global")

@@ -1,16 +1,16 @@
-"""Run the published routers over the benchmark and store their outputs.
+"""Run published, untuned routers over the benchmark and store their per-prompt outputs.
 
-  routellm  RouteLLM's released classifier (CPU, transformers): P(strong model wins) per prompt
-            -> data/external/routellm_bert.jsonl
-  arch      Arch-Router-1.5B via llama-server (OpenAI-compatible), routes = our 8 use cases
-            -> data/external/arch_router.jsonl
+  routellm   RouteLLM's classifier router (routellm/bert_gpt4_augmented; XLM-RoBERTa-base, Apache-2.0).
+             Score = RouteLLM's "strong win rate" = 1 - (p[1] + p[2]) after softmax (routers.py, BERTRouter).
+             CPU only; no OpenAI key needed because we call the checkpoint directly.
+  arch       Arch-Router-1.5B (katanemo, research licence: used here only as an evaluation baseline).
+             Routes = our 8 use-case descriptions; prompt template verbatim from the model card; greedy.
+             Needs llama-server serving katanemo/Arch-Router-1.5B.gguf on --url.
 
-Recipes follow the published sources: RouteLLM routers.py BERTRouter (score = 1 - p[1] - p[2],
-raw prompt, truncation at 512 tokens, last user turn only); Arch-Router model card prompt template
-verbatim, greedy decoding, {"route": ...} parsing with "other" for no match.
+Outputs: data/external/routellm_bert.jsonl {id, score}; data/external/arch_router.jsonl {id, route, raw, ok}
 
-  python scripts/external_routers.py routellm --ids-file data/main_ids.txt
-  python scripts/external_routers.py arch --url http://127.0.0.1:8095 --ids-file data/main_ids.txt
+  python scripts/external_routers.py routellm
+  python scripts/external_routers.py arch --url http://127.0.0.1:8096
 """
 from __future__ import annotations
 
@@ -26,10 +26,9 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from llm_router.io_utils import append_jsonl, done_keys, load_yaml, read_jsonl  # noqa: E402
 
-ROUTELLM_REPO = "routellm/bert_gpt4_augmented"
-ROUTELLM_REV = "86237e3df400762178ea98379477b8296e66d5e4"
+OUT = ROOT / "data" / "external"
 
-# Verbatim from the katanemo/Arch-Router-1.5B model card (including its spacing).
+# Verbatim from the katanemo/Arch-Router-1.5B model card (whitespace preserved).
 TASK_INSTRUCTION = """
 You are a helpful assistant designed to find the best suited route.
 You are provided with route description within <routes></routes> XML tags:
@@ -57,40 +56,38 @@ Based on your analysis, provide your response in the following JSON formats if y
 """
 
 
-def load_prompts(bench, ids_file):
-    recs = [r for b in bench for r in read_jsonl(b)]
+def prompts(ids_file: str | None):
+    keep = None
     if ids_file:
         keep = {l.strip() for l in open(ids_file, encoding="utf-8") if l.strip()}
-        recs = [r for r in recs if r["id"] in keep]
-    return recs
+    for bench in ("benchmark.jsonl", "fresh_set.jsonl"):
+        for r in read_jsonl(ROOT / "data" / bench):
+            if keep is None or r["id"] in keep or bench == "fresh_set.jsonl":
+                yield r
 
 
-def run_routellm(recs, out):
+def run_routellm(ids_file: str | None, batch: int = 16):
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-    done = {k[0] for k in done_keys(out, ("prompt_id",))}
-    recs = [r for r in recs if r["id"] not in done]
-    tok = AutoTokenizer.from_pretrained(ROUTELLM_REPO, revision=ROUTELLM_REV)
-    model = AutoModelForSequenceClassification.from_pretrained(ROUTELLM_REPO, revision=ROUTELLM_REV, num_labels=3).eval()
-    buf = []
-    with torch.no_grad():
-        for i, r in enumerate(recs):
-            enc = tok([r["user"]], return_tensors="pt", padding=True, truncation=True)
-            probs = torch.softmax(model(**enc).logits.float(), dim=-1)[0]
-            buf.append({"prompt_id": r["id"], "strong_win": float(1.0 - probs[-2:].sum())})
-            if len(buf) >= 100:
-                append_jsonl(out, buf)
-                buf.clear()
-                print(f"routellm {i + 1}/{len(recs)}", flush=True)
-    if buf:
-        append_jsonl(out, buf)
-
-
-def arch_prompt(routes: dict[str, str], question: str) -> str:
-    route_config = [{"name": n, "description": d} for n, d in routes.items()]
-    conversation = [{"role": "user", "content": question}]
-    return TASK_INSTRUCTION.format(routes=json.dumps(route_config), conversation=json.dumps(conversation)) + FORMAT_PROMPT
+    repo, rev = "routellm/bert_gpt4_augmented", "86237e3df400762178ea98379477b8296e66d5e4"
+    tok = AutoTokenizer.from_pretrained(repo, revision=rev)
+    model = AutoModelForSequenceClassification.from_pretrained(repo, revision=rev, num_labels=3).eval()
+    torch.set_num_threads(max(1, torch.get_num_threads()))
+    out = OUT / "routellm_bert.jsonl"
+    done = {k[0] for k in done_keys(out, ("id",))}
+    todo = [r for r in prompts(ids_file) if r["id"] not in done]
+    print(f"routellm: {len(todo)} prompts", flush=True)
+    for i in range(0, len(todo), batch):
+        chunk = todo[i : i + batch]
+        with torch.no_grad():
+            enc = tok([r["user"] for r in chunk], return_tensors="pt", padding=True, truncation=True)
+            probs = torch.softmax(model(**enc).logits.float(), dim=-1)
+            scores = (1.0 - probs[:, -2:].sum(dim=-1)).tolist()
+        append_jsonl(out, [{"id": r["id"], "score": s} for r, s in zip(chunk, scores)])
+        if (i // batch) % 20 == 0:
+            print(f"routellm {i + len(chunk)}/{len(todo)}", flush=True)
+    print("routellm done", flush=True)
 
 
 def parse_route(text: str, valid: set[str]) -> tuple[str, bool]:
@@ -106,57 +103,58 @@ def parse_route(text: str, valid: set[str]) -> tuple[str, bool]:
     return "other", False
 
 
-def run_arch(recs, out, url, workers):
+def run_arch(url: str, ids_file: str | None, workers: int = 16):
     import requests
 
     ucs = load_yaml(ROOT / "configs" / "use_cases.yaml")["use_cases"]
-    routes = {k: v["description"] for k, v in ucs.items()}
-    done = {k[0] for k in done_keys(out, ("prompt_id",))}
-    recs = [r for r in recs if r["id"] not in done]
+    route_config = [{"name": k, "description": v["description"]} for k, v in ucs.items()]
+    valid = set(ucs)
+    out = OUT / "arch_router.jsonl"
+    done = {k[0] for k in done_keys(out, ("id",))}
+    todo = [r for r in prompts(ids_file) if r["id"] not in done]
+    print(f"arch: {len(todo)} prompts", flush=True)
     sess = requests.Session()
 
-    def work(r):
-        payload = {"model": "arch-router",
-                   "messages": [{"role": "user", "content": arch_prompt(routes, r["user"][:6000])}],
-                   "temperature": 0.0, "top_k": 1, "top_p": 1.0, "repeat_penalty": 1.0, "seed": 0,
-                   "max_tokens": 64, "cache_prompt": False}
+    def one(r):
+        conv = [{"role": "user", "content": r["user"][:6000]}]
+        content = TASK_INSTRUCTION.format(routes=json.dumps(route_config), conversation=json.dumps(conv)) + FORMAT_PROMPT
+        body = {"messages": [{"role": "user", "content": content}], "temperature": 0.0, "top_k": 1, "top_p": 1.0,
+                "repeat_penalty": 1.0, "seed": 0, "max_tokens": 64}
         for _ in range(3):
             try:
-                resp = sess.post(f"{url}/v1/chat/completions", json=payload, timeout=120).json()
-                raw = resp["choices"][0]["message"]["content"]
-                route, ok = parse_route(raw, set(routes))
-                return {"prompt_id": r["id"], "route": route, "parsed": ok, "raw": raw[:200]}
+                resp = sess.post(f"{url}/v1/chat/completions", json=body, timeout=300)
+                resp.raise_for_status()
+                raw = resp.json()["choices"][0]["message"]["content"] or ""
+                route, ok = parse_route(raw, valid)
+                return {"id": r["id"], "route": route, "raw": raw[:200], "ok": ok}
             except Exception:
                 continue
-        return {"prompt_id": r["id"], "route": "other", "parsed": False, "raw": "error"}
+        return None
 
     buf = []
     with ThreadPoolExecutor(workers) as ex:
-        for i, res in enumerate(ex.map(work, recs)):
-            buf.append(res)
-            if len(buf) >= 100:
+        for res in ex.map(one, todo):
+            if res:
+                buf.append(res)
+            if len(buf) >= 50:
                 append_jsonl(out, buf)
-                buf.clear()
-                print(f"arch {i + 1}/{len(recs)}", flush=True)
+                buf = []
     if buf:
         append_jsonl(out, buf)
+    print("arch done", flush=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("which", choices=["routellm", "arch"])
-    ap.add_argument("--bench", nargs="+", default=[str(ROOT / "data" / "benchmark.jsonl")])
-    ap.add_argument("--ids-file")
-    ap.add_argument("--url", default="http://127.0.0.1:8095")
-    ap.add_argument("--workers", type=int, default=16)
+    ap.add_argument("what", choices=["routellm", "arch"])
+    ap.add_argument("--url")
+    ap.add_argument("--ids-file", default=str(ROOT / "data" / "main_ids.txt"))
     a = ap.parse_args()
-    recs = load_prompts(a.bench, a.ids_file)
-    out_dir = ROOT / "data" / "external"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    if a.which == "routellm":
-        run_routellm(recs, out_dir / "routellm_bert.jsonl")
+    OUT.mkdir(parents=True, exist_ok=True)
+    if a.what == "routellm":
+        run_routellm(a.ids_file)
     else:
-        run_arch(recs, out_dir / "arch_router.jsonl", a.url, a.workers)
+        run_arch(a.url, a.ids_file)
 
 
 if __name__ == "__main__":

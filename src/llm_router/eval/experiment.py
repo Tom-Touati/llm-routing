@@ -68,6 +68,9 @@ def default_specs(centroids: dict | None = None, fast: bool = False, external: d
         RouterSpec("ability_knn", False, [lambda d=d, k=k: AbilityKNNRouter(dim=d, k=k, epochs=20 if fast else 60)
                                           for d in ((16,) if fast else (16, 32)) for k in ((32,) if fast else (16, 32, 64))],
                    note="kNN in a learned ability space (close when the same models succeed on them)"),
+        RouterSpec("ability_knn_mlp", False, [lambda d=d, k=k: AbilityKNNRouter(dim=d, k=k, projector="mlp")
+                                              for d in ((64,) if fast else (64, 128)) for k in ((32,) if fast else (16, 32, 64))],
+                   note="kNN on the hidden layer of an MLP trained to predict each model's success"),
     ]
     return specs
 
