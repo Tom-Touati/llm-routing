@@ -13,7 +13,12 @@ Conditions:
   concat   [q | hidden], each block unit-normalised
 
   python scripts/repr_experiment.py [--quality-source auto_only] [--B 200]
+
+Test stage (exploratory secondary, pre-declared in reports/prereg_exploratory_hidden.md; run once,
+on the research instance, by the session that owns the test run):
+  python scripts/repr_experiment.py --stage test --conditions hidden --quality-source auto+judge --B 1000 --families knn
 """
+import subprocess
 from __future__ import annotations
 
 import argparse
@@ -52,7 +57,15 @@ def main():
     ap.add_argument("--quality-source", default="auto_only")
     ap.add_argument("--B", type=int, default=200)
     ap.add_argument("--families", nargs="*", default=FAMILIES)
+    ap.add_argument("--stage", choices=["dev", "test"], default="dev")
+    ap.add_argument("--conditions", nargs="*", default=["q", "hidden", "concat"])
     a = ap.parse_args()
+    if a.stage == "test":
+        decl = ROOT / "reports" / "prereg_exploratory_hidden.md"
+        tracked = subprocess.run(["git", "-C", str(ROOT), "log", "--oneline", "--", str(decl.relative_to(ROOT))],
+                                 capture_output=True, text=True).stdout.strip()
+        if not decl.exists() or not tracked:
+            sys.exit("reports/prereg_exploratory_hidden.md must be committed before the test stage")
     t0 = time.time()
     pool = load_pool(arm_ids=MAIN_ARMS)
     data, _ = build_router_data(pool, MAIN_ARMS, quality_source=a.quality_source,
@@ -62,13 +75,17 @@ def main():
     # Mean-pooled LLM states share a large common component; centre them on the TRAIN mean below.
     split = split_assign(data.ids, [f"{u}|{s}" for u, s in zip(data.use_case, data.source)], seed=13)
     nd = ~near_duplicates(q, split, 0.95)
-    tr_all = np.flatnonzero((split == "train") & nd)
-    inner = split_assign(data.ids[tr_all], data.use_case[tr_all], seed=14, frac=(0.82, 0.18, 0.0))
-    I = {"tr": tr_all[inner == "train"], "va": tr_all[inner == "val"], "te": np.flatnonzero((split == "val") & nd)}
+    if a.stage == "test":  # same split as the primary test run (run_experiments --stage test)
+        I = {k: np.flatnonzero((split == s) & nd) for k, s in (("tr", "train"), ("va", "val"), ("te", "test"))}
+    else:  # dev: inner split of train; outer val plays the role of test (test split untouched)
+        tr_all = np.flatnonzero((split == "train") & nd)
+        inner = split_assign(data.ids[tr_all], data.use_case[tr_all], seed=14, frac=(0.82, 0.18, 0.0))
+        I = {"tr": tr_all[inner == "train"], "va": tr_all[inner == "val"], "te": np.flatnonzero((split == "val") & nd)}
     hid_c = unit(hid - hid[I["tr"]].mean(0, keepdims=True))
     reps = {"q": q, "hidden": hid_c, "concat": unit(np.hstack([unit(q), hid_c]))}
+    reps = {k: v for k, v in reps.items() if k in a.conditions}
     specs = [s for s in default_specs(None, fast=True) if s.family in set(a.families) | {"no_routing", "topic_trained"}]
-    out = {"n": {k: int(len(v)) for k, v in I.items()}, "quality_source": a.quality_source, "conditions": {}}
+    out = {"stage": a.stage, "n": {k: int(len(v)) for k, v in I.items()}, "quality_source": a.quality_source, "conditions": {}}
     for name, rep in reps.items():
         mk = lambda idx: replace(data.subset(idx), emb=rep[idx], emb_q=q[idx])
         r = run_comparison(mk(I["tr"]), mk(I["va"]), mk(I["te"]), pool, specs, B=a.B, seed=0, ensemble=False)
@@ -80,10 +97,10 @@ def main():
         print(f"[{name}] selected={m['selected_learned']} " + " ".join(
             f"{f}={summ[f]['gain_vs_rival']:+.4f}" for f in ("knn", "mf", "mlp", "logreg_emb") if f in summ), flush=True)
     out["elapsed_s"] = time.time() - t0
-    dest = ROOT / "reports" / "representations"
+    dest = ROOT / "reports" / ("representations" if a.stage == "dev" else "representations_test")
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "results.json").write_text(json.dumps(out, indent=1, default=float))
-    L = ["# Representation comparison (dev; same eval set and topic rival in every condition)", "",
+    L = [f"# Representation comparison ({a.stage}; same eval set and topic rival in every condition)", "",
          f"Prompts: train {out['n']['tr']}, val {out['n']['va']}, eval {out['n']['te']}; quality {a.quality_source}.", "",
          "| representation | selected (val) | kNN | MF | MLP | logistic |", "|---|---|---|---|---|---|"]
     for c, s in out["conditions"].items():
