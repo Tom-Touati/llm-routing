@@ -123,6 +123,10 @@ class QualityRouter:
         maxsim = (data.emb @ self.ood_ref_.T).max(axis=1)
         return 1 / (1 + np.exp(-(maxsim - self.ood_s0_) / self.ood_tau_))
 
+    def _ood_fallback(self, data: RouterData) -> np.ndarray:
+        """Prediction used for prompts unlike the training data (default: per-arm averages)."""
+        return np.tile(self.ood_prior_q_, (len(data), 1))
+
     def predict(self, data: RouterData) -> Prediction:
         q, q_std = self._predict_target(data)
         depth = self._depth_router._predict_target(data)[0] if self._depth_router is not None else None
@@ -130,7 +134,7 @@ class QualityRouter:
         extras = {}
         if g is not None:
             gg = g[:, None]
-            q = gg * q + (1 - gg) * self.ood_prior_q_[None, :]
+            q = gg * q + (1 - gg) * self._ood_fallback(data)
             if depth is not None and self.ood_prior_d_ is not None:
                 depth = gg * depth + (1 - gg) * self.ood_prior_d_[None, :]
             q_std = (q_std if q_std is not None else 0.0) + (1 - gg) * 0.25

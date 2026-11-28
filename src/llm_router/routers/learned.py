@@ -38,6 +38,12 @@ class KNNRouter(QualityRouter):
             self.topic_ = TopicModel("trained").fit(data)
             self.topic_table_, _ = topic_table(data, Y, self.topic_.classes_, smoothing=5.0)
 
+    def _ood_fallback(self, data):
+        # Unfamiliar prompt: fall back to topic routing's estimate, never below it.
+        if self.prior == "topic" and hasattr(self, "topic_"):
+            return self.topic_.proba(data) @ self.topic_table_
+        return super()._ood_fallback(data)
+
     def _predict_target(self, data):
         sims = data.emb @ self.emb_.T
         k = min(self.k, sims.shape[1])

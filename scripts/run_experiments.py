@@ -164,7 +164,12 @@ def run(stage: str, arms=None, quick=False, synthetic=False, B=1000, out_dir=Non
             labels = load_scores(p, "route")
             external["topic_archrouter"] = lambda labels=labels: TopicRouter("external", external=labels, smoothing=5.0,
                                                                               name="topic[arch-router]")
-    specs = default_specs(cents, fast=quick, external=external)
+    skills = None
+    if not synthetic and (ROOT / "runs" / "facets" / "decomp.jsonl").exists():
+        from llm_router.routers.skills import load_decomp
+
+        skills = load_decomp(ROOT / "runs" / "facets" / "decomp.jsonl")
+    specs = default_specs(cents, fast=quick, external=external, skills=skills)
     if families:
         specs = [x for x in specs if x.family in families]
     split = split_assign(data.ids, [f"{u}|{s}" for u, s in zip(data.use_case, data.source)], seed=seeds[0])

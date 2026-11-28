@@ -33,7 +33,8 @@ class RouterSpec:
     note: str = ""
 
 
-def default_specs(centroids: dict | None = None, fast: bool = False, external: dict | None = None) -> list[RouterSpec]:
+def default_specs(centroids: dict | None = None, fast: bool = False, external: dict | None = None,
+                  skills: dict | None = None) -> list[RouterSpec]:
     """Router families. Basic = rule-based and topic routing (plus no routing); every family gets
     a small hyper-parameter grid tuned on validation. `external` adds published routers whose
     per-prompt outputs were precomputed (see routers/external.py)."""
@@ -59,12 +60,18 @@ def default_specs(centroids: dict | None = None, fast: bool = False, external: d
     ks = (16, 32) if fast else (16, 32, 64)
     specs += [
         RouterSpec("knn", False, [lambda k=k, t=t, sh=sh: KNNRouter(k=k, temperature=t, shrink=sh, prior="topic")
-                                  for k in ks for t in (0.03, 0.1) for sh in (2.0, 8.0)]),
+                                  for k in ks for t in (0.03, 0.1) for sh in (2.0, 8.0, 32.0, 128.0)]),
         RouterSpec("knn_global_prior", False, [lambda k=k, t=t: KNNRouter(k=k, temperature=t, prior="global") for k in ks for t in (0.03, 0.1)],
                    note="ablation: kNN shrunk to the global arm mean instead of the topic estimate"),
         RouterSpec("logreg_emb", False, [lambda c=c: FeatureLogisticRouter("emb+hand", C=c) for c in ((0.3, 1.0) if fast else (0.1, 0.3, 1.0, 3.0))]),
         RouterSpec("mlp", False, [lambda h=h, a=a: MLPRouter(hidden=h, alpha=a) for h in ((256,),) + (() if fast else ((512, 128),)) for a in (1e-3, 1e-2)]),
         RouterSpec("mf", False, [lambda d=d: MFRouter(dim=d, epochs=20 if fast else 60) for d in ((16,) if fast else (16, 64))]),
+        RouterSpec("topic_plus", False, [lambda c=c, ix=ix: _hybrid().TopicPlusRouter(C=c, interactions=ix)
+                                         for c in (0.1, 0.3, 1.0) for ix in (False, True)],
+                   note="trained-topic probabilities + cheap question features (within-topic difficulty)"),
+        RouterSpec("cluster", False, [lambda k=k, s=s: _hybrid().ClusterRouter(n_clusters=k, smoothing=s)
+                                      for k in (16, 32, 64) for s in (5.0, 20.0)],
+                   note="fine-grained embedding clusters, shrunk toward the topic table"),
         RouterSpec("ability_knn", False, [lambda d=d, k=k: AbilityKNNRouter(dim=d, k=k, epochs=20 if fast else 60)
                                           for d in ((16,) if fast else (16, 32)) for k in ((32,) if fast else (16, 32, 64))],
                    note="kNN in a learned ability space (close when the same models succeed on them)"),
@@ -72,6 +79,13 @@ def default_specs(centroids: dict | None = None, fast: bool = False, external: d
                                               for d in ((64,) if fast else (64, 128)) for k in ((32,) if fast else (16, 32, 64))],
                    note="kNN on the hidden layer of an MLP trained to predict each model's success"),
     ]
+    if skills:
+        from ..routers.skills import SkillProfileRouter
+
+        specs.append(RouterSpec("skill_profile", False,
+                                [lambda c=c, t=t: SkillProfileRouter(skills, C=c, use_topic=t)
+                                 for c in ((0.3, 1.0) if fast else (0.1, 0.3, 1.0, 3.0)) for t in (True, False)],
+                                note="predicted requirement types (+ topic) -> per-model success"))
     return specs
 
 
@@ -288,3 +302,9 @@ def concat_data(a: RouterData, b: RouterData) -> RouterData:
         emb=np.vstack([a.emb, b.emb]), hand=np.vstack([a.hand, b.hand]),
         prompt_tokens=np.concatenate([a.prompt_tokens, b.prompt_tokens]), arm_ids=a.arm_ids,
         Q=cat(a.Q, b.Q), D=cat(a.D, b.D), T=cat(a.T, b.T), conf=cat(a.conf, b.conf), L=cat(a.L, b.L))
+
+
+def _hybrid():
+    from ..routers import hybrid
+
+    return hybrid
