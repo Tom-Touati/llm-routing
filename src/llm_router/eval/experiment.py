@@ -301,7 +301,8 @@ def concat_data(a: RouterData, b: RouterData) -> RouterData:
         use_case=np.concatenate([a.use_case, b.use_case]), source=np.concatenate([a.source, b.source]),
         emb=np.vstack([a.emb, b.emb]), hand=np.vstack([a.hand, b.hand]),
         prompt_tokens=np.concatenate([a.prompt_tokens, b.prompt_tokens]), arm_ids=a.arm_ids,
-        Q=cat(a.Q, b.Q), D=cat(a.D, b.D), T=cat(a.T, b.T), conf=cat(a.conf, b.conf), L=cat(a.L, b.L))
+        Q=cat(a.Q, b.Q), D=cat(a.D, b.D), T=cat(a.T, b.T), conf=cat(a.conf, b.conf), L=cat(a.L, b.L),
+        emb_q=cat(getattr(a, "emb_q", None), getattr(b, "emb_q", None)))
 
 
 def _hybrid():

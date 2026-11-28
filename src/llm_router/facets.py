@@ -52,14 +52,14 @@ ANSWER_TYPES = ["number", "short_fact", "choice", "code", "sql", "json", "functi
 # written WITHOUT seeing any reference answer ("expected_answer" is the annotator's own sketch),
 # so using it as a representation cannot leak gold labels.
 DECOMP_SYSTEM = """You analyse requests sent to an AI assistant and write a structured "question card".
-1. requirements: the 1-5 distinct requirements a correct, complete answer must satisfy. Include explicit format or length instructions as their own requirement. Do not invent requirements. Give each a short description and exactly one type from:
+1. requirements: the 1-4 distinct requirements a correct, complete answer must satisfy. Include explicit format or length instructions as their own requirement. Do not invent requirements. Give each a short description (at most 12 words) and exactly one type from:
 """ + "\n".join(f"- {k}: {v}" for k, v in REQUIREMENT_TYPES.items()) + """
-2. topics: 1-4 short topic phrases.
-3. knowledge_fields: 1-4 fields of knowledge or expertise needed.
+2. topics: 1-3 short topic phrases.
+3. knowledge_fields: 1-3 fields of knowledge or expertise needed.
 4. answer_type: one of """ + ", ".join(ANSWER_TYPES) + """.
-5. expected_answer: your own brief sketch of a correct answer (at most 40 words).
-6. useful_when: one sentence on the situation where this answer is useful.
-7. likely_pitfalls: one sentence on likely mistakes, confusions or hallucinations when answering.
+5. expected_answer: your own brief sketch of a correct answer (at most 25 words).
+6. useful_when: at most 15 words on when this answer is useful.
+7. likely_pitfalls: at most 15 words on likely mistakes, confusions or hallucinations.
 8. difficulty: 1 (trivial) to 5 (expert, multi-step).
 9. language: the language of the request (ISO code).
 Reply with only JSON:
@@ -177,7 +177,7 @@ def _labelled_ids() -> set[str] | None:
     return {l.strip() for l in open(p, encoding="utf-8") if l.strip()} if p.exists() else None
 
 
-def run_decompose(url: str, workers: int, judge_id: str):
+def run_decompose(url: str, workers: int, judge_id: str, max_tokens: int = 2048):
     bench = list(read_jsonl(repo_path("data", "benchmark.jsonl")))
     keep = _labelled_ids()
     bench = [r for r in bench if keep is None or r["id"] in keep]
@@ -190,7 +190,7 @@ def run_decompose(url: str, workers: int, judge_id: str):
     def work(rec):
         for attempt in range(3):
             try:
-                raw = _call(be, DECOMP_SYSTEM, request_text(rec), 2048)
+                raw = _call(be, DECOMP_SYSTEM, request_text(rec), max_tokens)
                 reqs = parse_decomposition(raw)
                 if reqs:
                     return {"prompt_id": rec["id"], "use_case": rec["use_case"], "judge": judge_id,
@@ -274,9 +274,10 @@ def main():
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--arms", nargs="*", default=[])
     ap.add_argument("--n-per-usecase", type=int, default=50)
+    ap.add_argument("--max-tokens", type=int, default=2048)
     a = ap.parse_args()
     if a.what == "decompose":
-        run_decompose(a.url, a.workers, a.judge_id)
+        run_decompose(a.url, a.workers, a.judge_id, a.max_tokens)
     else:
         run_grade(a.url, a.workers, a.judge_id, a.arms, a.n_per_usecase)
 

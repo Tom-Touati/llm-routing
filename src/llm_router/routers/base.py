@@ -30,6 +30,8 @@ class RouterData:
     T: np.ndarray | None = None     # (n, A) output tokens actually generated
     conf: np.ndarray | None = None  # (n, A) mean token logprob of the generation (cascade signal)
     L: np.ndarray | None = None     # (n, A) realised latency in seconds on the CPU profile
+    emb_q: np.ndarray | None = None  # question-only embedding when `emb` holds a richer representation;
+                                     # topic classifiers always use it so the topic rival stays fixed
 
     def __len__(self) -> int:
         return len(self.ids)
@@ -42,7 +44,7 @@ class RouterData:
             ids=self.ids[idx], texts=[self.texts[i] for i in idx], use_case=self.use_case[idx],
             source=self.source[idx], emb=self.emb[idx], hand=self.hand[idx],
             prompt_tokens=self.prompt_tokens[idx], Q=take(self.Q), D=take(self.D), T=take(self.T),
-            conf=take(self.conf), L=take(self.L),
+            conf=take(self.conf), L=take(self.L), emb_q=take(self.emb_q),
         )
 
     def select_arms(self, arm_ids: list[str]) -> "RouterData":

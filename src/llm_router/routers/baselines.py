@@ -95,6 +95,12 @@ class FeatureLogisticRouter(QualityRouter):
         return np.column_stack([_predict_soft(m, Xs) for m in self.models_]), None
 
 
+def _q_emb(data: RouterData) -> np.ndarray:
+    """Question-only embedding (falls back to `emb` when no richer representation is attached)."""
+    q = getattr(data, "emb_q", None)
+    return data.emb if q is None else q
+
+
 class TopicModel:
     """Assigns each prompt a probability over topics (the 8 internal use cases).
 
@@ -110,7 +116,7 @@ class TopicModel:
     def fit(self, data: RouterData) -> "TopicModel":
         self.classes_ = sorted(set(map(str, data.use_case)))
         if self.kind == "trained":
-            self.clf_ = LogisticRegression(C=self.C, max_iter=3000).fit(data.emb, np.asarray(data.use_case, dtype=str))
+            self.clf_ = LogisticRegression(C=self.C, max_iter=3000).fit(_q_emb(data), np.asarray(data.use_case, dtype=str))
         elif self.kind == "zeroshot":
             if not self.centroids:
                 raise ValueError("zeroshot topic model needs centroids")
@@ -121,7 +127,7 @@ class TopicModel:
         n, K = len(data), len(self.classes_)
         if self.kind == "trained":
             P = np.zeros((n, K))
-            pp = self.clf_.predict_proba(data.emb)
+            pp = self.clf_.predict_proba(_q_emb(data))
             for j, c in enumerate(self.clf_.classes_):
                 P[:, idx[c]] = pp[:, j]
             return P
@@ -132,7 +138,7 @@ class TopicModel:
         else:
             names = [k for k in self.centroids if k in idx]
             Cm = np.stack([self.centroids[k] for k in names])
-            labels = [names[i] for i in np.argmax(data.emb @ Cm.T, axis=1)]
+            labels = [names[i] for i in np.argmax(_q_emb(data) @ Cm.T, axis=1)]
         P = np.full((n, K), 1.0 / K)
         for i, lab in enumerate(labels):
             if lab in idx:
