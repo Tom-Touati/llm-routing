@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -93,7 +94,7 @@ def deep_mode_eval(router_cfg, basic_cfg, data, split, keep, stage, modes, quali
     from llm_router.policy import ModeConfig as MC
 
     pool6 = load_pool()
-    d6, _ = build_router_data(pool6, pool6.arm_ids, quality_source=quality_source, embedder=embedder)
+    d6, _ = build_router_data(pool6, pool6.arm_ids, quality_source=quality_source, embedder=embedder, judge_id=os.environ.get("LLMR_JUDGE_ID", "gpt-oss-20b"))
     split_of = {i: s for i, s, k in zip(data.ids, split, keep) if k}
     s6 = np.array([split_of.get(i, "none") for i in d6.ids])
     if stage == "dev":
@@ -147,7 +148,7 @@ def run(stage: str, arms=None, quick=False, synthetic=False, B=1000, out_dir=Non
             pool.embedder = {"name": embedder[0], "backend": embedder[1]}
         # Main comparison: the arms labelled on every prompt (thinking arms are on a subset only).
         arms = arms or [a.id for a in pool.arms if not a.deep_capable]
-        data, _ = build_router_data(pool, arms, quality_source=quality_source, embedder=embedder)
+        data, _ = build_router_data(pool, arms, quality_source=quality_source, embedder=embedder, judge_id=os.environ.get("LLMR_JUDGE_ID", "gpt-oss-20b"))
         try:
             cents = centroids_for(pool)
         except Exception as e:  # e.g. a server-backed embedder that is not reachable from here
