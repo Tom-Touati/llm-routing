@@ -86,6 +86,36 @@ def complementarity(data) -> dict:
     return out
 
 
+def deep_mode_eval(router_cfg, basic_cfg, data, split, keep, stage, modes, quality_source, embedder) -> dict:
+    """All four modes on the thinking subset (every arm, incl. thinking), reusing the main split
+    assignment by prompt id. Reports correctness, judged depth (where available) and latency."""
+    from llm_router.matrix import build_router_data
+    from llm_router.policy import ModeConfig as MC
+
+    pool6 = load_pool()
+    d6, _ = build_router_data(pool6, pool6.arm_ids, quality_source=quality_source, embedder=embedder)
+    split_of = {i: s for i, s, k in zip(data.ids, split, keep) if k}
+    s6 = np.array([split_of.get(i, "none") for i in d6.ids])
+    if stage == "dev":
+        tr_m, ev_m = s6 == "train", s6 == "val"
+    else:
+        tr_m, ev_m = np.isin(s6, ["train", "val"]), s6 == "test"
+    tr6, ev6 = d6.subset(np.flatnonzero(tr_m)), d6.subset(np.flatnonzero(ev_m))
+    out = {"n_train": len(tr6), "n_eval": len(ev6), "arms": d6.arm_ids,
+           "depth_labels": bool(d6.D is not None and np.isfinite(d6.D).any())}
+    m4 = {k: MC(**v.to_dict()) for k, v in modes.items()}
+    for name, cfg in (("ours", router_cfg), ("rival", basic_cfg)):
+        r = cfg.clone().fit(tr6)
+        out[name] = evaluate_modes(r, ev6, pool6, m4)
+    # reference points: always-4B (no thinking) and always-4B-thinking
+    for a in d6.arm_ids:
+        i = d6.arm_ids.index(a)
+        out.setdefault("single_arms", {})[a] = {
+            "quality": float(np.nanmean(ev6.Q[:, i])), "latency_mean_s": float(np.mean(ev6.L[:, i])),
+            "depth": None if ev6.D is None else float(np.nanmean(ev6.D[:, i]))}
+    return out
+
+
 def regret_and_flip(router, test, pool, mode: ModeConfig, largest_idx: int) -> dict:
     pred = router.predict(test)
     lat = predicted_latency(pool, test.arm_ids, test.prompt_tokens, pred.tokens)
@@ -197,6 +227,14 @@ def run(stage: str, arms=None, quick=False, synthetic=False, B=1000, out_dir=Non
     largest = int(np.argmax(sizes))
     res["regret"] = {"ours": regret_and_flip(router_full, te, pool, modes["balanced"], largest),
                      "basic": regret_and_flip(basic_full, te, pool, modes["balanced"], largest)}
+
+    # deep mode: evaluated on the thinking-arm subset, which carries every arm incl. thinking.
+    if not synthetic and any(a.deep_capable for a in load_pool().arms):
+        try:
+            res["deep_mode"] = deep_mode_eval(tuned[sel].router, tuned[sb].router, data, split, keep, stage, modes,
+                                             quality_source, embedder)
+        except Exception as e:  # labels/judgements for the subset may be incomplete in early dev runs
+            res["deep_mode"] = {"error": repr(e)[:300]}
 
     if quick and stage == "dev":
         res["elapsed_s"] = time.time() - t_start
