@@ -1,0 +1,22 @@
+{
+ "share": 0.972972972972973,
+ "n_golden": 501,
+ "per_source": {
+  "arc_challenge": "128/128",
+  "banking77": "183/183",
+  "bfcl_v3_ast": "232/232",
+  "finqa": "129/129",
+  "gretel_text_to_sql": "204/204",
+  "gsm8k": "254/254",
+  "hotpotqa_distractor": "154/154",
+  "ifeval": "238/278",
+  "liquid_structured_extraction": "130/130",
+  "mbpp": "221/259",
+  "mmlu": "229/229",
+  "squad_v1": "79/79",
+  "squad_v2": "158/158",
+  "triviaqa_nocontext": "157/157",
+  "wikitablequestions": "153/153",
+  "xlam_function_calling": "159/159"
+ }
+}
