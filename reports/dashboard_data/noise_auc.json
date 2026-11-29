@@ -1,0 +1,74 @@
+{
+ "rows": [
+  {
+   "router": "Oracle",
+   "scored_on": "Greedy labels",
+   "auc": 0.7885897675991306
+  },
+  {
+   "router": "Oracle",
+   "scored_on": "One sample",
+   "auc": 0.7896662006999359
+  },
+  {
+   "router": "Oracle",
+   "scored_on": "Success rates",
+   "auc": 0.7801930909901216
+  },
+  {
+   "router": "Best single model",
+   "scored_on": "Success rates",
+   "auc": 0.5831683455142129
+  },
+  {
+   "router": "No routing",
+   "scored_on": "Greedy labels",
+   "auc": 0.5947276178665046
+  },
+  {
+   "router": "No routing",
+   "scored_on": "Success rates",
+   "auc": 0.590144120792405
+  },
+  {
+   "router": "Topic routing",
+   "scored_on": "Greedy labels",
+   "auc": 0.6030185161966839
+  },
+  {
+   "router": "Topic routing",
+   "scored_on": "Success rates",
+   "auc": 0.5992436440132578
+  },
+  {
+   "router": "Finer topics",
+   "scored_on": "Greedy labels",
+   "auc": 0.6113746905227089
+  },
+  {
+   "router": "Finer topics",
+   "scored_on": "Success rates",
+   "auc": 0.6069661402140634
+  },
+  {
+   "router": "Finer topics + neighbours",
+   "scored_on": "Greedy labels",
+   "auc": 0.6159851393101117
+  },
+  {
+   "router": "Finer topics + neighbours",
+   "scored_on": "Success rates",
+   "auc": 0.6129089800329925
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/standard/noise_ceiling.json (oracles, routers: out-of-fold path AUC on the 600 questions)"
+  }
+ ]
+}

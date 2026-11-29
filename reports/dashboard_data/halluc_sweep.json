@@ -1,0 +1,266 @@
+{
+ "rows": [
+  {
+   "penalty": "no penalty",
+   "mode": "fast (6 s)",
+   "quality": 0.47891692961563576,
+   "halluc_rate": 0.21157684630738524,
+   "d_quality": 0.0,
+   "d_quality_lo": 0.0,
+   "d_quality_hi": 0.0,
+   "d_halluc": 0.0,
+   "d_halluc_lo": 0.0,
+   "d_halluc_hi": 0.0
+  },
+  {
+   "penalty": "no penalty",
+   "mode": "balanced (11 s)",
+   "quality": 0.559295390389193,
+   "halluc_rate": 0.19502744564571853,
+   "d_quality": 0.0,
+   "d_quality_lo": 0.0,
+   "d_quality_hi": 0.0,
+   "d_halluc": 0.0,
+   "d_halluc_lo": 0.0,
+   "d_halluc_hi": 0.0
+  },
+  {
+   "penalty": "no penalty",
+   "mode": "accurate (25 s)",
+   "quality": 0.6578364288036749,
+   "halluc_rate": 0.16167664670658682,
+   "d_quality": 0.0,
+   "d_quality_lo": 0.0,
+   "d_quality_hi": 0.0,
+   "d_halluc": 0.0,
+   "d_halluc_lo": 0.0,
+   "d_halluc_hi": 0.0
+  },
+  {
+   "penalty": "per-question, mu=0.25",
+   "mode": "fast (6 s)",
+   "quality": 0.4828321589958748,
+   "halluc_rate": 0.2064002443713772,
+   "d_quality": 0.003915229380238956,
+   "d_quality_lo": 0.00013072233232189486,
+   "d_quality_hi": 0.007672209705974714,
+   "d_halluc": -0.00517660193600805,
+   "d_halluc_lo": -0.00960920063047536,
+   "d_halluc_hi": -0.001456602516075593
+  },
+  {
+   "penalty": "per-question, mu=0.25",
+   "mode": "balanced (11 s)",
+   "quality": 0.5560556118356427,
+   "halluc_rate": 0.19149849723520343,
+   "d_quality": -0.0032397785535503696,
+   "d_quality_lo": -0.007332627248025217,
+   "d_quality_hi": 0.0010981686833368832,
+   "d_halluc": -0.003528948410515116,
+   "d_halluc_lo": -0.008142519229735396,
+   "d_halluc_hi": 0.00065032928895949
+  },
+  {
+   "penalty": "per-question, mu=0.25",
+   "mode": "accurate (25 s)",
+   "quality": 0.6573904282060596,
+   "halluc_rate": 0.16167664670658682,
+   "d_quality": -0.00044600059761539917,
+   "d_quality_lo": -0.0040086857219556946,
+   "d_quality_hi": 0.003114902173611803,
+   "d_halluc": 0.0,
+   "d_halluc_lo": -0.0029881222865268736,
+   "d_halluc_hi": 0.002918501471006928
+  },
+  {
+   "penalty": "model average, mu=0.25",
+   "mode": "fast (6 s)",
+   "quality": 0.4802847100053013,
+   "halluc_rate": 0.20763785378887917,
+   "d_quality": 0.0013677803896655477,
+   "d_quality_lo": -0.0019086224058799503,
+   "d_quality_hi": 0.004821792187144936,
+   "d_halluc": -0.003938992518506065,
+   "d_halluc_lo": -0.00745432130694227,
+   "d_halluc_hi": -0.0008546196552713874
+  },
+  {
+   "penalty": "model average, mu=0.25",
+   "mode": "balanced (11 s)",
+   "quality": 0.5562235019004191,
+   "halluc_rate": 0.18982072137153702,
+   "d_quality": -0.003071888488773875,
+   "d_quality_lo": -0.007032397975873057,
+   "d_quality_hi": 0.0010546641598224973,
+   "d_halluc": -0.005206724274181563,
+   "d_halluc_lo": -0.00908171407934504,
+   "d_halluc_hi": -0.0016473554789399028
+  },
+  {
+   "penalty": "model average, mu=0.25",
+   "mode": "accurate (25 s)",
+   "quality": 0.6574380006035798,
+   "halluc_rate": 0.160687313384237,
+   "d_quality": -0.00039842820009509705,
+   "d_quality_lo": -0.0028463939463418504,
+   "d_quality_hi": 0.0021287564946325705,
+   "d_halluc": -0.0009893333223498085,
+   "d_halluc_lo": -0.0041497149506185245,
+   "d_halluc_hi": 0.002002152755164803
+  },
+  {
+   "penalty": "per-question, mu=0.5",
+   "mode": "fast (6 s)",
+   "quality": 0.4832370284426413,
+   "halluc_rate": 0.20658560486522984,
+   "d_quality": 0.0043200988270054655,
+   "d_quality_lo": 0.0003252661650967967,
+   "d_quality_hi": 0.00838329891439662,
+   "d_halluc": -0.004991241442155396,
+   "d_halluc_lo": -0.009030813829849096,
+   "d_halluc_hi": -0.0013566622836162783
+  },
+  {
+   "penalty": "per-question, mu=0.5",
+   "mode": "balanced (11 s)",
+   "quality": 0.5557224217403294,
+   "halluc_rate": 0.1935831485516678,
+   "d_quality": -0.0035729686488636296,
+   "d_quality_lo": -0.008988164862365155,
+   "d_quality_hi": 0.0017101313406747535,
+   "d_halluc": -0.0014442970940507318,
+   "d_halluc_lo": -0.006855340107815799,
+   "d_halluc_hi": 0.0038448372874890775
+  },
+  {
+   "penalty": "per-question, mu=0.5",
+   "mode": "accurate (25 s)",
+   "quality": 0.6563357344430325,
+   "halluc_rate": 0.16167664670658682,
+   "d_quality": -0.0015006943606424965,
+   "d_quality_lo": -0.006385598190053929,
+   "d_quality_hi": 0.003384355866739768,
+   "d_halluc": 0.0,
+   "d_halluc_lo": -0.004902685926441583,
+   "d_halluc_hi": 0.004991659754303323
+  },
+  {
+   "penalty": "model average, mu=0.5",
+   "mode": "fast (6 s)",
+   "quality": 0.4802454992170344,
+   "halluc_rate": 0.20681681388858272,
+   "d_quality": 0.0013285696013985763,
+   "d_quality_lo": -0.0031278374924888926,
+   "d_quality_hi": 0.005795809691118052,
+   "d_halluc": -0.004760032418802481,
+   "d_halluc_lo": -0.00851104595126947,
+   "d_halluc_hi": -0.0012486054729129907
+  },
+  {
+   "penalty": "model average, mu=0.5",
+   "mode": "balanced (11 s)",
+   "quality": 0.5574116833530344,
+   "halluc_rate": 0.18824318495541137,
+   "d_quality": -0.001883707036158661,
+   "d_quality_lo": -0.007412040927797564,
+   "d_quality_hi": 0.0036379364279027636,
+   "d_halluc": -0.006784260690307188,
+   "d_halluc_lo": -0.011816905545244833,
+   "d_halluc_hi": -0.002609509995170263
+  },
+  {
+   "penalty": "model average, mu=0.5",
+   "mode": "accurate (25 s)",
+   "quality": 0.6578449132694799,
+   "halluc_rate": 0.1596806387225549,
+   "d_quality": 8.484465804833077e-06,
+   "d_quality_lo": -0.0043613281935186675,
+   "d_quality_hi": 0.0042328316853677776,
+   "d_halluc": -0.001996007984031936,
+   "d_halluc_lo": -0.006986202420334157,
+   "d_halluc_hi": 0.003009027081243731
+  },
+  {
+   "penalty": "per-question, mu=1.0",
+   "mode": "fast (6 s)",
+   "quality": 0.48479805699121503,
+   "halluc_rate": 0.19675629894615418,
+   "d_quality": 0.005881127375579227,
+   "d_quality_lo": 0.0002691759802725778,
+   "d_quality_hi": 0.011314490678738628,
+   "d_halluc": -0.014820547361231028,
+   "d_halluc_lo": -0.021999821275309285,
+   "d_halluc_hi": -0.00853774142181591
+  },
+  {
+   "penalty": "per-question, mu=1.0",
+   "mode": "balanced (11 s)",
+   "quality": 0.5553038758299441,
+   "halluc_rate": 0.18962075848303392,
+   "d_quality": -0.003991514559248836,
+   "d_quality_lo": -0.00993317228597799,
+   "d_quality_hi": 0.002461222028636684,
+   "d_halluc": -0.005406687162684625,
+   "d_halluc_lo": -0.012047988565435812,
+   "d_halluc_hi": 0.0002895234287118663
+  },
+  {
+   "penalty": "per-question, mu=1.0",
+   "mode": "accurate (25 s)",
+   "quality": 0.6563357344430325,
+   "halluc_rate": 0.16167664670658682,
+   "d_quality": -0.0015006943606424954,
+   "d_quality_lo": -0.0063855981900539285,
+   "d_quality_hi": 0.0033843558667397684,
+   "d_halluc": 0.0,
+   "d_halluc_lo": -0.004902685926441583,
+   "d_halluc_hi": 0.004991659754303323
+  },
+  {
+   "penalty": "model average, mu=1.0",
+   "mode": "fast (6 s)",
+   "quality": 0.4849627072858117,
+   "halluc_rate": 0.20158389801206317,
+   "d_quality": 0.006045777670175862,
+   "d_quality_lo": -0.0007611795241411749,
+   "d_quality_hi": 0.01341340025496045,
+   "d_halluc": -0.009992948295322058,
+   "d_halluc_lo": -0.017281586563374134,
+   "d_halluc_hi": -0.00291807411748369
+  },
+  {
+   "penalty": "model average, mu=1.0",
+   "mode": "balanced (11 s)",
+   "quality": 0.5534392849624686,
+   "halluc_rate": 0.1881874463906923,
+   "d_quality": -0.005856105426724419,
+   "d_quality_lo": -0.013284296862095452,
+   "d_quality_hi": 0.0016244261479866427,
+   "d_halluc": -0.006839999255026266,
+   "d_halluc_lo": -0.012782767371688462,
+   "d_halluc_hi": -0.0019387371507639864
+  },
+  {
+   "penalty": "model average, mu=1.0",
+   "mode": "accurate (25 s)",
+   "quality": 0.6570510182435945,
+   "halluc_rate": 0.16071861047949185,
+   "d_quality": -0.0007854105600805242,
+   "d_quality_lo": -0.0056780657731874745,
+   "d_quality_hi": 0.004107182614193905,
+   "d_halluc": -0.0009580362270949959,
+   "d_halluc_lo": -0.006128583486637786,
+   "d_halluc_hi": 0.004048994437312794
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/hallucination/results.json (routing: penalty sweep at each mode's latency, fresh test)"
+  }
+ ]
+}

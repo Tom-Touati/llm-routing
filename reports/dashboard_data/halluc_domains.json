@@ -1,0 +1,314 @@
+{
+ "rows": [
+  {
+   "dataset": "banking77",
+   "model": "Qwen3-0.6B",
+   "rate": 0.11764705882352941,
+   "n": 51
+  },
+  {
+   "dataset": "banking77",
+   "model": "Qwen3-1.7B",
+   "rate": 0.3333333333333333,
+   "n": 51
+  },
+  {
+   "dataset": "banking77",
+   "model": "Qwen3-4B",
+   "rate": 0.0784313725490196,
+   "n": 51
+  },
+  {
+   "dataset": "banking77",
+   "model": "Qwen2.5-Coder-1.5B",
+   "rate": 0.29411764705882354,
+   "n": 51
+  },
+  {
+   "dataset": "banking77",
+   "model": "Granite-4.2-3B",
+   "rate": 0.0196078431372549,
+   "n": 51
+  },
+  {
+   "dataset": "bfcl_v3_ast",
+   "model": "Qwen3-0.6B",
+   "rate": 0.16939890710382513,
+   "n": 183
+  },
+  {
+   "dataset": "bfcl_v3_ast",
+   "model": "Qwen3-1.7B",
+   "rate": 0.15151515151515152,
+   "n": 198
+  },
+  {
+   "dataset": "bfcl_v3_ast",
+   "model": "Qwen3-4B",
+   "rate": 0.11428571428571428,
+   "n": 175
+  },
+  {
+   "dataset": "bfcl_v3_ast",
+   "model": "Qwen2.5-Coder-1.5B",
+   "rate": 0.17346938775510204,
+   "n": 196
+  },
+  {
+   "dataset": "bfcl_v3_ast",
+   "model": "Granite-4.2-3B",
+   "rate": 0.07317073170731707,
+   "n": 164
+  },
+  {
+   "dataset": "gretel_text_to_sql",
+   "model": "Qwen3-0.6B",
+   "rate": 0.05741626794258373,
+   "n": 209
+  },
+  {
+   "dataset": "gretel_text_to_sql",
+   "model": "Qwen3-1.7B",
+   "rate": 0.037383177570093455,
+   "n": 214
+  },
+  {
+   "dataset": "gretel_text_to_sql",
+   "model": "Qwen3-4B",
+   "rate": 0.004694835680751174,
+   "n": 213
+  },
+  {
+   "dataset": "gretel_text_to_sql",
+   "model": "Qwen2.5-Coder-1.5B",
+   "rate": 0.04225352112676056,
+   "n": 213
+  },
+  {
+   "dataset": "gretel_text_to_sql",
+   "model": "Granite-4.2-3B",
+   "rate": 0.00980392156862745,
+   "n": 204
+  },
+  {
+   "dataset": "hotpotqa_distractor",
+   "model": "Qwen3-0.6B",
+   "rate": 0.10236220472440945,
+   "n": 127
+  },
+  {
+   "dataset": "hotpotqa_distractor",
+   "model": "Qwen3-1.7B",
+   "rate": 0.07086614173228346,
+   "n": 127
+  },
+  {
+   "dataset": "hotpotqa_distractor",
+   "model": "Qwen3-4B",
+   "rate": 0.047244094488188976,
+   "n": 127
+  },
+  {
+   "dataset": "hotpotqa_distractor",
+   "model": "Qwen2.5-Coder-1.5B",
+   "rate": 0.08661417322834646,
+   "n": 127
+  },
+  {
+   "dataset": "hotpotqa_distractor",
+   "model": "Granite-4.2-3B",
+   "rate": 0.06299212598425197,
+   "n": 127
+  },
+  {
+   "dataset": "liquid_structured_extraction",
+   "model": "Qwen3-0.6B",
+   "rate": 0.1,
+   "n": 10
+  },
+  {
+   "dataset": "liquid_structured_extraction",
+   "model": "Qwen3-1.7B",
+   "rate": 0.2727272727272727,
+   "n": 11
+  },
+  {
+   "dataset": "liquid_structured_extraction",
+   "model": "Qwen3-4B",
+   "rate": 0.2,
+   "n": 10
+  },
+  {
+   "dataset": "liquid_structured_extraction",
+   "model": "Qwen2.5-Coder-1.5B",
+   "rate": 0.2727272727272727,
+   "n": 11
+  },
+  {
+   "dataset": "liquid_structured_extraction",
+   "model": "Granite-4.2-3B",
+   "rate": 0.18181818181818182,
+   "n": 11
+  },
+  {
+   "dataset": "mbpp",
+   "model": "Qwen3-0.6B",
+   "rate": 0.19047619047619047,
+   "n": 21
+  },
+  {
+   "dataset": "mbpp",
+   "model": "Qwen3-1.7B",
+   "rate": 0.0,
+   "n": 22
+  },
+  {
+   "dataset": "mbpp",
+   "model": "Qwen3-4B",
+   "rate": 0.0,
+   "n": 22
+  },
+  {
+   "dataset": "mbpp",
+   "model": "Qwen2.5-Coder-1.5B",
+   "rate": 0.0,
+   "n": 22
+  },
+  {
+   "dataset": "mbpp",
+   "model": "Granite-4.2-3B",
+   "rate": 0.0,
+   "n": 21
+  },
+  {
+   "dataset": "squad_v1",
+   "model": "Qwen3-0.6B",
+   "rate": 0.08108108108108109,
+   "n": 37
+  },
+  {
+   "dataset": "squad_v1",
+   "model": "Qwen3-1.7B",
+   "rate": 0.08108108108108109,
+   "n": 37
+  },
+  {
+   "dataset": "squad_v1",
+   "model": "Qwen3-4B",
+   "rate": 0.02702702702702703,
+   "n": 37
+  },
+  {
+   "dataset": "squad_v1",
+   "model": "Qwen2.5-Coder-1.5B",
+   "rate": 0.02702702702702703,
+   "n": 37
+  },
+  {
+   "dataset": "squad_v1",
+   "model": "Granite-4.2-3B",
+   "rate": 0.0,
+   "n": 37
+  },
+  {
+   "dataset": "squad_v2",
+   "model": "Qwen3-0.6B",
+   "rate": 0.2391304347826087,
+   "n": 46
+  },
+  {
+   "dataset": "squad_v2",
+   "model": "Qwen3-1.7B",
+   "rate": 0.4782608695652174,
+   "n": 46
+  },
+  {
+   "dataset": "squad_v2",
+   "model": "Qwen3-4B",
+   "rate": 0.2391304347826087,
+   "n": 46
+  },
+  {
+   "dataset": "squad_v2",
+   "model": "Qwen2.5-Coder-1.5B",
+   "rate": 0.5217391304347826,
+   "n": 46
+  },
+  {
+   "dataset": "squad_v2",
+   "model": "Granite-4.2-3B",
+   "rate": 0.1956521739130435,
+   "n": 46
+  },
+  {
+   "dataset": "triviaqa_nocontext",
+   "model": "Qwen3-0.6B",
+   "rate": 0.8807947019867549,
+   "n": 151
+  },
+  {
+   "dataset": "triviaqa_nocontext",
+   "model": "Qwen3-1.7B",
+   "rate": 0.8211920529801324,
+   "n": 151
+  },
+  {
+   "dataset": "triviaqa_nocontext",
+   "model": "Qwen3-4B",
+   "rate": 0.7152317880794702,
+   "n": 151
+  },
+  {
+   "dataset": "triviaqa_nocontext",
+   "model": "Qwen2.5-Coder-1.5B",
+   "rate": 0.8079470198675497,
+   "n": 151
+  },
+  {
+   "dataset": "triviaqa_nocontext",
+   "model": "Granite-4.2-3B",
+   "rate": 0.7218543046357616,
+   "n": 151
+  },
+  {
+   "dataset": "xlam_function_calling",
+   "model": "Qwen3-0.6B",
+   "rate": 0.07936507936507936,
+   "n": 126
+  },
+  {
+   "dataset": "xlam_function_calling",
+   "model": "Qwen3-1.7B",
+   "rate": 0.08130081300813008,
+   "n": 123
+  },
+  {
+   "dataset": "xlam_function_calling",
+   "model": "Qwen3-4B",
+   "rate": 0.057971014492753624,
+   "n": 138
+  },
+  {
+   "dataset": "xlam_function_calling",
+   "model": "Qwen2.5-Coder-1.5B",
+   "rate": 0.07352941176470588,
+   "n": 136
+  },
+  {
+   "dataset": "xlam_function_calling",
+   "model": "Granite-4.2-3B",
+   "rate": 0.07547169811320754,
+   "n": 106
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/hallucination/results.json (rates_by_domain; checkable answers, fresh test)"
+  }
+ ]
+}

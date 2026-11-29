@@ -12,6 +12,13 @@ R = ROOT / "reports"
 OUT = R / "dashboard_data"
 
 
+NAMES = {"qwen3-0.6b": "Qwen3-0.6B", "qwen3-1.7b": "Qwen3-1.7B", "qwen3-4b": "Qwen3-4B", "qwen2.5-coder-1.5b": "Qwen2.5-Coder-1.5B",
+         "granite-4.2-3b": "Granite-4.2-3B", "llama-3.2-1b": "Llama-3.2-1B", "phi-4-mini": "Phi-4-mini"}
+LLM_FAMILIES = {"llm_pick_raw": "LLM picks the model", "llm_pick_cal": "LLM pick, calibrated",
+                "llm_difficulty": "LLM rates difficulty", "topic_llm_difficulty": "Topic routing + LLM difficulty"}
+MODES = ("fast", "balanced", "accurate")
+
+
 def load(p):
     return json.loads((R / p).read_text(encoding="utf-8"))
 
@@ -19,7 +26,8 @@ def load(p):
 def put(name, rows, source):
     OUT.mkdir(parents=True, exist_ok=True)
     meta = [{"label": "Built by", "value": "scripts/build_dashboard_data.py"}, {"label": "From", "value": source}]
-    (OUT / f"{name}.json").write_text(json.dumps({"rows": rows, "meta": meta}, indent=1), encoding="utf-8")
+    with open(OUT / f"{name}.json", "w", encoding="utf-8", newline="\n") as fh:  # LF on every OS
+        fh.write(json.dumps({"rows": rows, "meta": meta}, indent=1))
 
 
 def claims():
@@ -50,7 +58,15 @@ def claims():
         v = a["primary"][key]
         rows.append({"test": "Fresh test (1,584 q)", "router": label, "rival": "Topic routing", "status": status,
                      "gain": v["gain"], "lo": v["ci"][0], "hi": v["ci"][1]})
-    put("claims", rows, "reports/test, reports/fresh_test (results, posthoc_length), reports/answer_space/fresh/results.json")
+    s = load("llm_router/results.json")["summary"]
+    for model in ("qwen3-1.7b", "qwen3-4b"):
+        for fam in LLM_FAMILIES:
+            v = s[f"{fam}@{model}"]
+            rows.append({"test": "Fresh test (1,584 q)", "router": f"{LLM_FAMILIES[fam]} ({NAMES[model]})", "rival": "Topic routing",
+                         "status": "Exploratory", "gain": v["gain_vs_topic_trained"], "lo": v["gain_vs_topic_trained_ci"][0],
+                         "hi": v["gain_vs_topic_trained_ci"][1]})
+    put("claims", rows, "reports/test, reports/fresh_test (results, posthoc_length), reports/answer_space/fresh/results.json, "
+        "reports/llm_router/results.json (LLM-as-router rows, without the router's own CPU time)")
 
 
 def levers():
@@ -69,19 +85,32 @@ def levers():
 
 
 def modes():
-    r = load("answer_space/fresh/ratios.json")
-    m = load("answer_space/fresh/results.json")["modes"]
+    """The shipped router mode by mode on the fresh test, beside topic routing at the same settings."""
+    m = load("shipped/fresh/modes.json")
+    r = load("shipped/fresh/ratios.json")
     rows = []
-    for mode in ("economic", "balanced", "performance"):
-        x = r[mode]
-        rows.append({"mode": mode.capitalize(), "quality": m[mode]["quality"], "latency_s": m[mode]["latency_s"],
-                     "r1": x["quality_vs_heavy"]["value"], "r1_lo": x["quality_vs_heavy"]["ci"][0], "r1_hi": x["quality_vs_heavy"]["ci"][1],
-                     "r2": x["quality_vs_target"]["value"], "r3": x["latency_vs_target"]["value"],
-                     "lat_vs_heavy": x["latency_vs_heavy"]["value"], "on_target": x["routed_is_target"]})
-    for arm, label in (("always_qwen3-0.6b", "Always Qwen3-0.6B"), ("always_qwen3-1.7b", "Always Qwen3-1.7B"),
-                       ("always_qwen3-4b", "Always Qwen3-4B")):
-        rows.append({"mode": label, "quality": m[arm]["quality"], "latency_s": m[arm]["latency_s"]})
-    put("modes", rows, "reports/answer_space/fresh/ratios.json and results.json (fresh test, 1,584 q)")
+
+    def ratios(x):
+        out = {}
+        for key, col in (("quality_vs_heavy", "r1"), ("quality_vs_target", "r2"), ("latency_vs_target", "r3"),
+                         ("latency_vs_heavy", "lat_vs_heavy")):
+            out[col], out[f"{col}_lo"], out[f"{col}_hi"] = x[key]["value"], x[key]["ci"][0], x[key]["ci"][1]
+        out["on_target"] = x["routed_is_target"]
+        return out
+
+    for mode in MODES:
+        v = m[mode]
+        rows.append({"mode": mode.capitalize(), "router": "Cluster routing (shipped)", "quality": v["ours"]["quality"],
+                     "latency_s": v["ours"]["latency_s"], "gain": v["quality_gain"], "gain_lo": v["quality_gain_ci"][0],
+                     "gain_hi": v["quality_gain_ci"][1], "same_pick": v["agree"], **ratios(r[mode])})
+    for mode in MODES:
+        v = m[mode]["topic"]
+        rows.append({"mode": f"{mode.capitalize()} (topic routing)", "router": "Topic routing", "quality": v["quality"],
+                     "latency_s": v["latency_s"], **ratios(r[f"{mode}_topic"])})
+    for arm, v in m["always"].items():
+        rows.append({"mode": f"Always {NAMES[arm]}", "router": "One model", "quality": v["quality"], "latency_s": v["latency_s"]})
+    put("modes", rows, "reports/shipped/fresh/modes.json and ratios.json (shipped router, fresh test, 1,584 q; "
+        "ratios against Qwen3-4B and against the cheapest model that answered satisfactorily, in hindsight)")
 
 
 def patterns():
@@ -171,7 +200,154 @@ def gaps():
             rows.append({"gap": parts[0], "state": state, "status": parts[1], "evidence": parts[2]})
         elif in_table and not line.startswith("|"):
             in_table = False
-    put("gaps", rows, "docs/gap_analysis.md (status table)")
+    rows.sort(key=lambda r: int(r["gap"].split()[0]))
+    put("gaps", rows, "docs/gap_analysis.md (status table, sorted by gap number)")
+
+
+def domains():
+    """Where routing loses, by dataset, with the report's diagnosis (balanced mode, fresh test)."""
+    d = load("error_analysis/domains.json")
+    rows = []
+    for ds, v in d["by_source"].items():
+        rows.append({"dataset": ds, "use_case": v["use_case"], "n_train": v["n_train"], "n_test": v["n_test"],
+                     "regret_share": v["regret_share"], "regret_ours": v["regret_ours"], "regret_topic": v["regret_topic"],
+                     "nobody": v["nobody"], "missed_cheaper": v["missed_cheaper"], "diversity": v["diversity"],
+                     "regret_25": v["regret_by_data"]["25%"], "regret_100": v["regret_by_data"]["100%"],
+                     "format_fail": v["chosen_format_fail"], "diagnosis": v["diagnosis"]})
+    rows.sort(key=lambda r: -r["regret_share"])
+    put("domains", rows, "reports/error_analysis/domains.json (by_source; fresh test, balanced mode; regret = best possible "
+        "(quality - 0.0146 x seconds) minus the router's)")
+
+
+def hallucination():
+    h = load("hallucination/results.json")
+    v = h["validation_vs_judge"]
+    put("halluc_label", [{"n_judged": v["n"], "agreement": v["agreement"], "kappa": v["kappa"], "auto_rate": v["auto_rate"],
+                          "judge_rate": v["judge_rate"], "checkable_share": h["checkable_share"], "n_test": h["n_test"]}],
+        "reports/hallucination/results.json (validation_vs_judge, checkable_share)")
+    put("halluc_models", [{"model": NAMES[k], "rate": r} for k, r in h["overall_rate_by_model"].items()],
+        "reports/hallucination/results.json (overall_rate_by_model; checkable answers, fresh test)")
+    rows = [{"dataset": ds, "model": NAMES[k], "rate": x["rate"], "n": x["n"]} for ds, arms in h["rates_by_domain"].items() for k, x in arms.items()]
+    put("halluc_domains", rows, "reports/hallucination/results.json (rates_by_domain; checkable answers, fresh test)")
+    rows = []
+    for variant, by_mode in h["routing"].items():
+        for mode, x in by_mode.items():
+            rows.append({"penalty": variant, "mode": mode, "quality": x["quality"], "halluc_rate": x["halluc_rate"],
+                         "d_quality": x["d_quality"], "d_quality_lo": x["d_quality_ci"][0], "d_quality_hi": x["d_quality_ci"][1],
+                         "d_halluc": x["d_halluc"], "d_halluc_lo": x["d_halluc_ci"][0], "d_halluc_hi": x["d_halluc_ci"][1]})
+    put("halluc_sweep", rows, "reports/hallucination/results.json (routing: penalty sweep at each mode's latency, fresh test)")
+
+    s = load("hallucination/shipped.json")
+    rows = []
+    for name, x in s["modes"].items():
+        row = {"mode": name, "quality": x["quality"], "latency_s": x["latency_s"], "halluc_rate": x["halluc_rate"],
+               "n_checkable": x["n_checkable_answers"]}
+        if "d_halluc" in x:
+            row.update({"d_halluc": x["d_halluc"], "d_halluc_lo": x["d_halluc_ci"][0], "d_halluc_hi": x["d_halluc_ci"][1],
+                        "d_quality": x["d_quality"], "d_quality_lo": x["d_quality_ci"][0], "d_quality_hi": x["d_quality_ci"][1],
+                        "d_latency_s": x["d_latency_s"], "mu": x["mu"]})
+        rows.append(row)
+    put("halluc_shipped", rows, "reports/hallucination/shipped.json (modes: shipped router with and without its penalty, fresh test)")
+    rows = []
+    for name, steps in s["abstention"].items():
+        setting, rule = name.split(", decline by ")
+        a = steps["answer_all"]
+        rows.append({"setting": setting, "rule": rule, "declined": 0.0, "accuracy": a["accuracy"], "halluc": a["halluc"],
+                     "random_accuracy": a["accuracy"], "random_halluc": a["halluc"], "avoided": 0.0})
+        for k, x in steps.items():
+            if k == "answer_all":
+                continue
+            rows.append({"setting": setting, "rule": rule, "declined": x["declined"], "accuracy": x["accuracy_answered"],
+                         "halluc": x["halluc_answered"], "random_accuracy": x["random_accuracy_answered"],
+                         "random_halluc": x["random_halluc_answered"], "avoided": x["hallucinations_avoided_share"]})
+    put("abstention", rows, "reports/hallucination/shipped.json (abstention; the 0% rows are answer_all, where random equals answering all)")
+    rows = [{"mode": k, "warned": x["warned"], "halluc_warned": x["halluc_warned"], "halluc_not_warned": x["halluc_not_warned"],
+             "accuracy_warned": x["accuracy_warned"], "accuracy_not_warned": x["accuracy_not_warned"],
+             "share_warned": x["share_of_hallucinations_warned"]} for k, x in s["warning"].items()]
+    put("halluc_warning", rows, "reports/hallucination/shipped.json (warning: chosen model's hallucination risk >= 0.18)")
+
+
+def guard():
+    g = load("error_analysis/guard.json")
+    rows = []
+    for name, x in g["modes"].items():
+        mode, checks = name.split(" (", 1)
+        n, b = x["guard_next"], x["guard_4b"]
+        rows.append({"setting": name, "mode": mode, "checks": checks.rstrip(")"), "fires": x["fires"], "false_alarm": x["false_alarm"],
+                     "quality": x["no_guard"]["quality"], "latency_s": x["no_guard"]["latency_s"],
+                     "next_quality": n["quality"], "next_latency_s": n["latency_s"], "next_gain": n["quality_gain"],
+                     "next_gain_lo": n["quality_gain_ci"][0], "next_gain_hi": n["quality_gain_ci"][1], "next_extra_s": n["extra_latency_s"],
+                     "big_quality": b["quality"], "big_latency_s": b["latency_s"], "big_gain": b["quality_gain"],
+                     "big_gain_lo": b["quality_gain_ci"][0], "big_gain_hi": b["quality_gain_ci"][1], "big_extra_s": b["extra_latency_s"],
+                     "causes": ", ".join(f"{k} {c}" for k, c in x["causes"].items())})
+    put("guard", rows, "reports/error_analysis/guard.json (fresh test, shipped router; retry on the next-best model or on Qwen3-4B)")
+
+
+def llm_router():
+    d = load("llm_router/results.json")
+    s, o = d["summary"], d["overhead"]
+    rows = []
+    for fam, label in (("no_routing", "No routing"), ("cluster", "Cluster routing (shipped)"),
+                       ("topic_trained_knnlen", "Topic routing + neighbour lengths")):
+        v = s[fam]
+        rows.append({"router": label, "router_model": "none", "auc": v["auc"], "gain": v["gain_vs_topic_trained"],
+                     "lo": v["gain_vs_topic_trained_ci"][0], "hi": v["gain_vs_topic_trained_ci"][1],
+                     "vs_cluster": v["gain_vs_cluster"], "vs_cluster_lo": v["gain_vs_cluster_ci"][0], "vs_cluster_hi": v["gain_vs_cluster_ci"][1]})
+    for model in ("qwen3-1.7b", "qwen3-4b"):
+        for fam, label in LLM_FAMILIES.items():
+            key = f"{fam}@{model}"
+            v, w, c = s[key], s[f"{key}+overhead"], s[f"{key}+overhead_cached"]
+            rows.append({"router": f"{label} ({NAMES[model]})", "router_model": NAMES[model], "auc": v["auc"],
+                         "gain": v["gain_vs_topic_trained"], "lo": v["gain_vs_topic_trained_ci"][0], "hi": v["gain_vs_topic_trained_ci"][1],
+                         "vs_cluster": v["gain_vs_cluster"], "vs_cluster_lo": v["gain_vs_cluster_ci"][0], "vs_cluster_hi": v["gain_vs_cluster_ci"][1],
+                         "auc_cost": w["auc"], "gain_cost": w["gain_vs_topic_trained"], "gain_cost_lo": w["gain_vs_topic_trained_ci"][0],
+                         "gain_cost_hi": w["gain_vs_topic_trained_ci"][1], "overhead_s": o[key]["overhead_mean_s"],
+                         "gain_cached": c["gain_vs_topic_trained"], "gain_cached_lo": c["gain_vs_topic_trained_ci"][0],
+                         "gain_cached_hi": c["gain_vs_topic_trained_ci"][1], "overhead_cached_s": o[key]["overhead_cached_mean_s"]})
+    put("llm_router", rows, "reports/llm_router/results.json (summary, overhead; fresh test, exploratory; gains vs topic routing, "
+        "without and with the router LLM's own CPU time)")
+    a = d["agreement"]
+    rows = [{"who": "Cheapest model that was right (hindsight)", "model": NAMES[k], "share": v} for k, v in a["target_share"].items()]
+    for model in ("qwen3-1.7b", "qwen3-4b"):
+        rows += [{"who": f"{NAMES[model]} as router", "model": NAMES[k], "share": v} for k, v in a[model]["pick_share"].items()]
+    put("llm_router_picks", rows, "reports/llm_router/results.json (agreement: target_share on the 1,245 answerable questions, "
+        "pick_share on all 1,584)")
+
+
+def fewshot():
+    f = load("answer_space/fresh/results.json")["extras"]["fewshot_lift"]
+    rows = []
+    for arm, bins in f.items():
+        for b, x in bins.items():
+            rows.append({"model": NAMES[arm], "similarity": b, "n": x["n"], "without": x["without"], "with": x["with"],
+                         "lift": x["with"] - x["without"], "lift_lo": x["lift_ci"][0], "lift_hi": x["lift_ci"][1],
+                         "latency_without": x["latency_without"], "latency_with": x["latency_with"]})
+    put("fewshot", rows, "reports/answer_space/fresh/results.json (extras.fewshot_lift; lift = with - without; fresh test)")
+
+
+def noise_and_memorisation():
+    n = load("standard/noise_ceiling.json")
+    st, sh = n["stability"], n["split_half"]
+    rows = [{"model": "All five models", "disagree": st["cells_where_samples_disagree"], "split_half_r": sh["r_two_vs_two_samples"],
+             "r_four_samples": sh["spearman_brown_4_samples"], "greedy_is_majority": st["greedy_equals_sample_majority"]}]
+    rows += [{"model": NAMES[k], "disagree": st["per_arm_disagree"][k], "split_half_r": sh["per_arm_r"][k]} for k in n["arms"]]
+    put("noise", rows, f"reports/standard/noise_ceiling.json (stability, split_half; {n['n_questions']} first-wave questions x 4 samples at T=0.7)")
+    names = {"on_greedy_labels": ("Oracle", "Greedy labels"), "on_one_sample": ("Oracle", "One sample"),
+             "on_success_rates (expected-success ceiling)": ("Oracle", "Success rates"), "best_single_on_rates": ("Best single model", "Success rates")}
+    rows = [{"router": names[k][0], "scored_on": names[k][1], "auc": v} for k, v in n["oracles"].items()]
+    rnames = {"no_routing": "No routing", "topic_trained": "Topic routing", "fine_topic": "Finer topics", "fine_resid_knn": "Finer topics + neighbours"}
+    for k, v in n["routers"].items():
+        rows += [{"router": rnames[k], "scored_on": "Greedy labels", "auc": v["vs_greedy"]},
+                 {"router": rnames[k], "scored_on": "Success rates", "auc": v["vs_rates"]}]
+    put("noise_auc", rows, "reports/standard/noise_ceiling.json (oracles, routers: out-of-fold path AUC on the 600 questions)")
+    c = load("standard/contamination.json")
+    rows = [{"model": NAMES[k], "verbatim_public": v["verbatim_public"], "verbatim_agent": v["verbatim_agent"], "lcs_public": v["lcs_public"],
+             "lcs_agent": v["lcs_agent"], "gap": v["lcs_public"] - v["lcs_agent"], "gap_lo": v["lcs_gap_ci"][0], "gap_hi": v["lcs_gap_ci"][1],
+             "n_public": v["n_public"], "n_agent": v["n_agent"]} for k, v in c["per_model"].items()]
+    put("contamination", rows, "reports/standard/contamination.json (per_model; gap = lcs_public - lcs_agent)")
+    rows = [{"dataset": k, "n": v["n"], "verbatim": v["verbatim"], "lcs": v["lcs"]} for k, v in c["per_dataset"].items()]
+    rows.sort(key=lambda r: -r["verbatim"])
+    put("contamination_domains", rows, "reports/standard/contamination.json (per_dataset, all models)")
 
 
 if __name__ == "__main__":
@@ -182,4 +358,10 @@ if __name__ == "__main__":
     literature()
     robustness()
     gaps()
+    domains()
+    hallucination()
+    guard()
+    llm_router()
+    fewshot()
+    noise_and_memorisation()
     print(sorted(p.name for p in OUT.glob("*.json")))

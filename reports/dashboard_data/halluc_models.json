@@ -1,0 +1,34 @@
+{
+ "rows": [
+  {
+   "model": "Qwen3-0.6B",
+   "rate": 0.23309053069719043
+  },
+  {
+   "model": "Qwen3-1.7B",
+   "rate": 0.23061224489795917
+  },
+  {
+   "model": "Qwen3-4B",
+   "rate": 0.16597938144329896
+  },
+  {
+   "model": "Qwen2.5-Coder-1.5B",
+   "rate": 0.2313131313131313
+  },
+  {
+   "model": "Granite-4.2-3B",
+   "rate": 0.1644880174291939
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/hallucination/results.json (overall_rate_by_model; checkable answers, fresh test)"
+  }
+ ]
+}
