@@ -1,0 +1,204 @@
+{
+ "n": 2886,
+ "folds": 5,
+ "train_frac": 0.5,
+ "summary": {
+  "no_routing": {
+   "auc": 0.5814248973744804,
+   "gain_vs_rival": -0.010946699989268449,
+   "ci": [
+    -0.016373352201236778,
+    -0.006705491073462485
+   ],
+   "p_le_0": 1.0,
+   "gap_recovered": -0.060661078228403664
+  },
+  "topic_trained": {
+   "auc": 0.5923715973637489,
+   "gain_vs_rival": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "p_le_0": 1.0,
+   "gap_recovered": 0.0
+  },
+  "cluster": {
+   "auc": 0.5967208666270454,
+   "gain_vs_rival": 0.004349269263296485,
+   "ci": [
+    0.0001866922039275521,
+    0.008320662703684967
+   ],
+   "p_le_0": 0.023333333333333334,
+   "gap_recovered": 0.024101451878270674
+  },
+  "resid_ridge": {
+   "auc": 0.5956870370852114,
+   "gain_vs_rival": 0.003315439721462532,
+   "ci": [
+    -4.246619248163829e-05,
+    0.0071510701500260825
+   ],
+   "p_le_0": 0.03333333333333333,
+   "gap_recovered": 0.01837249111625977
+  },
+  "resid_knn": {
+   "auc": 0.5948491473605746,
+   "gain_vs_rival": 0.002477549996825701,
+   "ci": [
+    -0.002701599413025929,
+    0.007085451152363457
+   ],
+   "p_le_0": 0.16333333333333333,
+   "gap_recovered": 0.013729329781538006
+  },
+  "fine_topic": {
+   "auc": 0.593772399610361,
+   "gain_vs_rival": 0.0014008022466120984,
+   "ci": [
+    -0.0018170220847851248,
+    0.004638722513782831
+   ],
+   "p_le_0": 0.23333333333333334,
+   "gap_recovered": 0.007762538002097818
+  },
+  "fine_resid_ridge": {
+   "auc": 0.5957366512297507,
+   "gain_vs_rival": 0.0033650538660018325,
+   "ci": [
+    -0.0011113322436402866,
+    0.00780104533403975
+   ],
+   "p_le_0": 0.08666666666666667,
+   "gap_recovered": 0.018647427627362143
+  },
+  "oracle": {
+   "auc": 0.7728283302304393,
+   "gain_vs_rival": 0.1804567328666904,
+   "ci": [
+    0.17125371432806616,
+    0.18992655808289724
+   ],
+   "p_le_0": 0.0,
+   "gap_recovered": 1.0
+  }
+ },
+ "per_use_case": {
+  "analyst": {
+   "no_routing": 0.0012028431889953284,
+   "topic_trained": 0.0,
+   "cluster": 0.0017733767749524842,
+   "resid_ridge": -0.0016828763446499195,
+   "resid_knn": 0.0006247843093016847,
+   "fine_topic": 0.000564268993022754,
+   "fine_resid_ridge": 0.0020946607047775956
+  },
+  "developer": {
+   "no_routing": -0.008653099100516926,
+   "topic_trained": 0.0,
+   "cluster": 0.007677982157749508,
+   "resid_ridge": 0.005706821131743367,
+   "resid_knn": 0.004608159011671553,
+   "fine_topic": -0.0037139320946554255,
+   "fine_resid_ridge": 0.0012251449987906726
+  },
+  "drafting_rewriting": {
+   "no_routing": -0.008757698603836683,
+   "topic_trained": 0.0,
+   "cluster": -0.019845970485109943,
+   "resid_ridge": -0.019547656711504935,
+   "resid_knn": -0.02075571450434821,
+   "fine_topic": -0.002989812054175922,
+   "fine_resid_ridge": -0.01568662281057276
+  },
+  "general_knowledge": {
+   "no_routing": 0.0005436125189266505,
+   "topic_trained": 0.0,
+   "cluster": 0.0003576438853085673,
+   "resid_ridge": -0.0007154171161347644,
+   "resid_knn": -0.00817619503516398,
+   "fine_topic": 0.0010427877030703137,
+   "fine_resid_ridge": -0.0013584932256314186
+  },
+  "knowledge_qa_context": {
+   "no_routing": -0.011263048265532705,
+   "topic_trained": 0.0,
+   "cluster": 0.038830467129277846,
+   "resid_ridge": 0.03589232380697149,
+   "resid_knn": 0.019567477999360317,
+   "fine_topic": 0.0234358399709238,
+   "fine_resid_ridge": 0.028172264634897082
+  },
+  "tool_calling": {
+   "no_routing": 0.01343042747436729,
+   "topic_trained": 0.0,
+   "cluster": 0.0031917543324243014,
+   "resid_ridge": -0.0026843186434128974,
+   "resid_knn": 0.001812942001809259,
+   "fine_topic": 0.0011089148873162369,
+   "fine_resid_ridge": -0.0007572934613201965
+  },
+  "triage_extraction": {
+   "no_routing": 0.02115734751973919,
+   "topic_trained": 0.0,
+   "cluster": -0.01009225346667697,
+   "resid_ridge": -0.01290445094951398,
+   "resid_knn": 0.005799067988358608,
+   "fine_topic": -0.0016412343992570078,
+   "fine_resid_ridge": -0.014490267835118087
+  }
+ },
+ "picked": {
+  "no_routing": [
+   "arm_mean",
+   "arm_mean",
+   "arm_mean",
+   "arm_mean",
+   "arm_mean"
+  ],
+  "topic_trained": [
+   "topic[trained]",
+   "topic[trained]",
+   "topic[trained]",
+   "topic[trained]",
+   "topic[trained]"
+  ],
+  "cluster": [
+   "cluster[k=16,s=20.0]",
+   "cluster[k=16,s=5.0]",
+   "cluster[k=32,s=20.0]",
+   "cluster[k=16,s=20.0]",
+   "cluster[k=16,s=5.0]"
+  ],
+  "resid_ridge": [
+   "resid_ridge[a=30.0,rel=1,sc=1.0,use_case]",
+   "resid_ridge[a=100.0,rel=1,sc=1.0,use_case]",
+   "resid_ridge[a=300.0,rel=1,sc=1.0,use_case]",
+   "resid_ridge[a=300.0,rel=1,sc=1.0,use_case]",
+   "resid_ridge[a=30.0,rel=1,sc=1.0,use_case]"
+  ],
+  "resid_knn": [
+   "resid_knn[k=96,t=0.05,s=8.0,rel=1,use_case]",
+   "resid_knn[k=96,t=0.05,s=32.0,rel=1,use_case]",
+   "resid_knn[k=96,t=0.05,s=32.0,rel=1,use_case]",
+   "resid_knn[k=96,t=0.05,s=32.0,rel=1,use_case]",
+   "resid_knn[k=32,t=0.05,s=8.0,rel=1,use_case]"
+  ],
+  "fine_topic": [
+   "fine_topic[s=20.0,C=3.0]",
+   "fine_topic[s=20.0,C=3.0]",
+   "fine_topic[s=5.0,C=3.0]",
+   "fine_topic[s=20.0,C=3.0]",
+   "fine_topic[s=20.0,C=3.0]"
+  ],
+  "fine_resid_ridge": [
+   "resid_ridge[a=300.0,rel=1,sc=1.0,source]",
+   "resid_ridge[a=100.0,rel=1,sc=1.0,source]",
+   "resid_ridge[a=100.0,rel=1,sc=1.0,source]",
+   "resid_ridge[a=100.0,rel=1,sc=1.0,source]",
+   "resid_ridge[a=100.0,rel=1,sc=1.0,source]"
+  ]
+ },
+ "elapsed_s": 59.94069576263428
+}

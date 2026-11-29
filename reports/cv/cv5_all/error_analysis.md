@@ -29,6 +29,12 @@ R^2 of each router's predicted relative quality (prediction minus its mean over 
 | resid_mlp | +0.0976 | -0.0164 |
 | resid_gbm | +0.0899 | -0.0297 |
 | stack | +0.1023 | -0.0092 |
+| fine_topic | +0.1071 | -0.0099 |
+| fine_resid_ridge | +0.1061 | -0.0111 |
+| fine_resid_knn | +0.1053 | -0.0108 |
+| b_fine2 | +0.1071 | -0.0095 |
+| b_fine3 | +0.1062 | -0.0087 |
+| b_all4 | +0.1057 | -0.0089 |
 
 ## 3. Per-prompt decisions at a mid-latency operating point (lam = 0.00617)
 
@@ -501,6 +507,288 @@ Model swaps (topic_trained choice -> stack choice), most frequent:
 | qwen3-1.7b | qwen3-0.6b | 12 | 0 | 1 | -1 |
 | qwen3-0.6b | qwen3-1.7b | 10 | 2 | 1 | +1 |
 
+### fine_topic vs topic_trained (latency 20.9s vs 20.5s; quality 0.6349 vs 0.6250)
+
+Different model chosen on 22% of prompts; of those, fine_topic better on 88, worse on 62, tie on 494 (net +26 prompts).
+
+| use case | n | differ | wins | losses | net |
+|---|---|---|---|---|---|
+| analyst | 536 | 57 | 6 | 4 | +2 |
+| developer | 463 | 174 | 23 | 17 | +6 |
+| drafting_rewriting | 278 | 2 | 1 | 1 | +0 |
+| general_knowledge | 514 | 112 | 9 | 12 | -3 |
+| knowledge_qa_context | 391 | 202 | 37 | 16 | +21 |
+| tool_calling | 391 | 79 | 10 | 3 | +7 |
+| triage_extraction | 313 | 18 | 2 | 9 | -7 |
+
+By nearest-neighbour similarity quartile:
+
+| quartile | range | differ | net wins |
+|---|---|---|---|
+| Q1 | 0.507-0.723 | 20% | -1 |
+| Q2 | 0.723-0.797 | 10% | +1 |
+| Q3 | 0.797-0.906 | 23% | -2 |
+| Q4 | 0.906-1 | 36% | +28 |
+
+By prompt tokens quartile:
+
+| quartile | range | differ | net wins |
+|---|---|---|---|
+| Q1 | 25-89 | 21% | +0 |
+| Q2 | 90-179 | 18% | +3 |
+| Q3 | 180-439 | 34% | +21 |
+| Q4 | 441-2.82e+03 | 16% | +2 |
+
+Model swaps (topic_trained choice -> fine_topic choice), most frequent:
+
+| rival picks | we pick | n | we win | we lose | net |
+|---|---|---|---|---|---|
+| qwen3-4b | granite-4.2-3b | 193 | 34 | 16 | +18 |
+| qwen3-4b | qwen3-1.7b | 136 | 11 | 23 | -12 |
+| qwen2.5-coder-1.5b | qwen3-4b | 120 | 15 | 7 | +8 |
+| qwen3-1.7b | qwen3-4b | 99 | 13 | 4 | +9 |
+| qwen3-4b | qwen2.5-coder-1.5b | 59 | 9 | 10 | -1 |
+| qwen3-0.6b | qwen3-1.7b | 18 | 4 | 1 | +3 |
+| qwen3-1.7b | qwen2.5-coder-1.5b | 9 | 1 | 1 | +0 |
+| qwen2.5-coder-1.5b | qwen3-1.7b | 4 | 0 | 0 | +0 |
+| qwen3-1.7b | granite-4.2-3b | 3 | 1 | 0 | +1 |
+| granite-4.2-3b | qwen3-4b | 2 | 0 | 0 | +0 |
+
+### fine_resid_ridge vs topic_trained (latency 21.2s vs 20.5s; quality 0.6378 vs 0.6250)
+
+Different model chosen on 33% of prompts; of those, fine_resid_ridge better on 139, worse on 100, tie on 712 (net +39 prompts).
+
+| use case | n | differ | wins | losses | net |
+|---|---|---|---|---|---|
+| analyst | 536 | 77 | 11 | 5 | +6 |
+| developer | 463 | 195 | 22 | 18 | +4 |
+| drafting_rewriting | 278 | 133 | 12 | 23 | -11 |
+| general_knowledge | 514 | 45 | 5 | 5 | +0 |
+| knowledge_qa_context | 391 | 339 | 67 | 26 | +41 |
+| tool_calling | 391 | 120 | 9 | 6 | +3 |
+| triage_extraction | 313 | 42 | 13 | 17 | -4 |
+
+By nearest-neighbour similarity quartile:
+
+| quartile | range | differ | net wins |
+|---|---|---|---|
+| Q1 | 0.507-0.723 | 15% | -2 |
+| Q2 | 0.723-0.797 | 27% | -7 |
+| Q3 | 0.797-0.906 | 39% | +4 |
+| Q4 | 0.906-1 | 52% | +44 |
+
+By prompt tokens quartile:
+
+| quartile | range | differ | net wins |
+|---|---|---|---|
+| Q1 | 25-89 | 29% | -11 |
+| Q2 | 90-179 | 21% | +2 |
+| Q3 | 180-439 | 44% | +23 |
+| Q4 | 441-2.82e+03 | 39% | +25 |
+
+Model swaps (topic_trained choice -> fine_resid_ridge choice), most frequent:
+
+| rival picks | we pick | n | we win | we lose | net |
+|---|---|---|---|---|---|
+| qwen3-1.7b | qwen3-4b | 252 | 43 | 14 | +29 |
+| qwen3-4b | granite-4.2-3b | 230 | 42 | 20 | +22 |
+| qwen3-4b | qwen3-1.7b | 196 | 17 | 36 | -19 |
+| qwen2.5-coder-1.5b | qwen3-4b | 153 | 19 | 9 | +10 |
+| qwen3-1.7b | granite-4.2-3b | 38 | 12 | 4 | +8 |
+| qwen3-4b | qwen2.5-coder-1.5b | 36 | 4 | 8 | -4 |
+| qwen2.5-coder-1.5b | granite-4.2-3b | 15 | 0 | 2 | -2 |
+| qwen3-0.6b | qwen3-1.7b | 12 | 1 | 1 | +0 |
+| qwen3-1.7b | qwen2.5-coder-1.5b | 9 | 1 | 5 | -4 |
+| qwen2.5-coder-1.5b | qwen3-1.7b | 4 | 0 | 0 | +0 |
+
+### fine_resid_knn vs topic_trained (latency 20.3s vs 20.5s; quality 0.6364 vs 0.6250)
+
+Different model chosen on 36% of prompts; of those, fine_resid_knn better on 154, worse on 121, tie on 775 (net +33 prompts).
+
+| use case | n | differ | wins | losses | net |
+|---|---|---|---|---|---|
+| analyst | 536 | 82 | 9 | 6 | +3 |
+| developer | 463 | 233 | 29 | 21 | +8 |
+| drafting_rewriting | 278 | 152 | 13 | 27 | -14 |
+| general_knowledge | 514 | 45 | 5 | 8 | -3 |
+| knowledge_qa_context | 391 | 287 | 59 | 25 | +34 |
+| tool_calling | 391 | 161 | 17 | 8 | +9 |
+| triage_extraction | 313 | 90 | 22 | 26 | -4 |
+
+By nearest-neighbour similarity quartile:
+
+| quartile | range | differ | net wins |
+|---|---|---|---|
+| Q1 | 0.507-0.723 | 20% | +2 |
+| Q2 | 0.723-0.797 | 30% | -7 |
+| Q3 | 0.797-0.906 | 42% | +2 |
+| Q4 | 0.906-1 | 54% | +36 |
+
+By prompt tokens quartile:
+
+| quartile | range | differ | net wins |
+|---|---|---|---|
+| Q1 | 25-89 | 34% | -16 |
+| Q2 | 90-179 | 26% | +12 |
+| Q3 | 180-439 | 53% | +28 |
+| Q4 | 441-2.82e+03 | 34% | +9 |
+
+Model swaps (topic_trained choice -> fine_resid_knn choice), most frequent:
+
+| rival picks | we pick | n | we win | we lose | net |
+|---|---|---|---|---|---|
+| qwen3-4b | granite-4.2-3b | 283 | 55 | 27 | +28 |
+| qwen3-4b | qwen3-1.7b | 228 | 19 | 43 | -24 |
+| qwen3-1.7b | qwen3-4b | 205 | 34 | 15 | +19 |
+| qwen2.5-coder-1.5b | qwen3-4b | 142 | 20 | 9 | +11 |
+| qwen3-1.7b | qwen2.5-coder-1.5b | 45 | 7 | 10 | -3 |
+| qwen3-4b | qwen2.5-coder-1.5b | 44 | 7 | 9 | -2 |
+| qwen3-1.7b | granite-4.2-3b | 38 | 9 | 5 | +4 |
+| qwen2.5-coder-1.5b | granite-4.2-3b | 36 | 2 | 3 | -1 |
+| qwen3-0.6b | qwen3-1.7b | 10 | 0 | 0 | +0 |
+| qwen3-4b | qwen3-0.6b | 6 | 0 | 0 | +0 |
+
+### b_fine2 vs topic_trained (latency 20.1s vs 20.5s; quality 0.6370 vs 0.6250)
+
+Different model chosen on 32% of prompts; of those, b_fine2 better on 133, worse on 100, tie on 683 (net +33 prompts).
+
+| use case | n | differ | wins | losses | net |
+|---|---|---|---|---|---|
+| analyst | 536 | 70 | 7 | 6 | +1 |
+| developer | 463 | 198 | 25 | 16 | +9 |
+| drafting_rewriting | 278 | 147 | 13 | 26 | -13 |
+| general_knowledge | 514 | 43 | 5 | 8 | -3 |
+| knowledge_qa_context | 391 | 284 | 60 | 23 | +37 |
+| tool_calling | 391 | 123 | 12 | 4 | +8 |
+| triage_extraction | 313 | 51 | 11 | 17 | -6 |
+
+By nearest-neighbour similarity quartile:
+
+| quartile | range | differ | net wins |
+|---|---|---|---|
+| Q1 | 0.507-0.723 | 16% | +1 |
+| Q2 | 0.723-0.797 | 26% | -10 |
+| Q3 | 0.797-0.906 | 36% | +2 |
+| Q4 | 0.906-1 | 49% | +40 |
+
+By prompt tokens quartile:
+
+| quartile | range | differ | net wins |
+|---|---|---|---|
+| Q1 | 25-89 | 31% | -15 |
+| Q2 | 90-179 | 22% | +9 |
+| Q3 | 180-439 | 46% | +27 |
+| Q4 | 441-2.82e+03 | 28% | +12 |
+
+Model swaps (topic_trained choice -> b_fine2 choice), most frequent:
+
+| rival picks | we pick | n | we win | we lose | net |
+|---|---|---|---|---|---|
+| qwen3-4b | granite-4.2-3b | 247 | 47 | 21 | +26 |
+| qwen3-4b | qwen3-1.7b | 213 | 17 | 44 | -27 |
+| qwen3-1.7b | qwen3-4b | 192 | 32 | 11 | +21 |
+| qwen2.5-coder-1.5b | qwen3-4b | 132 | 17 | 7 | +10 |
+| qwen3-4b | qwen2.5-coder-1.5b | 47 | 7 | 8 | -1 |
+| qwen3-1.7b | granite-4.2-3b | 28 | 8 | 3 | +5 |
+| qwen2.5-coder-1.5b | granite-4.2-3b | 21 | 1 | 2 | -1 |
+| qwen3-1.7b | qwen2.5-coder-1.5b | 13 | 3 | 4 | -1 |
+| qwen3-0.6b | qwen3-1.7b | 10 | 0 | 0 | +0 |
+| qwen2.5-coder-1.5b | qwen3-1.7b | 5 | 0 | 0 | +0 |
+
+### b_fine3 vs topic_trained (latency 20.3s vs 20.5s; quality 0.6386 vs 0.6250)
+
+Different model chosen on 30% of prompts; of those, b_fine3 better on 129, worse on 91, tie on 652 (net +38 prompts).
+
+| use case | n | differ | wins | losses | net |
+|---|---|---|---|---|---|
+| analyst | 536 | 64 | 6 | 4 | +2 |
+| developer | 463 | 204 | 28 | 17 | +11 |
+| drafting_rewriting | 278 | 144 | 12 | 26 | -14 |
+| general_knowledge | 514 | 3 | 0 | 0 | +0 |
+| knowledge_qa_context | 391 | 278 | 57 | 21 | +36 |
+| tool_calling | 391 | 127 | 14 | 6 | +8 |
+| triage_extraction | 313 | 52 | 12 | 17 | -5 |
+
+By nearest-neighbour similarity quartile:
+
+| quartile | range | differ | net wins |
+|---|---|---|---|
+| Q1 | 0.507-0.723 | 11% | +1 |
+| Q2 | 0.723-0.797 | 26% | -6 |
+| Q3 | 0.797-0.906 | 36% | +7 |
+| Q4 | 0.906-1 | 48% | +36 |
+
+By prompt tokens quartile:
+
+| quartile | range | differ | net wins |
+|---|---|---|---|
+| Q1 | 25-89 | 25% | -12 |
+| Q2 | 90-179 | 23% | +11 |
+| Q3 | 180-439 | 47% | +25 |
+| Q4 | 441-2.82e+03 | 26% | +14 |
+
+Model swaps (topic_trained choice -> b_fine3 choice), most frequent:
+
+| rival picks | we pick | n | we win | we lose | net |
+|---|---|---|---|---|---|
+| qwen3-4b | granite-4.2-3b | 247 | 46 | 23 | +23 |
+| qwen3-1.7b | qwen3-4b | 187 | 30 | 9 | +21 |
+| qwen3-4b | qwen3-1.7b | 175 | 13 | 36 | -23 |
+| qwen2.5-coder-1.5b | qwen3-4b | 160 | 24 | 9 | +15 |
+| qwen3-4b | qwen2.5-coder-1.5b | 31 | 5 | 6 | -1 |
+| qwen3-1.7b | granite-4.2-3b | 26 | 7 | 3 | +4 |
+| qwen2.5-coder-1.5b | granite-4.2-3b | 19 | 1 | 2 | -1 |
+| qwen3-0.6b | qwen3-1.7b | 16 | 2 | 1 | +1 |
+| qwen3-1.7b | qwen2.5-coder-1.5b | 5 | 1 | 2 | -1 |
+| qwen2.5-coder-1.5b | qwen3-1.7b | 4 | 0 | 0 | +0 |
+
+### b_all4 vs topic_trained (latency 20.3s vs 20.5s; quality 0.6380 vs 0.6250)
+
+Different model chosen on 31% of prompts; of those, b_all4 better on 132, worse on 94, tie on 671 (net +38 prompts).
+
+| use case | n | differ | wins | losses | net |
+|---|---|---|---|---|---|
+| analyst | 536 | 65 | 5 | 4 | +1 |
+| developer | 463 | 201 | 30 | 16 | +14 |
+| drafting_rewriting | 278 | 145 | 12 | 25 | -13 |
+| general_knowledge | 514 | 4 | 0 | 2 | -2 |
+| knowledge_qa_context | 391 | 287 | 57 | 23 | +34 |
+| tool_calling | 391 | 129 | 13 | 4 | +9 |
+| triage_extraction | 313 | 66 | 15 | 20 | -5 |
+
+By nearest-neighbour similarity quartile:
+
+| quartile | range | differ | net wins |
+|---|---|---|---|
+| Q1 | 0.507-0.723 | 11% | +2 |
+| Q2 | 0.723-0.797 | 26% | -8 |
+| Q3 | 0.797-0.906 | 36% | +7 |
+| Q4 | 0.906-1 | 51% | +37 |
+
+By prompt tokens quartile:
+
+| quartile | range | differ | net wins |
+|---|---|---|---|
+| Q1 | 25-89 | 26% | -12 |
+| Q2 | 90-179 | 23% | +13 |
+| Q3 | 180-439 | 48% | +25 |
+| Q4 | 441-2.82e+03 | 27% | +12 |
+
+Model swaps (topic_trained choice -> b_all4 choice), most frequent:
+
+| rival picks | we pick | n | we win | we lose | net |
+|---|---|---|---|---|---|
+| qwen3-4b | granite-4.2-3b | 263 | 49 | 26 | +23 |
+| qwen3-1.7b | qwen3-4b | 189 | 30 | 8 | +22 |
+| qwen3-4b | qwen3-1.7b | 179 | 13 | 37 | -24 |
+| qwen2.5-coder-1.5b | qwen3-4b | 155 | 24 | 8 | +16 |
+| qwen3-4b | qwen2.5-coder-1.5b | 34 | 5 | 6 | -1 |
+| qwen3-1.7b | granite-4.2-3b | 34 | 8 | 5 | +3 |
+| qwen2.5-coder-1.5b | granite-4.2-3b | 14 | 1 | 2 | -1 |
+| qwen3-0.6b | qwen3-1.7b | 12 | 0 | 0 | +0 |
+| qwen3-1.7b | qwen2.5-coder-1.5b | 5 | 1 | 2 | -1 |
+| qwen2.5-coder-1.5b | qwen3-1.7b | 4 | 0 | 0 | +0 |
+
 ## 4. Can routers tell when the 4B is needed? (qwen3-4b minus qwen3-1.7b)
 
 Prompts where the two models disagree carry all the signal for this decision. AUC = how well the predicted advantage ranks prompts where the 4B succeeds and the 1.7B fails above the reverse.
@@ -518,3 +806,9 @@ Prompts where the two models disagree carry all the signal for this decision. AU
 | resid_mlp | 0.571 | 596 |
 | resid_gbm | 0.537 | 596 |
 | stack | 0.511 | 596 |
+| fine_topic | 0.576 | 596 |
+| fine_resid_ridge | 0.582 | 596 |
+| fine_resid_knn | 0.571 | 596 |
+| b_fine2 | 0.578 | 596 |
+| b_fine3 | 0.577 | 596 |
+| b_all4 | 0.565 | 596 |
