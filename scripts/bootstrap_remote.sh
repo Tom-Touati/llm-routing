@@ -17,7 +17,7 @@ fi
 export PATH="$HOME/.local/bin:$PATH"
 cd ~/llm_routing
 [ -x .venv/bin/python ] || uv venv -q --python 3.11 .venv
-uv pip install -q --python .venv/bin/python -e ".[research,dev,demo]" nltk langdetect immutabledict
+uv pip install -q --python .venv/bin/python -e ".[${EXTRAS:-research,dev,demo}]" nltk langdetect immutabledict
 .venv/bin/python -c "import nltk; [nltk.download(p, quiet=True) for p in ('punkt','punkt_tab')]" || true
 
 # --- llama.cpp server

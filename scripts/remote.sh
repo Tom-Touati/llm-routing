@@ -4,7 +4,7 @@
 #   scripts/remote.sh pull            copy raw outputs back (labels, judge, facets, external router outputs, logs)
 #   scripts/remote.sh sh '<command>'  run a command in ~/llm_routing
 set -euo pipefail
-HOST=${LLMR_HOST:-ubuntu@ec2-32-197-64-64.compute-1.amazonaws.com}
+HOST=${LLMR_HOST:-ubuntu@13.221.56.173}
 KEY=${LLMR_KEY:-$HOME/.ssh/tom_aws.pem}
 SSH="ssh -i $KEY -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ConnectTimeout=15"
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
