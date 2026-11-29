@@ -1,0 +1,526 @@
+{
+ "n": 1584,
+ "checkable": 0.6325757575757576,
+ "modes": {
+  "fast": {
+   "quality": 0.4599313465749693,
+   "latency_s": 6.3281712779132455,
+   "halluc_rate": 0.2151767151767152,
+   "n_checkable_answers": 962
+  },
+  "fast + hallucination penalty": {
+   "quality": 0.4599313465749693,
+   "latency_s": 6.3281712779132455,
+   "halluc_rate": 0.2151767151767152,
+   "n_checkable_answers": 962,
+   "d_halluc": 0.0,
+   "d_halluc_ci": [
+    0.0,
+    0.0
+   ],
+   "d_quality": 0.0,
+   "d_quality_ci": [
+    0.0,
+    0.0
+   ],
+   "d_latency_s": 0.0,
+   "mu": 0.0
+  },
+  "balanced": {
+   "quality": 0.5579532817845219,
+   "latency_s": 11.092573022572243,
+   "halluc_rate": 0.21149897330595482,
+   "n_checkable_answers": 974
+  },
+  "balanced + hallucination penalty": {
+   "quality": 0.5752354787542188,
+   "latency_s": 12.158965798990128,
+   "halluc_rate": 0.20205128205128206,
+   "n_checkable_answers": 975,
+   "d_halluc": -0.009240246406570842,
+   "d_halluc_ci": [
+    -0.01642710472279261,
+    -0.002053388090349076
+   ],
+   "d_quality": 0.017282196969696968,
+   "d_quality_ci": [
+    0.01065340909090909,
+    0.024465356691919182
+   ],
+   "d_latency_s": 1.0663927764178887,
+   "mu": 1.0
+  },
+  "accurate": {
+   "quality": 0.6575983607056588,
+   "latency_s": 25.355076016611857,
+   "halluc_rate": 0.164778578784758,
+   "n_checkable_answers": 971
+  },
+  "accurate + hallucination penalty": {
+   "quality": 0.6563357344430325,
+   "latency_s": 25.58203080625147,
+   "halluc_rate": 0.164778578784758,
+   "n_checkable_answers": 971,
+   "d_halluc": 0.0,
+   "d_halluc_ci": [
+    0.0,
+    0.0
+   ],
+   "d_quality": -0.0012626262626262627,
+   "d_quality_ci": [
+    -0.0031565656565656565,
+    0.0
+   ],
+   "d_latency_s": 0.22695478963961235,
+   "mu": 1.0
+  }
+ },
+ "abstention": {
+  "fast, decline by low predicted quality": {
+   "answer_all": {
+    "accuracy": 0.4599313465749693,
+    "halluc": 0.2151767151767152
+   },
+   "decline 5%": {
+    "declined": 0.0505050505050505,
+    "accuracy_answered": 0.47774684373321236,
+    "halluc_answered": 0.21716101694915255,
+    "accuracy_declined": 0.125,
+    "random_accuracy_answered": 0.4601475044800033,
+    "random_halluc_answered": 0.21508951253470726,
+    "hallucinations_avoided_share": 0.00966183574879227
+   },
+   "decline 10%": {
+    "declined": 0.10037878787878785,
+    "accuracy_answered": 0.49314473892965016,
+    "halluc_answered": 0.22533632286995517,
+    "accuracy_declined": 0.16226415094339622,
+    "random_accuracy_answered": 0.46006610619398364,
+    "random_halluc_answered": 0.21564519399903712,
+    "hallucinations_avoided_share": 0.028985507246376812
+   },
+   "decline 20%": {
+    "declined": 0.20012626262626265,
+    "accuracy_answered": 0.5150350708705077,
+    "halluc_answered": 0.24387096774193548,
+    "accuracy_declined": 0.2396902781760826,
+    "random_accuracy_answered": 0.45969665097734075,
+    "random_halluc_answered": 0.2151378631658954,
+    "hallucinations_avoided_share": 0.08695652173913043
+   },
+   "decline 30%": {
+    "declined": 0.29987373737373735,
+    "accuracy_answered": 0.5344223938619777,
+    "halluc_answered": 0.2613981762917933,
+    "accuracy_declined": 0.28601435406698567,
+    "random_accuracy_answered": 0.4601536084732315,
+    "random_halluc_answered": 0.21549353724607645,
+    "hallucinations_avoided_share": 0.16908212560386474
+   }
+  },
+  "fast, decline by high hallucination risk": {
+   "answer_all": {
+    "accuracy": 0.4599313465749693,
+    "halluc": 0.2151767151767152
+   },
+   "decline 5%": {
+    "declined": 0.0505050505050505,
+    "accuracy_answered": 0.4684383330949145,
+    "halluc_answered": 0.1853932584269663,
+    "accuracy_declined": 0.3,
+    "random_accuracy_answered": 0.46006732859768484,
+    "random_halluc_answered": 0.21538520554497043,
+    "hallucinations_avoided_share": 0.2028985507246377
+   },
+   "decline 10%": {
+    "declined": 0.10037878787878785,
+    "accuracy_answered": 0.48121491436824665,
+    "halluc_answered": 0.1430317848410758,
+    "accuracy_declined": 0.2691823899371069,
+    "random_accuracy_answered": 0.4597038218236319,
+    "random_halluc_answered": 0.21518407647082974,
+    "hallucinations_avoided_share": 0.43478260869565216
+   },
+   "decline 20%": {
+    "declined": 0.20012626262626265,
+    "accuracy_answered": 0.4761362165020401,
+    "halluc_answered": 0.11246612466124661,
+    "accuracy_declined": 0.39516298633017877,
+    "random_accuracy_answered": 0.45968095898929945,
+    "random_halluc_answered": 0.21562805512737962,
+    "hallucinations_avoided_share": 0.5990338164251208
+   },
+   "decline 30%": {
+    "declined": 0.29987373737373735,
+    "accuracy_answered": 0.4693683664876299,
+    "halluc_answered": 0.09473684210526316,
+    "accuracy_declined": 0.4378983885051997,
+    "random_accuracy_answered": 0.4590721509945158,
+    "random_halluc_answered": 0.21546273226267826,
+    "hallucinations_avoided_share": 0.6956521739130435
+   }
+  },
+  "fast + penalty, decline by low predicted quality": {
+   "answer_all": {
+    "accuracy": 0.4599313465749693,
+    "halluc": 0.2151767151767152
+   },
+   "decline 5%": {
+    "declined": 0.0505050505050505,
+    "accuracy_answered": 0.47774684373321236,
+    "halluc_answered": 0.21716101694915255,
+    "accuracy_declined": 0.125,
+    "random_accuracy_answered": 0.4599717714421341,
+    "random_halluc_answered": 0.21531513694540017,
+    "hallucinations_avoided_share": 0.00966183574879227
+   },
+   "decline 10%": {
+    "declined": 0.10037878787878785,
+    "accuracy_answered": 0.49314473892965016,
+    "halluc_answered": 0.22533632286995517,
+    "accuracy_declined": 0.16226415094339622,
+    "random_accuracy_answered": 0.4596263066675158,
+    "random_halluc_answered": 0.21529226984388297,
+    "hallucinations_avoided_share": 0.028985507246376812
+   },
+   "decline 20%": {
+    "declined": 0.20012626262626265,
+    "accuracy_answered": 0.5150350708705077,
+    "halluc_answered": 0.24387096774193548,
+    "accuracy_declined": 0.2396902781760826,
+    "random_accuracy_answered": 0.4599361166200606,
+    "random_halluc_answered": 0.21567598270079422,
+    "hallucinations_avoided_share": 0.08695652173913043
+   },
+   "decline 30%": {
+    "declined": 0.29987373737373735,
+    "accuracy_answered": 0.5344223938619777,
+    "halluc_answered": 0.2613981762917933,
+    "accuracy_declined": 0.28601435406698567,
+    "random_accuracy_answered": 0.4602540973433031,
+    "random_halluc_answered": 0.21616931663883882,
+    "hallucinations_avoided_share": 0.16908212560386474
+   }
+  },
+  "fast + penalty, decline by high hallucination risk": {
+   "answer_all": {
+    "accuracy": 0.4599313465749693,
+    "halluc": 0.2151767151767152
+   },
+   "decline 5%": {
+    "declined": 0.0505050505050505,
+    "accuracy_answered": 0.4684383330949145,
+    "halluc_answered": 0.1853932584269663,
+    "accuracy_declined": 0.3,
+    "random_accuracy_answered": 0.45983145321415775,
+    "random_halluc_answered": 0.21511442405278383,
+    "hallucinations_avoided_share": 0.2028985507246377
+   },
+   "decline 10%": {
+    "declined": 0.10037878787878785,
+    "accuracy_answered": 0.48121491436824665,
+    "halluc_answered": 0.1430317848410758,
+    "accuracy_declined": 0.2691823899371069,
+    "random_accuracy_answered": 0.45966921573334046,
+    "random_halluc_answered": 0.21583358207037256,
+    "hallucinations_avoided_share": 0.43478260869565216
+   },
+   "decline 20%": {
+    "declined": 0.20012626262626265,
+    "accuracy_answered": 0.4761362165020401,
+    "halluc_answered": 0.11246612466124661,
+    "accuracy_declined": 0.39516298633017877,
+    "random_accuracy_answered": 0.45944813962719877,
+    "random_halluc_answered": 0.2161715016900343,
+    "hallucinations_avoided_share": 0.5990338164251208
+   },
+   "decline 30%": {
+    "declined": 0.29987373737373735,
+    "accuracy_answered": 0.4693683664876299,
+    "halluc_answered": 0.09473684210526316,
+    "accuracy_declined": 0.4378983885051997,
+    "random_accuracy_answered": 0.45971120812251925,
+    "random_halluc_answered": 0.2160587418163916,
+    "hallucinations_avoided_share": 0.6956521739130435
+   }
+  },
+  "balanced, decline by low predicted quality": {
+   "answer_all": {
+    "accuracy": 0.5579532817845219,
+    "halluc": 0.21149897330595482
+   },
+   "decline 5%": {
+    "declined": 0.0505050505050505,
+    "accuracy_answered": 0.5677679510283794,
+    "halluc_answered": 0.21017699115044247,
+    "accuracy_declined": 0.3734375,
+    "random_accuracy_answered": 0.5579114092110637,
+    "random_halluc_answered": 0.2115624819085171,
+    "hallucinations_avoided_share": 0.07766990291262135
+   },
+   "decline 10%": {
+    "declined": 0.10037878787878785,
+    "accuracy_answered": 0.5807003497169703,
+    "halluc_answered": 0.21514423076923078,
+    "accuracy_declined": 0.3540880503144654,
+    "random_accuracy_answered": 0.5581136761466299,
+    "random_halluc_answered": 0.2112841948860259,
+    "hallucinations_avoided_share": 0.13106796116504854
+   },
+   "decline 20%": {
+    "declined": 0.20012626262626265,
+    "accuracy_answered": 0.5902134011831598,
+    "halluc_answered": 0.24486803519061584,
+    "accuracy_declined": 0.4290145711281358,
+    "random_accuracy_answered": 0.5578554891679331,
+    "random_halluc_answered": 0.21195054176441105,
+    "hallucinations_avoided_share": 0.18932038834951456
+   },
+   "decline 30%": {
+    "declined": 0.29987373737373735,
+    "accuracy_answered": 0.6052468213186737,
+    "halluc_answered": 0.2945590994371482,
+    "accuracy_declined": 0.4475353126405758,
+    "random_accuracy_answered": 0.5580199377120623,
+    "random_halluc_answered": 0.21145712960265028,
+    "hallucinations_avoided_share": 0.23786407766990292
+   }
+  },
+  "balanced, decline by high hallucination risk": {
+   "answer_all": {
+    "accuracy": 0.5579532817845219,
+    "halluc": 0.21149897330595482
+   },
+   "decline 5%": {
+    "declined": 0.0505050505050505,
+    "accuracy_answered": 0.5723390946454007,
+    "halluc_answered": 0.18252212389380532,
+    "accuracy_declined": 0.2875,
+    "random_accuracy_answered": 0.5577862187201816,
+    "random_halluc_answered": 0.21156358650541204,
+    "hallucinations_avoided_share": 0.19902912621359223
+   },
+   "decline 10%": {
+    "declined": 0.10037878787878785,
+    "accuracy_answered": 0.5845198985891507,
+    "halluc_answered": 0.15745192307692307,
+    "accuracy_declined": 0.3198562443845463,
+    "random_accuracy_answered": 0.5576342636053829,
+    "random_halluc_answered": 0.2117928345466546,
+    "hallucinations_avoided_share": 0.3640776699029126
+   },
+   "decline 20%": {
+    "declined": 0.20012626262626265,
+    "accuracy_answered": 0.5866147241432832,
+    "halluc_answered": 0.11733333333333333,
+    "accuracy_declined": 0.4433979269941415,
+    "random_accuracy_answered": 0.5579815033385668,
+    "random_halluc_answered": 0.21152546678873038,
+    "hallucinations_avoided_share": 0.5728155339805825
+   },
+   "decline 30%": {
+    "declined": 0.29987373737373735,
+    "accuracy_answered": 0.5860302273725937,
+    "halluc_answered": 0.09724238026124818,
+    "accuracy_declined": 0.4924010025062657,
+    "random_accuracy_answered": 0.558010879753127,
+    "random_halluc_answered": 0.21123423860160456,
+    "hallucinations_avoided_share": 0.6747572815533981
+   }
+  },
+  "balanced + penalty, decline by low predicted quality": {
+   "answer_all": {
+    "accuracy": 0.5752354787542188,
+    "halluc": 0.20205128205128206
+   },
+   "decline 5%": {
+    "declined": 0.0505050505050505,
+    "accuracy_answered": 0.5866343074113581,
+    "halluc_answered": 0.2022099447513812,
+    "accuracy_declined": 0.3609375,
+    "random_accuracy_answered": 0.5753466168984864,
+    "random_halluc_answered": 0.20214548725591466,
+    "hallucinations_avoided_share": 0.07106598984771574
+   },
+   "decline 10%": {
+    "declined": 0.10037878787878785,
+    "accuracy_answered": 0.5920111266593261,
+    "halluc_answered": 0.20479041916167665,
+    "accuracy_declined": 0.4248876909254267,
+    "random_accuracy_answered": 0.5749187332414466,
+    "random_halluc_answered": 0.20186765959040953,
+    "hallucinations_avoided_share": 0.1319796954314721
+   },
+   "decline 20%": {
+    "declined": 0.20012626262626265,
+    "accuracy_answered": 0.603916007881031,
+    "halluc_answered": 0.23837209302325582,
+    "accuracy_declined": 0.4606038371022598,
+    "random_accuracy_answered": 0.5754841668759768,
+    "random_halluc_answered": 0.20224779244198188,
+    "hallucinations_avoided_share": 0.16751269035532995
+   },
+   "decline 30%": {
+    "declined": 0.29987373737373735,
+    "accuracy_answered": 0.6196227069299064,
+    "halluc_answered": 0.2851851851851852,
+    "accuracy_declined": 0.4716029818135081,
+    "random_accuracy_answered": 0.57674988301214,
+    "random_halluc_answered": 0.2015985332271287,
+    "hallucinations_avoided_share": 0.2182741116751269
+   }
+  },
+  "balanced + penalty, decline by high hallucination risk": {
+   "answer_all": {
+    "accuracy": 0.5752354787542188,
+    "halluc": 0.20205128205128206
+   },
+   "decline 5%": {
+    "declined": 0.0505050505050505,
+    "accuracy_answered": 0.5872160893262517,
+    "halluc_answered": 0.16979051819184124,
+    "accuracy_declined": 0.35,
+    "random_accuracy_answered": 0.5751418097981019,
+    "random_halluc_answered": 0.20187765131572674,
+    "hallucinations_avoided_share": 0.2182741116751269
+   },
+   "decline 10%": {
+    "declined": 0.10037878787878785,
+    "accuracy_answered": 0.5966126304187246,
+    "halluc_answered": 0.13706793802145412,
+    "accuracy_declined": 0.3836477987421384,
+    "random_accuracy_answered": 0.5757614536938331,
+    "random_halluc_answered": 0.2015299624997936,
+    "hallucinations_avoided_share": 0.41624365482233505
+   },
+   "decline 20%": {
+    "declined": 0.20012626262626265,
+    "accuracy_answered": 0.5983738476822015,
+    "halluc_answered": 0.10574412532637076,
+    "accuracy_declined": 0.48275499474237643,
+    "random_accuracy_answered": 0.5751266843561875,
+    "random_halluc_answered": 0.202081647795152,
+    "hallucinations_avoided_share": 0.5888324873096447
+   },
+   "decline 30%": {
+    "declined": 0.29987373737373735,
+    "accuracy_answered": 0.5970601127261941,
+    "halluc_answered": 0.08356940509915015,
+    "accuracy_declined": 0.524280701754386,
+    "random_accuracy_answered": 0.5763218377428438,
+    "random_halluc_answered": 0.20111906756319647,
+    "hallucinations_avoided_share": 0.700507614213198
+   }
+  },
+  "accurate, decline by low predicted quality": {
+   "answer_all": {
+    "accuracy": 0.6575983607056588,
+    "halluc": 0.164778578784758
+   },
+   "decline 5%": {
+    "declined": 0.0505050505050505,
+    "accuracy_answered": 0.6586674224453215,
+    "halluc_answered": 0.16943521594684385,
+    "accuracy_declined": 0.6375,
+    "random_accuracy_answered": 0.6574826051745949,
+    "random_halluc_answered": 0.16477358592962904,
+    "hallucinations_avoided_share": 0.04375
+   },
+   "decline 10%": {
+    "declined": 0.10037878787878785,
+    "accuracy_answered": 0.6579900374440446,
+    "halluc_answered": 0.18523002421307505,
+    "accuracy_declined": 0.6540880503144654,
+    "random_accuracy_answered": 0.6577782885261934,
+    "random_halluc_answered": 0.16452273708414786,
+    "hallucinations_avoided_share": 0.04375
+   },
+   "decline 20%": {
+    "declined": 0.20012626262626265,
+    "accuracy_answered": 0.6595389134631124,
+    "halluc_answered": 0.21925925925925926,
+    "accuracy_declined": 0.6498422712933754,
+    "random_accuracy_answered": 0.6583244159042763,
+    "random_halluc_answered": 0.16395087735080555,
+    "hallucinations_avoided_share": 0.075
+   },
+   "decline 30%": {
+    "declined": 0.29987373737373735,
+    "accuracy_answered": 0.6742658280953684,
+    "halluc_answered": 0.26037735849056604,
+    "accuracy_declined": 0.6186842105263158,
+    "random_accuracy_answered": 0.6571531114866734,
+    "random_halluc_answered": 0.16469705594569778,
+    "hallucinations_avoided_share": 0.1375
+   }
+  },
+  "accurate, decline by high hallucination risk": {
+   "answer_all": {
+    "accuracy": 0.6575983607056588,
+    "halluc": 0.164778578784758
+   },
+   "decline 5%": {
+    "declined": 0.0505050505050505,
+    "accuracy_answered": 0.6752897628708534,
+    "halluc_answered": 0.12569521690767518,
+    "accuracy_declined": 0.325,
+    "random_accuracy_answered": 0.6577721527586161,
+    "random_halluc_answered": 0.1645605832993212,
+    "hallucinations_avoided_share": 0.29375
+   },
+   "decline 10%": {
+    "declined": 0.10037878787878785,
+    "accuracy_answered": 0.6888672304265007,
+    "halluc_answered": 0.09123649459783914,
+    "accuracy_declined": 0.37735849056603776,
+    "random_accuracy_answered": 0.6573930735069554,
+    "random_halluc_answered": 0.16478603382475132,
+    "hallucinations_avoided_share": 0.525
+   },
+   "decline 20%": {
+    "declined": 0.20012626262626265,
+    "accuracy_answered": 0.6879524888380137,
+    "halluc_answered": 0.06775407779171895,
+    "accuracy_declined": 0.5362776025236593,
+    "random_accuracy_answered": 0.6572256475267204,
+    "random_halluc_answered": 0.1646213771244726,
+    "hallucinations_avoided_share": 0.6625
+   },
+   "decline 30%": {
+    "declined": 0.29987373737373735,
+    "accuracy_answered": 0.6834794053206678,
+    "halluc_answered": 0.06167979002624672,
+    "accuracy_declined": 0.597172932330827,
+    "random_accuracy_answered": 0.6570405425607129,
+    "random_halluc_answered": 0.1649449364519189,
+    "hallucinations_avoided_share": 0.70625
+   }
+  }
+ },
+ "warning": {
+  "fast": {
+   "warned": 0.2518939393939394,
+   "halluc_warned": 0.5075757575757576,
+   "halluc_not_warned": 0.10458452722063037,
+   "accuracy_warned": 0.4199291592480447,
+   "accuracy_not_warned": 0.47340043749770594,
+   "share_of_hallucinations_warned": 0.6473429951690821
+  },
+  "balanced (as shipped, with penalty)": {
+   "warned": 0.12626262626262627,
+   "halluc_warned": 0.5974025974025974,
+   "halluc_not_warned": 0.1278928136419001,
+   "accuracy_warned": 0.425,
+   "accuracy_not_warned": 0.5969458080539614,
+   "share_of_hallucinations_warned": 0.467005076142132
+  },
+  "accurate": {
+   "warned": 0.09595959595959595,
+   "halluc_warned": 0.6268656716417911,
+   "halluc_not_warned": 0.0908004778972521,
+   "accuracy_warned": 0.3618421052631579,
+   "accuracy_not_warned": 0.6889914827917342,
+   "share_of_hallucinations_warned": 0.525
+  }
+ }
+}

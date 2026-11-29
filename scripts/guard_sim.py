@@ -29,6 +29,8 @@ from llm_router.io_utils import read_jsonl  # noqa: E402
 from llm_router.matrix import build_router_data  # noqa: E402
 from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency, utility  # noqa: E402
 from llm_router.routers.base import QualityRouter  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts"))
+from hallucination import ABSTAIN, calls_of, content_tokens, tools_of  # noqa: E402
 
 ART = ROOT / "artifacts" / "router"
 OUT = ROOT / "reports" / "error_analysis"
@@ -39,7 +41,7 @@ def code_block(t: str) -> str:
     return m.group(1) if m else t
 
 
-def check(text: str, finish: str, grader: str, gd: dict, tool_names: set[str] | None) -> str | None:
+def check(text: str, finish: str, grader: str, gd: dict, tool_names: set[str] | None, rec: dict | None = None) -> str | None:
     """Gold-free checks only (what a production guard can see)."""
     t = (text or "").strip()
     if not t:
@@ -63,6 +65,20 @@ def check(text: str, finish: str, grader: str, gd: dict, tool_names: set[str] | 
             called = set(re.findall(r'"name"\s*:\s*"([^"]+)"', t))
             if called and not called <= tool_names:
                 return "unknown function"
+        if rec is not None:
+            tools = {x["name"]: x["params"] for x in tools_of(rec.get("system", ""))}
+            for c in calls_of(t) or []:
+                args = c["arguments"] if isinstance(c["arguments"], dict) else {}
+                if c["name"] in tools and tools[c["name"]] and any(k not in tools[c["name"]] for k in args):
+                    return "unknown argument"
+    if grader == "label_match" and gd.get("pred") is None:
+        return "label not in list"
+    if grader == "squad_f1" and rec is not None and len(t.split()) <= 30 and not ABSTAIN.search(t):
+        toks = content_tokens(t)
+        if len(toks) >= 2 and np.mean([w in set(content_tokens(rec["user"])) for w in toks]) < 0.5:
+            return "not in passage"
+    if grader == "sql_exec" and re.search(r"no such (table|column|function)", str(gd.get("error", "")), re.I):
+        return "invented schema"
     if grader == "json_match" and gd.get("parsed") is False:
         return "invalid JSON"
     if grader == "code_exec":
@@ -112,7 +128,7 @@ def main():
         for k, a in enumerate(arms):
             r = lab.get((pid, a))
             flag[j, k] = None if r is None else check(r.get("text", ""), r.get("finish_reason"), recs[pid]["grader"],
-                                                       r.get("grade_details"), tools.get(pid))
+                                                       r.get("grade_details"), tools.get(pid), recs[pid])
     router = QualityRouter.load(ART / "router.pkl")
     pred = router.predict(x)
     lat = predicted_latency(pool, arms, x.prompt_tokens, pred.tokens)
@@ -129,7 +145,9 @@ def main():
         u = np.where(np.asarray(mask, bool)[None, :], u, -np.inf)
         u[i, c] = -np.inf
         c2 = np.argmax(u, axis=1)
-        for variant, skip in (("all checks", set()), ("strict: no repetition check", {"repetition"})):
+        hcheck = {"unknown argument", "label not in list", "not in passage", "invented schema"}
+        for variant, skip in (("all checks", set()), ("strict: no repetition check", {"repetition"} | hcheck),
+                              ("strict + hallucination checks", {"repetition"})):
           f = np.array([flag[j, c[j]] is not None and flag[j, c[j]] not in skip for j in range(n)])
           base_q, base_l = Q[i, c], L[i, c]
           row = {"fires": float(f.mean()), "false_alarm": float((f & (base_q >= 1)).sum() / max(1, f.sum())),
@@ -160,7 +178,7 @@ def main():
         md.append(f"| {mode} | {r['fires']:.1%} | {r['false_alarm']:.0%} | {r['no_guard']['quality']:.3f} · {r['no_guard']['latency_s']:.1f} s | "
                   f"{g1['quality']:.3f} · {g1['latency_s']:.1f} s | {g2['quality']:.3f} · {g2['latency_s']:.1f} s | "
                   f"{g1['quality_gain']:+.3f} [{g1['quality_gain_ci'][0]:+.3f}, {g1['quality_gain_ci'][1]:+.3f}] |")
-    md += ["", "What the guard caught (balanced mode): " + ", ".join(f"{k} {v}" for k, v in res["modes"]["balanced (all checks)"]["causes"].items())]
+    md += ["", "What the strict + hallucination guard caught (balanced mode): " + ", ".join(f"{k} {v}" for k, v in res["modes"]["balanced (strict + hallucination checks)"]["causes"].items())]
     (OUT / "guard.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
 

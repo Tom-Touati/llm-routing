@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -19,7 +19,7 @@ from ..arms import load_pool
 from ..features import approx_tokens, get_embedder, hand_features
 from ..io_utils import repo_path
 from ..modes_density import DensityMode, decide_density
-from ..policy import DEFAULT_MODES, ModeConfig, RouteExplanation, arm_mask, decide, explain, predicted_latency
+from ..policy import DEFAULT_MODES, ModeConfig, RouteExplanation, arm_mask, decide, explain, predicted_latency, utility
 from ..routers.base import QualityRouter, RouterData
 
 # Concise by default: the router's length (and so latency) predictions were learned on benchmark
@@ -41,6 +41,7 @@ class RoutedQuestion:
     basic_arm: str | None = None
     shots: list | None = None        # retrieved solved examples (few-shot), if any
     top3: list | None = None         # best-of-3 mode: the three arms that will answer
+    ranking: list | None = None      # allowed arms, best first under this mode (a failed answer check retries the next)
 
 
 class RouterEngine:
@@ -74,6 +75,13 @@ class RouterEngine:
 
             self.examples = ExampleStore.load(self.dir)
         self.judge_arm = meta.get("best3_judge", "qwen3-4b")
+        # Hallucination risk per arm (scripts/package_halluc.py): P(hallucination) x P(the question is checkable).
+        # Shown for every mode; subtracted from predicted quality (x weight) in the modes listed in halluc_penalty.
+        self.halluc = self.checkable = None
+        if (self.dir / "halluc.pkl").exists() and (self.dir / "checkable.pkl").exists():
+            self.halluc = QualityRouter.load(self.dir / "halluc.pkl")
+            self.checkable = QualityRouter.load(self.dir / "checkable.pkl")
+        self.halluc_penalty = meta.get("halluc_penalty", {})
         self.params_b = [self.full_pool.models[self.full_pool.arm(a).model].params_b for a in self.arm_ids]
 
     @property
@@ -128,15 +136,29 @@ class RouterEngine:
         pred = self.router.predict(x)
         lat = predicted_latency(self.pool, self.arm_ids, x.prompt_tokens, pred.tokens)
         mask = arm_mask(cfg, self.arm_ids, self.deep_capable)
-        choice = int(decide(cfg, pred, lat, mask)[0])
+        risk = None
+        if self.halluc is not None:
+            risk = np.clip(self.halluc.predict(x).q, 0, 1) * np.clip(self.checkable.predict(x).q, 0, 1)
+        mu = float(self.halluc_penalty.get(mode, 0.0))
+        pred_d = replace(pred, q=pred.q - mu * risk) if (risk is not None and mu > 0) else pred
+        choice = int(decide(cfg, pred_d, lat, mask)[0])
+        u = np.where(np.asarray(mask, bool), utility(cfg, pred_d, lat)[0] - 1e-9 * lat[0], -np.inf)
+        ranking = [self.arm_ids[k] for k in np.argsort(-u) if np.isfinite(u[k])]
         route_ms = (time.perf_counter() - t0) * 1000
         exp = explain(cfg, self.arm_ids, pred, lat, choice, mask)
+        if risk is not None:
+            exp.extras["halluc_risk"] = {a: float(risk[0, i]) for i, a in enumerate(self.arm_ids)}
+            warn = self.meta.get("halluc_warn")
+            if warn is not None and risk[0, choice] >= warn:
+                exp.extras["halluc_warning"] = float(risk[0, choice])
+            if mu > 0:
+                exp.reason += " (hallucination risk counted)"
         basic_arm = None
         if with_basic and self.basic is not None:
             bp = self.basic.predict(x)
             blat = predicted_latency(self.pool, self.arm_ids, x.prompt_tokens, bp.tokens)
             basic_arm = self.arm_ids[int(decide(cfg, bp, blat, mask)[0])]
-        return RoutedQuestion(text, mode, self.arm_ids[choice], exp, route_ms, basic_arm)
+        return RoutedQuestion(text, mode, self.arm_ids[choice], exp, route_ms, basic_arm, ranking=ranking)
 
     # ------------------------------------------------------------------ generation
     def _backend_for(self, arm_id: str):
@@ -187,6 +209,10 @@ class RouterEngine:
         max_tokens = arm.max_tokens if mode not in ("fast", "economic") else min(arm.max_tokens, 384)
         yield from self._backend_for(arm_id).stream(self._messages(text, mode, shots), max_tokens=max_tokens,
                                                     temperature=0.0, thinking=arm.thinking)
+
+    def last_cut_off(self, arm_id: str, mode: str) -> bool:
+        be = self._loaded.get(self.full_pool.arm(self.answer_arm(arm_id, mode)).model)
+        return getattr(be, "last_finish_reason", None) == "length"
 
     def generate(self, arm_id: str, text: str, mode: str = "balanced", shots: list | None = None) -> str:
         return "".join(self.stream_answer(arm_id, text, mode, shots))

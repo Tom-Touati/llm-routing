@@ -102,5 +102,21 @@
   "embedder": {
     "name": "BAAI/bge-small-en-v1.5",
     "backend": "fastembed"
-  }
+  },
+  "halluc_penalty": {
+    "balanced": 1.0
+  },
+  "halluc_model": {
+    "n_train": 4865,
+    "n_checkable": 3012,
+    "rate_by_model": {
+      "qwen3-0.6b": 0.21027560394692071,
+      "qwen3-1.7b": 0.21426146010186758,
+      "qwen3-4b": 0.14711864406779662,
+      "qwen2.5-coder-1.5b": 0.2168796234028245,
+      "granite-4.2-3b": 0.12957046503372383
+    },
+    "source": "scripts/package_halluc.py; label: scripts/hallucination.py"
+  },
+  "halluc_warn": 0.18146372698970045
 }

@@ -86,6 +86,7 @@ class ServerBackend:
                thinking: bool = False) -> Iterator[str]:
         body = {"model": self.model_name, "messages": messages, "max_tokens": max_tokens, "temperature": temperature,
                 "stream": True, "chat_template_kwargs": {"enable_thinking": thinking}}
+        self.last_finish_reason = None
         with self.session.post(f"{self.base_url}/v1/chat/completions", json=body, stream=True, timeout=self.timeout) as r:
             r.raise_for_status()
             for line in r.iter_lines(decode_unicode=True):
@@ -94,8 +95,10 @@ class ServerBackend:
                 data = line[5:].strip()
                 if data == "[DONE]":
                     break
-                delta = json.loads(data)["choices"][0].get("delta", {})
-                piece = delta.get("content") or ""
+                ch0 = json.loads(data)["choices"][0]
+                if ch0.get("finish_reason"):
+                    self.last_finish_reason = ch0["finish_reason"]
+                piece = (ch0.get("delta") or {}).get("content") or ""
                 if piece:
                     yield piece
 
@@ -132,8 +135,11 @@ class LlamaCppBackend:
     def stream(self, messages: list[dict], max_tokens: int = 768, temperature: float = 0.0,
                thinking: bool = False) -> Iterator[str]:
         prompt = self.render(messages, thinking)
+        self.last_finish_reason = None
         for chunk in self.llm.create_completion(prompt, max_tokens=max_tokens, temperature=temperature,
                                                 stream=True):
+            if chunk["choices"][0].get("finish_reason"):
+                self.last_finish_reason = chunk["choices"][0]["finish_reason"]
             piece = chunk["choices"][0].get("text", "")
             if piece:
                 yield piece

@@ -57,6 +57,9 @@ def decision_table(rq, engine) -> Table:
     if e.depth is not None and rq.mode == "deep":
         t.add_column("pred. depth", justify="right")
     t.add_column("pred. latency", justify="right")
+    risk = (e.extras or {}).get("halluc_risk")
+    if risk:
+        t.add_column("halluc. risk", justify="right")
     for a in engine.arm_ids:
         mark = "→ " if a == rq.arm else "  "
         style = "bold green" if a == rq.arm else ""
@@ -64,6 +67,8 @@ def decision_table(rq, engine) -> Table:
         if e.depth is not None and rq.mode == "deep":
             row.append(f"{e.depth[a]:.2f}")
         row.append(f"{e.latency_s[a]:.1f}s")
+        if risk:
+            row.append(f"{risk[a]:.0%}")
         t.add_row(*row)
     return t
 
@@ -80,6 +85,10 @@ def show_route(rq, engine, idx: int | None = None):
     if rq.shots:
         sims = ", ".join(f"{s['sim']:.2f}" for s in rq.shots)
         line += f"\n[dim]adding {len(rq.shots)} similar solved example(s) to the prompt (similarity {sims})[/dim]"
+    if "halluc_warning" in ex:
+        line += (f"
+[yellow]high hallucination risk for this question ({ex['halluc_warning']:.0%}): "
+                 f"verify the answer against a source[/yellow]")
     if rq.basic_arm:
         same = "same" if rq.basic_arm == rq.arm else "differs"
         line += f"\n[dim]basic router ({engine.meta.get('basic_name', 'basic')}) would pick {rq.basic_arm} ({same})[/dim]"
@@ -105,10 +114,32 @@ def answer_best3(engine, rq) -> dict:
     return {"answer": outs[k], "latency_s": total, "best3": {"arms": rq.top3, "picked": rq.top3[k]}}
 
 
-def answer(engine, rq) -> dict:
+def answer(engine, rq, check: bool = True) -> dict:
     if rq.mode == "best3" and rq.top3:
         return answer_best3(engine, rq)
-    used = engine.answer_arm(rq.arm, rq.mode)
+    out = _answer_with(engine, rq, rq.arm)
+    if not check:
+        return out
+    from .checks import check_answer
+
+    problem = check_answer(rq.text, out["answer"], engine.last_cut_off(rq.arm, rq.mode))
+    out["check"] = problem
+    nxt = next((a for a in (rq.ranking or []) if a != rq.arm), None)
+    if problem and nxt:
+        console.print(f"[yellow]check failed: {problem} → retrying once with {nxt}[/yellow]")
+        retry = _answer_with(engine, rq, nxt)
+        retry["check"] = check_answer(rq.text, retry["answer"], engine.last_cut_off(nxt, rq.mode))
+        if retry["check"]:
+            console.print(f"[yellow]the retry also fails a check ({retry['check']}); showing it with that warning[/yellow]")
+        return {**retry, "first_answer": out["answer"], "first_arm": rq.arm, "first_check": problem, "retried_with": nxt,
+                "latency_s": out["latency_s"] + retry["latency_s"]}
+    if problem:
+        console.print(f"[yellow]check failed: {problem} (no other model to retry with)[/yellow]")
+    return out
+
+
+def _answer_with(engine, rq, arm: str) -> dict:
+    used = engine.answer_arm(arm, rq.mode)
     note = " (thinking enabled for deep mode)" if used != rq.arm else ""
     t_load = time.time()
     engine._backend_for(used)  # load the model now if it is not resident, so load time isn't counted as answer time
@@ -119,14 +150,14 @@ def answer(engine, rq) -> dict:
     t0 = time.time()
     first = None
     parts = []
-    for piece in engine.stream_answer(rq.arm, rq.text, rq.mode, rq.shots):
+    for piece in engine.stream_answer(arm, rq.text, rq.mode, rq.shots):
         if first is None:
             first = time.time() - t0
         parts.append(piece)
         console.print(piece, end="", markup=False, highlight=False, soft_wrap=True)
     total = time.time() - t0
     console.print()
-    pred = rq.explanation.latency_s[rq.arm]
+    pred = rq.explanation.latency_s[arm]
     console.print(f"[dim]latency {total:.1f}s (predicted {pred:.1f}s), first token {first or 0:.1f}s[/dim]\n")
     return {"answer": "".join(parts), "latency_s": total, "predicted_latency_s": pred}
 
@@ -153,11 +184,13 @@ def handle(engine, text: str, args, idx=None) -> list[dict]:
         targets = [rq]
     for rq in targets:
         rec = {"question": text, "mode": rq.mode, "arm": rq.arm, "reason": rq.explanation.reason,
-               "pred_quality": rq.explanation.q, "pred_latency_s": rq.explanation.latency_s, "basic_arm": rq.basic_arm}
+               "pred_quality": rq.explanation.q, "pred_latency_s": rq.explanation.latency_s, "basic_arm": rq.basic_arm,
+               "halluc_risk": (rq.explanation.extras or {}).get("halluc_risk"),
+               "halluc_warning": "halluc_warning" in (rq.explanation.extras or {})}
         if not args.route_only:
             if args.compare_modes:
                 console.print(f"[bold]{rq.mode}[/bold] →", end=" ")
-            rec.update(answer(engine, rq))
+            rec.update(answer(engine, rq, check=not args.no_check))
         records.append(rec)
     return records
 
@@ -191,6 +224,7 @@ def main(argv=None):
         p.add_argument("--answer-all-modes", action="store_true", help="with --compare-modes, also generate in every mode")
         p.add_argument("--vs-basic", action="store_true", help="also show the strongest basic router's pick")
         p.add_argument("--route-only", action="store_true", help="show routing decisions without generating")
+        p.add_argument("--no-check", action="store_true", help="skip the answer checks (and their one retry)")
         p.add_argument("--out", help="write a JSONL transcript")
         p.add_argument("--artifact-dir")
         p.add_argument("--backend", default="auto", choices=["auto", "llama_cpp", "server"])
