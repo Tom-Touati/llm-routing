@@ -12,6 +12,10 @@ drop() {
   local REAL; REAL=$(readlink -f models/$1.gguf)
   case "$REAL" in "$(readlink -f $ROOT)"/.hf_cache/*) rm -f "$REAL" models/$1.gguf; echo "deleted $1";; *) echo "kept $REAL";; esac
 }
+# RouteLLM's BERT router retrained on our labels (gap 6), while the GPU is free; separate torch venv
+if [ -x .venv_bert/bin/python ] && [ -f runs/routellm/bert_data.jsonl ] && [ ! -f runs/routellm/bert_oof.npz ]; then
+  .venv_bert/bin/python scripts/routellm_bert.py > runs/logs/routellm_bert.log 2>&1; tail -1 runs/logs/routellm_bert.log
+fi
 for MID in qwen3-4b qwen3-0.6b qwen3-1.7b qwen2.5-coder-1.5b granite-4.2-3b llama-3.2-1b phi-4-mini; do
   $PY scripts/download_models.py --ids "$MID" || { echo "skip $MID"; continue; }
   KV_BUDGET=98304 bash scripts/serve_model.sh "$MID" 8090 32 6656 || { echo "skip $MID (server)"; continue; }
@@ -24,6 +28,10 @@ for MID in qwen3-4b qwen3-0.6b qwen3-1.7b qwen2.5-coder-1.5b granite-4.2-3b llam
     $PY -m llm_router.labelling.run_generation --arm "$MID" --url http://127.0.0.1:8090 --bench data/fresh_set_agent.jsonl \
         --workers 32 --out-dir runs/labels_fresh_agent
   fi
+  # label noise (gap 7): 4 more samples at temperature 0.7 on 600 first-wave questions, five main arms
+  case "$MID" in llama-3.2-1b|phi-4-mini) ;; *)
+    $PY scripts/multi_sample.py --arm "$MID" --url http://127.0.0.1:8090 --n 600 --k 4 --workers 32 ;;
+  esac
   if [ "$MID" = qwen3-4b ] && [ -f reports/answer_space/fresh/best3_triples.jsonl ]; then
     $PY scripts/judge_best3.py --triples reports/answer_space/fresh/best3_triples.jsonl --url http://127.0.0.1:8090 \
         --judge-id qwen3-4b --workers 32
