@@ -1,0 +1,13 @@
+wave 1: 2886; wave 2: 4000 labelled (1979 train, 2021 fresh_test)
+C:\Users\tomto\workspaces\llm_routing\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+0.0 2886 {'no_routing': 0.0023, 'topic_trained': 0.0, 'topic_gold': -0.0007, 'fine_resid_knn': -0.0004, 'fine_topic': -0.001, 'resid_ridge': 0.0027, 'cluster': 0.0036, 'fine_resid_ridge': 0.0016, 'cascade': -0.0578}
+C:\Users\tomto\workspaces\llm_routing\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+0.25 3381 {'no_routing': 0.0016, 'topic_trained': 0.0, 'topic_gold': -0.0001, 'fine_resid_knn': -0.0009, 'fine_topic': -0.0007, 'resid_ridge': 0.0053, 'cluster': 0.0026, 'fine_resid_ridge': 0.0034, 'cascade': -0.0593}
+C:\Users\tomto\workspaces\llm_routing\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+0.5 3876 {'no_routing': -0.0003, 'topic_trained': 0.0, 'topic_gold': 0.0001, 'fine_resid_knn': -0.0011, 'fine_topic': -0.0029, 'resid_ridge': 0.0031, 'cluster': 0.0052, 'fine_resid_ridge': 0.0015, 'cascade': -0.0601}
+C:\Users\tomto\workspaces\llm_routing\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+1.0 4865 {'no_routing': 0.0003, 'topic_trained': 0.0, 'topic_gold': -0.0002, 'fine_resid_knn': 0.003, 'fine_topic': 0.0022, 'resid_ridge': 0.0044, 'cluster': 0.0072, 'fine_resid_ridge': 0.0058, 'cascade': -0.0579}
