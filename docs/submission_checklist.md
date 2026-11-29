@@ -40,16 +40,16 @@ with the GPU hidden, following the README word for word: [reports/demo/](../repo
 | 5–8 slides | done | 8 slides: deck "Local LLM Router" (claude.ai artifact, exports to PowerPoint/PDF) |
 | Routing algorithms reviewed | done | slide 2 "Six ways to choose a model" |
 | Selected approach | done | slide 3 "Predict quality and latency per model, then let the mode choose" |
-| Implementation and demo | done | slides 3 and 6 (modes, CLI commands) and the live demo |
-| Key trade-offs | done | slides 5–7: results with confidence intervals, modes, "Topic routing is hard to beat; latency is the lever" |
-| Stages to production | done | slide 8: gateway, policy layer, feedback loop, stages 0–4 |
+| Implementation and demo | done | slide 3 (how it decides), slide 5 (modes and demo commands) and the live demo |
+| Key trade-offs | done | slide 4 (how to read the scores), slide 5 (results and modes with confidence intervals), slide 6 ("Topic routing is hard to beat; latency is the lever": LLM as router, cascades, answer checks, hallucination) |
+| Stages to production | done | slide 7 (serving: gateway, load-aware routing, load balancing, autoscaled pools, tools) and slide 8 (robustness by layer, monitoring and alerts, stages 0–4) |
 
 ## Production thinking and bonus
 
 | requirement | status | evidence |
 |---|---|---|
-| How to evolve the prototype into production | done | [docs/production_design.md](production_design.md): priorities, assumptions, stages with exit criteria, what must be built, failure modes |
-| Bonus: architecture chart or diagram | done | Mermaid diagram in [docs/production_design.md](production_design.md) (renders on GitHub) and slide 8 |
+| How to evolve the prototype into production | done | [docs/production_design.md](production_design.md): priorities, serving and load balancing, tools, robustness, monitoring with alert thresholds, stages with exit criteria, governance, failure modes |
+| Bonus: architecture chart or diagram | done | Mermaid diagram in [docs/production_design.md](production_design.md) (renders on GitHub) and slide 7 |
 
 ## Deliverables
 

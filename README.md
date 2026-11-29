@@ -197,10 +197,17 @@ Full gap analysis against the routing literature: [docs/gap_analysis.md](docs/ga
 ## Production
 
 [docs/production_design.md](docs/production_design.md) has the architecture diagram and the plan:
-a gateway with a policy layer (data class → allowed models) in front of a stateless router
-service, live latency instead of a static profile, logging of every decision, sampled judging,
-an evaluation gate (must beat topic routing with no use-case regression), then shadow → canary →
-rollout, and later bandit exploration.
+
+* **Serving and load balancing:** one autoscaled pool per model (continuous batching), least-outstanding-
+  tokens balancing with prefix-cache affinity, and load-aware routing. The router's latency estimate
+  becomes live (queue wait and current speed), so a saturated pool loses traffic to the next-best model.
+* **Tools:** native tool calls with constrained JSON, a registry, validation before execution,
+  sandboxing, and human confirmation for writes.
+* **Robustness by layer:** input guard, router fallback, retries and circuit breakers, the answer checks
+  and hallucination warning, and graceful degradation.
+* **Monitoring per tool and mode:** latency against each mode's promise, predicted ÷ real latency,
+  load, a judged sample, check-failure and warning rates, drift.
+* **Rollout:** shadow → canary → all tools behind a weekly evaluation gate → continuous learning.
 
 ## Reproducing the research
 
