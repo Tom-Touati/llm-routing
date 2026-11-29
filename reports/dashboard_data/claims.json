@@ -59,18 +59,90 @@
    "router": "Answer space + density MLP",
    "rival": "Topic routing",
    "status": "Pre-registered primary",
-   "gain": -0.00746149446032629,
-   "lo": -0.01431136947108085,
-   "hi": -0.000765241669241618
+   "gain": -0.007659661193389455,
+   "lo": -0.014584312924570856,
+   "hi": -0.0009152896725487463
   },
   {
    "test": "Fresh test (1,584 q)",
    "router": "Answer space MLP, no density",
    "rival": "Topic routing",
    "status": "Ablation",
-   "gain": 0.0033959595237402773,
-   "lo": -0.0017637402826820802,
-   "hi": 0.008420937864147977
+   "gain": 0.003390877380495816,
+   "lo": -0.0017697153123839627,
+   "hi": 0.008415481012744919
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "LLM picks the model (Qwen3-1.7B)",
+   "rival": "Topic routing",
+   "status": "Exploratory",
+   "gain": -0.0242354515234654,
+   "lo": -0.03510273261142218,
+   "hi": -0.013557170818529692
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "LLM pick, calibrated (Qwen3-1.7B)",
+   "rival": "Topic routing",
+   "status": "Exploratory",
+   "gain": 0.000549009476670248,
+   "lo": -0.005686982459373999,
+   "hi": 0.00616912717843399
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "LLM rates difficulty (Qwen3-1.7B)",
+   "rival": "Topic routing",
+   "status": "Exploratory",
+   "gain": 0.0014808039214316837,
+   "lo": -0.0041398668506871655,
+   "hi": 0.006947245974506909
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "Topic routing + LLM difficulty (Qwen3-1.7B)",
+   "rival": "Topic routing",
+   "status": "Exploratory",
+   "gain": 0.005946359815449664,
+   "lo": 0.002044642171861469,
+   "hi": 0.009759359490842988
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "LLM picks the model (Qwen3-4B)",
+   "rival": "Topic routing",
+   "status": "Exploratory",
+   "gain": -0.03910649006256317,
+   "lo": -0.05234753405533996,
+   "hi": -0.026024458524758955
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "LLM pick, calibrated (Qwen3-4B)",
+   "rival": "Topic routing",
+   "status": "Exploratory",
+   "gain": 0.0013874750051040552,
+   "lo": -0.004522365782160448,
+   "hi": 0.006680023359442151
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "LLM rates difficulty (Qwen3-4B)",
+   "rival": "Topic routing",
+   "status": "Exploratory",
+   "gain": 0.001698675454500087,
+   "lo": -0.003989995622754439,
+   "hi": 0.007300370829456409
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "Topic routing + LLM difficulty (Qwen3-4B)",
+   "rival": "Topic routing",
+   "status": "Exploratory",
+   "gain": 0.0034562532391546608,
+   "lo": -0.00025492531625012085,
+   "hi": 0.007047476934988369
   }
  ],
  "meta": [
@@ -80,7 +152,7 @@
   },
   {
    "label": "From",
-   "value": "reports/test, reports/fresh_test (results, posthoc_length), reports/answer_space/fresh/results.json"
+   "value": "reports/test, reports/fresh_test (results, posthoc_length), reports/answer_space/fresh/results.json, reports/llm_router/results.json (LLM-as-router rows, without the router's own CPU time)"
   }
  ]
 }

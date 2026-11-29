@@ -1,0 +1,80 @@
+{
+ "rows": [
+  {
+   "mode": "fast",
+   "quality": 0.4599313465749693,
+   "latency_s": 6.3281712779132455,
+   "halluc_rate": 0.2151767151767152,
+   "n_checkable": 962
+  },
+  {
+   "mode": "fast + hallucination penalty",
+   "quality": 0.4599313465749693,
+   "latency_s": 6.3281712779132455,
+   "halluc_rate": 0.2151767151767152,
+   "n_checkable": 962,
+   "d_halluc": 0.0,
+   "d_halluc_lo": 0.0,
+   "d_halluc_hi": 0.0,
+   "d_quality": 0.0,
+   "d_quality_lo": 0.0,
+   "d_quality_hi": 0.0,
+   "d_latency_s": 0.0,
+   "mu": 0.0
+  },
+  {
+   "mode": "balanced",
+   "quality": 0.5579532817845219,
+   "latency_s": 11.092573022572243,
+   "halluc_rate": 0.21149897330595482,
+   "n_checkable": 974
+  },
+  {
+   "mode": "balanced + hallucination penalty",
+   "quality": 0.5752354787542188,
+   "latency_s": 12.158965798990128,
+   "halluc_rate": 0.20205128205128206,
+   "n_checkable": 975,
+   "d_halluc": -0.009240246406570842,
+   "d_halluc_lo": -0.01642710472279261,
+   "d_halluc_hi": -0.002053388090349076,
+   "d_quality": 0.017282196969696968,
+   "d_quality_lo": 0.01065340909090909,
+   "d_quality_hi": 0.024465356691919182,
+   "d_latency_s": 1.0663927764178887,
+   "mu": 1.0
+  },
+  {
+   "mode": "accurate",
+   "quality": 0.6575983607056588,
+   "latency_s": 25.355076016611857,
+   "halluc_rate": 0.164778578784758,
+   "n_checkable": 971
+  },
+  {
+   "mode": "accurate + hallucination penalty",
+   "quality": 0.6563357344430325,
+   "latency_s": 25.58203080625147,
+   "halluc_rate": 0.164778578784758,
+   "n_checkable": 971,
+   "d_halluc": 0.0,
+   "d_halluc_lo": 0.0,
+   "d_halluc_hi": 0.0,
+   "d_quality": -0.0012626262626262627,
+   "d_quality_lo": -0.0031565656565656565,
+   "d_quality_hi": 0.0,
+   "d_latency_s": 0.22695478963961235,
+   "mu": 1.0
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/hallucination/shipped.json (modes: shipped router with and without its penalty, fresh test)"
+  }
+ ]
+}

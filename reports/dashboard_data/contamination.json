@@ -1,0 +1,98 @@
+{
+ "rows": [
+  {
+   "model": "Granite-4.2-3B",
+   "verbatim_public": 0.06637168141592921,
+   "verbatim_agent": 0.0196078431372549,
+   "lcs_public": 0.2207672722869603,
+   "lcs_agent": 0.15585392246788532,
+   "gap": 0.06491334981907498,
+   "gap_lo": 0.031939285689185554,
+   "gap_hi": 0.09691558790604483,
+   "n_public": 226,
+   "n_agent": 51
+  },
+  {
+   "model": "Llama-3.2-1B",
+   "verbatim_public": 0.06637168141592921,
+   "verbatim_agent": 0.0,
+   "lcs_public": 0.22094148533318234,
+   "lcs_agent": 0.133404418223401,
+   "gap": 0.08753706710978135,
+   "gap_lo": 0.05420813598809606,
+   "gap_hi": 0.12066176803271889,
+   "n_public": 226,
+   "n_agent": 51
+  },
+  {
+   "model": "Phi-4-mini",
+   "verbatim_public": 0.09292035398230089,
+   "verbatim_agent": 0.0,
+   "lcs_public": 0.24383121326663543,
+   "lcs_agent": 0.14918732179072505,
+   "gap": 0.09464389147591037,
+   "gap_lo": 0.05800390308998831,
+   "gap_hi": 0.129609534221918,
+   "n_public": 226,
+   "n_agent": 51
+  },
+  {
+   "model": "Qwen2.5-Coder-1.5B",
+   "verbatim_public": 0.06637168141592921,
+   "verbatim_agent": 0.0,
+   "lcs_public": 0.24060071016576623,
+   "lcs_agent": 0.14751039342654776,
+   "gap": 0.09309031673921847,
+   "gap_lo": 0.05603622057681946,
+   "gap_hi": 0.12831757394204468,
+   "n_public": 226,
+   "n_agent": 51
+  },
+  {
+   "model": "Qwen3-0.6B",
+   "verbatim_public": 0.07079646017699115,
+   "verbatim_agent": 0.0,
+   "lcs_public": 0.2140726239287435,
+   "lcs_agent": 0.12372085012456299,
+   "gap": 0.0903517738041805,
+   "gap_lo": 0.06240658431024077,
+   "gap_hi": 0.11828221354315563,
+   "n_public": 226,
+   "n_agent": 51
+  },
+  {
+   "model": "Qwen3-1.7B",
+   "verbatim_public": 0.06637168141592921,
+   "verbatim_agent": 0.0,
+   "lcs_public": 0.22932656773261983,
+   "lcs_agent": 0.15521943681112704,
+   "gap": 0.07410713092149279,
+   "gap_lo": 0.04073184037098629,
+   "gap_hi": 0.1058158305527119,
+   "n_public": 226,
+   "n_agent": 51
+  },
+  {
+   "model": "Qwen3-4B",
+   "verbatim_public": 0.05752212389380531,
+   "verbatim_agent": 0.0,
+   "lcs_public": 0.23231085159193318,
+   "lcs_agent": 0.16645003809074793,
+   "gap": 0.06586081350118525,
+   "gap_lo": 0.03449075522167539,
+   "gap_hi": 0.0983733967902676,
+   "n_public": 226,
+   "n_agent": 51
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/standard/contamination.json (per_model; gap = lcs_public - lcs_agent)"
+  }
+ ]
+}

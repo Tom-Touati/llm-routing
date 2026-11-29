@@ -1,0 +1,46 @@
+{
+ "rows": [
+  {
+   "model": "All five models",
+   "disagree": 0.16233333333333333,
+   "split_half_r": 0.8554123318972733,
+   "r_four_samples": 0.9220724872757114,
+   "greedy_is_majority": 0.941
+  },
+  {
+   "model": "Qwen3-0.6B",
+   "disagree": 0.18,
+   "split_half_r": 0.8538515432986862
+  },
+  {
+   "model": "Qwen3-1.7B",
+   "disagree": 0.13166666666666665,
+   "split_half_r": 0.8499069571150237
+  },
+  {
+   "model": "Qwen3-4B",
+   "disagree": 0.07333333333333333,
+   "split_half_r": 0.8765638968981498
+  },
+  {
+   "model": "Qwen2.5-Coder-1.5B",
+   "disagree": 0.25,
+   "split_half_r": 0.8103977993490346
+  },
+  {
+   "model": "Granite-4.2-3B",
+   "disagree": 0.17666666666666667,
+   "split_half_r": 0.8013185771862836
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/standard/noise_ceiling.json (stability, split_half; 600 first-wave questions x 4 samples at T=0.7)"
+  }
+ ]
+}

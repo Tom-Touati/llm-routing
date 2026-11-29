@@ -1,0 +1,110 @@
+{
+ "rows": [
+  {
+   "dataset": "wikitablequestions",
+   "n": 126,
+   "verbatim": 0.36507936507936506,
+   "lcs": 0.5230158730158729
+  },
+  {
+   "dataset": "gretel_text_to_sql",
+   "n": 133,
+   "verbatim": 0.2556390977443609,
+   "lcs": 0.2543994775313327
+  },
+  {
+   "dataset": "mmlu",
+   "n": 112,
+   "verbatim": 0.08035714285714286,
+   "lcs": 0.27857396213101415
+  },
+  {
+   "dataset": "arc_challenge",
+   "n": 112,
+   "verbatim": 0.05357142857142857,
+   "lcs": 0.2590609631827304
+  },
+  {
+   "dataset": "finqa",
+   "n": 133,
+   "verbatim": 0.05263157894736842,
+   "lcs": 0.24335839598997488
+  },
+  {
+   "dataset": "hotpotqa_distractor",
+   "n": 133,
+   "verbatim": 0.05263157894736842,
+   "lcs": 0.21553884711779447
+  },
+  {
+   "dataset": "gsm8k",
+   "n": 133,
+   "verbatim": 0.007518796992481203,
+   "lcs": 0.29140625134190534
+  },
+  {
+   "dataset": "agent_written",
+   "n": 357,
+   "verbatim": 0.0028011204481792717,
+   "lcs": 0.14733519727642816
+  },
+  {
+   "dataset": "banking77",
+   "n": 7,
+   "verbatim": 0.0,
+   "lcs": 0.16402116402116398
+  },
+  {
+   "dataset": "bfcl_v3_ast",
+   "n": 49,
+   "verbatim": 0.0,
+   "lcs": 0.2156254809616154
+  },
+  {
+   "dataset": "ifeval",
+   "n": 126,
+   "verbatim": 0.0,
+   "lcs": 0.12027109754055797
+  },
+  {
+   "dataset": "liquid_structured_extraction",
+   "n": 133,
+   "verbatim": 0.0,
+   "lcs": 0.09924812030075188
+  },
+  {
+   "dataset": "mbpp",
+   "n": 77,
+   "verbatim": 0.0,
+   "lcs": 0.12023005006198284
+  },
+  {
+   "dataset": "squad_v1",
+   "n": 133,
+   "verbatim": 0.0,
+   "lcs": 0.16710526315789476
+  },
+  {
+   "dataset": "squad_v2",
+   "n": 126,
+   "verbatim": 0.0,
+   "lcs": 0.15555555555555556
+  },
+  {
+   "dataset": "xlam_function_calling",
+   "n": 49,
+   "verbatim": 0.0,
+   "lcs": 0.22708138621135396
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/standard/contamination.json (per_dataset, all models)"
+  }
+ ]
+}

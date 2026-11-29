@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "n_judged": 494,
+   "agreement": 0.8157894736842105,
+   "kappa": 0.2817702508387918,
+   "auto_rate": 0.13765182186234817,
+   "judge_rate": 0.16396761133603238,
+   "checkable_share": 0.6325757575757576,
+   "n_test": 1584
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/hallucination/results.json (validation_vs_judge, checkable_share)"
+  }
+ ]
+}

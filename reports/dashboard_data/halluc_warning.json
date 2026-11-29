@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "mode": "fast",
+   "warned": 0.2518939393939394,
+   "halluc_warned": 0.5075757575757576,
+   "halluc_not_warned": 0.10458452722063037,
+   "accuracy_warned": 0.4199291592480447,
+   "accuracy_not_warned": 0.47340043749770594,
+   "share_warned": 0.6473429951690821
+  },
+  {
+   "mode": "balanced (as shipped, with penalty)",
+   "warned": 0.12626262626262627,
+   "halluc_warned": 0.5974025974025974,
+   "halluc_not_warned": 0.1278928136419001,
+   "accuracy_warned": 0.425,
+   "accuracy_not_warned": 0.5969458080539614,
+   "share_warned": 0.467005076142132
+  },
+  {
+   "mode": "accurate",
+   "warned": 0.09595959595959595,
+   "halluc_warned": 0.6268656716417911,
+   "halluc_not_warned": 0.0908004778972521,
+   "accuracy_warned": 0.3618421052631579,
+   "accuracy_not_warned": 0.6889914827917342,
+   "share_warned": 0.525
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/hallucination/shipped.json (warning: chosen model's hallucination risk >= 0.18)"
+  }
+ ]
+}

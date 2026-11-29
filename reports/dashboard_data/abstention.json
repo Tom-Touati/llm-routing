@@ -1,0 +1,514 @@
+{
+ "rows": [
+  {
+   "setting": "fast",
+   "rule": "low predicted quality",
+   "declined": 0.0,
+   "accuracy": 0.4599313465749693,
+   "halluc": 0.2151767151767152,
+   "random_accuracy": 0.4599313465749693,
+   "random_halluc": 0.2151767151767152,
+   "avoided": 0.0
+  },
+  {
+   "setting": "fast",
+   "rule": "low predicted quality",
+   "declined": 0.0505050505050505,
+   "accuracy": 0.47774684373321236,
+   "halluc": 0.21716101694915255,
+   "random_accuracy": 0.4601475044800033,
+   "random_halluc": 0.21508951253470726,
+   "avoided": 0.00966183574879227
+  },
+  {
+   "setting": "fast",
+   "rule": "low predicted quality",
+   "declined": 0.10037878787878785,
+   "accuracy": 0.49314473892965016,
+   "halluc": 0.22533632286995517,
+   "random_accuracy": 0.46006610619398364,
+   "random_halluc": 0.21564519399903712,
+   "avoided": 0.028985507246376812
+  },
+  {
+   "setting": "fast",
+   "rule": "low predicted quality",
+   "declined": 0.20012626262626265,
+   "accuracy": 0.5150350708705077,
+   "halluc": 0.24387096774193548,
+   "random_accuracy": 0.45969665097734075,
+   "random_halluc": 0.2151378631658954,
+   "avoided": 0.08695652173913043
+  },
+  {
+   "setting": "fast",
+   "rule": "low predicted quality",
+   "declined": 0.29987373737373735,
+   "accuracy": 0.5344223938619777,
+   "halluc": 0.2613981762917933,
+   "random_accuracy": 0.4601536084732315,
+   "random_halluc": 0.21549353724607645,
+   "avoided": 0.16908212560386474
+  },
+  {
+   "setting": "fast",
+   "rule": "high hallucination risk",
+   "declined": 0.0,
+   "accuracy": 0.4599313465749693,
+   "halluc": 0.2151767151767152,
+   "random_accuracy": 0.4599313465749693,
+   "random_halluc": 0.2151767151767152,
+   "avoided": 0.0
+  },
+  {
+   "setting": "fast",
+   "rule": "high hallucination risk",
+   "declined": 0.0505050505050505,
+   "accuracy": 0.4684383330949145,
+   "halluc": 0.1853932584269663,
+   "random_accuracy": 0.46006732859768484,
+   "random_halluc": 0.21538520554497043,
+   "avoided": 0.2028985507246377
+  },
+  {
+   "setting": "fast",
+   "rule": "high hallucination risk",
+   "declined": 0.10037878787878785,
+   "accuracy": 0.48121491436824665,
+   "halluc": 0.1430317848410758,
+   "random_accuracy": 0.4597038218236319,
+   "random_halluc": 0.21518407647082974,
+   "avoided": 0.43478260869565216
+  },
+  {
+   "setting": "fast",
+   "rule": "high hallucination risk",
+   "declined": 0.20012626262626265,
+   "accuracy": 0.4761362165020401,
+   "halluc": 0.11246612466124661,
+   "random_accuracy": 0.45968095898929945,
+   "random_halluc": 0.21562805512737962,
+   "avoided": 0.5990338164251208
+  },
+  {
+   "setting": "fast",
+   "rule": "high hallucination risk",
+   "declined": 0.29987373737373735,
+   "accuracy": 0.4693683664876299,
+   "halluc": 0.09473684210526316,
+   "random_accuracy": 0.4590721509945158,
+   "random_halluc": 0.21546273226267826,
+   "avoided": 0.6956521739130435
+  },
+  {
+   "setting": "fast + penalty",
+   "rule": "low predicted quality",
+   "declined": 0.0,
+   "accuracy": 0.4599313465749693,
+   "halluc": 0.2151767151767152,
+   "random_accuracy": 0.4599313465749693,
+   "random_halluc": 0.2151767151767152,
+   "avoided": 0.0
+  },
+  {
+   "setting": "fast + penalty",
+   "rule": "low predicted quality",
+   "declined": 0.0505050505050505,
+   "accuracy": 0.47774684373321236,
+   "halluc": 0.21716101694915255,
+   "random_accuracy": 0.4599717714421341,
+   "random_halluc": 0.21531513694540017,
+   "avoided": 0.00966183574879227
+  },
+  {
+   "setting": "fast + penalty",
+   "rule": "low predicted quality",
+   "declined": 0.10037878787878785,
+   "accuracy": 0.49314473892965016,
+   "halluc": 0.22533632286995517,
+   "random_accuracy": 0.4596263066675158,
+   "random_halluc": 0.21529226984388297,
+   "avoided": 0.028985507246376812
+  },
+  {
+   "setting": "fast + penalty",
+   "rule": "low predicted quality",
+   "declined": 0.20012626262626265,
+   "accuracy": 0.5150350708705077,
+   "halluc": 0.24387096774193548,
+   "random_accuracy": 0.4599361166200606,
+   "random_halluc": 0.21567598270079422,
+   "avoided": 0.08695652173913043
+  },
+  {
+   "setting": "fast + penalty",
+   "rule": "low predicted quality",
+   "declined": 0.29987373737373735,
+   "accuracy": 0.5344223938619777,
+   "halluc": 0.2613981762917933,
+   "random_accuracy": 0.4602540973433031,
+   "random_halluc": 0.21616931663883882,
+   "avoided": 0.16908212560386474
+  },
+  {
+   "setting": "fast + penalty",
+   "rule": "high hallucination risk",
+   "declined": 0.0,
+   "accuracy": 0.4599313465749693,
+   "halluc": 0.2151767151767152,
+   "random_accuracy": 0.4599313465749693,
+   "random_halluc": 0.2151767151767152,
+   "avoided": 0.0
+  },
+  {
+   "setting": "fast + penalty",
+   "rule": "high hallucination risk",
+   "declined": 0.0505050505050505,
+   "accuracy": 0.4684383330949145,
+   "halluc": 0.1853932584269663,
+   "random_accuracy": 0.45983145321415775,
+   "random_halluc": 0.21511442405278383,
+   "avoided": 0.2028985507246377
+  },
+  {
+   "setting": "fast + penalty",
+   "rule": "high hallucination risk",
+   "declined": 0.10037878787878785,
+   "accuracy": 0.48121491436824665,
+   "halluc": 0.1430317848410758,
+   "random_accuracy": 0.45966921573334046,
+   "random_halluc": 0.21583358207037256,
+   "avoided": 0.43478260869565216
+  },
+  {
+   "setting": "fast + penalty",
+   "rule": "high hallucination risk",
+   "declined": 0.20012626262626265,
+   "accuracy": 0.4761362165020401,
+   "halluc": 0.11246612466124661,
+   "random_accuracy": 0.45944813962719877,
+   "random_halluc": 0.2161715016900343,
+   "avoided": 0.5990338164251208
+  },
+  {
+   "setting": "fast + penalty",
+   "rule": "high hallucination risk",
+   "declined": 0.29987373737373735,
+   "accuracy": 0.4693683664876299,
+   "halluc": 0.09473684210526316,
+   "random_accuracy": 0.45971120812251925,
+   "random_halluc": 0.2160587418163916,
+   "avoided": 0.6956521739130435
+  },
+  {
+   "setting": "balanced",
+   "rule": "low predicted quality",
+   "declined": 0.0,
+   "accuracy": 0.5579532817845219,
+   "halluc": 0.21149897330595482,
+   "random_accuracy": 0.5579532817845219,
+   "random_halluc": 0.21149897330595482,
+   "avoided": 0.0
+  },
+  {
+   "setting": "balanced",
+   "rule": "low predicted quality",
+   "declined": 0.0505050505050505,
+   "accuracy": 0.5677679510283794,
+   "halluc": 0.21017699115044247,
+   "random_accuracy": 0.5579114092110637,
+   "random_halluc": 0.2115624819085171,
+   "avoided": 0.07766990291262135
+  },
+  {
+   "setting": "balanced",
+   "rule": "low predicted quality",
+   "declined": 0.10037878787878785,
+   "accuracy": 0.5807003497169703,
+   "halluc": 0.21514423076923078,
+   "random_accuracy": 0.5581136761466299,
+   "random_halluc": 0.2112841948860259,
+   "avoided": 0.13106796116504854
+  },
+  {
+   "setting": "balanced",
+   "rule": "low predicted quality",
+   "declined": 0.20012626262626265,
+   "accuracy": 0.5902134011831598,
+   "halluc": 0.24486803519061584,
+   "random_accuracy": 0.5578554891679331,
+   "random_halluc": 0.21195054176441105,
+   "avoided": 0.18932038834951456
+  },
+  {
+   "setting": "balanced",
+   "rule": "low predicted quality",
+   "declined": 0.29987373737373735,
+   "accuracy": 0.6052468213186737,
+   "halluc": 0.2945590994371482,
+   "random_accuracy": 0.5580199377120623,
+   "random_halluc": 0.21145712960265028,
+   "avoided": 0.23786407766990292
+  },
+  {
+   "setting": "balanced",
+   "rule": "high hallucination risk",
+   "declined": 0.0,
+   "accuracy": 0.5579532817845219,
+   "halluc": 0.21149897330595482,
+   "random_accuracy": 0.5579532817845219,
+   "random_halluc": 0.21149897330595482,
+   "avoided": 0.0
+  },
+  {
+   "setting": "balanced",
+   "rule": "high hallucination risk",
+   "declined": 0.0505050505050505,
+   "accuracy": 0.5723390946454007,
+   "halluc": 0.18252212389380532,
+   "random_accuracy": 0.5577862187201816,
+   "random_halluc": 0.21156358650541204,
+   "avoided": 0.19902912621359223
+  },
+  {
+   "setting": "balanced",
+   "rule": "high hallucination risk",
+   "declined": 0.10037878787878785,
+   "accuracy": 0.5845198985891507,
+   "halluc": 0.15745192307692307,
+   "random_accuracy": 0.5576342636053829,
+   "random_halluc": 0.2117928345466546,
+   "avoided": 0.3640776699029126
+  },
+  {
+   "setting": "balanced",
+   "rule": "high hallucination risk",
+   "declined": 0.20012626262626265,
+   "accuracy": 0.5866147241432832,
+   "halluc": 0.11733333333333333,
+   "random_accuracy": 0.5579815033385668,
+   "random_halluc": 0.21152546678873038,
+   "avoided": 0.5728155339805825
+  },
+  {
+   "setting": "balanced",
+   "rule": "high hallucination risk",
+   "declined": 0.29987373737373735,
+   "accuracy": 0.5860302273725937,
+   "halluc": 0.09724238026124818,
+   "random_accuracy": 0.558010879753127,
+   "random_halluc": 0.21123423860160456,
+   "avoided": 0.6747572815533981
+  },
+  {
+   "setting": "balanced + penalty",
+   "rule": "low predicted quality",
+   "declined": 0.0,
+   "accuracy": 0.5752354787542188,
+   "halluc": 0.20205128205128206,
+   "random_accuracy": 0.5752354787542188,
+   "random_halluc": 0.20205128205128206,
+   "avoided": 0.0
+  },
+  {
+   "setting": "balanced + penalty",
+   "rule": "low predicted quality",
+   "declined": 0.0505050505050505,
+   "accuracy": 0.5866343074113581,
+   "halluc": 0.2022099447513812,
+   "random_accuracy": 0.5753466168984864,
+   "random_halluc": 0.20214548725591466,
+   "avoided": 0.07106598984771574
+  },
+  {
+   "setting": "balanced + penalty",
+   "rule": "low predicted quality",
+   "declined": 0.10037878787878785,
+   "accuracy": 0.5920111266593261,
+   "halluc": 0.20479041916167665,
+   "random_accuracy": 0.5749187332414466,
+   "random_halluc": 0.20186765959040953,
+   "avoided": 0.1319796954314721
+  },
+  {
+   "setting": "balanced + penalty",
+   "rule": "low predicted quality",
+   "declined": 0.20012626262626265,
+   "accuracy": 0.603916007881031,
+   "halluc": 0.23837209302325582,
+   "random_accuracy": 0.5754841668759768,
+   "random_halluc": 0.20224779244198188,
+   "avoided": 0.16751269035532995
+  },
+  {
+   "setting": "balanced + penalty",
+   "rule": "low predicted quality",
+   "declined": 0.29987373737373735,
+   "accuracy": 0.6196227069299064,
+   "halluc": 0.2851851851851852,
+   "random_accuracy": 0.57674988301214,
+   "random_halluc": 0.2015985332271287,
+   "avoided": 0.2182741116751269
+  },
+  {
+   "setting": "balanced + penalty",
+   "rule": "high hallucination risk",
+   "declined": 0.0,
+   "accuracy": 0.5752354787542188,
+   "halluc": 0.20205128205128206,
+   "random_accuracy": 0.5752354787542188,
+   "random_halluc": 0.20205128205128206,
+   "avoided": 0.0
+  },
+  {
+   "setting": "balanced + penalty",
+   "rule": "high hallucination risk",
+   "declined": 0.0505050505050505,
+   "accuracy": 0.5872160893262517,
+   "halluc": 0.16979051819184124,
+   "random_accuracy": 0.5751418097981019,
+   "random_halluc": 0.20187765131572674,
+   "avoided": 0.2182741116751269
+  },
+  {
+   "setting": "balanced + penalty",
+   "rule": "high hallucination risk",
+   "declined": 0.10037878787878785,
+   "accuracy": 0.5966126304187246,
+   "halluc": 0.13706793802145412,
+   "random_accuracy": 0.5757614536938331,
+   "random_halluc": 0.2015299624997936,
+   "avoided": 0.41624365482233505
+  },
+  {
+   "setting": "balanced + penalty",
+   "rule": "high hallucination risk",
+   "declined": 0.20012626262626265,
+   "accuracy": 0.5983738476822015,
+   "halluc": 0.10574412532637076,
+   "random_accuracy": 0.5751266843561875,
+   "random_halluc": 0.202081647795152,
+   "avoided": 0.5888324873096447
+  },
+  {
+   "setting": "balanced + penalty",
+   "rule": "high hallucination risk",
+   "declined": 0.29987373737373735,
+   "accuracy": 0.5970601127261941,
+   "halluc": 0.08356940509915015,
+   "random_accuracy": 0.5763218377428438,
+   "random_halluc": 0.20111906756319647,
+   "avoided": 0.700507614213198
+  },
+  {
+   "setting": "accurate",
+   "rule": "low predicted quality",
+   "declined": 0.0,
+   "accuracy": 0.6575983607056588,
+   "halluc": 0.164778578784758,
+   "random_accuracy": 0.6575983607056588,
+   "random_halluc": 0.164778578784758,
+   "avoided": 0.0
+  },
+  {
+   "setting": "accurate",
+   "rule": "low predicted quality",
+   "declined": 0.0505050505050505,
+   "accuracy": 0.6586674224453215,
+   "halluc": 0.16943521594684385,
+   "random_accuracy": 0.6574826051745949,
+   "random_halluc": 0.16477358592962904,
+   "avoided": 0.04375
+  },
+  {
+   "setting": "accurate",
+   "rule": "low predicted quality",
+   "declined": 0.10037878787878785,
+   "accuracy": 0.6579900374440446,
+   "halluc": 0.18523002421307505,
+   "random_accuracy": 0.6577782885261934,
+   "random_halluc": 0.16452273708414786,
+   "avoided": 0.04375
+  },
+  {
+   "setting": "accurate",
+   "rule": "low predicted quality",
+   "declined": 0.20012626262626265,
+   "accuracy": 0.6595389134631124,
+   "halluc": 0.21925925925925926,
+   "random_accuracy": 0.6583244159042763,
+   "random_halluc": 0.16395087735080555,
+   "avoided": 0.075
+  },
+  {
+   "setting": "accurate",
+   "rule": "low predicted quality",
+   "declined": 0.29987373737373735,
+   "accuracy": 0.6742658280953684,
+   "halluc": 0.26037735849056604,
+   "random_accuracy": 0.6571531114866734,
+   "random_halluc": 0.16469705594569778,
+   "avoided": 0.1375
+  },
+  {
+   "setting": "accurate",
+   "rule": "high hallucination risk",
+   "declined": 0.0,
+   "accuracy": 0.6575983607056588,
+   "halluc": 0.164778578784758,
+   "random_accuracy": 0.6575983607056588,
+   "random_halluc": 0.164778578784758,
+   "avoided": 0.0
+  },
+  {
+   "setting": "accurate",
+   "rule": "high hallucination risk",
+   "declined": 0.0505050505050505,
+   "accuracy": 0.6752897628708534,
+   "halluc": 0.12569521690767518,
+   "random_accuracy": 0.6577721527586161,
+   "random_halluc": 0.1645605832993212,
+   "avoided": 0.29375
+  },
+  {
+   "setting": "accurate",
+   "rule": "high hallucination risk",
+   "declined": 0.10037878787878785,
+   "accuracy": 0.6888672304265007,
+   "halluc": 0.09123649459783914,
+   "random_accuracy": 0.6573930735069554,
+   "random_halluc": 0.16478603382475132,
+   "avoided": 0.525
+  },
+  {
+   "setting": "accurate",
+   "rule": "high hallucination risk",
+   "declined": 0.20012626262626265,
+   "accuracy": 0.6879524888380137,
+   "halluc": 0.06775407779171895,
+   "random_accuracy": 0.6572256475267204,
+   "random_halluc": 0.1646213771244726,
+   "avoided": 0.6625
+  },
+  {
+   "setting": "accurate",
+   "rule": "high hallucination risk",
+   "declined": 0.29987373737373735,
+   "accuracy": 0.6834794053206678,
+   "halluc": 0.06167979002624672,
+   "random_accuracy": 0.6570405425607129,
+   "random_halluc": 0.1649449364519189,
+   "avoided": 0.70625
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/hallucination/shipped.json (abstention; the 0% rows are answer_all, where random equals answering all)"
+  }
+ ]
+}

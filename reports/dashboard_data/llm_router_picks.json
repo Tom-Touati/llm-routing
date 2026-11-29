@@ -1,0 +1,89 @@
+{
+ "rows": [
+  {
+   "who": "Cheapest model that was right (hindsight)",
+   "model": "Qwen3-0.6B",
+   "share": 0.4875502008032129
+  },
+  {
+   "who": "Cheapest model that was right (hindsight)",
+   "model": "Qwen3-1.7B",
+   "share": 0.13975903614457832
+  },
+  {
+   "who": "Cheapest model that was right (hindsight)",
+   "model": "Qwen3-4B",
+   "share": 0.08755020080321285
+  },
+  {
+   "who": "Cheapest model that was right (hindsight)",
+   "model": "Qwen2.5-Coder-1.5B",
+   "share": 0.22329317269076304
+  },
+  {
+   "who": "Cheapest model that was right (hindsight)",
+   "model": "Granite-4.2-3B",
+   "share": 0.061847389558232935
+  },
+  {
+   "who": "Qwen3-1.7B as router",
+   "model": "Qwen3-0.6B",
+   "share": 0.0025252525252525255
+  },
+  {
+   "who": "Qwen3-1.7B as router",
+   "model": "Qwen3-1.7B",
+   "share": 0.2758838383838384
+  },
+  {
+   "who": "Qwen3-1.7B as router",
+   "model": "Qwen3-4B",
+   "share": 0.711489898989899
+  },
+  {
+   "who": "Qwen3-1.7B as router",
+   "model": "Qwen2.5-Coder-1.5B",
+   "share": 0.008838383838383838
+  },
+  {
+   "who": "Qwen3-1.7B as router",
+   "model": "Granite-4.2-3B",
+   "share": 0.0012626262626262627
+  },
+  {
+   "who": "Qwen3-4B as router",
+   "model": "Qwen3-0.6B",
+   "share": 0.025883838383838384
+  },
+  {
+   "who": "Qwen3-4B as router",
+   "model": "Qwen3-1.7B",
+   "share": 0.45454545454545453
+  },
+  {
+   "who": "Qwen3-4B as router",
+   "model": "Qwen3-4B",
+   "share": 0.5157828282828283
+  },
+  {
+   "who": "Qwen3-4B as router",
+   "model": "Qwen2.5-Coder-1.5B",
+   "share": 0.0031565656565656565
+  },
+  {
+   "who": "Qwen3-4B as router",
+   "model": "Granite-4.2-3B",
+   "share": 0.0006313131313131314
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/llm_router/results.json (agreement: target_share on the 1,245 answerable questions, pick_share on all 1,584)"
+  }
+ ]
+}

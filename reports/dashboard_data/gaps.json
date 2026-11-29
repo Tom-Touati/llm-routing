@@ -38,15 +38,15 @@
   },
   {
    "gap": "7 label noise",
-   "state": "running",
-   "status": "600 questions x 4 samples x 5 arms queued (stage 2); analysis ready",
-   "evidence": "scripts/noise_ceiling.py"
+   "state": "closed",
+   "status": "closed (dev, 600 questions x 4 samples at T=0.7 x 5 models): samples disagree on 16% of cells, greedy label = sample majority on 94%; split-half reliability of the per-question profile 0.86 (0.92 for 4 samples). Oracle on expected success 0.780 vs 0.789 on greedy labels, so the oracle gap is mostly real, not noise; routers rank the same on either label",
+   "evidence": "reports/standard/noise_ceiling.md"
   },
   {
    "gap": "8 contamination",
-   "state": "running",
-   "status": "completion probe queued (stage 2)",
-   "evidence": "scripts/contamination_probe.py"
+   "state": "closed",
+   "status": "closed (7 models): public questions reproduced verbatim (8 words) 5.8-9.3% vs 0-2% for never-published agent-written ones; the overlap gap is significant for every model but similar across models (LCS gap 0.03-0.13), so it inflates absolute scores a little and does not favour one model in routing",
+   "evidence": "reports/standard/contamination.md"
   },
   {
    "gap": "9 traffic mix",
@@ -63,14 +63,38 @@
   {
    "gap": "11 embedding backbone",
    "state": "running",
-   "status": "re-queued on the workstation (box B lost)",
-   "evidence": "reports/cv/emb_*"
+   "status": "bge-large done (dev CV): best router +0.0110 vs +0.0099 with bge-small; kNN +0.0083 vs +0.0030. mxbai-embed-large running on box C",
+   "evidence": "reports/cv/emb_BAAI_bge-large-en-v1_5/results.md"
   },
   {
    "gap": "12 corroboration",
    "state": "open",
    "status": "noted above",
    "evidence": ""
+  },
+  {
+   "gap": "13 per-domain errors (added)",
+   "state": "closed",
+   "status": "closed (fresh test): 21% of questions no model solves; the router misses a cheaper solver on 10%; regret concentrated in MMLU (23%) and text-to-SQL (13%), where more data does not help; data helps banking77, ARC, FinQA, HotpotQA, SQuAD v2",
+   "evidence": "reports/error_analysis/domains.md"
+  },
+  {
+   "gap": "14 broken outputs (added)",
+   "state": "closed",
+   "status": "closed (fresh test): a strict gold-free output check + retry on the next-best model adds +0.011 quality for +0.4 s in balanced mode",
+   "evidence": "reports/error_analysis/guard.md"
+  },
+  {
+   "gap": "15 hallucination (added)",
+   "state": "closed",
+   "status": "closed (fresh test): automatic label on the 63% of questions where it is checkable (agreement with the 20B judge 82%, kappa 0.28); 4B and Granite 16-17%, small models 23%; a per-question hallucination penalty cuts fast mode's rate by 1.5 points at no quality cost",
+   "evidence": "reports/hallucination/results.md"
+  },
+  {
+   "gap": "16 LLM as router (added)",
+   "state": "closed",
+   "status": "closed (fresh test, exploratory): Qwen3-1.7B/4B picking or rating difficulty; best variant +0.006 vs topic routing, below the cluster router; -0.035 to -0.17 once its own CPU time counts",
+   "evidence": "reports/llm_router/results.md"
   }
  ],
  "meta": [
@@ -80,7 +104,7 @@
   },
   {
    "label": "From",
-   "value": "docs/gap_analysis.md (status table)"
+   "value": "docs/gap_analysis.md (status table, sorted by gap number)"
   }
  ]
 }
