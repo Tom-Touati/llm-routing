@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -38,6 +39,16 @@ LARGE = ("qwen3-4b", "granite-4.2-3b")
 
 
 def guard():
+    # On a server without the git history: LLMR_GUARD_SHA256="<sha of prereg>,<sha of frozen.json>", taken on the
+    # workstation from `git show HEAD:<file> | sha256sum`; the files here must hash to exactly those committed copies.
+    pinned = os.environ.get("LLMR_GUARD_SHA256")
+    if pinned:
+        import hashlib
+        files = ("reports/prereg_answer_space.md", "reports/answer_space/frozen.json")
+        got = [hashlib.sha256((ROOT / f).read_text(encoding="utf-8").replace("\r\n", "\n").encode()).hexdigest() for f in files]
+        if got != pinned.split(","):
+            sys.exit("files differ from the committed copies (LLMR_GUARD_SHA256)")
+        return
     for f in ("reports/prereg_answer_space.md", "reports/answer_space/frozen.json"):
         committed = subprocess.run(["git", "-C", str(ROOT), "show", f"HEAD:{f}"], capture_output=True, text=True).stdout
         if not committed:
