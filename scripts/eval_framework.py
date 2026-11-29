@@ -341,15 +341,18 @@ def engine_checks(dec: Decisions, recs, paraphrases, overhead_ms: float = 150.0)
                    round(float(np.quantile(ms, 0.95)), 1), f"median {np.median(ms):.1f} ms; {machine()}"))
     if paraphrases and Path(paraphrases).exists():
         rows = list(read_jsonl(paraphrases))
-        flips, tot, qflip = 0, 0, 0
-        for r in rows:
-            for m in ("balanced",):
+        for m in [k for k, c in eng.modes.items() if c.kind != "depth"]:
+            flips, tot, ex = 0, 0, []
+            for r in rows:
                 base = eng.route(r["original"], m).arm
                 for p in r["paraphrases"]:
                     tot += 1
-                    flips += eng.route(p, m).arm != base
-        S.append(check("paraphrase flip rate < 20% (balanced)", bool(flips / max(tot, 1) < 0.20), round(flips / max(tot, 1), 3),
-                       f"{tot} paraphrases of {len(rows)} questions"))
+                    arm = eng.route(p, m).arm
+                    if arm != base:
+                        flips += 1
+                        ex.append(f"{r['prompt_id']}: {base}->{arm}")
+            S.append(check(f"paraphrase flip rate < 20% [{m}]", bool(flips / max(tot, 1) < 0.20), round(flips / max(tot, 1), 3),
+                           f"{tot} paraphrases of {len(rows)} questions; e.g. " + "; ".join(ex[:3])))
     else:
         S.append(check("paraphrase flip rate", None, None, "no paraphrase file"))
     return S
