@@ -85,3 +85,19 @@ Ordered by how much each would change a reader's conclusion and how cheap it is 
   nested, so expect less. Our real gain is latency at matched quality, which is what our modes and the length lever
   target.
 - The large oracle gap comes from questions few models solve (gap 2) and is partly label noise (gap 7).
+
+## Status (updated as gaps close)
+| gap | status | evidence |
+|---|---|---|
+| 1 standard metrics | closed (dev); applied to each fresh test as it runs | src/llm_router/eval/standard.py, reports/standard/dev.md |
+| 2 recall by number of models solving | closed (dev) | reports/standard/dev.md |
+| 3 pool composition | script ready; runs when phi-4-mini / llama-3.2-1b first-wave labels land | scripts/pool_lab.py subsets |
+| 4 onboarding a new model | script ready; same trigger | scripts/pool_lab.py onboarding |
+| 5 out of distribution | pre-registered (6089795); labelling starts 21:00 UTC on box B | reports/prereg_ood.md |
+| 6 RouteLLM retrained | SW, MF done (dev, two-model setting); BERT retraining queued (stage 2) | reports/standard/routellm.md |
+| 7 label noise | 600 questions x 4 samples x 5 arms queued (stage 2); analysis ready | scripts/noise_ceiling.py |
+| 8 contamination | completion probe queued (stage 2) | scripts/contamination_probe.py |
+| 9 traffic mix | closed (dev): gain positive under all six mixes | reports/standard/calibration_mix.md |
+| 10 calibration | closed (dev): ECE 0.02-0.06; recalibration does not help routing | reports/standard/calibration_mix.md |
+| 11 embedding backbone | running (box B CPU: bge-large, mxbai-large) | reports/cv/emb_* |
+| 12 corroboration | noted above | |
