@@ -1,0 +1,21 @@
+router: cluster | arms: qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, 
+granite-4.2-3b | trained on 3426 labelled prompts
+╭─ question ───────────────────────────────────────────────────────────────────╮
+│ Who was the 14th person to walk on the Moon?                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.34           2.4s           30%
+  qwen3-1.7b                   0.53           3.8s           28%
+→ qwen3-4b                     0.62           9.8s           24%
+  qwen2.5-coder-1.5b           0.44           1.7s           29%
+  granite-4.2-3b               0.56          13.2s           23%
+mode=balanced  selected=qwen3-4b  (highest predicted quality (0.62); worth the 
+extra latency in 'balanced' mode (hallucination risk counted))  routing 1254 ms
+high hallucination risk for this question (24%): verify the answer against a 
+source
+loaded qwen3-4b in 3.7s (not resident yet; use --preload to load all models up 
+front)
+qwen3-4b answering…
+Peggy Whitson. She was the 14th person to walk on the Moon during the Apollo 14 mission in 1971.
+latency 44.2s (predicted 9.8s), first token 25.2s
+

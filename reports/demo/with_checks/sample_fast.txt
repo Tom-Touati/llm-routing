@@ -1,0 +1,281 @@
+router: cluster | arms: qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, 
+granite-4.2-3b | trained on 3426 labelled prompts
+10 questions from samples/sample_inputs.txt
+
+╭─ Q1 question ────────────────────────────────────────────────────────────────╮
+│ What is the capital of Canada?                                               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.38           1.7s           41%
+→ qwen3-1.7b                   0.50           2.4s           37%
+  qwen3-4b                     0.60           5.2s           33%
+  qwen2.5-coder-1.5b           0.44           1.4s           39%
+  granite-4.2-3b               0.53           5.5s           33%
+mode=fast  selected=qwen3-1.7b  (best predicted quality within the 4.7s budget) 
+routing 1007 ms
+high hallucination risk for this question (37%): verify the answer against a 
+source
+loaded qwen3-1.7b in 1.8s (not resident yet; use --preload to load all models up
+front)
+qwen3-1.7b answering…
+The capital of Canada is Ottawa.
+
+Explanation: Ottawa is the capital city of Canada, located in the central part of the country. It is home to the Canadian government and is a major political, cultural, and economic center.
+latency 20.1s (predicted 2.4s), first token 8.8s
+
+╭─ Q2 question ────────────────────────────────────────────────────────────────╮
+│ Write a Python function that returns the n-th Fibonacci number using         │
+│ memoization.                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.28           4.9s           14%
+  qwen3-1.7b                   0.44           5.9s           11%
+  qwen3-4b                     0.55          12.0s            9%
+→ qwen2.5-coder-1.5b           0.40           3.5s           10%
+  granite-4.2-3b               0.47          18.4s            6%
+mode=fast  selected=qwen2.5-coder-1.5b  (best predicted quality within the 4.7s 
+budget)  routing 239 ms
+loaded qwen2.5-coder-1.5b in 1.4s (not resident yet; use --preload to load all 
+models up front)
+qwen2.5-coder-1.5b answering…
+```python
+def fibonacci(n, memo={}):
+    # Base case: the first two Fibonacci numbers are 0 and 1
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    # Check if the result is already in the memo dictionary
+    elif n in memo:
+        return memo[n]
+    # Recursive case: sum of the two preceding Fibonacci numbers
+    else:
+        memo[n] = fibonacci(n-1, memo) + fibonacci(n-2, memo)
+        return memo[n]
+```
+Explanation:
+The function `fibonacci` calculates the n-th Fibonacci number using memoization. Memoization is a technique where we store the results of expensive function calls and return the cached result when the same inputs occur again. This optimization reduces the time complexity of the function from exponential to linear, especially for large values of n. The function uses a dictionary `memo` to store the results of previously computed Fibonacci numbers. If the input `n` is already in the `memo` dictionary, the function returns the cached result. Otherwise, it calculates the Fibonacci number recursively by summing the two preceding Fibonacci numbers and stores the result in the `memo` dictionary before returning it.
+latency 104.6s (predicted 3.5s), first token 8.9s
+
+╭─ Q3 question ────────────────────────────────────────────────────────────────╮
+│ Our team had 1,240 support tickets in March and 1,550 in April. By what      │
+│ percentage did the ticket volume grow, and if growth continues at the same   │
+│ rate, roughly how many tickets should we expect in May?                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.42           4.0s           14%
+  qwen3-1.7b                   0.61           6.8s           13%
+  qwen3-4b                     0.71          13.1s           10%
+→ qwen2.5-coder-1.5b           0.48           3.1s           15%
+  granite-4.2-3b               0.64          31.8s           10%
+mode=fast  selected=qwen2.5-coder-1.5b  (best predicted quality within the 4.7s 
+budget)  routing 149 ms
+qwen2.5-coder-1.5b answering…
+To calculate the percentage growth in ticket volume from March to April, we use the formula:
+\[ \text{Percentage Growth} = \left( \frac{\text{New Value} - \text{Old Value}}{\text{Old Value}} \right) \times 100 \]
+Substituting the given values:
+\[ \text{Percentage Growth} = \left( \frac{1550 - 1240}{1240} \right) \times 100 = \left( \frac{310}{1240} \right) \times 100 \approx 24.85\% \]
+This means the ticket volume grew by approximately 24.85% from March to April.
+
+To estimate the ticket volume for May, we multiply the April ticket volume by the growth rate:
+\[ \text{May Ticket Volume} = 1550 \times (1 + 0.2485) = 1550 \times 1.2485 \approx 1940 \]
+Therefore, we should expect about 1940 tickets in May.
+
+Explanation:
+- The percentage growth is calculated by finding the difference between the new and old values and dividing by the old value, then multiplying by 100 to get the percentage.
+- The ticket volume for May is estimated by multiplying the April ticket volume by the growth rate, which is the percentage increase expressed as a decimal (1 + growth rate).
+latency 126.8s (predicted 3.1s), first token 8.0s
+
+╭─ Q4 question ────────────────────────────────────────────────────────────────╮
+│ Summarize this conversation in two sentences:                                │
+│ Dana: Hi Mark, the vendor says the server migration slips to next Friday.    │
+│ Mark: That clashes with the quarter-end freeze. Can they do Wednesday?       │
+│ Dana: I asked. Wednesday works if we approve overtime for their team.        │
+│ Mark: Fine, approve it, but cap it at 10 hours. Please tell finance.         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.42           4.6s            5%
+  qwen3-1.7b                   0.57           7.9s            6%
+  qwen3-4b                     0.69          15.3s            3%
+→ qwen2.5-coder-1.5b           0.44           3.6s            6%
+  granite-4.2-3b               0.68          17.5s            4%
+mode=fast  selected=qwen2.5-coder-1.5b  (best predicted quality within the 4.7s 
+budget)  routing 147 ms
+qwen2.5-coder-1.5b answering…
+Mark agrees to approve overtime for Dana's team on Wednesday, but caps it at 10 hours. Dana will inform finance of this change.
+latency 20.5s (predicted 3.6s), first token 10.2s
+
+╭─ Q5 question ────────────────────────────────────────────────────────────────╮
+│ Classify the intent of this customer message as one of: card_lost,           │
+│ refund_request, billing_question, account_access. Message: "I was charged    │
+│ twice for the same subscription this month, can you help?"                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.30           2.1s           17%
+→ qwen3-1.7b                   0.48           3.2s           21%
+  qwen3-4b                     0.60           6.9s            7%
+  qwen2.5-coder-1.5b           0.41           1.9s           17%
+  granite-4.2-3b               0.56           7.8s            5%
+mode=fast  selected=qwen3-1.7b  (best predicted quality within the 4.7s budget) 
+routing 129 ms
+high hallucination risk for this question (21%): verify the answer against a 
+source
+qwen3-1.7b answering…
+card_lost, refund_request, billing_question, account_access
+
+Explanation: The message indicates a billing issue where the customer was charged twice for the same subscription, which falls under billing_question. It also implies a refund request, but the primary intent is billing-related.
+latency 24.0s (predicted 3.2s), first token 8.8s
+
+╭─ Q6 question ────────────────────────────────────────────────────────────────╮
+│ Rewrite this email to sound more professional: "hey, the report is late      │
+│ again, need it by tomorrow or we're in trouble."                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.54           5.1s            6%
+  qwen3-1.7b                   0.66           7.9s            6%
+  qwen3-4b                     0.76          14.8s            4%
+→ qwen2.5-coder-1.5b           0.50           3.0s            6%
+  granite-4.2-3b               0.67          18.4s            4%
+mode=fast  selected=qwen2.5-coder-1.5b  (best predicted quality within the 4.7s 
+budget)  routing 96 ms
+qwen2.5-coder-1.5b answering…
+Subject: Urgent: Report Due Tomorrow
+
+Dear [Recipient's Name],
+
+I hope this email finds you well. I wanted to follow up on the report that was due yesterday. Unfortunately, it has been delayed again, and I need it by tomorrow to avoid any potential issues.
+
+Could you please provide a new copy of the report by tomorrow? If you have any questions or need further assistance, please don't hesitate to contact me.
+
+Thank you for your understanding and cooperation.
+
+Best regards,
+
+[Your Name]
+latency 29.9s (predicted 3.0s), first token 8.6s
+
+╭─ Q7 question ────────────────────────────────────────────────────────────────╮
+│ Explain the difference between a process and a thread, and when you would    │
+│ use each.                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.40           1.8s           16%
+→ qwen3-1.7b                   0.60           3.0s           14%
+  qwen3-4b                     0.69           6.6s           13%
+  qwen2.5-coder-1.5b           0.50           1.6s           15%
+  granite-4.2-3b               0.62           7.5s           13%
+mode=fast  selected=qwen3-1.7b  (best predicted quality within the 4.7s budget) 
+routing 90 ms
+qwen3-1.7b answering…
+A **process** is a program in execution, with its own memory space and independent execution. A **thread** is a sequence of instructions that can be executed independently of other instructions in the same process. 
+
+You would use a **process** when you need isolation and separate execution environments, such as running different applications. You would use a **thread** when you need to perform tasks concurrently within a single process, such as handling multiple tasks or events.
+latency 46.9s (predicted 3.0s), first token 9.0s
+
+╭─ Q8 question ────────────────────────────────────────────────────────────────╮
+│ A warehouse ships 3 kinds of boxes: small boxes weigh 2 kg, medium 5 kg and  │
+│ large 9 kg. A truck carries 14 small, 9 medium and 6 large boxes. What is    │
+│ the total weight, and how many more medium boxes could it take before        │
+│ reaching 200 kg?                                                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+→ qwen3-0.6b                   0.45           7.4s            5%
+  qwen3-1.7b                   0.63          12.0s            5%
+  qwen3-4b                     0.75          20.7s            4%
+  qwen2.5-coder-1.5b           0.53           7.8s            5%
+  granite-4.2-3b               0.67          36.8s            4%
+mode=fast  selected=qwen3-0.6b  (no arm fits the budget, so the fastest one)  
+routing 168 ms
+loaded qwen3-0.6b in 1.1s (not resident yet; use --preload to load all models up
+front)
+qwen3-0.6b answering…
+The total weight of the boxes is $14 \times 2 + 9 \times 5 + 6 \times 9 = 28 + 45 + 54 = 127$ kg. To reach 200 kg, the truck needs $200 - 127 = 73$ kg more. Since medium boxes weigh 5 kg each, the number of medium boxes needed is $73 \div 5 = 14.6$, so the truck can take 14 more medium boxes.  
+
+Total weight: **127 kg**.  
+Number of medium boxes needed: **14**.
+latency 32.2s (predicted 7.4s), first token 8.7s
+
+╭─ Q9 question ────────────────────────────────────────────────────────────────╮
+│ Extract the invoice number, the total amount and the due date from this text │
+│ as JSON: "Invoice INV-20931 from Northwind Ltd. Amount due: $4,812.50.       │
+│ Please pay by 15 January 2027."                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.44           8.4s           15%
+  qwen3-1.7b                   0.61          13.7s           18%
+  qwen3-4b                     0.71          24.3s           13%
+→ qwen2.5-coder-1.5b           0.57           6.3s           16%
+  granite-4.2-3b               0.70          31.9s           12%
+mode=fast  selected=qwen2.5-coder-1.5b  (no arm fits the budget, so the fastest 
+one)  routing 157 ms
+loaded qwen2.5-coder-1.5b in 1.7s (not resident yet; use --preload to load all 
+models up front)
+qwen2.5-coder-1.5b answering…
+```json
+{
+  "invoice_number": "INV-20931",
+  "total_amount": 4812.50,
+  "due_date": "15 January 2027"
+}
+```
+Explanation: The text contains the invoice number, total amount, and due date in a clear and structured format. The invoice number is extracted using the string "INV-20931", the total amount is extracted using the string "4,812.50", and the due date is extracted using the string "15 January 2027". These values are then formatted as a JSON object to make them easy to read and use in a programming context.
+latency 61.1s (predicted 6.3s), first token 10.7s
+
+╭─ Q10 question ───────────────────────────────────────────────────────────────╮
+│ Prove that the square root of 2 is irrational.                               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.31           4.3s           20%
+  qwen3-1.7b                   0.47           6.4s           17%
+  qwen3-4b                     0.58          12.3s           15%
+→ qwen2.5-coder-1.5b           0.40           3.7s           17%
+  granite-4.2-3b               0.48          28.4s           13%
+mode=fast  selected=qwen2.5-coder-1.5b  (best predicted quality within the 4.7s 
+budget)  routing 91 ms
+qwen2.5-coder-1.5b answering…
+To prove that the square root of 2 is irrational, we will use a proof by contradiction. Here is the step-by-step reasoning:
+
+1. **Assume the opposite**: Suppose that the square root of 2 is rational. This means that there exists a fraction \( \frac{a}{b} \) (where \( a \) and \( b \) are integers with no common factors other than 1) such that:
+   \[
+   \sqrt{2} = \frac{a}{b}
+   \]
+
+2. **Square both sides**: To eliminate the square root, we square both sides of the equation:
+   \[
+   (\sqrt{2})^2 = \left(\frac{a}{b}\right)^2
+   \]
+   This simplifies to:
+   \[
+   2 = \frac{a^2}{b^2}
+   \]
+
+3. **Cross-multiply**: To clear the fraction, we cross-multiply:
+   \[
+   2b^2 = a^2
+   \]
+
+4. **Isolate \( a^2 \)**: We isolate \( a^2 \) by multiplying both sides by 2:
+   \[
+   a^2 = 2b^2
+   \]
+
+5. **Take the square root of both sides**: We take the square root of both sides of the equation:
+   \[
+   a = \sqrt{2b^2}
+   \]
+   Since \( b^2 \) is a positive integer, \( \sqrt{2b^2} \) is also a positive integer. Let's denote this integer by \( c \), so:
+   \[
+   a = c
+   \]
+
+6. **Substitute back into the equation**: We substitute \( a = c \) back into the equation \( a^2 =
+latency 93.9s (predicted 3.7s), first token 8.2s
+
+check failed: answer cut off at the token limit → retrying once with qwen3-0.6b
+qwen3-0.6b answering (thinking enabled for deep mode)…
+The square root of 2 is irrational because it cannot be expressed as a fraction of two integers, and this property is known as the irrationality of square roots of non-square integers.  
+
+**Explanation:**  
+A number is irrational if it cannot be written as a ratio of two integers. Since √2 is not a rational number, it is irrational. This is a well-established mathematical fact.
+latency 13.5s (predicted 4.3s), first token 7.7s
+

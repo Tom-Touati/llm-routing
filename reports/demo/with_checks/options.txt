@@ -1,0 +1,22 @@
+router: cluster | arms: qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, 
+granite-4.2-3b | trained on 3426 labelled prompts
+╭─ question ───────────────────────────────────────────────────────────────────╮
+│ Classify this ticket as one of: hardware, software, access. Ticket: "My      │
+│ laptop screen flickers after the update."                                    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.42           1.8s           15%
+→ qwen3-1.7b                   0.54           2.9s           15%
+  qwen3-4b                     0.59           6.1s           12%
+  qwen2.5-coder-1.5b           0.47           1.6s           17%
+  granite-4.2-3b               0.51           7.2s           11%
+mode=fast  selected=qwen3-1.7b  (best predicted quality within the 4.7s budget) 
+routing 949 ms
+loaded qwen3-1.7b in 1.8s (not resident yet; use --preload to load all models up
+front)
+qwen3-1.7b answering…
+hardware
+
+Explanation: The issue described is related to the laptop screen, which is a hardware component. The problem occurs after an update, suggesting a hardware-related issue.
+latency 16.3s (predicted 2.9s), first token 9.8s
+

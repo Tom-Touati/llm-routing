@@ -1,0 +1,205 @@
+router: cluster | arms: qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, 
+granite-4.2-3b | trained on 3426 labelled prompts
+10 questions from samples/sample_inputs.txt
+
+╭─ Q1 question ────────────────────────────────────────────────────────────────╮
+│ What is the capital of Canada?                                               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.38           1.7s           41%
+  qwen3-1.7b                   0.50           2.4s           37%
+→ qwen3-4b                     0.60           5.2s           33%
+  qwen2.5-coder-1.5b           0.44           1.4s           39%
+  granite-4.2-3b               0.53           5.5s           33%
+mode=balanced  selected=qwen3-4b  (highest predicted quality (0.60); worth the 
+extra latency in 'balanced' mode (hallucination risk counted))  routing 1565 ms
+high hallucination risk for this question (33%): verify the answer against a 
+source
+basic router (topic) would pick qwen3-4b (same)
+loaded qwen3-4b in 6.5s (not resident yet; use --preload to load all models up 
+front)
+qwen3-4b answering…
+Ottawa. The capital of Canada is Ottawa, which is also the seat of government and home to the Parliament of Canada.
+latency 80.1s (predicted 5.2s), first token 27.7s
+
+╭─ Q2 question ────────────────────────────────────────────────────────────────╮
+│ Write a Python function that returns the n-th Fibonacci number using         │
+│ memoization.                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.28           4.9s           14%
+  qwen3-1.7b                   0.44           5.9s           11%
+→ qwen3-4b                     0.55          12.0s            9%
+  qwen2.5-coder-1.5b           0.40           3.5s           10%
+  granite-4.2-3b               0.47          18.4s            6%
+mode=balanced  selected=qwen3-4b  (highest predicted quality (0.55); worth the 
+extra latency in 'balanced' mode (hallucination risk counted))  routing 141 ms
+basic router (topic) would pick qwen2.5-coder-1.5b (differs)
+qwen3-4b answering…
+def fib(n, memo={}):
+    if n in memo:
+        return memo[n]
+    if n <= 1:
+        return n
+    memo[n] = fib(n-1, memo) + fib(n-2, memo)
+    return memo[n]
+latency 121.5s (predicted 12.0s), first token 24.1s
+
+╭─ Q3 question ────────────────────────────────────────────────────────────────╮
+│ Our team had 1,240 support tickets in March and 1,550 in April. By what      │
+│ percentage did the ticket volume grow, and if growth continues at the same   │
+│ rate, roughly how many tickets should we expect in May?                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.42           4.0s           14%
+  qwen3-1.7b                   0.61           6.8s           13%
+→ qwen3-4b                     0.71          13.1s           10%
+  qwen2.5-coder-1.5b           0.48           3.1s           15%
+  granite-4.2-3b               0.64          31.8s           10%
+mode=balanced  selected=qwen3-4b  (highest predicted quality (0.71); worth the 
+extra latency in 'balanced' mode (hallucination risk counted))  routing 136 ms
+basic router (topic) would pick qwen3-1.7b (differs)
+qwen3-4b answering…
+The ticket volume grew by 24.92%, and if growth continues at the same rate, we should expect approximately 1,937 tickets in May.  
+The growth rate is calculated as (1550 - 1240)/1240 = 0.2492 or 24.92%. Using this rate, 1240 * 1.2492 ≈ 1550, so 1550 * 1.2492 ≈ 1937.
+latency 261.2s (predicted 13.1s), first token 25.1s
+
+╭─ Q4 question ────────────────────────────────────────────────────────────────╮
+│ Summarize this conversation in two sentences:                                │
+│ Dana: Hi Mark, the vendor says the server migration slips to next Friday.    │
+│ Mark: That clashes with the quarter-end freeze. Can they do Wednesday?       │
+│ Dana: I asked. Wednesday works if we approve overtime for their team.        │
+│ Mark: Fine, approve it, but cap it at 10 hours. Please tell finance.         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.42           4.6s            5%
+  qwen3-1.7b                   0.57           7.9s            6%
+→ qwen3-4b                     0.69          15.3s            3%
+  qwen2.5-coder-1.5b           0.44           3.6s            6%
+  granite-4.2-3b               0.68          17.5s            4%
+mode=balanced  selected=qwen3-4b  (highest predicted quality (0.69); worth the 
+extra latency in 'balanced' mode (hallucination risk counted))  routing 205 ms
+basic router (topic) would pick qwen3-1.7b (differs)
+qwen3-4b answering…
+The vendor's server migration is scheduled for next Friday but can be moved to Wednesday with overtime approval. Mark requests the overtime be capped at 10 hours and informs finance.
+latency 54.2s (predicted 15.3s), first token 27.3s
+
+╭─ Q5 question ────────────────────────────────────────────────────────────────╮
+│ Classify the intent of this customer message as one of: card_lost,           │
+│ refund_request, billing_question, account_access. Message: "I was charged    │
+│ twice for the same subscription this month, can you help?"                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.30           2.1s           17%
+  qwen3-1.7b                   0.48           3.2s           21%
+→ qwen3-4b                     0.60           6.9s            7%
+  qwen2.5-coder-1.5b           0.41           1.9s           17%
+  granite-4.2-3b               0.56           7.8s            5%
+mode=balanced  selected=qwen3-4b  (highest predicted quality (0.60); worth the 
+extra latency in 'balanced' mode (hallucination risk counted))  routing 156 ms
+basic router (topic) would pick qwen3-4b (same)
+qwen3-4b answering…
+billing_question
+latency 24.8s (predicted 6.9s), first token 19.8s
+
+╭─ Q6 question ────────────────────────────────────────────────────────────────╮
+│ Rewrite this email to sound more professional: "hey, the report is late      │
+│ again, need it by tomorrow or we're in trouble."                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.54           5.1s            6%
+  qwen3-1.7b                   0.66           7.9s            6%
+→ qwen3-4b                     0.76          14.8s            4%
+  qwen2.5-coder-1.5b           0.50           3.0s            6%
+  granite-4.2-3b               0.67          18.4s            4%
+mode=balanced  selected=qwen3-4b  (highest predicted quality (0.76); worth the 
+extra latency in 'balanced' mode (hallucination risk counted))  routing 207 ms
+basic router (topic) would pick qwen3-1.7b (differs)
+qwen3-4b answering…
+The report is overdue and must be submitted by tomorrow to avoid complications.
+latency 55.0s (predicted 14.8s), first token 25.1s
+
+╭─ Q7 question ────────────────────────────────────────────────────────────────╮
+│ Explain the difference between a process and a thread, and when you would    │
+│ use each.                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.40           1.8s           16%
+  qwen3-1.7b                   0.60           3.0s           14%
+→ qwen3-4b                     0.69           6.6s           13%
+  qwen2.5-coder-1.5b           0.50           1.6s           15%
+  granite-4.2-3b               0.62           7.5s           13%
+mode=balanced  selected=qwen3-4b  (highest predicted quality (0.69); worth the 
+extra latency in 'balanced' mode (hallucination risk counted))  routing 116 ms
+basic router (topic) would pick qwen3-4b (same)
+qwen3-4b answering…
+A process is an independent program execution, while a thread is a lightweight sub-process within a process. Processes have separate memory spaces, while threads share the same memory. Use processes for isolation and security, and threads for concurrent execution within the same program.
+latency 113.9s (predicted 6.6s), first token 24.3s
+
+╭─ Q8 question ────────────────────────────────────────────────────────────────╮
+│ A warehouse ships 3 kinds of boxes: small boxes weigh 2 kg, medium 5 kg and  │
+│ large 9 kg. A truck carries 14 small, 9 medium and 6 large boxes. What is    │
+│ the total weight, and how many more medium boxes could it take before        │
+│ reaching 200 kg?                                                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.45           7.4s            5%
+  qwen3-1.7b                   0.63          12.0s            5%
+→ qwen3-4b                     0.75          20.7s            4%
+  qwen2.5-coder-1.5b           0.53           7.8s            5%
+  granite-4.2-3b               0.67          36.8s            4%
+mode=balanced  selected=qwen3-4b  (highest predicted quality (0.75); worth the 
+extra latency in 'balanced' mode (hallucination risk counted))  routing 195 ms
+basic router (topic) would pick qwen3-1.7b (differs)
+qwen3-4b answering…
+Total weight: 14*2 + 9*5 + 6*9 = 28 + 45 + 54 = 127 kg.  
+More medium boxes: (200 - 127) / 5 = 14.6 → 14 boxes.  
+
+Explanation:  
+- Total weight is calculated by multiplying the number of each type of box by its weight and summing the results.  
+- The number of additional medium boxes is found by dividing the remaining weight capacity by the weight of a medium box and taking the floor of the result.
+latency 107.8s (predicted 20.7s), first token 26.4s
+
+╭─ Q9 question ────────────────────────────────────────────────────────────────╮
+│ Extract the invoice number, the total amount and the due date from this text │
+│ as JSON: "Invoice INV-20931 from Northwind Ltd. Amount due: $4,812.50.       │
+│ Please pay by 15 January 2027."                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.44           8.4s           15%
+  qwen3-1.7b                   0.61          13.7s           18%
+  qwen3-4b                     0.71          24.3s           13%
+→ qwen2.5-coder-1.5b           0.57           6.3s           16%
+  granite-4.2-3b               0.70          31.9s           12%
+mode=balanced  selected=qwen2.5-coder-1.5b  (fastest; the best arm (qwen3-4b) is
+only +0.14 better for 18.0s more (hallucination risk counted))  routing 182 ms
+basic router (topic) would pick qwen2.5-coder-1.5b (same)
+loaded qwen2.5-coder-1.5b in 1.5s (not resident yet; use --preload to load all 
+models up front)
+qwen2.5-coder-1.5b answering…
+```json
+{
+  "invoice_number": "INV-20931",
+  "total_amount": 4812.50,
+  "due_date": "15 January 2027"
+}
+```
+Explanation: The text contains the invoice number, total amount, and due date in a clear and structured format. The invoice number is extracted using the string "INV-20931", the total amount is extracted using the string "4,812.50", and the due date is extracted using the string "15 January 2027". These values are then formatted as a JSON object to make them easy to read and use in a programming context.
+latency 61.8s (predicted 6.3s), first token 11.4s
+
+╭─ Q10 question ───────────────────────────────────────────────────────────────╮
+│ Prove that the square root of 2 is irrational.                               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency  halluc. risk
+  qwen3-0.6b                   0.31           4.3s           20%
+  qwen3-1.7b                   0.47           6.4s           17%
+→ qwen3-4b                     0.58          12.3s           15%
+  qwen2.5-coder-1.5b           0.40           3.7s           17%
+  granite-4.2-3b               0.48          28.4s           13%
+mode=balanced  selected=qwen3-4b  (highest predicted quality (0.58); worth the 
+extra latency in 'balanced' mode (hallucination risk counted))  routing 200 ms
+basic router (topic) would pick qwen3-1.7b (differs)
+qwen3-4b answering…
+The square root of 2 is irrational. Assume $\sqrt{2} = \frac{a}{b}$ where $a$ and $b$ are integers with no common factors. Then $2b^2 = a^2$. This implies $a^2$ is even, so $a$ is even. Let $a = 2k$, then $a^2 = 4k^2$, so $2b^2 = 4k^2$ implies $b^2 = 2k^2$, so $b$ is even. But this contradicts the assumption that $a$ and $b$ have no common factors. Hence, $\sqrt{2}$ is irrational.
+latency 128.5s (predicted 12.3s), first token 17.3s
+

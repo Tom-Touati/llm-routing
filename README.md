@@ -62,6 +62,12 @@ quality and latency, the routing time (35–70 ms; about 0.5 s for the first que
 wall-clock time. A real transcript of the sample file, produced by the commands above on a clean
 CPU-only machine, is in [reports/demo/](reports/demo/).
 
+Since then the demo also shows each model's predicted **hallucination risk** and warns when the chosen model's
+risk is high ("high hallucination risk for this question: verify the answer against a source"). It runs
+**reference-free checks** on every answer and retries once with the next-best model when one fails (`--no-check`
+turns this off). Rehearsal with these features: [reports/demo/with_checks/](reports/demo/with_checks/). For
+example, "Who was the 14th person to walk on the Moon?" is warned, and Qwen3-4B indeed invents an answer.
+
 ## Models
 
 | id | Hugging Face repo | size | role |
