@@ -130,6 +130,18 @@ def main():
     for t in used_g:
         a = best[t]
         L.append(f"| {t} | {a} | {stats[a][t]['addressed'] / max(stats[a][t]['n'], 1):.0%} |")
+    L += ["", "Cells hold about 25 questions per use case, so per-type differences of under ~15 points are noise.", ""]
+    agr = ROOT / "reports" / "audit" / "agreement.json"
+    if agr.exists():
+        g = json.loads(agr.read_text())
+        L += ["## Independent audit (blind Claude annotators)", "",
+              f"{g['n_answers']} graded answers ({g['n_requirements']} requirements), stratified by use case, re-graded blind "
+              "by Claude subagents (`scripts/audit_tools.py`).", "",
+              f"* Requirement verdict agreement {g['verdict_agreement']:.0%}, Cohen's kappa {g['verdict_kappa']:.2f}; "
+              "the auditor is slightly stricter (most disagreements are local 'addressed' or 'missed' vs audit 'partial').",
+              f"* Hallucination flag agreement {g['hallucination_flag_agreement']:.0%}; vagueness {g['vague_flag_agreement']:.0%}.",
+              f"* Breakdowns judged reasonable: {g['decomposition_judged_ok']:.0%}. Weakest on drafting (exact format and keyword "
+              "constraints left out) and context Q&A; complete on summarisation and triage.", ""]
     (out / "facets.md").write_text("\n".join(L), encoding="utf-8")
     json.dump({a: {t: dict(stats[a][t]) for t in types if stats[a][t]["n"]} for a in arms},
               open(out / "facet_stats.json", "w"), indent=1)

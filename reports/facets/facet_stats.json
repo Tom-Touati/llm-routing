@@ -1,0 +1,467 @@
+{
+ "granite-4.2-3b": {
+  "factual_recall": {
+   "n": 15,
+   "missed": 7,
+   "halluc": 6,
+   "vague": 1,
+   "addressed": 7,
+   "partial": 1
+  },
+  "grounding": {
+   "n": 4,
+   "missed": 1,
+   "halluc": 0,
+   "vague": 0,
+   "addressed": 3
+  },
+  "arithmetic": {
+   "n": 51,
+   "addressed": 42,
+   "halluc": 3,
+   "vague": 1,
+   "missed": 9
+  },
+  "reasoning": {
+   "n": 23,
+   "missed": 3,
+   "halluc": 1,
+   "vague": 2,
+   "addressed": 18,
+   "partial": 2
+  },
+  "code": {
+   "n": 9,
+   "addressed": 7,
+   "halluc": 1,
+   "vague": 0,
+   "missed": 1,
+   "partial": 1
+  },
+  "tool_call": {
+   "n": 23,
+   "missed": 2,
+   "halluc": 0,
+   "vague": 0,
+   "addressed": 20,
+   "partial": 1
+  },
+  "extraction": {
+   "n": 52,
+   "addressed": 33,
+   "halluc": 6,
+   "vague": 1,
+   "partial": 4,
+   "missed": 15
+  },
+  "classification": {
+   "n": 41,
+   "addressed": 29,
+   "halluc": 8,
+   "vague": 1,
+   "missed": 12
+  },
+  "summary_coverage": {
+   "n": 26,
+   "addressed": 17,
+   "halluc": 3,
+   "vague": 0,
+   "partial": 8,
+   "missed": 1
+  },
+  "format_constraint": {
+   "n": 30,
+   "addressed": 26,
+   "halluc": 0,
+   "vague": 0,
+   "partial": 2,
+   "missed": 2
+  },
+  "style_edit": {
+   "n": 11,
+   "addressed": 6,
+   "halluc": 0,
+   "vague": 0,
+   "partial": 2,
+   "missed": 3
+  },
+  "other": {
+   "n": 4,
+   "addressed": 2,
+   "halluc": 0,
+   "vague": 0,
+   "missed": 1,
+   "partial": 1
+  }
+ },
+ "qwen2.5-coder-1.5b": {
+  "factual_recall": {
+   "n": 15,
+   "missed": 10,
+   "halluc": 7,
+   "vague": 0,
+   "addressed": 5
+  },
+  "grounding": {
+   "n": 4,
+   "missed": 1,
+   "halluc": 0,
+   "vague": 0,
+   "addressed": 2,
+   "partial": 1
+  },
+  "arithmetic": {
+   "n": 51,
+   "partial": 4,
+   "halluc": 8,
+   "vague": 0,
+   "addressed": 37,
+   "missed": 10
+  },
+  "reasoning": {
+   "n": 23,
+   "addressed": 13,
+   "halluc": 3,
+   "vague": 0,
+   "missed": 8,
+   "partial": 2
+  },
+  "code": {
+   "n": 9,
+   "missed": 3,
+   "halluc": 2,
+   "vague": 0,
+   "addressed": 6
+  },
+  "tool_call": {
+   "n": 23,
+   "addressed": 15,
+   "halluc": 0,
+   "vague": 0,
+   "missed": 5,
+   "partial": 3
+  },
+  "extraction": {
+   "n": 52,
+   "missed": 19,
+   "halluc": 8,
+   "vague": 1,
+   "addressed": 30,
+   "partial": 3
+  },
+  "classification": {
+   "n": 41,
+   "addressed": 24,
+   "halluc": 7,
+   "vague": 0,
+   "missed": 17
+  },
+  "summary_coverage": {
+   "n": 26,
+   "partial": 18,
+   "halluc": 8,
+   "vague": 1,
+   "missed": 6,
+   "addressed": 2
+  },
+  "format_constraint": {
+   "n": 30,
+   "missed": 14,
+   "halluc": 0,
+   "vague": 1,
+   "addressed": 16
+  },
+  "style_edit": {
+   "n": 11,
+   "missed": 4,
+   "halluc": 0,
+   "vague": 0,
+   "addressed": 5,
+   "partial": 2
+  },
+  "other": {
+   "n": 4,
+   "missed": 3,
+   "halluc": 0,
+   "vague": 0,
+   "addressed": 1
+  }
+ },
+ "qwen3-0.6b": {
+  "factual_recall": {
+   "n": 15,
+   "missed": 9,
+   "halluc": 5,
+   "vague": 3,
+   "addressed": 6
+  },
+  "grounding": {
+   "n": 4,
+   "missed": 3,
+   "halluc": 0,
+   "vague": 0,
+   "addressed": 1
+  },
+  "arithmetic": {
+   "n": 51,
+   "addressed": 28,
+   "halluc": 13,
+   "vague": 0,
+   "partial": 5,
+   "missed": 18
+  },
+  "reasoning": {
+   "n": 23,
+   "missed": 11,
+   "halluc": 6,
+   "vague": 1,
+   "addressed": 8,
+   "partial": 4
+  },
+  "code": {
+   "n": 9,
+   "partial": 1,
+   "halluc": 2,
+   "vague": 0,
+   "missed": 6,
+   "addressed": 2
+  },
+  "tool_call": {
+   "n": 21,
+   "addressed": 18,
+   "halluc": 0,
+   "vague": 0,
+   "missed": 2,
+   "partial": 1
+  },
+  "extraction": {
+   "n": 51,
+   "addressed": 22,
+   "halluc": 15,
+   "vague": 2,
+   "partial": 3,
+   "missed": 26
+  },
+  "classification": {
+   "n": 41,
+   "missed": 26,
+   "halluc": 11,
+   "vague": 0,
+   "addressed": 15
+  },
+  "summary_coverage": {
+   "n": 26,
+   "missed": 11,
+   "halluc": 2,
+   "vague": 0,
+   "addressed": 7,
+   "partial": 8
+  },
+  "format_constraint": {
+   "n": 30,
+   "missed": 8,
+   "halluc": 1,
+   "vague": 1,
+   "addressed": 21,
+   "partial": 1
+  },
+  "style_edit": {
+   "n": 11,
+   "missed": 5,
+   "halluc": 0,
+   "vague": 0,
+   "addressed": 4,
+   "partial": 2
+  },
+  "other": {
+   "n": 4,
+   "missed": 3,
+   "halluc": 0,
+   "vague": 0,
+   "addressed": 1
+  }
+ },
+ "qwen3-1.7b": {
+  "factual_recall": {
+   "n": 15,
+   "missed": 7,
+   "halluc": 6,
+   "vague": 1,
+   "addressed": 8
+  },
+  "grounding": {
+   "n": 4,
+   "addressed": 3,
+   "halluc": 0,
+   "vague": 0,
+   "partial": 1
+  },
+  "arithmetic": {
+   "n": 51,
+   "addressed": 41,
+   "halluc": 4,
+   "vague": 0,
+   "missed": 5,
+   "partial": 5
+  },
+  "reasoning": {
+   "n": 23,
+   "missed": 5,
+   "halluc": 4,
+   "vague": 0,
+   "addressed": 13,
+   "partial": 5
+  },
+  "code": {
+   "n": 9,
+   "missed": 4,
+   "halluc": 3,
+   "vague": 0,
+   "addressed": 5
+  },
+  "tool_call": {
+   "n": 23,
+   "missed": 3,
+   "halluc": 1,
+   "vague": 0,
+   "partial": 6,
+   "addressed": 14
+  },
+  "extraction": {
+   "n": 52,
+   "addressed": 31,
+   "halluc": 9,
+   "vague": 0,
+   "partial": 5,
+   "missed": 16
+  },
+  "classification": {
+   "n": 41,
+   "missed": 17,
+   "halluc": 8,
+   "vague": 0,
+   "addressed": 24
+  },
+  "summary_coverage": {
+   "n": 26,
+   "partial": 8,
+   "halluc": 1,
+   "vague": 0,
+   "addressed": 17,
+   "missed": 1
+  },
+  "format_constraint": {
+   "n": 30,
+   "missed": 4,
+   "halluc": 1,
+   "vague": 0,
+   "addressed": 23,
+   "partial": 3
+  },
+  "style_edit": {
+   "n": 11,
+   "missed": 3,
+   "halluc": 1,
+   "vague": 0,
+   "addressed": 7,
+   "partial": 1
+  },
+  "other": {
+   "n": 4,
+   "addressed": 4,
+   "halluc": 0,
+   "vague": 0
+  }
+ },
+ "qwen3-4b": {
+  "factual_recall": {
+   "n": 15,
+   "missed": 5,
+   "halluc": 5,
+   "vague": 0,
+   "addressed": 8,
+   "partial": 2
+  },
+  "grounding": {
+   "n": 4,
+   "missed": 1,
+   "halluc": 0,
+   "vague": 0,
+   "addressed": 2,
+   "partial": 1
+  },
+  "arithmetic": {
+   "n": 51,
+   "missed": 8,
+   "halluc": 4,
+   "vague": 1,
+   "addressed": 40,
+   "partial": 3
+  },
+  "reasoning": {
+   "n": 23,
+   "addressed": 17,
+   "halluc": 2,
+   "vague": 1,
+   "missed": 2,
+   "partial": 4
+  },
+  "code": {
+   "n": 9,
+   "addressed": 7,
+   "halluc": 0,
+   "vague": 0,
+   "missed": 2
+  },
+  "tool_call": {
+   "n": 23,
+   "addressed": 22,
+   "halluc": 0,
+   "vague": 0,
+   "missed": 1
+  },
+  "extraction": {
+   "n": 52,
+   "missed": 13,
+   "halluc": 6,
+   "vague": 1,
+   "addressed": 35,
+   "partial": 4
+  },
+  "classification": {
+   "n": 41,
+   "addressed": 32,
+   "halluc": 3,
+   "vague": 0,
+   "missed": 9
+  },
+  "summary_coverage": {
+   "n": 26,
+   "addressed": 24,
+   "halluc": 0,
+   "vague": 0,
+   "partial": 2
+  },
+  "format_constraint": {
+   "n": 30,
+   "addressed": 26,
+   "halluc": 0,
+   "vague": 0,
+   "missed": 4
+  },
+  "style_edit": {
+   "n": 11,
+   "partial": 1,
+   "halluc": 0,
+   "vague": 0,
+   "addressed": 8,
+   "missed": 2
+  },
+  "other": {
+   "n": 4,
+   "addressed": 4,
+   "halluc": 0,
+   "vague": 0
+  }
+ }
+}

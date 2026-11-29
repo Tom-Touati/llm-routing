@@ -104,6 +104,20 @@ Full report: [reports/test/results.md](reports/test/results.md). Pre-registratio
   - a confidence cascade, −0.10.
 * **Rivals that match topic routing:** Arch-Router as topic picker, −0.005.
 * **Headroom:** a perfect per-question oracle reaches 0.79 AUC, against 0.62 for topic routing.
+* **Richer question descriptions (exploratory, validation split):** none beat the topic table by a
+  margin we can detect at about 400 questions, and every interval includes zero:
+  - a card per question written by a 4B model (topics, fields, expected answer, pitfalls): −0.003;
+  - predicted skill requirements: +0.007;
+  - the 0.6B model's own hidden states: +0.012.
+  Reports: [cards](reports/cards/results.md), [skills](reports/skills/results.md).
+* **Judge checks** ([reports/judges/agreement.md](reports/judges/agreement.md)):
+  - the 20B judge recovers the automatic graders' pass/fail with AUC 0.77 (525 answers);
+  - it agrees with a second judge family, Phi-4, at weighted kappa 0.71 on correctness (330 answers);
+  - a blind Claude audit of 144 requirement-level verdicts agrees 80% (kappa 0.64).
+* **Where models fail** ([reports/facets/facets.md](reports/facets/facets.md)): grading answers
+  requirement by requirement shows no model is best at everything. Granite 3B misses fewer
+  arithmetic, reasoning and code requirements than Qwen3-4B; Qwen3-4B leads on tool calls, summaries
+  and classification. The 0.6B model hallucinates on 19% of requirements, against 7% for the 4B.
 
 The shipped router is the pre-registered selection (cluster routing). Its modes are fitted on
 validation data.

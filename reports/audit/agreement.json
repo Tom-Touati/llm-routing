@@ -1,0 +1,20 @@
+{
+ "n_answers": 144,
+ "n_requirements": 197,
+ "decomposition_judged_ok": 0.8055555555555556,
+ "verdict_agreement": 0.8020304568527918,
+ "verdict_kappa": 0.6405445868812575,
+ "hallucination_flag_agreement": 0.8781725888324873,
+ "vague_flag_agreement": 0.9847715736040609,
+ "confusion_local_vs_claude": {
+  "addressed->addressed": 110,
+  "addressed->partial": 14,
+  "addressed->missed": 3,
+  "partial->addressed": 2,
+  "partial->partial": 10,
+  "partial->missed": 5,
+  "missed->addressed": 1,
+  "missed->partial": 14,
+  "missed->missed": 38
+ }
+}
