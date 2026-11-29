@@ -48,3 +48,25 @@ A null result is possible and will be reported as such.
 best single arm; the learning curve over the amount of second-wave training data (scripts/fresh_test.py --learning-curve).
 
 Command: `python scripts/fresh_test.py --candidate fine_resid_knn --secondary fine_topic fine_resid_ridge resid_ridge resid_knn cluster knn --B 2000`
+
+## Amendment 1 (2026-11-29 09:05 UTC, committed while runs/labels_more/ does not exist; no second-wave label seen)
+Prompted by review from the parallel session. Nothing above is removed; the primary comparison is unchanged.
+
+1. **Stronger rival, pre-declared key secondary.** `fine_resid_knn` vs `fine_topic` (the same 20-type
+   classifier and hierarchically smoothed table, no residuals), same statistic and decision rule as the primary,
+   reported next to it. In development CV it was +0.0058 (0.0099 - 0.0041). "Beats topic routing at its
+   strongest" is claimed only if this CI is also above 0; otherwise the honest summary is "the gain over
+   8-topic routing comes from a finer task taxonomy".
+2. **Near-template split, pre-declared secondary.** The fresh test is split by each prompt's maximum cosine
+   similarity (bge-small) to any training prompt: >= 0.91 vs < 0.91 (the top-quartile boundary in development CV).
+   The candidate-minus-topic_trained gain is reported on each part. Leave-one-source-out CV (reports/cv/loso)
+   is reported as the out-of-distribution check.
+3. **Scope.** The fresh test is the same distribution as the first wave (same 16 sources), new items. It is
+   not a generalisation test to new kinds of request (that is what leave-one-source-out and the blind fresh set are for).
+4. **Labelling of development results.** The development CV (reports/cv/) includes the original test items and
+   was used to choose the candidate. It is development evidence, never confirmation; reports call it
+   "development CV, includes the original test items".
+5. **Multiplicity.** Before choosing the candidate, development CV scored 15 router families (no_routing, topic_trained,
+   topic_gold, knn, cluster, topic_plus, mlp, resid_knn, resid_ridge, resid_mlp, resid_gbm, stack, fine_topic,
+   fine_resid_ridge, fine_resid_knn), each with its own validation-tuned grid (2-16 configurations), plus 3 averaged blends.
+   The candidate was the best single family; the reader should discount its CV gain for that selection.
