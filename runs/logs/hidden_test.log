@@ -1,0 +1,5 @@
+/home/ubuntu/llm_routing/.venv/lib/python3.11/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+[hidden] selected=knn knn=+0.0094
+wrote /home/ubuntu/llm_routing/reports/representations_test/results.md in 11s
+HIDDEN_TEST_DONE

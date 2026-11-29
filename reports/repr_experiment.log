@@ -1,0 +1,10 @@
+C:\Users\tomto\workspaces\llm_routing\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+[q] selected=knn knn=+0.0059 mf=-0.0122 mlp=-0.0155 logreg_emb=-0.0345
+C:\Users\tomto\workspaces\llm_routing\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+[hidden] selected=knn knn=+0.0147 mf=+0.0085 mlp=-0.0191 logreg_emb=-0.0623
+C:\Users\tomto\workspaces\llm_routing\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+[concat] selected=knn knn=+0.0108 mf=+0.0007 mlp=-0.0166 logreg_emb=-0.0585
+wrote C:\Users\tomto\workspaces\llm_routing\reports\representations\results.md in 141s

@@ -1,0 +1,17 @@
+2250/2886 labelled prompts have a card; coverage mode = all
+C:\Users\tomto\workspaces\llm_routing\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+[a] selected=knn knn=+0.0075 logreg_emb=-0.0344
+C:\Users\tomto\workspaces\llm_routing\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+[b] selected=knn knn=-0.0029 logreg_emb=-0.0413
+C:\Users\tomto\workspaces\llm_routing\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+[b_drop] selected=knn knn=-0.0018 logreg_emb=-0.0582
+C:\Users\tomto\workspaces\llm_routing\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+[c] selected=knn knn=+0.0081 logreg_emb=-0.0409
+C:\Users\tomto\workspaces\llm_routing\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+[c_drop] selected=knn knn=+0.0054 logreg_emb=-0.0198
+wrote C:\Users\tomto\workspaces\llm_routing\reports\cards\results.md in 955s
