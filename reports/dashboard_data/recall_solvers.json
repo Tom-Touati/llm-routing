@@ -1,0 +1,56 @@
+{
+ "rows": [
+  {
+   "solvers": 0,
+   "share": 0.22245322245322247,
+   "best_single": 0.0,
+   "topic": 0.0,
+   "best_router": 0.0
+  },
+  {
+   "solvers": 1,
+   "share": 0.1191961191961192,
+   "best_single": 0.35755813953488375,
+   "topic": 0.38953488372093026,
+   "best_router": 0.4127906976744186
+  },
+  {
+   "solvers": 2,
+   "share": 0.12300762300762301,
+   "best_single": 0.6873239436619718,
+   "topic": 0.6929577464788732,
+   "best_router": 0.7295774647887324
+  },
+  {
+   "solvers": 3,
+   "share": 0.1677061677061677,
+   "best_single": 0.8574380165289256,
+   "topic": 0.8574380165289256,
+   "best_router": 0.8677685950413223
+  },
+  {
+   "solvers": 4,
+   "share": 0.1794871794871795,
+   "best_single": 0.9613899613899614,
+   "topic": 0.9594594594594594,
+   "best_router": 0.971042471042471
+  },
+  {
+   "solvers": 5,
+   "share": 0.18814968814968816,
+   "best_single": 1.0,
+   "topic": 1.0,
+   "best_router": 1.0
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/standard/dev.json (development CV)"
+  }
+ ]
+}

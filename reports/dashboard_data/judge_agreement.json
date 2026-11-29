@@ -1,0 +1,126 @@
+{
+ "rows": [
+  {
+   "dataset": "arc_challenge",
+   "pairs": 35,
+   "agreement": 1.0,
+   "judge_mean": 0.76,
+   "auto_mean": 0.77
+  },
+  {
+   "dataset": "banking77",
+   "pairs": 35,
+   "agreement": 1.0,
+   "judge_mean": 0.37,
+   "auto_mean": 0.37
+  },
+  {
+   "dataset": "bfcl_v3_ast",
+   "pairs": 35,
+   "agreement": 0.89,
+   "judge_mean": 0.63,
+   "auto_mean": 0.69
+  },
+  {
+   "dataset": "finqa",
+   "pairs": 35,
+   "agreement": 0.94,
+   "judge_mean": 0.29,
+   "auto_mean": 0.4
+  },
+  {
+   "dataset": "gretel_text_to_sql",
+   "pairs": 45,
+   "agreement": 1.0,
+   "judge_mean": 0.76,
+   "auto_mean": 0.87
+  },
+  {
+   "dataset": "gsm8k",
+   "pairs": 35,
+   "agreement": 1.0,
+   "judge_mean": 0.43,
+   "auto_mean": 0.51
+  },
+  {
+   "dataset": "hotpotqa_distractor",
+   "pairs": 40,
+   "agreement": 0.78,
+   "judge_mean": 0.81,
+   "auto_mean": 0.57
+  },
+  {
+   "dataset": "ifeval",
+   "pairs": 35,
+   "agreement": 0.63,
+   "judge_mean": 0.23,
+   "auto_mean": 0.54
+  },
+  {
+   "dataset": "liquid_structured_extraction",
+   "pairs": 35,
+   "agreement": 0.71,
+   "judge_mean": 0.5,
+   "auto_mean": 0.86
+  },
+  {
+   "dataset": "mbpp",
+   "pairs": 35,
+   "agreement": 1.0,
+   "judge_mean": 0.49,
+   "auto_mean": 0.51
+  },
+  {
+   "dataset": "mmlu",
+   "pairs": 45,
+   "agreement": 1.0,
+   "judge_mean": 0.67,
+   "auto_mean": 0.67
+  },
+  {
+   "dataset": "squad_v1",
+   "pairs": 35,
+   "agreement": 1.0,
+   "judge_mean": 0.93,
+   "auto_mean": 0.94
+  },
+  {
+   "dataset": "squad_v2",
+   "pairs": 35,
+   "agreement": 1.0,
+   "judge_mean": 0.49,
+   "auto_mean": 0.5
+  },
+  {
+   "dataset": "triviaqa_nocontext",
+   "pairs": 35,
+   "agreement": 1.0,
+   "judge_mean": 0.11,
+   "auto_mean": 0.11
+  },
+  {
+   "dataset": "wikitablequestions",
+   "pairs": 50,
+   "agreement": 0.96,
+   "judge_mean": 0.18,
+   "auto_mean": 0.24
+  },
+  {
+   "dataset": "xlam_function_calling",
+   "pairs": 35,
+   "agreement": 0.91,
+   "judge_mean": 0.66,
+   "auto_mean": 0.8
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/eval_framework/demo/agreement.md (120 fresh-test questions, Claude judge vs graders)"
+  }
+ ]
+}

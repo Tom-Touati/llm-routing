@@ -1,0 +1,86 @@
+{
+ "rows": [
+  {
+   "gap": "1 standard metrics",
+   "state": "closed",
+   "status": "closed (dev); applied to each fresh test as it runs",
+   "evidence": "src/llm_router/eval/standard.py, reports/standard/dev.md"
+  },
+  {
+   "gap": "2 recall by number of models solving",
+   "state": "closed",
+   "status": "closed (dev)",
+   "evidence": "reports/standard/dev.md"
+  },
+  {
+   "gap": "3 pool composition",
+   "state": "closed",
+   "status": "closed (dev): diminishing returns (best pool AUC by size 0.588 / 0.599 / 0.607 / 0.611 / 0.616 / 0.615 for 2-7 models); phi-4-mini is the useful addition (+0.007), llama-3.2-1b adds nothing",
+   "evidence": "reports/standard/pool_subsets.md"
+  },
+  {
+   "gap": "4 onboarding a new model",
+   "state": "closed",
+   "status": "closed (dev): with 25-100 labels a new model hurts routing (up to -0.02); about 200 labels recovers; full labels: phi +0.005, llama 0. Rule: at least 200 labelled questions before enabling a model",
+   "evidence": "reports/standard/onboarding.md"
+  },
+  {
+   "gap": "5 out of distribution",
+   "state": "running",
+   "status": "pre-registered (6089795); labelling moved to the first T4 after stage 2 (box B lost)",
+   "evidence": "reports/prereg_ood.md"
+  },
+  {
+   "gap": "6 RouteLLM retrained",
+   "state": "closed",
+   "status": "closed (dev, its two-model setting): APGR BERT retrained 0.565, MF 0.559, SW 0.514-0.541 (gamma 10-10^4), released BERT 0.492; topic 0.577, ours 0.603",
+   "evidence": "reports/standard/routellm.md"
+  },
+  {
+   "gap": "7 label noise",
+   "state": "running",
+   "status": "600 questions x 4 samples x 5 arms queued (stage 2); analysis ready",
+   "evidence": "scripts/noise_ceiling.py"
+  },
+  {
+   "gap": "8 contamination",
+   "state": "running",
+   "status": "completion probe queued (stage 2)",
+   "evidence": "scripts/contamination_probe.py"
+  },
+  {
+   "gap": "9 traffic mix",
+   "state": "closed",
+   "status": "closed (dev): gain positive under all six mixes",
+   "evidence": "reports/standard/calibration_mix.md"
+  },
+  {
+   "gap": "10 calibration",
+   "state": "closed",
+   "status": "closed (dev): ECE 0.02-0.06; recalibration does not help routing",
+   "evidence": "reports/standard/calibration_mix.md"
+  },
+  {
+   "gap": "11 embedding backbone",
+   "state": "running",
+   "status": "re-queued on the workstation (box B lost)",
+   "evidence": "reports/cv/emb_*"
+  },
+  {
+   "gap": "12 corroboration",
+   "state": "open",
+   "status": "noted above",
+   "evidence": ""
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "docs/gap_analysis.md (status table)"
+  }
+ ]
+}

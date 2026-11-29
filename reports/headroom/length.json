@@ -1,0 +1,50 @@
+{
+ "mean": {
+  "r2_log_tokens": {
+   "qwen3-0.6b": -0.002,
+   "qwen3-1.7b": -0.006,
+   "qwen3-4b": -0.04,
+   "qwen2.5-coder-1.5b": -0.002,
+   "granite-4.2-3b": -0.074
+  },
+  "topic quality": 0.0,
+  "best router quality": 0.0033246979398637855
+ },
+ "knn": {
+  "r2_log_tokens": {
+   "qwen3-0.6b": 0.502,
+   "qwen3-1.7b": 0.473,
+   "qwen3-4b": 0.438,
+   "qwen2.5-coder-1.5b": 0.444,
+   "granite-4.2-3b": 0.309
+  },
+  "topic quality": 0.0044943084912943965,
+  "best router quality": 0.009825035328868581
+ },
+ "ridge": {
+  "r2_log_tokens": {
+   "qwen3-0.6b": 0.594,
+   "qwen3-1.7b": 0.619,
+   "qwen3-4b": 0.63,
+   "qwen2.5-coder-1.5b": 0.555,
+   "granite-4.2-3b": 0.558
+  },
+  "topic quality": 0.0076533041052880835,
+  "best router quality": 0.011582312580029286
+ },
+ "blend": {
+  "r2_log_tokens": {
+   "qwen3-0.6b": 0.617,
+   "qwen3-1.7b": 0.624,
+   "qwen3-4b": 0.621,
+   "qwen2.5-coder-1.5b": 0.574,
+   "granite-4.2-3b": 0.528
+  },
+  "topic quality": 0.006607117750767277,
+  "best router quality": 0.011002885790971861
+ },
+ "true lengths": {
+  "topic quality": 0.018250156682270036,
+  "best router quality": 0.02315952337391647
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "rows": [
+  {
+   "router": "No routing",
+   "gain_best": 0.0007022471910112377,
+   "cost_save": 0.004361569642814533,
+   "apgr": 0.6632508821452511,
+   "cpt80": 0.6,
+   "gap_oracle": 0.1863784537950956
+  },
+  {
+   "router": "Topic routing",
+   "gain_best": 0.0035306754747482585,
+   "cost_save": 0.03354459336951909,
+   "apgr": 0.7180565730457019,
+   "cpt80": 0.54,
+   "gap_oracle": 0.1845768789589854
+  },
+  {
+   "router": "Finer topics",
+   "gain_best": 0.013399813826590334,
+   "cost_save": 0.08943646234117031,
+   "apgr": 0.7313694691968857,
+   "cpt80": 0.51,
+   "gap_oracle": 0.17586763379701634
+  },
+  {
+   "router": "Finer topics + neighbours",
+   "gain_best": 0.019228210800758018,
+   "cost_save": 0.17464304629766125,
+   "apgr": 0.757407978464703,
+   "cpt80": 0.43,
+   "gap_oracle": 0.17152944050638208
+  },
+  {
+   "router": "Answer-space MLP",
+   "gain_best": 0.001088189829900832,
+   "cost_save": 0.08188274467015988,
+   "apgr": 0.7410983487359092,
+   "cpt80": 0.44,
+   "gap_oracle": 0.18611447823317925
+  },
+  {
+   "router": "Oracle",
+   "gain_best": 0.24214638422055848,
+   "cost_save": 0.7866685379590428,
+   "apgr": 1.2423740571478334,
+   "cpt80": 0.03,
+   "gap_oracle": 0.0
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/standard/dev.json (development CV, first wave)"
+  }
+ ]
+}

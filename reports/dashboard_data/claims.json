@@ -1,0 +1,86 @@
+{
+ "rows": [
+  {
+   "test": "Original test (479 q)",
+   "router": "Cluster routing (shipped)",
+   "rival": "Topic routing",
+   "status": "Pre-registered primary",
+   "gain": 0.0017538445054396945,
+   "lo": -0.007545997927255915,
+   "hi": 0.010691209178295509
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "Finer topics + neighbours",
+   "rival": "Topic routing",
+   "status": "Pre-registered primary",
+   "gain": 0.0030438329372992623,
+   "lo": -0.00374705286047379,
+   "hi": 0.009405187043754952
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "Cluster routing (shipped)",
+   "rival": "Topic routing",
+   "status": "Secondary",
+   "gain": 0.0072061068645099535,
+   "lo": 0.0029116861135169898,
+   "hi": 0.01126031975362294
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "Topic routing + ridge length model",
+   "rival": "Topic routing",
+   "status": "Post-hoc",
+   "gain": 0.006011399042532117,
+   "lo": 0.002956256430654625,
+   "hi": 0.00886757023021768
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "Finer topics + neighbours + ridge lengths",
+   "rival": "Topic routing",
+   "status": "Post-hoc",
+   "gain": 0.006257358524897283,
+   "lo": -0.00043557716916798884,
+   "hi": 0.012751508407350233
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "Cluster routing (shipped)",
+   "rival": "Topic routing + ridge lengths",
+   "status": "Post-hoc",
+   "gain": 0.0011947078219778362,
+   "lo": -0.0026756485039951703,
+   "hi": 0.005063373740779947
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "Answer space + density MLP",
+   "rival": "Topic routing",
+   "status": "Pre-registered primary",
+   "gain": -0.00746149446032629,
+   "lo": -0.01431136947108085,
+   "hi": -0.000765241669241618
+  },
+  {
+   "test": "Fresh test (1,584 q)",
+   "router": "Answer space MLP, no density",
+   "rival": "Topic routing",
+   "status": "Ablation",
+   "gain": 0.0033959595237402773,
+   "lo": -0.0017637402826820802,
+   "hi": 0.008420937864147977
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/test, reports/fresh_test (results, posthoc_length), reports/answer_space/fresh/results.json"
+  }
+ ]
+}

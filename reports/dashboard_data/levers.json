@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "length_model": "Global average (topic routing)",
+   "r2_mean": -0.0248,
+   "topic_quality": 0.0,
+   "best_router_quality": 0.0033246979398637855
+  },
+  {
+   "length_model": "Similar past questions",
+   "r2_mean": 0.4332,
+   "topic_quality": 0.0044943084912943965,
+   "best_router_quality": 0.009825035328868581
+  },
+  {
+   "length_model": "Ridge regression",
+   "r2_mean": 0.5912,
+   "topic_quality": 0.0076533041052880835,
+   "best_router_quality": 0.011582312580029286
+  },
+  {
+   "length_model": "Ridge + neighbours",
+   "r2_mean": 0.5928,
+   "topic_quality": 0.006607117750767277,
+   "best_router_quality": 0.011002885790971861
+  },
+  {
+   "length_model": "Perfect (true lengths)",
+   "r2_mean": 1.0,
+   "topic_quality": 0.018250156682270036,
+   "best_router_quality": 0.02315952337391647
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/headroom/length.json (development CV, first wave)"
+  }
+ ]
+}

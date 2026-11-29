@@ -1,0 +1,89 @@
+{
+ "rows": [
+  {
+   "router": "topic_trained",
+   "model": "qwen3-0.6b",
+   "ece": 0.025314076107095518
+  },
+  {
+   "router": "topic_trained",
+   "model": "qwen3-1.7b",
+   "ece": 0.029872834369150666
+  },
+  {
+   "router": "topic_trained",
+   "model": "qwen3-4b",
+   "ece": 0.01974309277432016
+  },
+  {
+   "router": "topic_trained",
+   "model": "qwen2.5-coder-1.5b",
+   "ece": 0.018671221271886737
+  },
+  {
+   "router": "topic_trained",
+   "model": "granite-4.2-3b",
+   "ece": 0.023067052267359583
+  },
+  {
+   "router": "fine_topic",
+   "model": "qwen3-0.6b",
+   "ece": 0.03636966559743758
+  },
+  {
+   "router": "fine_topic",
+   "model": "qwen3-1.7b",
+   "ece": 0.05080693613608692
+  },
+  {
+   "router": "fine_topic",
+   "model": "qwen3-4b",
+   "ece": 0.04919854818593427
+  },
+  {
+   "router": "fine_topic",
+   "model": "qwen2.5-coder-1.5b",
+   "ece": 0.03475383165553168
+  },
+  {
+   "router": "fine_topic",
+   "model": "granite-4.2-3b",
+   "ece": 0.03621222497843481
+  },
+  {
+   "router": "fine_resid_knn",
+   "model": "qwen3-0.6b",
+   "ece": 0.0363141981571738
+  },
+  {
+   "router": "fine_resid_knn",
+   "model": "qwen3-1.7b",
+   "ece": 0.04582310690760575
+  },
+  {
+   "router": "fine_resid_knn",
+   "model": "qwen3-4b",
+   "ece": 0.05880274763540408
+  },
+  {
+   "router": "fine_resid_knn",
+   "model": "qwen2.5-coder-1.5b",
+   "ece": 0.03398668042739545
+  },
+  {
+   "router": "fine_resid_knn",
+   "model": "granite-4.2-3b",
+   "ece": 0.04283810624449267
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/standard/calibration_mix.json (development CV)"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "pattern": "Balanced mode downgrades Qwen3-4B to 1.7B on reasoning and recall questions",
+   "mode": "Balanced",
+   "cases": 188,
+   "harmful": 25,
+   "detail": "1.7B slips on arithmetic setup and option mismatches; harmful and harmless cases look alike"
+  },
+  {
+   "pattern": "Fast mode sends questions the 1.7B solves to the 0.6B (gsm8k, computational multiple choice)",
+   "mode": "Fast",
+   "cases": 115,
+   "harmful": 26,
+   "detail": "0.6B answers with a bare letter or contradicts its own working"
+  },
+  {
+   "pattern": "Fast mode picks Granite when its answer length is under-predicted",
+   "mode": "Fast",
+   "cases": 40,
+   "harmful": null,
+   "detail": "predicted 4.3 s, realised 41.9 s: 7.8x on the chosen questions vs 1.1x overall"
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/eval_framework/patterns.md (fork's agent-written analysis of the fresh test, cluster router)"
+  }
+ ]
+}

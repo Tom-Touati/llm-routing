@@ -1,0 +1,63 @@
+{
+ "rows": [
+  {
+   "model": "phi-4-mini",
+   "labels": 0,
+   "labels_text": "0",
+   "auc": 0.605314591169092,
+   "five_model_router": 0.605314591169092
+  },
+  {
+   "model": "phi-4-mini",
+   "labels": 25,
+   "labels_text": "25",
+   "auc": 0.5984371924394734,
+   "five_model_router": 0.605314591169092
+  },
+  {
+   "model": "phi-4-mini",
+   "labels": 50,
+   "labels_text": "50",
+   "auc": 0.5889988417461305,
+   "five_model_router": 0.605314591169092
+  },
+  {
+   "model": "phi-4-mini",
+   "labels": 100,
+   "labels_text": "100",
+   "auc": 0.5949695561958153,
+   "five_model_router": 0.605314591169092
+  },
+  {
+   "model": "phi-4-mini",
+   "labels": 200,
+   "labels_text": "200",
+   "auc": 0.6027153825872489,
+   "five_model_router": 0.605314591169092
+  },
+  {
+   "model": "phi-4-mini",
+   "labels": 500,
+   "labels_text": "500",
+   "auc": 0.6034862254851652,
+   "five_model_router": 0.605314591169092
+  },
+  {
+   "model": "phi-4-mini",
+   "labels": 3426,
+   "labels_text": "all",
+   "auc": 0.6098902508780027,
+   "five_model_router": 0.605314591169092
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/standard/onboarding.json (development CV)"
+  }
+ ]
+}

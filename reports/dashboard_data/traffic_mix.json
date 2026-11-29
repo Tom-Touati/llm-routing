@@ -1,0 +1,50 @@
+{
+ "rows": [
+  {
+   "mix": "as sampled (micro)",
+   "gain": 0.009898121682513139,
+   "lo": 0.004632386821393764,
+   "hi": 0.014901139279327043
+  },
+  {
+   "mix": "uniform over use cases (macro)",
+   "gain": 0.012619064830020288,
+   "lo": 0.006589134299503127,
+   "hi": 0.01829373632844908
+  },
+  {
+   "mix": "developer-heavy",
+   "gain": 0.006796000885880948,
+   "lo": 0.000815971951241415,
+   "hi": 0.013075368129031614
+  },
+  {
+   "mix": "support-heavy",
+   "gain": 0.024541082494229483,
+   "lo": 0.015936345915853224,
+   "hi": 0.034500964162405195
+  },
+  {
+   "mix": "analyst-heavy",
+   "gain": 0.009322754431440372,
+   "lo": 0.004457009783961347,
+   "hi": 0.014072194678090701
+  },
+  {
+   "mix": "agents (tool calling)",
+   "gain": 0.010576662047338425,
+   "lo": 0.0053883364359637335,
+   "hi": 0.01662660533393938
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/standard/calibration_mix.json (development CV; finer topics + neighbours vs topic routing)"
+  }
+ ]
+}

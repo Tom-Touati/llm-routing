@@ -1,0 +1,50 @@
+{
+ "rows": [
+  {
+   "pool_size": 2,
+   "best_pool": "qwen3-0.6b, qwen3-4b",
+   "auc": 0.5875804281429965,
+   "oracle": 0.6705455896487671
+  },
+  {
+   "pool_size": 3,
+   "best_pool": "qwen3-0.6b, qwen3-4b, phi-4-mini",
+   "auc": 0.5989685412251298,
+   "oracle": 0.7263718524531184
+  },
+  {
+   "pool_size": 4,
+   "best_pool": "qwen3-0.6b, qwen3-1.7b, qwen3-4b, phi-4-mini",
+   "auc": 0.6070839862305288,
+   "oracle": 0.7541815051861573
+  },
+  {
+   "pool_size": 5,
+   "best_pool": "qwen3-0.6b, qwen3-1.7b, qwen3-4b, granite-4.2-3b, phi-4-mini",
+   "auc": 0.61138598297683,
+   "oracle": 0.7742270819633132
+  },
+  {
+   "pool_size": 6,
+   "best_pool": "qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, granite-4.2-3b, phi-4-mini",
+   "auc": 0.6159895421578518,
+   "oracle": 0.7890808220776564
+  },
+  {
+   "pool_size": 7,
+   "best_pool": "qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, granite-4.2-3b, llama-3.2-1b, phi-4-mini",
+   "auc": 0.6154290832565472,
+   "oracle": 0.7977430928474201
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/standard/pool_subsets.json (development CV, every subset of 7 models)"
+  }
+ ]
+}

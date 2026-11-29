@@ -1,0 +1,70 @@
+{
+ "rows": [
+  {
+   "router": "RouteLLM BERT (released)",
+   "apgr": 0.4922672088280387,
+   "vs_topic": -0.08447448511028649,
+   "vs_topic_lo": -0.11215014416151649,
+   "vs_topic_hi": -0.056109829334319294
+  },
+  {
+   "router": "RouteLLM SW (paper setting)",
+   "apgr": 0.5141055494743716,
+   "vs_topic": -0.0626361444639536,
+   "vs_topic_lo": -0.08558717403289068,
+   "vs_topic_hi": -0.040168467254686854
+  },
+  {
+   "router": "RouteLLM SW (sharpest)",
+   "apgr": 0.5411572926332961,
+   "vs_topic": -0.035584401305029045,
+   "vs_topic_lo": -0.058205805485631555,
+   "vs_topic_hi": -0.01473830911265926
+  },
+  {
+   "router": "RouteLLM MF (retrained)",
+   "apgr": 0.558674195196089,
+   "vs_topic": -0.018067498742236232,
+   "vs_topic_lo": -0.043547112201640266,
+   "vs_topic_hi": 0.007015712172873284
+  },
+  {
+   "router": "RouteLLM BERT (retrained)",
+   "apgr": 0.5647312201554789,
+   "vs_topic": -0.012010473782846254,
+   "vs_topic_lo": -0.033574151120915434,
+   "vs_topic_hi": 0.008068698751947916
+  },
+  {
+   "router": "Topic routing",
+   "apgr": 0.5767416939383252,
+   "vs_topic": 0.0,
+   "vs_topic_lo": 0.0,
+   "vs_topic_hi": 0.0
+  },
+  {
+   "router": "Finer topics",
+   "apgr": 0.6017653695042304,
+   "vs_topic": 0.025023675565905235,
+   "vs_topic_lo": 0.013158997858300417,
+   "vs_topic_hi": 0.038163230937740204
+  },
+  {
+   "router": "Finer topics + neighbours",
+   "apgr": 0.6026146347911376,
+   "vs_topic": 0.025872940852812443,
+   "vs_topic_lo": 0.007943607315947126,
+   "vs_topic_hi": 0.04357487138291866
+  }
+ ],
+ "meta": [
+  {
+   "label": "Built by",
+   "value": "scripts/build_dashboard_data.py"
+  },
+  {
+   "label": "From",
+   "value": "reports/standard/routellm.json (development CV, Qwen3-0.6B vs Qwen3-4B)"
+  }
+ ]
+}
