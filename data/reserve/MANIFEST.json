@@ -1,0 +1,118 @@
+{
+ "built_by": "scripts/build_reserve.py",
+ "seed": 71,
+ "counts": {
+  "arc_challenge": {
+   "available_unused": 0,
+   "taken": 0
+  },
+  "banking77": {
+   "available_unused": 980,
+   "taken": 980
+  },
+  "bfcl_v3_ast": {
+   "available_unused": 0,
+   "taken": 0
+  },
+  "finqa": {
+   "available_unused": 0,
+   "taken": 0
+  },
+  "gretel_text_to_sql": {
+   "available_unused": 742,
+   "taken": 742
+  },
+  "gsm8k": {
+   "available_unused": 0,
+   "taken": 0
+  },
+  "hotpotqa_distractor": {
+   "available_unused": 4166,
+   "taken": 1500
+  },
+  "ifeval": {
+   "available_unused": 0,
+   "taken": 0
+  },
+  "liquid_structured_extraction": {
+   "available_unused": 0,
+   "taken": 0
+  },
+  "mbpp": {
+   "available_unused": 0,
+   "taken": 0
+  },
+  "mmlu": {
+   "available_unused": 11342,
+   "taken": 1500
+  },
+  "squad_v1": {
+   "available_unused": 9670,
+   "taken": 1500
+  },
+  "squad_v2": {
+   "available_unused": 10073,
+   "taken": 1500
+  },
+  "triviaqa_nocontext": {
+   "available_unused": 8160,
+   "taken": 1500
+  },
+  "wikitablequestions": {
+   "available_unused": 2288,
+   "taken": 1500
+  },
+  "xlam_function_calling": {
+   "available_unused": 58200,
+   "taken": 1500
+  },
+  "ood_openbookqa": {
+   "taken": 500
+  },
+  "ood_commonsenseqa": {
+   "taken": 600
+  },
+  "ood_sciq": {
+   "taken": 600
+  },
+  "ood_svamp": {
+   "taken": 300
+  },
+  "ood_humaneval": {
+   "taken": 164
+  },
+  "ood_boolq": {
+   "taken": 600
+  },
+  "ood_clinc150": {
+   "taken": 600
+  }
+ },
+ "files": {
+  "reserve_in.jsonl": {
+   "rows": 12222,
+   "sha256": "decd0e5d570db58189682c096d8cd0d0ae4a20c2196fc291ad71d8832ef555b8"
+  },
+  "reserve_ood.jsonl": {
+   "rows": 3364,
+   "sha256": "49c95e66df36186a797db834277ea3875729ca7468db6d042129575add3e4b0c"
+  }
+ },
+ "by_use_case": {
+  "in": {
+   "triage_extraction": 980,
+   "developer": 742,
+   "knowledge_qa_context": 4500,
+   "general_knowledge": 3000,
+   "analyst": 1500,
+   "tool_calling": 1500
+  },
+  "ood": {
+   "general_knowledge": 1700,
+   "analyst": 300,
+   "developer": 164,
+   "knowledge_qa_context": 600,
+   "triage_extraction": 600
+  }
+ }
+}
