@@ -29,6 +29,8 @@ from llm_router.eval.experiment import default_specs  # noqa: E402
 from llm_router.io_utils import read_jsonl  # noqa: E402
 from llm_router.routers.answer_space import answer_space_specs  # noqa: E402
 from llm_router.routers.residual import residual_specs  # noqa: E402
+from llm_router.routers.additive_space import additive_specs  # noqa: E402
+from llm_router.routers.profile_space import profile_specs  # noqa: E402
 
 RIVALS = ["no_routing", "topic_trained", "fine_topic", "fine_resid_knn"]
 
@@ -56,18 +58,19 @@ def main():
     ap.add_argument("--tag", default="qa_dev")
     ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--B", type=int, default=500)
+    ap.add_argument("--embedder", nargs=2, help="NAME BACKEND for what learned routers see (topic rival stays bge-small)")
     ap.add_argument("--freeze", action="store_true", help="pick the best qa_* family from reports/cv/<tag> and freeze it")
     a = ap.parse_args()
     if a.freeze:
         return freeze(a.tag)
     t0 = time.time()
-    pool, data = cv_lab.load("auto_only")
+    pool, data = cv_lab.load("auto_only", a.embedder)
     coverage, share, n_golden = fill_answers(data.ids)
     print(f"answers: {share:.0%} of prompts ({n_golden} verified golden answers); per source {coverage}", flush=True)
     groups = cv_lab.dup_groups(data.emb_q)
     folds = cv_lab.make_folds(data.ids, np.array([f"{u}|{s}" for u, s in zip(data.use_case, data.source)]), groups, a.folds)
     print(f"{len(data)} prompts, folds {np.bincount(folds).tolist()}", flush=True)
-    specs = {s.family: s for s in default_specs(None, fast=True) + residual_specs() + answer_space_specs()}
+    specs = {s.family: s for s in default_specs(None, fast=True) + residual_specs() + answer_space_specs() + additive_specs() + profile_specs()}
     fams = list(dict.fromkeys(RIVALS + (a.families or [s.family for s in answer_space_specs()])))
     oof, picked = cv_lab.run_cv(pool, data, [specs[f] for f in fams], folds, a.folds, log=lambda m: print(m, flush=True))
     ns = SimpleNamespace(tag=a.tag, folds=a.folds, B=a.B, train_frac=1.0, quality_source="auto_only", analysis=False)
