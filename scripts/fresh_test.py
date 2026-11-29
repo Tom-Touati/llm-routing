@@ -43,10 +43,13 @@ def guard(candidate: str):
         sys.exit("reports/prereg_fresh.md has uncommitted edits")
 
 
+LABEL_DIR = str(ROOT / "runs" / "labels_more")
+
+
 def load_all(pool):
     d1, _ = build_router_data(pool, MAIN_ARMS, quality_source="auto_only", embedder=EMB)
     d2, _ = build_router_data(pool, MAIN_ARMS, bench=str(ROOT / "data" / "benchmark_more.jsonl"),
-                              label_dir=str(ROOT / "runs" / "labels_more"), quality_source="auto_only", embedder=EMB)
+                              label_dir=LABEL_DIR, quality_source="auto_only", embedder=EMB)
     split = json.loads((ROOT / "data" / "more_split.json").read_text())
     s2 = np.array([split[i] for i in d2.ids])
     return d1, d2, s2
@@ -65,8 +68,11 @@ def main():
     ap.add_argument("--secondary", nargs="*", default=[])
     ap.add_argument("--B", type=int, default=2000)
     ap.add_argument("--learning-curve", action="store_true")
+    ap.add_argument("--label-dir", default=str(ROOT / "runs" / "labels_more"))
     ap.add_argument("--dry-run", action="store_true", help="skip the guard (plumbing check; writes nothing)")
     a = ap.parse_args()
+    global LABEL_DIR
+    LABEL_DIR = a.label_dir
     if not a.dry_run and not a.learning_curve:
         guard(a.candidate)
     t0 = time.time()
