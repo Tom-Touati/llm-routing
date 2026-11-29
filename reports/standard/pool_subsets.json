@@ -1,0 +1,2123 @@
+[
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7890808220776564,
+  "best_single": 0.5894023144067607,
+  "task_router": 0.6159895421578518,
+  "router q@5s": 0.3960442984924009,
+  "router q@10s": 0.571267232789413,
+  "router q@15s": 0.6105179874682275,
+  "router q@25s": 0.6560610837783888,
+  "router q@40s": 0.6590219531515078,
+  "router_gain_over_single": 0.026587227751091125,
+  "headroom": 0.19967850767089568
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7977430928474201,
+  "best_single": 0.5891420668527715,
+  "task_router": 0.6154290832565472,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.572051775094187,
+  "router q@15s": 0.6084863971243704,
+  "router q@25s": 0.6560610837783888,
+  "router q@40s": 0.6590219531515078,
+  "router_gain_over_single": 0.02628701640377573,
+  "headroom": 0.20860102599464858
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7742270819633132,
+  "best_single": 0.5897235824602188,
+  "task_router": 0.61138598297683,
+  "router q@5s": 0.4022144731121931,
+  "router q@10s": 0.5514425023532435,
+  "router q@15s": 0.6025577476806662,
+  "router q@25s": 0.6576162747282036,
+  "router q@40s": 0.6590219531515078,
+  "router_gain_over_single": 0.02166240051661117,
+  "headroom": 0.18450349950309441
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7857232267530121,
+  "best_single": 0.5891141473400605,
+  "task_router": 0.6112184232676819,
+  "router q@5s": 0.40701209681914685,
+  "router q@10s": 0.5527331802762073,
+  "router q@15s": 0.6029162571723525,
+  "router q@25s": 0.6575625414369518,
+  "router q@40s": 0.6590219531515078,
+  "router_gain_over_single": 0.02210427592762143,
+  "headroom": 0.19660907941295158
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7719812814724274,
+  "best_single": 0.5894023144067607,
+  "task_router": 0.611011926788149,
+  "router q@5s": 0.3960442984924009,
+  "router q@10s": 0.5658633979118375,
+  "router q@15s": 0.605168616212006,
+  "router q@25s": 0.6492920600689379,
+  "router q@40s": 0.6540635675075035,
+  "router_gain_over_single": 0.021609612381388255,
+  "headroom": 0.18257896706566668
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7889462742250406,
+  "best_single": 0.5887393951673134,
+  "task_router": 0.6105871933619413,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.5642383370325099,
+  "router q@15s": 0.6008621512061646,
+  "router q@25s": 0.6488169112673261,
+  "router q@40s": 0.6604079545375092,
+  "router_gain_over_single": 0.0218477981946279,
+  "headroom": 0.20020687905772716
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7830133900271701,
+  "best_single": 0.5891420668527715,
+  "task_router": 0.6104876787737956,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.566475046707603,
+  "router q@15s": 0.6031384017735096,
+  "router q@25s": 0.6492920600689379,
+  "router q@40s": 0.6540635675075035,
+  "router_gain_over_single": 0.021345611921024132,
+  "headroom": 0.1938713231743986
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7760242310021289,
+  "best_single": 0.5889948511916538,
+  "task_router": 0.6099623918535793,
+  "router q@5s": 0.3914005283203775,
+  "router q@10s": 0.5603160115322144,
+  "router q@15s": 0.600939347282099,
+  "router q@25s": 0.6492486212795527,
+  "router q@40s": 0.6604079545375092,
+  "router_gain_over_single": 0.02096754066192541,
+  "headroom": 0.18702937981047507
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.7830865792606946,
+  "best_single": 0.5892067691204588,
+  "task_router": 0.6096806200558189,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.5543158303331589,
+  "router q@15s": 0.6063509179071987,
+  "router q@25s": 0.6533586596910853,
+  "router q@40s": 0.6576500254637907,
+  "router_gain_over_single": 0.02047385093536014,
+  "headroom": 0.1938798101402358
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.7728283302304393,
+  "best_single": 0.5895487190764226,
+  "task_router": 0.6085615307750492,
+  "router q@5s": 0.3960442984924009,
+  "router q@10s": 0.5528236009537455,
+  "router q@15s": 0.6053205833649858,
+  "router q@25s": 0.6518086220866356,
+  "router q@40s": 0.655917523731289,
+  "router_gain_over_single": 0.019012811698626564,
+  "headroom": 0.1832796111540167
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7541815051861573,
+  "best_single": 0.5897235824602188,
+  "task_router": 0.6070839862305288,
+  "router q@5s": 0.4022144731121931,
+  "router q@10s": 0.545033698233119,
+  "router q@15s": 0.6000824102250445,
+  "router q@25s": 0.6514730459033637,
+  "router q@40s": 0.6540635675075035,
+  "router_gain_over_single": 0.017360403770310007,
+  "headroom": 0.1644579227259385
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7688004934126919,
+  "best_single": 0.5891141473400605,
+  "task_router": 0.6069746717343663,
+  "router q@5s": 0.40701209681914685,
+  "router q@10s": 0.5470541080624517,
+  "router q@15s": 0.6004291183166867,
+  "router q@25s": 0.6514730459033637,
+  "router q@40s": 0.6540635675075035,
+  "router_gain_over_single": 0.017860524394305743,
+  "headroom": 0.17968634607263134
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7713038846388003,
+  "best_single": 0.5887393951673134,
+  "task_router": 0.6064429619880135,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.558336690208649,
+  "router q@15s": 0.5955301526011442,
+  "router q@25s": 0.6469028251871305,
+  "router q@40s": 0.6568355702795062,
+  "router_gain_over_single": 0.017703566820700067,
+  "headroom": 0.18256448947148685
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.7674003254357481,
+  "best_single": 0.5892940587120381,
+  "task_router": 0.6064114795073148,
+  "router q@5s": 0.4018011404640092,
+  "router q@10s": 0.5426668719420521,
+  "router q@15s": 0.5916856660984017,
+  "router q@25s": 0.6549404718749189,
+  "router q@40s": 0.6576500254637907,
+  "router_gain_over_single": 0.017117420795276672,
+  "headroom": 0.17810626672371
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7560861774211545,
+  "best_single": 0.5889948511916538,
+  "task_router": 0.6057786824694078,
+  "router q@5s": 0.3914005283203775,
+  "router q@10s": 0.5545585048724738,
+  "router q@15s": 0.5956217678773681,
+  "router q@25s": 0.6469633750901295,
+  "router q@40s": 0.6568355702795062,
+  "router_gain_over_single": 0.016783831277753958,
+  "headroom": 0.16709132622950063
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7722483445871864,
+  "best_single": 0.5886329253180423,
+  "task_router": 0.6051297085559812,
+  "router q@5s": 0.4076754271213135,
+  "router q@10s": 0.5429126530313857,
+  "router q@15s": 0.5949284489758329,
+  "router q@25s": 0.6484938225986583,
+  "router q@40s": 0.6604079545375092,
+  "router_gain_over_single": 0.016496783237938906,
+  "headroom": 0.18361541926914404
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.7526776570863942,
+  "best_single": 0.5899872935858861,
+  "task_router": 0.6049567426684163,
+  "router q@5s": 0.3973010463601302,
+  "router q@10s": 0.5430413206447114,
+  "router q@15s": 0.590359290635786,
+  "router q@25s": 0.6530316935222071,
+  "router q@40s": 0.655917523731289,
+  "router_gain_over_single": 0.014969449082530173,
+  "headroom": 0.16269036350050814
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.7700280628492892,
+  "best_single": 0.5888040514456037,
+  "task_router": 0.6046636614676197,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.5370468044669551,
+  "router q@15s": 0.6016255320221146,
+  "router q@25s": 0.6465798596396313,
+  "router q@40s": 0.659036026849792,
+  "router_gain_over_single": 0.01585961002201608,
+  "headroom": 0.1812240114036855
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7519045170328387,
+  "best_single": 0.5891013231342284,
+  "task_router": 0.6031790935097068,
+  "router q@5s": 0.40132452556624426,
+  "router q@10s": 0.5393320012504104,
+  "router q@15s": 0.5907446896138608,
+  "router q@25s": 0.6494832404889918,
+  "router q@40s": 0.6604079545375092,
+  "router_gain_over_single": 0.014077770375478416,
+  "headroom": 0.1628031938986103
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.7626100382744465,
+  "best_single": 0.5892067691204588,
+  "task_router": 0.6021750327892372,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.5482314141316184,
+  "router q@15s": 0.5986095501234487,
+  "router q@25s": 0.6431991805643046,
+  "router q@40s": 0.6492849900568612,
+  "router_gain_over_single": 0.012968263668778457,
+  "headroom": 0.17340326915398774
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.7535805700276228,
+  "best_single": 0.5891413211400928,
+  "task_router": 0.6012733225340352,
+  "router q@5s": 0.39143397601082075,
+  "router q@10s": 0.5321071802449562,
+  "router q@15s": 0.5965902779254612,
+  "router q@25s": 0.6449088203066936,
+  "router q@40s": 0.65695702477079,
+  "router_gain_over_single": 0.012132001393942438,
+  "headroom": 0.16443924888753003
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b"
+  ],
+  "oracle": 0.7468232382342261,
+  "best_single": 0.5895487190764226,
+  "task_router": 0.6010489642314853,
+  "router q@5s": 0.3960442984924009,
+  "router q@10s": 0.5464881155128319,
+  "router q@15s": 0.5976996693498822,
+  "router q@25s": 0.6413762732429453,
+  "router q@40s": 0.6475524883243595,
+  "router_gain_over_single": 0.01150024515506276,
+  "headroom": 0.15727451915780355
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7517749589188572,
+  "best_single": 0.5886329253180423,
+  "task_router": 0.6002419302077525,
+  "router q@5s": 0.4076754271213135,
+  "router q@10s": 0.537294440432922,
+  "router q@15s": 0.5929684901215982,
+  "router q@25s": 0.6410276112041774,
+  "router q@40s": 0.6568355702795062,
+  "router_gain_over_single": 0.011609004889710173,
+  "headroom": 0.1631420336008148
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.7421167209312649,
+  "best_single": 0.5892940587120381,
+  "task_router": 0.5996813537296621,
+  "router q@5s": 0.4018011404640092,
+  "router q@10s": 0.5364405644958741,
+  "router q@15s": 0.5873952818192198,
+  "router q@25s": 0.6452518880353814,
+  "router q@40s": 0.6492849900568612,
+  "router_gain_over_single": 0.010387295017624032,
+  "headroom": 0.1528226622192268
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7263718524531184,
+  "best_single": 0.5891013231342284,
+  "task_router": 0.5989685412251298,
+  "router q@5s": 0.40132452556624426,
+  "router q@10s": 0.5335758174374375,
+  "router q@15s": 0.5893382187963029,
+  "router q@25s": 0.6408620523534355,
+  "router q@40s": 0.6568355702795062,
+  "router_gain_over_single": 0.009867218090901408,
+  "headroom": 0.13727052931889006
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.7479623160305903,
+  "best_single": 0.5888108002354834,
+  "task_router": 0.5988579384442144,
+  "router q@5s": 0.39971815324599513,
+  "router q@10s": 0.5182037708445585,
+  "router q@15s": 0.5946849898069403,
+  "router q@25s": 0.6474693663705763,
+  "router q@40s": 0.659036026849792,
+  "router_gain_over_single": 0.010047138208731043,
+  "headroom": 0.1591515157951069
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen3-4b"
+  ],
+  "oracle": 0.7202152993951184,
+  "best_single": 0.5899872935858861,
+  "task_router": 0.5981907767787885,
+  "router q@5s": 0.3973010463601302,
+  "router q@10s": 0.536476549897819,
+  "router q@15s": 0.5862412400938666,
+  "router q@25s": 0.6433844435096818,
+  "router q@40s": 0.6475524883243595,
+  "router_gain_over_single": 0.008203483192902428,
+  "headroom": 0.13022800580923233
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.7430780388503468,
+  "best_single": 0.5888040514456037,
+  "task_router": 0.5980180222636493,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.5309436939748918,
+  "router q@15s": 0.59261109322042,
+  "router q@25s": 0.6414097136991943,
+  "router q@40s": 0.6532642921130863,
+  "router_gain_over_single": 0.009213970818045647,
+  "headroom": 0.15427398740474318
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7655597044443601,
+  "best_single": 0.5547395355389491,
+  "task_router": 0.595384035276203,
+  "router q@5s": 0.3960442984924009,
+  "router q@10s": 0.5630703070167233,
+  "router q@15s": 0.6047563816885326,
+  "router q@25s": 0.6205526936296167,
+  "router q@40s": 0.6205526936296167,
+  "router_gain_over_single": 0.040644499737253925,
+  "headroom": 0.210820168905411
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b"
+  ],
+  "oracle": 0.7185597781174007,
+  "best_single": 0.5891413211400928,
+  "task_router": 0.595003103443934,
+  "router q@5s": 0.39143397601082075,
+  "router q@10s": 0.5234186103323818,
+  "router q@15s": 0.5893337605641695,
+  "router q@25s": 0.6402851118360006,
+  "router q@40s": 0.651878290727085,
+  "router_gain_over_single": 0.0058617823038412675,
+  "headroom": 0.12941845697730792
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7771372578936606,
+  "best_single": 0.5543806211286171,
+  "task_router": 0.5949602240745786,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.5633072925388363,
+  "router q@15s": 0.6028328379379891,
+  "router q@25s": 0.6205526936296167,
+  "router q@40s": 0.6205526936296167,
+  "router_gain_over_single": 0.040579602945961524,
+  "headroom": 0.22275663676504354
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.7197190106858482,
+  "best_single": 0.5893454322213414,
+  "task_router": 0.5939896184152705,
+  "router q@5s": 0.39057346494665923,
+  "router q@10s": 0.5152539217846056,
+  "router q@15s": 0.5855277738272032,
+  "router q@25s": 0.6464723431371733,
+  "router q@40s": 0.65695702477079,
+  "router_gain_over_single": 0.004644186193929145,
+  "headroom": 0.1303735784645068
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7471505837508954,
+  "best_single": 0.5547157275119781,
+  "task_router": 0.5924796283114153,
+  "router q@5s": 0.4022144731121931,
+  "router q@10s": 0.5479066170125871,
+  "router q@15s": 0.5990288526170897,
+  "router q@25s": 0.6229781960551192,
+  "router q@40s": 0.6229781960551192,
+  "router_gain_over_single": 0.037763900799437256,
+  "headroom": 0.19243485623891732
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.762337916844045,
+  "best_single": 0.5542404323722405,
+  "task_router": 0.5924633717007877,
+  "router q@5s": 0.40701209681914685,
+  "router q@10s": 0.5478535710065677,
+  "router q@15s": 0.6011867999865891,
+  "router q@25s": 0.6229781960551192,
+  "router q@40s": 0.6229781960551192,
+  "router_gain_over_single": 0.038222939328547145,
+  "headroom": 0.20809748447180443
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7613726481113794,
+  "best_single": 0.5540075444686015,
+  "task_router": 0.591592751849727,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.5566501299975829,
+  "router q@15s": 0.5926333369423125,
+  "router q@25s": 0.6224584455353687,
+  "router q@40s": 0.6224584455353687,
+  "router_gain_over_single": 0.037585207381125585,
+  "headroom": 0.20736510364277794
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.7135818291811822,
+  "best_single": 0.5888095068716026,
+  "task_router": 0.5913850514664416,
+  "router q@5s": 0.39960964847221825,
+  "router q@10s": 0.5116738748249064,
+  "router q@15s": 0.5890679415821872,
+  "router q@25s": 0.6357514038832158,
+  "router q@40s": 0.6532642921130863,
+  "router_gain_over_single": 0.0025755445948389966,
+  "headroom": 0.12477232230957958
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7447499833997551,
+  "best_single": 0.5543655939405989,
+  "task_router": 0.59108006322705,
+  "router q@5s": 0.3914005283203775,
+  "router q@10s": 0.5527480910660818,
+  "router q@15s": 0.5935568063580646,
+  "router q@25s": 0.6224584455353687,
+  "router q@40s": 0.6224584455353687,
+  "router_gain_over_single": 0.03671446928645106,
+  "headroom": 0.19038438945915614
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7411032953248542,
+  "best_single": 0.5536614461853663,
+  "task_router": 0.589609025123385,
+  "router q@5s": 0.4076754271213135,
+  "router q@10s": 0.5326719897078882,
+  "router q@15s": 0.5963705930423641,
+  "router q@25s": 0.6276559507328738,
+  "router q@40s": 0.6276559507328738,
+  "router_gain_over_single": 0.0359475789380187,
+  "headroom": 0.18744184913948791
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7145129083561061,
+  "best_single": 0.553898371411041,
+  "task_router": 0.5876268752571443,
+  "router q@5s": 0.40132452556624426,
+  "router q@10s": 0.5265454803287554,
+  "router q@15s": 0.591219736764448,
+  "router q@25s": 0.6276559507328738,
+  "router q@40s": 0.6276559507328738,
+  "router_gain_over_single": 0.033728503846103264,
+  "headroom": 0.1606145369450651
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-4b"
+  ],
+  "oracle": 0.6705455896487671,
+  "best_single": 0.5893532212475356,
+  "task_router": 0.5875804281429965,
+  "router q@5s": 0.3879416190187047,
+  "router q@10s": 0.5062172777014377,
+  "router q@15s": 0.5815645184130903,
+  "router q@25s": 0.6356596221080829,
+  "router q@40s": 0.651878290727085,
+  "router_gain_over_single": -0.0017727931045391498,
+  "headroom": 0.08119236840123145
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7355221340630552,
+  "best_single": 0.5547395355389491,
+  "task_router": 0.5840773593031672,
+  "router q@5s": 0.3960442984924009,
+  "router q@10s": 0.5525895850273155,
+  "router q@15s": 0.6003662194488922,
+  "router q@25s": 0.6060276313481441,
+  "router q@40s": 0.6060276313481441,
+  "router_gain_over_single": 0.02933782376421812,
+  "headroom": 0.18078259852410616
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7509377910279147,
+  "best_single": 0.5543806211286171,
+  "task_router": 0.58379130890564,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.5523625234577637,
+  "router q@15s": 0.6001929316533404,
+  "router q@25s": 0.6060276313481441,
+  "router q@40s": 0.6060276313481441,
+  "router_gain_over_single": 0.029410687777022937,
+  "headroom": 0.1965571698992976
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7241405629250173,
+  "best_single": 0.5540075444686015,
+  "task_router": 0.580869743344911,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.5497660113140941,
+  "router q@15s": 0.5848639010350504,
+  "router q@25s": 0.6052899142642733,
+  "router q@40s": 0.6052899142642733,
+  "router_gain_over_single": 0.026862198876309584,
+  "headroom": 0.17013301845641582
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen2.5-coder-1.5b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7006674703367901,
+  "best_single": 0.5543655939405989,
+  "task_router": 0.5802587419749476,
+  "router q@5s": 0.3914005283203775,
+  "router q@10s": 0.5467426896829868,
+  "router q@15s": 0.5881721949550196,
+  "router q@25s": 0.6052899142642733,
+  "router q@40s": 0.6052899142642733,
+  "router_gain_over_single": 0.025893148034348723,
+  "headroom": 0.1463018763961912
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7292538590282107,
+  "best_single": 0.5542404323722405,
+  "task_router": 0.575048354972473,
+  "router q@5s": 0.40701209681914685,
+  "router q@10s": 0.5398306125122385,
+  "router q@15s": 0.5904231792433687,
+  "router q@25s": 0.5987511240716369,
+  "router q@40s": 0.5987511240716369,
+  "router_gain_over_single": 0.020807922600232454,
+  "headroom": 0.1750134266559702
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.708308496780186,
+  "best_single": 0.5547157275119781,
+  "task_router": 0.5750035661545461,
+  "router q@5s": 0.4022144731121931,
+  "router q@10s": 0.5381294211267202,
+  "router q@15s": 0.5911015534344659,
+  "router q@25s": 0.5987511240716369,
+  "router q@40s": 0.5987511240716369,
+  "router_gain_over_single": 0.020287838642568,
+  "headroom": 0.15359276926820797
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.7504634899304672,
+  "best_single": 0.5478026452834703,
+  "task_router": 0.5728689225610262,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.5442235943143063,
+  "router q@15s": 0.5833546068251043,
+  "router q@25s": 0.5974209144447121,
+  "router q@40s": 0.5967279137517114,
+  "router_gain_over_single": 0.025066277277555837,
+  "headroom": 0.20266084464699685
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.7298926177781766,
+  "best_single": 0.5483952830644481,
+  "task_router": 0.5725960624327293,
+  "router q@5s": 0.4018011404640092,
+  "router q@10s": 0.533817690510421,
+  "router q@15s": 0.5811169896440449,
+  "router q@25s": 0.6023125304726625,
+  "router q@40s": 0.601232418256216,
+  "router_gain_over_single": 0.024200779368281244,
+  "headroom": 0.18149733471372853
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.7353465961702265,
+  "best_single": 0.5485226443524525,
+  "task_router": 0.5721594553832803,
+  "router q@5s": 0.3960442984924009,
+  "router q@10s": 0.5451558266047255,
+  "router q@15s": 0.5836507643077605,
+  "router q@25s": 0.5963814134052111,
+  "router q@40s": 0.5956884127122104,
+  "router_gain_over_single": 0.02363681103082782,
+  "headroom": 0.186823951817774
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.7074693313559639,
+  "best_single": 0.5492607168326543,
+  "task_router": 0.5719506419889485,
+  "router q@5s": 0.3973010463601302,
+  "router q@10s": 0.5366260357381072,
+  "router q@15s": 0.5815632925180269,
+  "router q@25s": 0.6012738035547044,
+  "router q@40s": 0.6001929172167149,
+  "router_gain_over_single": 0.0226899251562942,
+  "headroom": 0.1582086145233096
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6892103551118032,
+  "best_single": 0.5536614461853663,
+  "task_router": 0.5642344138451396,
+  "router q@5s": 0.4076754271213135,
+  "router q@10s": 0.5339924049748234,
+  "router q@15s": 0.5726663185594658,
+  "router q@25s": 0.5874731839475429,
+  "router q@40s": 0.5874731839475429,
+  "router_gain_over_single": 0.010572967659773336,
+  "headroom": 0.1355489089264369
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6464338568689132,
+  "best_single": 0.5538924424025642,
+  "task_router": 0.5633204207692695,
+  "router q@5s": 0.40132452556624426,
+  "router q@10s": 0.5305287420078638,
+  "router q@15s": 0.5765963604961322,
+  "router q@25s": 0.5874731839475429,
+  "router q@40s": 0.5874731839475429,
+  "router_gain_over_single": 0.00942797836670528,
+  "headroom": 0.092541414466349
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.7204178481078527,
+  "best_single": 0.5474460786891853,
+  "task_router": 0.5557670061830251,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.5240290462017406,
+  "router q@15s": 0.5532476012656801,
+  "router q@25s": 0.5778971331920459,
+  "router q@40s": 0.593205160228958,
+  "router_gain_over_single": 0.008320927493839836,
+  "headroom": 0.17297176941866743
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.695745829835992,
+  "best_single": 0.5481977750494779,
+  "task_router": 0.5529164359249943,
+  "router q@5s": 0.39143397601082075,
+  "router q@10s": 0.5186625997133221,
+  "router q@15s": 0.5513876476453875,
+  "router q@25s": 0.576537676059681,
+  "router q@40s": 0.5914726584964562,
+  "router_gain_over_single": 0.004718660875516423,
+  "headroom": 0.14754805478651412
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b"
+  ],
+  "oracle": 0.6753537186941432,
+  "best_single": 0.5390722891634853,
+  "task_router": 0.5456638788472818,
+  "router q@5s": 0.3960442984924009,
+  "router q@10s": 0.5387643220044825,
+  "router q@15s": 0.5584609849881343,
+  "router q@25s": 0.5584609849881343,
+  "router q@40s": 0.5584609849881343,
+  "router_gain_over_single": 0.006591589683796584,
+  "headroom": 0.13628142953065792
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.7043817789492176,
+  "best_single": 0.5390524975548139,
+  "task_router": 0.5441588723751514,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.5371663664407101,
+  "router q@15s": 0.5567284832556326,
+  "router q@25s": 0.5567284832556326,
+  "router q@40s": 0.5567284832556326,
+  "router_gain_over_single": 0.005106374820337489,
+  "headroom": 0.16532928139440373
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.6836719927647923,
+  "best_single": 0.5475019764683244,
+  "task_router": 0.5421712715894409,
+  "router q@5s": 0.39971815324599513,
+  "router q@10s": 0.4859005360821517,
+  "router q@15s": 0.5184085446394305,
+  "router q@25s": 0.5802842385090329,
+  "router q@40s": 0.6004816675054653,
+  "router_gain_over_single": -0.005330704878883541,
+  "headroom": 0.13617001629646786
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.6372546702049898,
+  "best_single": 0.5481673232715424,
+  "task_router": 0.5375072693320296,
+  "router q@5s": 0.39057346494665923,
+  "router q@10s": 0.47966381821415627,
+  "router q@15s": 0.5133841108976729,
+  "router q@25s": 0.5786116701730812,
+  "router q@40s": 0.5987491657729636,
+  "router_gain_over_single": -0.010660053939512748,
+  "headroom": 0.08908734693344744
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b"
+  ],
+  "oracle": 0.6121460602501161,
+  "best_single": 0.5389938284306761,
+  "task_router": 0.5359197925751066,
+  "router q@5s": 0.3973010463601302,
+  "router q@10s": 0.5256449234055197,
+  "router q@15s": 0.5487589752861246,
+  "router q@25s": 0.5487589752861246,
+  "router q@40s": 0.5487589752861246,
+  "router_gain_over_single": -0.0030740358555695346,
+  "headroom": 0.07315223181943997
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.7123484574394929,
+  "best_single": 0.5347404488899228,
+  "task_router": 0.5355923406169538,
+  "router q@5s": null,
+  "router q@10s": 0.4901280962765293,
+  "router q@15s": 0.6099681449191212,
+  "router q@25s": 0.6569290708257818,
+  "router q@40s": 0.6590219531515078,
+  "router_gain_over_single": 0.00085189172703104,
+  "headroom": 0.17760800854957015
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen3-1.7b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.6617034764054051,
+  "best_single": 0.538942786128854,
+  "task_router": 0.5345189870857732,
+  "router q@5s": 0.4018011404640092,
+  "router q@10s": 0.5228631312951769,
+  "router q@15s": 0.5470264735536229,
+  "router q@25s": 0.5470264735536229,
+  "router q@40s": 0.5470264735536229,
+  "router_gain_over_single": -0.004423799043080878,
+  "headroom": 0.12276069027655101
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.695328729185205,
+  "best_single": 0.534705518336247,
+  "task_router": 0.5314153999655247,
+  "router q@5s": null,
+  "router q@10s": 0.48445431949631407,
+  "router q@15s": 0.6042296720876686,
+  "router q@25s": 0.6492920600689379,
+  "router q@40s": 0.6540635675075035,
+  "router_gain_over_single": -0.0032901183707223502,
+  "headroom": 0.16062321084895803
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.6933762914449096,
+  "best_single": 0.5324099430674786,
+  "task_router": 0.5312648817297431,
+  "router q@5s": null,
+  "router q@10s": 0.471122226916785,
+  "router q@15s": 0.6024926555956084,
+  "router q@25s": 0.6538608260640563,
+  "router q@40s": 0.6576500254637907,
+  "router_gain_over_single": -0.001145061337735509,
+  "headroom": 0.16096634837743107
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6938339251931473,
+  "best_single": 0.528843478842532,
+  "task_router": 0.5273442155209203,
+  "router q@5s": null,
+  "router q@10s": 0.49749014533471636,
+  "router q@15s": 0.5888831977504563,
+  "router q@25s": 0.64954038988353,
+  "router q@40s": 0.6604079545375092,
+  "router_gain_over_single": -0.0014992633216117657,
+  "headroom": 0.16499044635061533
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6803471743761198,
+  "best_single": 0.5219661376958961,
+  "task_router": 0.5252307240539288,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.6036366664619992,
+  "router q@25s": 0.6581291698457727,
+  "router q@40s": 0.6590219531515078,
+  "router_gain_over_single": 0.0032645863580327283,
+  "headroom": 0.15838103668022374
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.6699543848766972,
+  "best_single": 0.5323752248314202,
+  "task_router": 0.5247967559015146,
+  "router q@5s": null,
+  "router q@10s": 0.4698534698338778,
+  "router q@15s": 0.5950846911176555,
+  "router q@25s": 0.6432803803570576,
+  "router q@40s": 0.6492849900568612,
+  "router_gain_over_single": -0.007578468929905546,
+  "headroom": 0.13757916004527704
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6726066792571113,
+  "best_single": 0.5286955164241247,
+  "task_router": 0.5231871592789435,
+  "router q@5s": null,
+  "router q@10s": 0.4905003062687645,
+  "router q@15s": 0.5828801224033902,
+  "router q@25s": 0.6463026268118041,
+  "router q@40s": 0.6568355702795062,
+  "router_gain_over_single": -0.005508357145181164,
+  "headroom": 0.14391116283298655
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6611863439178876,
+  "best_single": 0.521847794147603,
+  "task_router": 0.5216656527675528,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.6009385175884503,
+  "router q@25s": 0.6515784637239139,
+  "router q@40s": 0.6540635675075035,
+  "router_gain_over_single": -0.00018214138005012703,
+  "headroom": 0.1393385497702846
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.6689511275997101,
+  "best_single": 0.5257806059187617,
+  "task_router": 0.5215158781776451,
+  "router q@5s": null,
+  "router q@10s": 0.47331082106877753,
+  "router q@15s": 0.5788384354883263,
+  "router q@25s": 0.6480403598107425,
+  "router q@40s": 0.659036026849792,
+  "router_gain_over_single": -0.004264727741116636,
+  "headroom": 0.14317052168094835
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.6573392751694157,
+  "best_single": 0.5187959402286997,
+  "task_router": 0.5213843009580421,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5917910575857073,
+  "router q@25s": 0.6555735186598247,
+  "router q@40s": 0.6576500254637907,
+  "router_gain_over_single": 0.0025883607293424316,
+  "headroom": 0.13854333494071602
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6906793860690514,
+  "best_single": 0.5015197153941364,
+  "task_router": 0.5166685012004586,
+  "router q@5s": null,
+  "router q@10s": 0.4901280962765293,
+  "router q@15s": 0.6060246659637071,
+  "router q@25s": 0.6226316957086188,
+  "router q@40s": 0.6226316957086188,
+  "router_gain_over_single": 0.015148785806322174,
+  "headroom": 0.18915967067491501
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.6297319777473965,
+  "best_single": 0.5186784015187131,
+  "task_router": 0.5156552387536125,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5880148042267059,
+  "router q@25s": 0.6454429963841263,
+  "router q@40s": 0.6492849900568612,
+  "router_gain_over_single": -0.0030231627651006177,
+  "headroom": 0.11105357622868339
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.6377753062136972,
+  "best_single": 0.5256285164601486,
+  "task_router": 0.5152960617277489,
+  "router q@5s": null,
+  "router q@10s": 0.4663425910200468,
+  "router q@15s": 0.5700574727486493,
+  "router q@25s": 0.6416973257335615,
+  "router q@40s": 0.6532642921130863,
+  "router_gain_over_single": -0.010332454732399743,
+  "headroom": 0.11214678975354853
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6652822594492505,
+  "best_single": 0.5204124959308328,
+  "task_router": 0.5139682610823195,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.6116285787900363,
+  "router q@25s": 0.6569290708257818,
+  "router q@40s": 0.6590219531515078,
+  "router_gain_over_single": -0.006444234848513308,
+  "headroom": 0.14486976351841763
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6465709177374935,
+  "best_single": 0.5203611296074604,
+  "task_router": 0.5098899681769402,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.6058868200643193,
+  "router q@25s": 0.6492920600689379,
+  "router q@40s": 0.6540635675075035,
+  "router_gain_over_single": -0.010471161430520182,
+  "headroom": 0.12620978813003314
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.6446960522495391,
+  "best_single": 0.5179492139393042,
+  "task_router": 0.5089315617122091,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.6019831467449724,
+  "router q@25s": 0.6523220809209411,
+  "router q@40s": 0.655917523731289,
+  "router_gain_over_single": -0.009017652227095052,
+  "headroom": 0.12674683831023492
+ },
+ {
+  "arms": [
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6654222318864067,
+  "best_single": 0.49571981424222356,
+  "task_router": 0.5088503816859511,
+  "router q@5s": null,
+  "router q@10s": 0.49749014533471636,
+  "router q@15s": 0.5817490869297235,
+  "router q@25s": 0.621765444842368,
+  "router q@40s": 0.621765444842368,
+  "router_gain_over_single": 0.013130567443727537,
+  "headroom": 0.16970241764418315
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.655908346451215,
+  "best_single": 0.4885860362112186,
+  "task_router": 0.5078875435046336,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5970324904168536,
+  "router q@25s": 0.6250571981341212,
+  "router q@40s": 0.6250571981341212,
+  "router_gain_over_single": 0.01930150729341501,
+  "headroom": 0.16732231023999639
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6603057263322394,
+  "best_single": 0.5013992713854276,
+  "task_router": 0.5067185525174033,
+  "router q@5s": null,
+  "router q@10s": 0.48445431949631407,
+  "router q@15s": 0.6024970361291965,
+  "router q@25s": 0.6081066334271462,
+  "router q@40s": 0.6081066334271462,
+  "router_gain_over_single": 0.005319281131975662,
+  "headroom": 0.15890645494681177
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b"
+  ],
+  "oracle": 0.6171443903158067,
+  "best_single": 0.5178968623349711,
+  "task_router": 0.5026013628882762,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5948226072430597,
+  "router q@25s": 0.6414661530872408,
+  "router q@40s": 0.6475524883243595,
+  "router_gain_over_single": -0.015295499446694949,
+  "headroom": 0.09924752798083558
+ },
+ {
+  "arms": [
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6192566120991738,
+  "best_single": 0.4954851057868538,
+  "task_router": 0.49840762595820737,
+  "router q@5s": null,
+  "router q@10s": 0.4896475134772007,
+  "router q@15s": 0.5731041495877768,
+  "router q@25s": 0.6045969135712725,
+  "router q@40s": 0.6045969135712725,
+  "router_gain_over_single": 0.002922520171353582,
+  "headroom": 0.12377150631232003
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6303176575124048,
+  "best_single": 0.5025321499845099,
+  "task_router": 0.49819900689908947,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5818911686426941,
+  "router q@25s": 0.6502618259335531,
+  "router q@40s": 0.6604079545375092,
+  "router_gain_over_single": -0.004333143085420432,
+  "headroom": 0.12778550752789486
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.6581881803119904,
+  "best_single": 0.4963614247443109,
+  "task_router": 0.4965076399328999,
+  "router q@5s": null,
+  "router q@10s": 0.471122226916785,
+  "router q@15s": 0.5867024770011946,
+  "router q@25s": 0.5994999165237143,
+  "router q@40s": 0.5988069158307135,
+  "router_gain_over_single": 0.00014621518858903837,
+  "headroom": 0.16182675556767956
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6417778026085843,
+  "best_single": 0.48928682729988987,
+  "task_router": 0.4949811178875607,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.6087521024797249,
+  "router q@25s": 0.6226316957086188,
+  "router q@40s": 0.6226316957086188,
+  "router_gain_over_single": 0.005694290587670847,
+  "headroom": 0.15249097530869443
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6079019577884219,
+  "best_single": 0.5020433499091036,
+  "task_router": 0.4944899922982744,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5757836870837227,
+  "router q@25s": 0.6464435638512873,
+  "router q@40s": 0.6568355702795062,
+  "router_gain_over_single": -0.007553357610829203,
+  "headroom": 0.10585860787931833
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6339182750008864,
+  "best_single": 0.4982244626124293,
+  "task_router": 0.49433026026383886,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.54376145297362,
+  "router q@25s": 0.6416497617448188,
+  "router q@40s": 0.6604079545375092,
+  "router_gain_over_single": -0.0038942023485904476,
+  "headroom": 0.13569381238845707
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.6351239088761603,
+  "best_single": 0.46966214790674377,
+  "task_router": 0.49304063408748944,
+  "router q@5s": 0.4002009157496797,
+  "router q@10s": 0.4969317503319508,
+  "router q@15s": 0.4969370833624227,
+  "router q@25s": 0.4969370833624227,
+  "router q@40s": 0.4969370833624227,
+  "router_gain_over_single": 0.023378486180745672,
+  "headroom": 0.16546176096941656
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6176776986563863,
+  "best_single": 0.4884417732545416,
+  "task_router": 0.49178990342838425,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5929540366910017,
+  "router q@25s": 0.6008301261506389,
+  "router q@40s": 0.6008301261506389,
+  "router_gain_over_single": 0.003348130173842667,
+  "headroom": 0.12923592540184475
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.5928265374861128,
+  "best_single": 0.4912617319285611,
+  "task_router": 0.49103012851644556,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5633004163128166,
+  "router q@25s": 0.6465189502632089,
+  "router q@40s": 0.65695702477079,
+  "router_gain_over_single": -0.00023160341211553304,
+  "headroom": 0.10156480555755171
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.6146257880311632,
+  "best_single": 0.48313335007334673,
+  "task_router": 0.4898175513266078,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5837640722785269,
+  "router q@25s": 0.6043970513789714,
+  "router q@40s": 0.603311420335218,
+  "router_gain_over_single": 0.0066842012532610795,
+  "headroom": 0.13149243795781645
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6083482688166906,
+  "best_single": 0.4962450699244755,
+  "task_router": 0.4881746740076518,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5334668083332522,
+  "router q@25s": 0.6330495793294143,
+  "router q@40s": 0.6568355702795062,
+  "router_gain_over_single": -0.00807039591682368,
+  "headroom": 0.1121031988922151
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "qwen2.5-coder-1.5b"
+  ],
+  "oracle": 0.5759859318214826,
+  "best_single": 0.47002460487994857,
+  "task_router": 0.48743974942781804,
+  "router q@5s": 0.39143397601082075,
+  "router q@10s": 0.49083881757212444,
+  "router q@15s": 0.49199041588378595,
+  "router q@25s": 0.49199041588378595,
+  "router q@40s": 0.49199041588378595,
+  "router_gain_over_single": 0.017415144547869466,
+  "headroom": 0.10596132694153404
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6006493697231045,
+  "best_single": 0.49001167532789164,
+  "task_router": 0.48664729679900115,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.6029145354207979,
+  "router q@25s": 0.658199753820112,
+  "router q@40s": 0.6590219531515078,
+  "router_gain_over_single": -0.003364378528890488,
+  "headroom": 0.11063769439521282
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "qwen2.5-coder-1.5b"
+  ],
+  "oracle": 0.5533279558794724,
+  "best_single": 0.4887026705846511,
+  "task_router": 0.48554026616979157,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5539213313945542,
+  "router q@25s": 0.6412059387958899,
+  "router q@40s": 0.651878290727085,
+  "router_gain_over_single": -0.003162404414859543,
+  "headroom": 0.06462528529482126
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6085214640679897,
+  "best_single": 0.4831765911914984,
+  "task_router": 0.4850384466200326,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.6028370019333982,
+  "router q@25s": 0.6081066334271462,
+  "router q@40s": 0.6081066334271462,
+  "router_gain_over_single": 0.001861855428534176,
+  "headroom": 0.12534487287649126
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.5793256272586633,
+  "best_single": 0.4895874912806569,
+  "task_router": 0.4832089851268746,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5998156321679103,
+  "router q@25s": 0.6515784637239139,
+  "router q@40s": 0.6540635675075035,
+  "router_gain_over_single": -0.006378506153782271,
+  "headroom": 0.08973813597800645
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.5948789473542894,
+  "best_single": 0.4881608041041344,
+  "task_router": 0.48279895218514896,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5078969909385085,
+  "router q@25s": 0.6420827573858829,
+  "router q@40s": 0.659036026849792,
+  "router_gain_over_single": -0.005361851918985472,
+  "headroom": 0.10671814325015494
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.5707344974851014,
+  "best_single": 0.4826948655318744,
+  "task_router": 0.48054317705243,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5917176137527694,
+  "router q@25s": 0.6536769034703039,
+  "router q@40s": 0.655917523731289,
+  "router_gain_over_single": -0.0021516884794444135,
+  "headroom": 0.088039631953227
+ },
+ {
+  "arms": [
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.5994077506010601,
+  "best_single": 0.46998075871596157,
+  "task_router": 0.4797241829698058,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5740907775920854,
+  "router q@25s": 0.621765444842368,
+  "router q@40s": 0.621765444842368,
+  "router_gain_over_single": 0.009743424253844224,
+  "headroom": 0.12942699188509854
+ },
+ {
+  "arms": [
+   "granite-4.2-3b",
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.6000427198746571,
+  "best_single": 0.4644566167774571,
+  "task_router": 0.4779645052709118,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5331281686030154,
+  "router q@25s": 0.6234207436230146,
+  "router q@40s": 0.6266164496933728,
+  "router_gain_over_single": 0.01350788849345469,
+  "headroom": 0.13558610309719998
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.5540791941790535,
+  "best_single": 0.4861363978649538,
+  "task_router": 0.47527608540267774,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.503376991936371,
+  "router q@25s": 0.6290339791607017,
+  "router q@40s": 0.6532642921130863,
+  "router_gain_over_single": -0.010860312462276034,
+  "headroom": 0.06794279631409972
+ },
+ {
+  "arms": [
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.6150707552929872,
+  "best_single": 0.4879839139693349,
+  "task_router": 0.47525667772236657,
+  "router q@5s": null,
+  "router q@10s": 0.47331082106877753,
+  "router q@15s": 0.5447269300659484,
+  "router q@25s": 0.5770056714556039,
+  "router q@40s": 0.5925121595359573,
+  "router_gain_over_single": -0.01272723624696831,
+  "headroom": 0.12708684132365228
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen3-4b"
+  ],
+  "oracle": 0.5353073206970309,
+  "best_single": 0.480040243766317,
+  "task_router": 0.47493481602054916,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5876489395171886,
+  "router q@25s": 0.6435859807960637,
+  "router q@40s": 0.6475524883243595,
+  "router_gain_over_single": -0.005105427745767832,
+  "headroom": 0.05526707693071392
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.6055025982671378,
+  "best_single": 0.4862212095382613,
+  "task_router": 0.4745744947726452,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5871112300578791,
+  "router q@25s": 0.5984604154842131,
+  "router q@40s": 0.5977674147912125,
+  "router_gain_over_single": -0.011646714765616129,
+  "headroom": 0.1192813887288765
+ },
+ {
+  "arms": [
+   "qwen2.5-coder-1.5b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.5450837835076089,
+  "best_single": 0.4648142341429899,
+  "task_router": 0.4697235637676704,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5662305704651133,
+  "router q@25s": 0.6045969135712725,
+  "router q@40s": 0.6045969135712725,
+  "router_gain_over_single": 0.004909329624680492,
+  "headroom": 0.080269549364619
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.604785478501614,
+  "best_single": 0.48736931227620695,
+  "task_router": 0.4694957751801942,
+  "router q@5s": null,
+  "router q@10s": 0.4698534698338778,
+  "router q@15s": 0.5588074853346346,
+  "router q@25s": 0.5588074853346346,
+  "router q@40s": 0.5588074853346346,
+  "router_gain_over_single": -0.017873537096012748,
+  "headroom": 0.11741616622540707
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.573444787313217,
+  "best_single": 0.4615037485701846,
+  "task_router": 0.4692215792032023,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5957676977630186,
+  "router q@25s": 0.6250571981341212,
+  "router q@40s": 0.6250571981341212,
+  "router_gain_over_single": 0.007717830633017675,
+  "headroom": 0.1119410387430324
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.5359177523776171,
+  "best_single": 0.4720977686461606,
+  "task_router": 0.45350856362148395,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.549105475632625,
+  "router q@25s": 0.549105475632625,
+  "router q@40s": 0.549105475632625,
+  "router_gain_over_single": -0.018589205024676647,
+  "headroom": 0.06381998373145648
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.531175258977564,
+  "best_single": 0.4508101838416025,
+  "task_router": 0.4532272556636989,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5941198063677104,
+  "router q@25s": 0.6008301261506389,
+  "router q@40s": 0.6008301261506389,
+  "router_gain_over_single": 0.0024170718220964393,
+  "headroom": 0.08036507513596153
+ },
+ {
+  "arms": [
+   "llama-3.2-1b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.5318081383890176,
+  "best_single": 0.4639633713844334,
+  "task_router": 0.45074580636953265,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5206972322583796,
+  "router q@25s": 0.578859808988014,
+  "router q@40s": 0.578859808988014,
+  "router_gain_over_single": -0.013217565014900734,
+  "headroom": 0.06784476700458425
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.5218890359177685,
+  "best_single": 0.4527620507603132,
+  "task_router": 0.44969981568785533,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5844246814907772,
+  "router q@25s": 0.6033583244610132,
+  "router q@40s": 0.602271919295717,
+  "router_gain_over_single": -0.0030622350724578418,
+  "headroom": 0.0691269851574553
+ },
+ {
+  "arms": [
+   "qwen3-1.7b",
+   "qwen2.5-coder-1.5b"
+  ],
+  "oracle": 0.5385165629942734,
+  "best_single": 0.4613562434057525,
+  "task_router": 0.4496900485179771,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5605399870671364,
+  "router q@25s": 0.5605399870671364,
+  "router q@40s": 0.5605399870671364,
+  "router_gain_over_single": -0.011666194887775372,
+  "headroom": 0.07716031958852093
+ },
+ {
+  "arms": [
+   "qwen2.5-coder-1.5b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.5283049796848595,
+  "best_single": 0.45546022017508625,
+  "task_router": 0.44670085145858873,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.5332979580400486,
+  "router q@25s": 0.5779112291805986,
+  "router q@40s": 0.5907796578034555,
+  "router_gain_over_single": -0.008759368716497518,
+  "headroom": 0.0728447595097732
+ },
+ {
+  "arms": [
+   "qwen3-0.6b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.5361976730068507,
+  "best_single": 0.38383532181440405,
+  "task_router": 0.4356997933897899,
+  "router q@5s": 0.39960964847221825,
+  "router q@10s": 0.4369369314505061,
+  "router q@15s": 0.4369369314505061,
+  "router q@25s": 0.4369369314505061,
+  "router q@40s": 0.4369369314505061,
+  "router_gain_over_single": 0.05186447157538587,
+  "headroom": 0.15236235119244668
+ },
+ {
+  "arms": [
+   "granite-4.2-3b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.5198431877235998,
+  "best_single": 0.44685148493550697,
+  "task_router": 0.4254241654858431,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": 0.46251263115620855,
+  "router q@25s": 0.5523080475124367,
+  "router q@40s": 0.5935516605754583,
+  "router_gain_over_single": -0.021427319449663862,
+  "headroom": 0.07299170278809286
+ },
+ {
+  "arms": [
+   "qwen2.5-coder-1.5b",
+   "llama-3.2-1b"
+  ],
+  "oracle": 0.5062663809541659,
+  "best_single": 0.41825817801096216,
+  "task_router": 0.4125969571352601,
+  "router q@5s": null,
+  "router q@10s": 0.46652726251348964,
+  "router q@15s": 0.48786061274749054,
+  "router q@25s": 0.48786061274749054,
+  "router q@40s": 0.48786061274749054,
+  "router_gain_over_single": -0.005661220875702033,
+  "headroom": 0.08800820294320372
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.30857365022703553,
+  "best_single": 0.2742934955758157,
+  "task_router": 0.25336879372133764,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": null,
+  "router q@25s": 0.6279954956479264,
+  "router q@40s": 0.6568355702795062,
+  "router_gain_over_single": -0.02092470185447809,
+  "headroom": 0.03428015465121981
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.3492118213360565,
+  "best_single": 0.2940585299052314,
+  "task_router": 0.25304716658112525,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": null,
+  "router q@25s": 0.641140232521341,
+  "router q@40s": 0.6604079545375092,
+  "router_gain_over_single": -0.041011363324106154,
+  "headroom": 0.05515329143082509
+ },
+ {
+  "arms": [
+   "granite-4.2-3b",
+   "phi-4-mini"
+  ],
+  "oracle": 0.31574072325140096,
+  "best_single": 0.268070764149179,
+  "task_router": 0.24195306837719258,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": null,
+  "router q@25s": 0.6235074516550949,
+  "router q@40s": 0.6266164496933728,
+  "router_gain_over_single": -0.026117695771986443,
+  "headroom": 0.04766995910222194
+ },
+ {
+  "arms": [
+   "qwen3-4b",
+   "granite-4.2-3b"
+  ],
+  "oracle": 0.2417763875540223,
+  "best_single": 0.2155565345618637,
+  "task_router": 0.16412074589783554,
+  "router q@5s": null,
+  "router q@10s": null,
+  "router q@15s": null,
+  "router q@25s": null,
+  "router q@40s": 0.65695702477079,
+  "router_gain_over_single": -0.05143578866402815,
+  "headroom": 0.02621985299215862
+ }
+]

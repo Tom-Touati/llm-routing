@@ -91,13 +91,13 @@ Ordered by how much each would change a reader's conclusion and how cheap it is 
 |---|---|---|
 | 1 standard metrics | closed (dev); applied to each fresh test as it runs | src/llm_router/eval/standard.py, reports/standard/dev.md |
 | 2 recall by number of models solving | closed (dev) | reports/standard/dev.md |
-| 3 pool composition | script ready; runs when phi-4-mini / llama-3.2-1b first-wave labels land | scripts/pool_lab.py subsets |
-| 4 onboarding a new model | script ready; same trigger | scripts/pool_lab.py onboarding |
-| 5 out of distribution | pre-registered (6089795); labelling starts 21:00 UTC on box B | reports/prereg_ood.md |
-| 6 RouteLLM retrained | SW, MF done (dev, two-model setting); BERT retraining queued (stage 2) | reports/standard/routellm.md |
+| 3 pool composition | closed (dev): diminishing returns (best pool AUC by size 0.588 / 0.599 / 0.607 / 0.611 / 0.616 / 0.615 for 2-7 models); phi-4-mini is the useful addition (+0.007), llama-3.2-1b adds nothing | reports/standard/pool_subsets.md |
+| 4 onboarding a new model | closed (dev): with 25-100 labels a new model hurts routing (up to -0.02); about 200 labels recovers; full labels: phi +0.005, llama 0. Rule: at least 200 labelled questions before enabling a model | reports/standard/onboarding.md |
+| 5 out of distribution | pre-registered (6089795); labelling moved to the first T4 after stage 2 (box B lost) | reports/prereg_ood.md |
+| 6 RouteLLM retrained | closed (dev, its two-model setting): APGR BERT retrained 0.565, MF 0.559, SW 0.514-0.541 (gamma 10-10^4), released BERT 0.492; topic 0.577, ours 0.603 | reports/standard/routellm.md |
 | 7 label noise | 600 questions x 4 samples x 5 arms queued (stage 2); analysis ready | scripts/noise_ceiling.py |
 | 8 contamination | completion probe queued (stage 2) | scripts/contamination_probe.py |
 | 9 traffic mix | closed (dev): gain positive under all six mixes | reports/standard/calibration_mix.md |
 | 10 calibration | closed (dev): ECE 0.02-0.06; recalibration does not help routing | reports/standard/calibration_mix.md |
-| 11 embedding backbone | running (box B CPU: bge-large, mxbai-large) | reports/cv/emb_* |
+| 11 embedding backbone | re-queued on the workstation (box B lost) | reports/cv/emb_* |
 | 12 corroboration | noted above | |
