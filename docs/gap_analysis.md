@@ -1,0 +1,87 @@
+# Gap analysis against the routing literature
+
+Reference papers (read directly for this note, 2026-11-29):
+- **LLMRouterBench** (Li et al., arXiv:2601.07206, Jan 2026): the most comprehensive unified router evaluation so far.
+  - Scale: 400K+ instances, 21 datasets, 33 models, about 10 baselines.
+  - Splits: 70/30 train/test, repeated over 5 seeds.
+- **RouteLLM** (Ong et al., ICLR 2025): two-model routing; the source of PGR, APGR and CPT; tests transfer to new
+  model pairs and out-of-domain benchmarks.
+
+## Where we already go further than both papers
+| Practice | LLMRouterBench | RouteLLM | Us |
+|---|---|---|---|
+| Confidence intervals / significance | none (means over 5 seeds, no SD) | CIs for the random baseline only | stratified paired bootstrap, permutation tests, Holm correction |
+| Pre-registered, locked test | no | no | yes (3 pre-registrations; fresh tests; locked reserve) |
+| Baselines tuned as hard as the method | mostly official configs, no search | not stated | every family tuned on the same validation split |
+| Leakage controls | not described | 0.95-similarity removal of eval items | near-duplicate groups across folds, shuffled-label control |
+| Latency | estimated from tokens + provider throughput | call share only | measured CPU profile x predicted length; end-to-end replay |
+| Judge validation | judges used, not validated | no agreement figures | judge vs auto graders, two judge families, blind Claude audit |
+| Decomposing the gain | no | no | quality vs answer-length lever (reports/headroom/) |
+
+## Gaps (what they do that we don't, or that neither does but we should)
+Ordered by how much each would change a reader's conclusion and how cheap it is to close.
+
+1. **Literature-standard metrics are missing, so our numbers can't be compared with published work.** We report path
+   AUC and gain over topic routing. Readers expect:
+   - **Gain@BestSingle and Gap@Oracle**, averaged per dataset (LLMRouterBench).
+   - **CostSave:** the cost reduction at the best single model's accuracy (LLMRouterBench).
+   - **APGR and CPT(50%/80%)** against the largest arm (RouteLLM).
+   - A **random router at matched cost, with a CI** (RouteLLM). We have "no routing" (the arm mean) but no matched-cost random mix.
+
+   All of this can be computed offline from existing out-of-fold and fresh-test predictions. *Cheap.*
+2. **Recall on the questions where only a few models succeed.** LLMRouterBench attributes the oracle gap to "model-recall
+   failures": on questions where at most three models are right, the best routers score about 24%. We never stratify by
+   *how many models got it right* (0-5). This shows directly whether we lose on the questions that only the 0.6B or
+   only Granite solve. *Cheap.*
+3. **Pool composition and curation.** LLMRouterBench shows diminishing returns with pool size, and top-k curated pools
+   beating random subsets. We only removed one arm at a time.
+   - Our pool is small and largely nested: three Qwen3 sizes plus Coder and Granite.
+   - With Phi-4-mini and Llama-3.2-1B arriving, run a subset study: oracle and router AUC for every subset of the
+     7 arms. Report which pool maximises routing value, not just model quality. *Cheap once the new labels land.*
+4. **Onboarding a new model.** RouteLLM reuses routers on new model pairs without retraining. Our per-arm predictors
+   need labels for a new arm.
+   - The missing curve: router quality when a new arm has n = 0, 50, 200, 1,000 labelled prompts. It was in the
+     original trade-off map and was never run.
+   - Phi-4-mini and Llama are the natural test. *Moderate.*
+5. **Out-of-distribution evaluation.** RouteLLM's routers trained on one source were near random on others until
+   in-domain labels were added.
+   - We have leave-one-source-out CV (the fork) and now a locked reserve of 7 never-used datasets, not yet used.
+   - The fork's finding that wins come from near-template neighbours makes this the most important open validity
+     question. *Needs labels on the reserve: GPU.*
+6. **Training-data augmentation.** RouteLLM's biggest gains came from extra judge-labelled and gold-labelled data:
+   APGR on MT-Bench went from 0.58 to 0.80 for matrix factorisation. Our version is more labels (wave 3, running)
+   and cleaner labels (multiple samples per question, not started).
+7. **Label noise and the oracle's ceiling.** Neither paper measures it: both use one generation per query.
+   - LLMRouterBench samples at temperature 0.2; we use temperature 0.
+   - Neither paper's oracle can separate luck from skill, and nor can ours.
+   - A multi-sample subset would let us report an achievable ceiling. That's a contribution beyond the literature,
+     not just a catch-up. *GPU.*
+8. **Contamination by pre-training.** Every source we use is a public benchmark, which small models may have seen in
+   pre-training. RouteLLM checks overlap between its own training and test data, not memorisation.
+   - This affects absolute accuracies and possibly which model looks best.
+   - Partial mitigation: the agent-written interview set (64 questions) and the never-used datasets in the reserve.
+     Neither is guaranteed unseen.
+   - *Report as a limitation; optionally compare model ranks on the agent-written set with ranks on public sets.*
+9. **Traffic mix.** LLMRouterBench macro-averages over datasets. We micro-average over prompts, so the mix of sources we
+   happened to sample sets the weights.
+   - A company's real traffic mix differs. Neither choice is "right".
+   - Report both, plus a sensitivity check that reweights use cases, e.g. developer-heavy vs support-heavy traffic.
+     *Cheap.*
+10. **Calibration of predicted probabilities.** The cost trade-off assumes a predicted 0.7 means right 70% of the time.
+    Neither paper checks this; we haven't yet either (it's on the fork's sanity list). *Cheap.*
+11. **Embedding backbone.** LLMRouterBench finds little effect (about 2 points between encoders, no test). Ours is
+    running on box B (bge-large, mxbai-large), with a bootstrap CI, which is more than they report.
+12. **Scale of the comparison.** They evaluate about 10 published routers. We cover the same families:
+    - kNN, MLP and matrix factorisation (EmbedLLM-like);
+    - k-means cluster routing, which is what their top router, Avengers, does with k = 64;
+    - RouteLLM's released BERT, and Arch-Router.
+
+    Their headline also holds for us: most learned routers converge and few beat simple baselines. That's
+    corroboration, not a gap. Say so in the write-up.
+
+## What their findings predict for us
+- "Many routing methods exhibit similar performance": matches our CV, where 15 families sit within about ±0.01.
+- Top routers gain "up to 4%" accuracy over the best single model in a large, diverse pool. Our pool is small and
+  nested, so expect less. Our real gain is latency at matched quality, which is what our modes and the length lever
+  target.
+- The large oracle gap comes from questions few models solve (gap 2) and is partly label noise (gap 7).
