@@ -38,8 +38,8 @@ from llm_router.splits import split_assign  # noqa: E402
 
 MAIN = FT.MAIN_ARMS
 EMB = FT.EMB
-CUTOFF = "21:00"  # prereg_scale amendment 2: "06:00" (next day) if the wave is relabelled after box B was lost
-CUTOFF_NEXT_DAY = False
+CUTOFF = "06:00"  # prereg_scale amendment 2: wave relabelled (next day 06:00 UTC) after box B was lost
+CUTOFF_NEXT_DAY = True
 
 
 def guard(prereg: str):
