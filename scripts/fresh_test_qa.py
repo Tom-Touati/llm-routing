@@ -122,6 +122,7 @@ def main():
     res["per_use_case"] = mm.get("per_use_case")
     res["vs_fine_topic"] = comp("fine_topic", S("no_routing", "fine_topic") + [spec])[0][fam]
     res["vs_fine_resid_knn"] = comp("fine_resid_knn", S("no_routing", "fine_resid_knn") + [spec])[0][fam]
+    res["vs_topic_knnlen"] = comp("topic_trained_knnlen", S("no_routing", "topic_trained_knnlen") + [spec])[0][fam]  # amendment 2
     res["beats_topic_at_strongest"] = bool(prim[fam]["ci"][0] > 0 and res["vs_fine_topic"]["ci"][0] > 0)
     print(json.dumps({k: res[k] for k in ("decision", "vs_fine_topic", "vs_fine_resid_knn")}, default=float), flush=True)
 
@@ -282,7 +283,9 @@ def write_md(res):
          f"**Primary ({fam} vs topic_trained):** {P[fam]['gain']:+.4f} AUC, 95% CI [{P[fam]['ci'][0]:+.4f}, {P[fam]['ci'][1]:+.4f}] "
          f"-> **{res['decision']}**.", "",
          f"Key secondary vs fine_topic: {res['vs_fine_topic']['gain']:+.4f} [{res['vs_fine_topic']['ci'][0]:+.4f}, {res['vs_fine_topic']['ci'][1]:+.4f}]; "
-         f"vs fine_resid_knn: {res['vs_fine_resid_knn']['gain']:+.4f} [{res['vs_fine_resid_knn']['ci'][0]:+.4f}, {res['vs_fine_resid_knn']['ci'][1]:+.4f}].", "",
+         f"vs fine_resid_knn: {res['vs_fine_resid_knn']['gain']:+.4f} [{res['vs_fine_resid_knn']['ci'][0]:+.4f}, {res['vs_fine_resid_knn']['ci'][1]:+.4f}]; "
+         f"vs topic routing with the same kNN length model (quality-only gain): {res['vs_topic_knnlen']['gain']:+.4f} "
+         f"[{res['vs_topic_knnlen']['ci'][0]:+.4f}, {res['vs_topic_knnlen']['ci'][1]:+.4f}].", "",
          "| family | AUC | gain vs topic_trained | 95% CI |", "|---|---|---|---|"]
     for f, v in sorted(P.items(), key=lambda kv: -kv[1]["auc"]):
         L.append(f"| {f} | {v['auc']:.4f} | {v['gain']:+.4f} | [{v['ci'][0]:+.4f}, {v['ci'][1]:+.4f}] |")
