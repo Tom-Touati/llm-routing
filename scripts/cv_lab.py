@@ -93,12 +93,20 @@ def make_folds(ids, strata, groups, k: int, seed: int = 21) -> np.ndarray:
     return fold
 
 
-def load(quality_source="auto_only"):
+def load(quality_source="auto_only", embedder=None):
+    """`embedder` changes only what learned routers see (data.emb); topic classifiers, the near-duplicate
+    groups and therefore the folds always use bge-small (data.emb_q), so the rival and folds stay fixed."""
     pool = load_pool(arm_ids=MAIN_ARMS)
     data, _ = build_router_data(pool, MAIN_ARMS, quality_source=quality_source,
                                 embedder=("BAAI/bge-small-en-v1.5", "fastembed"))
     from dataclasses import replace
-    data = replace(data, emb_q=data.emb, D=None)  # depth is not scored here; skips the depth refits
+    q = data.emb
+    emb = q
+    if embedder:
+        d2, _ = build_router_data(pool, MAIN_ARMS, quality_source=quality_source, embedder=tuple(embedder))
+        assert (d2.ids == data.ids).all()
+        emb = d2.emb
+    data = replace(data, emb=emb, emb_q=q, D=None)  # depth is not scored here; skips the depth refits
     return pool, data
 
 
@@ -284,14 +292,20 @@ def main():
     ap.add_argument("--tag", default="base")
     ap.add_argument("--quality-source", default="auto_only")
     ap.add_argument("--analysis", action="store_true")
+    ap.add_argument("--loso", action="store_true", help="leave-one-source-out folds (out-of-distribution check)")
+    ap.add_argument("--embedder", nargs=2, help="NAME BACKEND for what learned routers see (default bge-small)")
     ap.add_argument("--merge", nargs="*", help="score the union of earlier runs' OOF predictions (tags) instead of fitting")
     ap.add_argument("--blend", nargs="*", default=[], help="with --merge: NAME=fam1+fam2 averages OOF predictions")
     ap.add_argument("--train-frac", type=float, default=1.0, help="learning curve: fraction of training folds used")
     a = ap.parse_args()
     t0 = time.time()
-    pool, data = load(a.quality_source)
-    groups = dup_groups(data.emb)
+    pool, data = load(a.quality_source, a.embedder)
+    groups = dup_groups(data.emb_q)
     folds = make_folds(data.ids, np.array([f"{u}|{s}" for u, s in zip(data.use_case, data.source)]), groups, a.folds)
+    if a.loso:
+        srcs = sorted(set(data.source))
+        folds = np.array([srcs.index(s) for s in data.source])
+        a.folds = len(srcs)
     print(f"{len(data)} prompts, {len(np.unique(groups))} near-duplicate groups, folds {np.bincount(folds).tolist()}", flush=True)
     if a.merge:
         oof, picked = {}, {}
