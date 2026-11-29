@@ -41,6 +41,29 @@
       "load_s": 2.376,
       "overhead_s": 0.05,
       "measured": "ip-172-31-76-45 2026-11-29 threads=3"
+    },
+    "phi-4-mini": {
+      "prefill_tps": 30.639,
+      "decode_tps": 5.469,
+      "load_s": 4.389,
+      "overhead_s": 0.05,
+      "measured": "ip-172-31-76-45 2026-11-29 threads=3"
+    }
+  },
+  "calibration": {
+    "qwen3-1.7b": {
+      "now": {
+        "prefill_tps": 64.527,
+        "decode_tps": 11.566,
+        "load_s": 2.869,
+        "overhead_s": 0.05
+      },
+      "profile": {
+        "prefill_tps": 69.163,
+        "decode_tps": 11.276,
+        "load_s": 10.467,
+        "overhead_s": 0.05
+      }
     }
   }
 }
