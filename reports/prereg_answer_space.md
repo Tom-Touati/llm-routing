@@ -87,3 +87,9 @@ not as learned truth.
 The parallel session's estimate applies: about 2,000 fresh-test prompts, 95% CI half-width
 about 0.005 AUC. A gain under about +0.005 will probably not be detected. A null result is
 possible and will be reported.
+
+## Amendment 1 (committed minutes after the file, before any second-wave label file exists)
+Grid addition: MLP target in {direct quality, residual over the cross-fitted topic estimate (prediction = topic
+estimate + MLP output, as in routers/residual.py)}. Reason: development CV already showed a direct MLP below topic
+routing (-0.006) while topic-residual models were above it, so both are in the grid and the CV selection rule
+above decides. Nothing else changes.
