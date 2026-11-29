@@ -70,3 +70,10 @@ Prompted by review from the parallel session. Nothing above is removed; the prim
    topic_gold, knn, cluster, topic_plus, mlp, resid_knn, resid_ridge, resid_mlp, resid_gbm, stack, fine_topic,
    fine_resid_ridge, fine_resid_knn), each with its own validation-tuned grid (2-16 configurations), plus 3 averaged blends.
    The candidate was the best single family; the reader should discount its CV gain for that selection.
+
+## Amendment 2 (2026-11-29 09:42 UTC, still no second-wave label; the research instance is unreachable)
+Rule for N if the GPU returns late (outcome-independent): N = min(4,000, the largest multiple of 500 that the first
+wave's measured throughput, about 1,900 prompts per hour across the five arms, can label before 11:55 UTC). The labelled ids are always
+the first N rows of data/benchmark_more.jsonl (a balanced prefix by construction), and the 50/50 split in
+data/more_split.json is unchanged. If N < 1,500 the fresh test is not run (too little power to be informative) and
+the development CV stays the only, exploratory, evidence.
