@@ -18,7 +18,8 @@ import numpy as np
 from ..arms import load_pool
 from ..features import approx_tokens, get_embedder, hand_features
 from ..io_utils import repo_path
-from ..policy import DEFAULT_MODES, ModeConfig, arm_mask, decide, explain, predicted_latency
+from ..modes_density import DensityMode, decide_density
+from ..policy import DEFAULT_MODES, ModeConfig, RouteExplanation, arm_mask, decide, explain, predicted_latency
 from ..routers.base import QualityRouter, RouterData
 
 # Concise by default: the router's length (and so latency) predictions were learned on benchmark
@@ -38,6 +39,8 @@ class RoutedQuestion:
     explanation: object
     route_ms: float
     basic_arm: str | None = None
+    shots: list | None = None        # retrieved solved examples (few-shot), if any
+    top3: list | None = None         # best-of-3 mode: the three arms that will answer
 
 
 class RouterEngine:
@@ -61,7 +64,23 @@ class RouterEngine:
 
         self._loaded: "OrderedDict[str, object]" = OrderedDict()
         self.max_resident, self.n_ctx = max_resident, n_ctx
-        self.full_pool = load_pool()  # includes thinking variants used by `deep` mode
+        self.full_pool = load_pool(arm_ids=list(dict.fromkeys(load_pool().arm_ids + self.arm_ids)))  # + thinking variants (deep)
+        # Density-aware modes (answer-space router): economic / balanced / performance, plus best-of-3.
+        self.dmodes = {k: DensityMode(**v) for k, v in meta.get("density_modes", {}).items()}
+        self.fewshot = meta.get("fewshot")            # {"theta": .., "modes": [..]} or None
+        self.examples = None
+        if self.fewshot and (self.dir / "examples.npz").exists():
+            from .examples import ExampleStore
+
+            self.examples = ExampleStore.load(self.dir)
+        self.judge_arm = meta.get("best3_judge", "qwen3-4b")
+        self.params_b = [self.full_pool.models[self.full_pool.arm(a).model].params_b for a in self.arm_ids]
+
+    @property
+    def mode_names(self) -> list[str]:
+        if self.dmodes and hasattr(self.router, "components"):
+            return list(self.dmodes) + ["best3", "deep"]
+        return list(self.modes)
 
     # ------------------------------------------------------------------ routing
     def _features(self, text: str) -> RouterData:
@@ -71,9 +90,40 @@ class RouterEngine:
                           emb=emb, hand=hand_features([text]), prompt_tokens=np.array([pt], dtype=float),
                           arm_ids=self.arm_ids)
 
+    def _route_density(self, text: str, mode: str, x: RouterData, t0: float) -> RoutedQuestion:
+        c = self.router.components(x)
+        tok = self.router.predict(x).tokens
+        lat = predicted_latency(self.pool, self.arm_ids, x.prompt_tokens, tok)
+        md = self.dmodes.get(mode) or self.dmodes["performance"]
+        q, sig, mass = c["q"], c["sigma"], c["mass"]
+        choice = int(decide_density(md, q, sig, mass, lat, self.params_b)[0])
+        top3 = None
+        if mode == "best3":
+            top3 = [self.arm_ids[k] for k in np.argsort(-q[0])[:3]]
+            choice = self.arm_ids.index(top3[0])
+        sparse = bool(mass[0] < md.tau)
+        arm = self.arm_ids[choice]
+        if mode == "best3":
+            reason = f"best-of-3: {', '.join(top3)} answer, the local judge ({self.judge_arm}) picks one"
+        elif sparse:
+            reason = (f"few similar past questions (density {mass[0]:.2f} < {md.tau:.2f}): only models >= "
+                      f"{md.min_params_sparse:g}B allowed; best of those under '{mode}'")
+        else:
+            reason = f"best predicted quality minus uncertainty and latency under '{mode}' (density {mass[0]:.2f})"
+        exp = RouteExplanation(mode, arm, {a: float(q[0, i]) for i, a in enumerate(self.arm_ids)},
+                               {a: float(lat[0, i]) for i, a in enumerate(self.arm_ids)}, None, reason,
+                               extras={"sigma": {a: float(sig[0, i]) for i, a in enumerate(self.arm_ids)},
+                                       "density": float(mass[0]), "sparse": sparse})
+        shots = None
+        if self.examples is not None and mode in self.fewshot.get("modes", []):
+            shots = self.examples.retrieve(x.emb[0], float(self.fewshot["theta"])) or None
+        return RoutedQuestion(text, mode, arm, exp, (time.perf_counter() - t0) * 1000, None, shots, top3)
+
     def route(self, text: str, mode: str = "balanced", with_basic: bool = False) -> RoutedQuestion:
         t0 = time.perf_counter()
         x = self._features(text)
+        if hasattr(self.router, "components") and (mode in self.dmodes or (mode == "best3" and self.dmodes)):
+            return self._route_density(text, mode, x, t0)
         cfg = self.modes[mode]
         pred = self.router.predict(x)
         lat = predicted_latency(self.pool, self.arm_ids, x.prompt_tokens, pred.tokens)
@@ -125,10 +175,34 @@ class RouterEngine:
                     return a.id
         return arm_id
 
-    def stream_answer(self, arm_id: str, text: str, mode: str = "balanced"):
+    def _messages(self, text: str, mode: str, shots: list | None):
+        msgs = [{"role": "system", "content": DEEP_SYSTEM if mode == "deep" else DEMO_SYSTEM}]
+        for s in shots or []:
+            msgs += [{"role": "user", "content": s["user"]}, {"role": "assistant", "content": s["answer"]}]
+        return msgs + [{"role": "user", "content": text}]
+
+    def stream_answer(self, arm_id: str, text: str, mode: str = "balanced", shots: list | None = None):
         arm_id = self.answer_arm(arm_id, mode)
         arm = self.full_pool.arm(arm_id)
-        system = DEEP_SYSTEM if mode == "deep" else DEMO_SYSTEM
-        msgs = [{"role": "system", "content": system}, {"role": "user", "content": text}]
-        max_tokens = arm.max_tokens if mode != "fast" else min(arm.max_tokens, 384)
-        yield from self._backend_for(arm_id).stream(msgs, max_tokens=max_tokens, temperature=0.0, thinking=arm.thinking)
+        max_tokens = arm.max_tokens if mode not in ("fast", "economic") else min(arm.max_tokens, 384)
+        yield from self._backend_for(arm_id).stream(self._messages(text, mode, shots), max_tokens=max_tokens,
+                                                    temperature=0.0, thinking=arm.thinking)
+
+    def generate(self, arm_id: str, text: str, mode: str = "balanced", shots: list | None = None) -> str:
+        return "".join(self.stream_answer(arm_id, text, mode, shots))
+
+    def judge_best3(self, text: str, answers: list[str]) -> int:
+        """Local judge (default qwen3-4b) picks the best of three answers; returns its index (0-2)."""
+        import re
+
+        from ..data.graders import strip_thinking
+
+        sys_ = ("You compare answers written by different assistants to the same request. Judge which answer best does "
+                "what the request asks: correct, complete, and following every format instruction. Reply with only the "
+                "number of the best answer: 1, 2 or 3.")
+        body = "\n\n".join(f"[Answer {k + 1}]\n{a[:2500]}" for k, a in enumerate(answers))
+        msgs = [{"role": "system", "content": sys_},
+                {"role": "user", "content": f"[Request]\n{text[:7000]}\n\n{body}\n\nWhich answer is best? Reply 1, 2 or 3."}]
+        out = "".join(self._backend_for(self.judge_arm).stream(msgs, max_tokens=8, temperature=0.0, thinking=False))
+        m = re.search(r"[123]", strip_thinking(out))
+        return int(m.group(0)) - 1 if m else 0

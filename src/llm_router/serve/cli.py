@@ -21,7 +21,8 @@ from rich.table import Table
 from rich.text import Text
 
 console = Console()
-MODES = ["fast", "balanced", "accurate", "deep"]
+MODES = ["fast", "balanced", "accurate", "deep"]          # classic modes (cluster router)
+ALL_MODES = MODES + ["economic", "performance", "best3"]  # density-aware router; the engine says which it has
 
 
 def read_questions(path: str) -> list[str]:
@@ -72,13 +73,41 @@ def show_route(rq, engine, idx: int | None = None):
     console.print(Panel(Text(rq.text[:1200]), title=f"{head}question", title_align="left", border_style="cyan"))
     console.print(decision_table(rq, engine))
     line = f"[bold]mode[/bold]={rq.mode}  [bold]selected[/bold]=[green]{rq.arm}[/green]  ({rq.explanation.reason})  routing {rq.route_ms:.0f} ms"
+    ex = rq.explanation.extras or {}
+    if "density" in ex:
+        sparse_note = " (sparse: stronger models only)" if ex.get("sparse") else ""
+        line += f"\n[dim]neighbourhood density {ex['density']:.2f}{sparse_note}[/dim]"
+    if rq.shots:
+        sims = ", ".join(f"{s['sim']:.2f}" for s in rq.shots)
+        line += f"\n[dim]adding {len(rq.shots)} similar solved example(s) to the prompt (similarity {sims})[/dim]"
     if rq.basic_arm:
         same = "same" if rq.basic_arm == rq.arm else "differs"
         line += f"\n[dim]basic router ({engine.meta.get('basic_name', 'basic')}) would pick {rq.basic_arm} ({same})[/dim]"
     console.print(line)
 
 
+def answer_best3(engine, rq) -> dict:
+    t0 = time.time()
+    outs = []
+    for a in rq.top3:
+        engine._backend_for(a)
+        t1 = time.time()
+        txt = engine.generate(a, rq.text, rq.mode, rq.shots)
+        outs.append(txt)
+        console.print(f"[dim]{a}: {time.time() - t1:.1f}s, {len(txt)} chars[/dim]")
+    t1 = time.time()
+    k = engine.judge_best3(rq.text, outs)
+    console.print(f"[dim]judge ({engine.judge_arm}) {time.time() - t1:.1f}s → answer {k + 1}[/dim]")
+    console.print(f"[bold green]{rq.top3[k]}[/bold green] (picked by the judge):")
+    console.print(outs[k], markup=False, highlight=False, soft_wrap=True)
+    total = time.time() - t0
+    console.print(f"[dim]total {total:.1f}s for three answers and the judge[/dim]\n")
+    return {"answer": outs[k], "latency_s": total, "best3": {"arms": rq.top3, "picked": rq.top3[k]}}
+
+
 def answer(engine, rq) -> dict:
+    if rq.mode == "best3" and rq.top3:
+        return answer_best3(engine, rq)
     used = engine.answer_arm(rq.arm, rq.mode)
     note = " (thinking enabled for deep mode)" if used != rq.arm else ""
     t_load = time.time()
@@ -90,7 +119,7 @@ def answer(engine, rq) -> dict:
     t0 = time.time()
     first = None
     parts = []
-    for piece in engine.stream_answer(rq.arm, rq.text, rq.mode):
+    for piece in engine.stream_answer(rq.arm, rq.text, rq.mode, rq.shots):
         if first is None:
             first = time.time() - t0
         parts.append(piece)
@@ -104,7 +133,7 @@ def answer(engine, rq) -> dict:
 
 def handle(engine, text: str, args, idx=None) -> list[dict]:
     records = []
-    modes = MODES if args.compare_modes else [args.mode]
+    modes = [m for m in engine.mode_names if m != "best3"] if args.compare_modes else [args.mode]
     if args.compare_modes:
         console.print(Panel(Text(text[:1200]), title=f"Q{idx} question" if idx else "question", title_align="left", border_style="cyan"))
         t = Table(box=None, header_style="bold")
@@ -157,7 +186,7 @@ def main(argv=None):
             p.add_argument("file")
         if name == "ask":
             p.add_argument("question")
-        p.add_argument("--mode", default="balanced", choices=MODES)
+        p.add_argument("--mode", default="balanced", choices=ALL_MODES)
         p.add_argument("--compare-modes", action="store_true", help="show the decision under every mode")
         p.add_argument("--answer-all-modes", action="store_true", help="with --compare-modes, also generate in every mode")
         p.add_argument("--vs-basic", action="store_true", help="also show the strongest basic router's pick")
@@ -187,6 +216,8 @@ def main(argv=None):
         sys.exit(subprocess.call(cmd))
 
     engine = build_engine(args)
+    if args.mode not in engine.mode_names:
+        sys.exit(f"mode {args.mode!r} is not available with this router; choose from {engine.mode_names}")
     records = []
     if args.cmd == "run":
         qs = read_questions(args.file)
@@ -196,7 +227,7 @@ def main(argv=None):
     elif args.cmd == "ask":
         records += handle(engine, args.question, args)
     else:
-        console.print("[bold]interactive mode[/bold]: type a question; ':mode <fast|balanced|accurate|deep>', ':compare', ':q'")
+        console.print(f"[bold]interactive mode[/bold]: type a question; ':mode <{'|'.join(engine.mode_names)}>', ':compare', ':q'")
         while True:
             try:
                 q = console.input(f"[bold cyan]{args.mode}>[/bold cyan] ").strip()
@@ -208,7 +239,7 @@ def main(argv=None):
                 break
             if q.startswith(":mode"):
                 m = q.split()[-1]
-                if m in MODES:
+                if m in engine.mode_names:
                     args.mode = m
                 continue
             if q == ":compare":
