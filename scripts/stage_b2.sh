@@ -28,6 +28,8 @@ for MID in qwen3-4b qwen3-0.6b qwen3-1.7b qwen2.5-coder-1.5b granite-4.2-3b llam
     $PY -m llm_router.labelling.run_generation --arm "$MID" --url http://127.0.0.1:8090 --bench data/fresh_set_agent.jsonl \
         --workers 32 --out-dir runs/labels_fresh_agent
   fi
+  # contamination probe (gap 8): does the model complete public questions verbatim? (all 7 arms, ~2 min)
+  $PY scripts/contamination_probe.py --arm "$MID" --url http://127.0.0.1:8090
   # label noise (gap 7): 4 more samples at temperature 0.7 on 600 first-wave questions, five main arms
   case "$MID" in llama-3.2-1b|phi-4-mini) ;; *)
     $PY scripts/multi_sample.py --arm "$MID" --url http://127.0.0.1:8090 --n 600 --k 4 --workers 32 ;;

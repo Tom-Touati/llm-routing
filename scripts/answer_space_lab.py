@@ -80,15 +80,21 @@ def main():
 
 
 def freeze(tag: str):
-    res = json.loads((ROOT / "reports" / "cv" / tag / "results.json").read_text())
-    qa = {f: v for f, v in res["summary"].items() if f.startswith("qa_")}
+    """Best qa_* family by CV gain over topic_trained. `tag` may list several runs ("a,b"): a later run overrides
+    an earlier one for the same family (e.g. answer-space variants re-run once golden answers exist)."""
+    qa, picked, sources = {}, {}, {}
+    for t in tag.split(","):
+        res = json.loads((ROOT / "reports" / "cv" / t / "results.json").read_text())
+        for f, v in res["summary"].items():
+            if f.startswith("qa_"):
+                qa[f], picked[f], sources[f] = v, res["picked"][f], t
     best = max(qa, key=lambda f: qa[f]["gain_vs_rival"])
     out = ROOT / "reports" / "answer_space" / "frozen.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"family": best, "cv_tag": tag, "cv_gain_vs_topic_trained": qa[best]["gain_vs_rival"],
-                               "cv_ci": qa[best]["ci"], "configs_picked_per_fold": res["picked"][best],
-                               "n_families_compared": len(qa),
-                               "all_families": {f: v["gain_vs_rival"] for f, v in qa.items()}}, indent=1))
+    out.write_text(json.dumps({"family": best, "cv_tags": tag, "cv_source_of_best": sources[best],
+                               "cv_gain_vs_topic_trained": qa[best]["gain_vs_rival"], "cv_ci": qa[best]["ci"],
+                               "configs_picked_per_fold": picked[best], "n_families_compared": len(qa),
+                               "all_families": {f: {"gain": v["gain_vs_rival"], "run": sources[f]} for f, v in qa.items()}}, indent=1))
     print(f"frozen {best}: CV gain {qa[best]['gain_vs_rival']:+.4f} {qa[best]['ci']}")
 
 
