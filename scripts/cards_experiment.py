@@ -81,6 +81,8 @@ def embed_fields(ids, rows, name, backend):
     keys, texts = {}, {}
     for f in TEXT_FIELDS:
         for i in ids:
+            if i not in rows:
+                continue
             t = field_text(rows[i], f)
             k = f"{f}|{i}|{hashlib.sha1(t.encode()).hexdigest()[:10]}"
             keys[(f, i)] = k
@@ -94,13 +96,17 @@ def embed_fields(ids, rows, name, backend):
             have[k] = v
         allk = list(have)
         np.savez(cache, keys=np.asarray(allk), emb=np.stack([have[k] for k in allk]))
-    return {f: np.stack([have[keys[(f, i)]] for i in ids]) for f in TEXT_FIELDS}
+    dim = len(next(iter(have.values()))) if have else 384
+    zero = np.zeros(dim, dtype=np.float32)
+    return {f: np.stack([have[keys[(f, i)]] if (f, i) in keys else zero for i in ids]) for f in TEXT_FIELDS}
 
 
 def structured(ids, rows):
-    out = []
+    out, has = [], []
     for i in ids:
-        r, c = rows[i], rows[i].get("card") or {}
+        has.append(i in rows)
+        r = rows.get(i, {})
+        c = r.get("card") or {}
         at = [float(c.get("answer_type") == a) for a in ANSWER_TYPES]
         try:
             diff = (float(c.get("difficulty")) - 1) / 4
@@ -112,7 +118,10 @@ def structured(ids, rows):
         nreq = [min(len(r.get("requirements") or []), 5) / 5]
         out.append(at + [diff] + lang + req + nreq)
     S = np.asarray(out, dtype=np.float32)
-    return (S - S.mean(0)) / (S.std(0) + 1e-6)
+    h = np.asarray(has)
+    S = (S - S[h].mean(0)) / (S[h].std(0) + 1e-6)
+    S[~h] = 0.0  # no card: structured block missing (zero), like field dropout
+    return S
 
 
 def build_rep(q, fields, S, groups, drop_mask=None):
@@ -136,11 +145,12 @@ def distill(q_tr, Y_tr, q_other, folds=5, alpha=10.0, seed=0):
     for a, b in KFold(folds, shuffle=True, random_state=seed).split(q_tr):
         oof[b] = Ridge(alpha=alpha).fit(q_tr[a], Y_tr[a]).predict(q_tr[b])
     full = Ridge(alpha=alpha).fit(q_tr, Y_tr)
-    return unit(oof).astype(np.float32), [unit(full.predict(x)).astype(np.float32) for x in q_other]
+    pred = lambda x: unit(full.predict(x)).astype(np.float32) if len(x) else np.zeros((0, Y_tr.shape[1]), np.float32)
+    return unit(oof).astype(np.float32), [pred(x) for x in q_other]
 
 
 def summarise(res):
-    m = res["main"]
+    m = res["main"] if "main" in res else res
     sel = m["selected_learned"]
     out = {"selected": sel, "rival_auc": m["summary"]["topic_trained"]["auc"],
            "topic_gold_vs_rival": m["summary"].get("topic_gold", {}).get("gain_vs_rival")}
@@ -161,6 +171,8 @@ def main():
     ap.add_argument("--embed-only", action="store_true", help="only embed card fields of the rows present (pre-warm cache)")
     ap.add_argument("--families", nargs="*", default=FAMILIES)
     ap.add_argument("--decomp", default=str(ROOT / "runs" / "facets" / "decomp.jsonl"))
+    ap.add_argument("--coverage", choices=["all", "carded"], default="all",
+                    help="all: every labelled prompt, no card = all card fields missing; carded: only prompts with a card")
     a = ap.parse_args()
     t0 = time.time()
     rows = {}
@@ -175,21 +187,22 @@ def main():
     pool = load_pool(arm_ids=MAIN_ARMS)
     pool.embedder = {"name": a.embedder[0], "backend": a.embedder[1]}
     data, _ = build_router_data(pool, MAIN_ARMS, quality_source=a.quality_source, embedder=tuple(a.embedder))
-    keep = np.array([i in rows for i in data.ids])
-    print(f"{keep.sum()}/{len(data)} labelled prompts have a card", flush=True)
-    data = data.subset(np.flatnonzero(keep))
-    ids = list(data.ids)
-    fields = embed_fields(ids, rows, *a.embedder)
-    S = structured(ids, rows)
-
-    # Same dev protocol as run_experiments --stage dev (seed 13; inner split of train; eval = outer val).
+    has_card = np.array([i in rows for i in data.ids])
+    print(f"{has_card.sum()}/{len(data)} labelled prompts have a card; coverage mode = {a.coverage}", flush=True)
+    # Same dev protocol as run_experiments --stage dev and repr_experiment: seed 13 on ALL labelled
+    # prompts, inner split of train, eval = outer val. The split is computed before any restriction.
     split = split_assign(data.ids, [f"{u}|{s}" for u, s in zip(data.use_case, data.source)], seed=13)
     nd = ~near_duplicates(data.emb, split, 0.95)
     tr_all = np.flatnonzero((split == "train") & nd)
     inner = split_assign(data.ids[tr_all], data.use_case[tr_all], seed=14, frac=(0.82, 0.18, 0.0))
     I = {"tr": tr_all[inner == "train"], "va": tr_all[inner == "val"], "te": np.flatnonzero((split == "val") & nd)}
+    if a.coverage == "carded":  # coverage-restricted: same split, only prompts that have a card
+        I = {k: v[has_card[v]] for k, v in I.items()}
+    ids = list(data.ids)
+    fields = embed_fields(ids, rows, *a.embedder)
+    S = structured(ids, rows)
+    missing = np.repeat(~has_card[:, None], len(GROUPS), axis=1)  # no card = every card field missing
     q = data.emb
-    sub = lambda idx, rep: replace(data.subset(idx), emb=rep[idx] if rep.shape[0] == len(data) else rep, emb_q=q[idx])
     specs = [s for s in default_specs(None, fast=True) if s.family in set(a.families) | {"no_routing", "topic_trained"}]
 
     def run(name, rep_tr, rep_va, rep_te):
@@ -203,28 +216,36 @@ def main():
         return s
 
     out = {"n": {k: int(len(v)) for k, v in I.items()}, "embedder": a.embedder, "quality_source": a.quality_source,
-           "dropout": a.dropout, "conditions": {}}
-    full = build_rep(q, fields, S, GROUPS)
+           "dropout": a.dropout, "coverage": a.coverage,
+           "card_coverage": {k: float(has_card[v].mean()) for k, v in I.items()}, "conditions": {}}
+    full = build_rep(q, fields, S, GROUPS, drop_mask=missing)
     out["conditions"]["a_question_only"] = run("a", q[I["tr"]], q[I["va"]], q[I["te"]])
     out["conditions"]["b_oracle_card"] = run("b", full[I["tr"]], full[I["va"]], full[I["te"]])
     rng = np.random.default_rng(0)
-    drop = rng.random((len(data), len(GROUPS))) < a.dropout
+    drop = (rng.random((len(data), len(GROUPS))) < a.dropout) | missing
     full_drop = build_rep(q, fields, S, GROUPS, drop_mask=drop)
     out["conditions"]["b_drop_train"] = run("b_drop", full_drop[I["tr"]], full[I["va"]], full[I["te"]])
-    oof, (dva, dte) = distill(q[I["tr"]], full[I["tr"]], [q[I["va"]], q[I["te"]]])
+    trc, trn = I["tr"][has_card[I["tr"]]], I["tr"][~has_card[I["tr"]]]
+    oof_c, (dtrn, dva, dte) = distill(q[trc], full[trc], [q[trn], q[I["va"]], q[I["te"]]])
+    oof = np.zeros((len(I["tr"]), full.shape[1]), dtype=np.float32)
+    pos = {j: k for k, j in enumerate(I["tr"])}
+    oof[[pos[j] for j in trc]] = oof_c
+    if len(trn):
+        oof[[pos[j] for j in trn]] = dtrn
     out["conditions"]["c_distilled_card"] = run("c", oof, dva, dte)
     out["conditions"]["c_drop_train"] = run("c_drop", full_drop[I["tr"]], dva, dte)
     if a.ablation:
         for g in GROUPS:
-            rep = build_rep(q, fields, S, [x for x in GROUPS if x != g])
+            rep = build_rep(q, fields, S, [x for x in GROUPS if x != g], drop_mask=missing)
             out["conditions"][f"e_minus_{g}"] = run(f"-{g}", rep[I["tr"]], rep[I["va"]], rep[I["te"]])
     out["elapsed_s"] = time.time() - t0
-    dest = ROOT / "reports" / "cards"
+    dest = ROOT / "reports" / ("cards" if a.coverage == "all" else "cards_carded")
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "results.json").write_text(json.dumps(out, indent=1, default=float))
     L = ["# Question-card experiment (dev; rival = trained topic routing)", "",
          f"Prompts: train {out['n']['tr']}, val {out['n']['va']}, eval {out['n']['te']}; embedder {a.embedder[0]}; "
-         f"quality {a.quality_source}.", "",
+         f"quality {a.quality_source}; coverage {a.coverage} (card coverage "
+         + ", ".join(f"{k} {v:.0%}" for k, v in out["card_coverage"].items()) + ").", "",
          "| condition | selected (val) | kNN vs rival | logistic vs rival | MLP vs rival |", "|---|---|---|---|---|"]
     for c, s in out["conditions"].items():
         cell = lambda f: f"{s[f]['gain_vs_rival']:+.4f} [{s[f]['ci'][0]:+.3f}, {s[f]['ci'][1]:+.3f}]" if f in s else ""
