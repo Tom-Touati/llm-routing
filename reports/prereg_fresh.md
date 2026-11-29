@@ -77,3 +77,16 @@ wave's measured throughput, about 1,900 prompts per hour across the five arms, c
 the first N rows of data/benchmark_more.jsonl (a balanced prefix by construction), and the 50/50 split in
 data/more_split.json is unchanged. If N < 1,500 the fresh test is not run (too little power to be informative) and
 the development CV stays the only, exploratory, evidence.
+
+## Amendment 3 (2026-11-29 13:20 UTC, still no second-wave label: runs/labels_more/ does not exist)
+The research instance came back as a new g4dn.xlarge (T4) at about 13:10 UTC, after amendment 2's 11:55 UTC cut-off,
+so amendment 2 alone would mean N = 0 and no fresh test. The cut-off was tied to the session's original time budget,
+not to any data. The work continues on a shared GPU queue, so N is now fixed at **4,000** (data/more_ids_4000.txt,
+unchanged), with no time cut-off. If labelling is stopped early, only prompts labelled by all five arms are used and
+the N < 1,500 rule of amendment 2 still applies. Nothing else changes: same candidate, rival, split, secondaries,
+statistic and decision rule. This is outcome-independent: no second-wave label exists when it is written.
+Operational only (no effect on labels): scripts/label_more.sh now downloads each arm just before its run and
+deletes it afterwards, because the disk is shared.
+
+A parallel claim on the same fresh_test split (reports/prereg_answer_space.md, by the parallel session) is a separate
+pre-registration; it does not change this one's primary comparison.

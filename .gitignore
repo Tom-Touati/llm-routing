@@ -11,3 +11,4 @@ runs/tmp/
 .env
 *.pem
 runs/labels_snapshot/
+.hf_cache/
