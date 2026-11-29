@@ -1,168 +1,191 @@
 # LLM Router: local, zero-cost routing between small open models
 
-The router sends each question to the most suitable of several small Hugging Face models running
-locally on CPU. It predicts, for every model, **how good the answer will be** and **how long it will
-take on this machine**, then picks according to a **routing mode**:
+The router sends each question to the most suitable of five small Hugging Face models, all running
+locally on CPU through llama.cpp. For every model it predicts **how good the answer will be** and
+**how long it will take on this machine**, then picks according to a **routing mode**:
 
 | mode | what it optimises |
 |---|---|
-| `fast` | best predicted quality that fits a latency budget |
-| `balanced` (default) | the quality-per-second knee, fitted on validation data |
+| `fast` | best predicted quality within a latency budget (promise: 90% of answers within 11.8 s) |
+| `balanced` (default) | the knee of the quality–latency curve, fitted on validation data |
 | `accurate` | highest predicted correctness, penalising uncertain predictions |
-| `deep` | completeness and reasoning depth; may use a thinking-enabled model |
+| `deep` | completeness and reasoning depth: Qwen3-4B with thinking on |
 
-Every answer shows the selected model, the predicted quality and latency of every option, and a
-one-line reason. `--vs-basic` also shows what a basic router would have chosen.
+Every answer shows the selected model, the predicted quality and latency of every model, a one-line
+reason, and (with `--vs-basic`) what plain topic routing would have chosen.
 
-Everything runs locally: no paid APIs, no cloud calls at run time.
+Everything runs locally: no paid APIs, no cloud services, no keys. Larger models were used only
+offline, to grade the training data.
 
 ## Quick start (demo laptop)
 
-Requirements: Python 3.10+, about 8 GB free RAM and about 8 GB free disk. No GPU is needed.
+Requirements: Python 3.10+, 8 GB free RAM, about 8 GB free disk, a CPU with AVX2. No GPU.
 
 ```powershell
 git clone <this repo> llm_routing; cd llm_routing
 python -m venv .venv; .\.venv\Scripts\Activate.ps1      # macOS/Linux: source .venv/bin/activate
 pip install -e ".[demo]"
-python scripts/download_models.py        # GGUF files into models/ (about 6 GB, one-off)
-llm-router bench                         # measures this machine's speed per model (about 2 min)
-llm-router run samples/sample_inputs.txt
+python scripts/download_models.py        # 5 GGUF files from Hugging Face into models/ (about 7 GB, one-off)
+llm-router bench                         # measures this machine's speed per model (a few minutes)
+llm-router run samples/sample_inputs.txt --vs-basic --max-resident 2
 ```
 
-Other ways to run it:
+**In the interview** (3 new questions):
 
 ```powershell
-llm-router ask "Write a SQL query for the top 5 customers by revenue" --compare-modes --vs-basic
-llm-router chat --preload                # interactive: type questions; ':mode deep', ':compare', ':q'
-llm-router run questions.txt --mode fast --out transcript.jsonl
-llm-router run questions.txt --route-only   # decisions only, no generation
+llm-router chat --max-resident 2         # type a question; ':mode fast', ':compare', ':q'
+llm-router ask "<question>" --compare-modes --vs-basic   # one question, decision under every mode
 ```
 
-Laptop notes:
+Other options:
 
-* With 16 GB RAM, add `--preload` so all five models stay in memory (about 7.5 GB of weights), and
-  answers don't wait for a model to load. With 8 GB, use `--max-resident 2`: models load on demand,
-  and the CLI reports load time separately from answer time.
-* Run `llm-router bench` once on the demo machine. It measures each model's CPU speed and writes
-  `artifacts/cpu_profile.json`, which the latency predictions use. The shipped profile was measured
-  on a 3-thread server CPU, so a modern laptop is usually faster.
-* The prebuilt `llama-cpp-python` CPU wheel needs AVX2; it crashes with ILLEGAL_INSTRUCTION on older
-  CPUs. On such a machine, build it from source (`pip install llama-cpp-python --no-binary :all:`),
-  or download a llama.cpp release, run `python scripts/start_servers.py --bin <path to llama-server>`,
-  and pass `--backend server --server-urls artifacts/server_urls.json`.
+```powershell
+llm-router run questions.txt --mode fast --out transcript.jsonl   # any file of questions
+llm-router run questions.txt --route-only --compare-modes         # decisions only, no generation
+```
 
-Input files can be `.txt` (questions separated by blank lines, or one per line), `.jsonl`
-(`question` field), `.json` (a list) or `.csv` (`question` column).
+* Input files can be `.txt` (questions separated by blank lines, or one per line), `.jsonl`
+  (`question` field), `.json` (a list) or `.csv` (`question` column).
+* Memory, measured on the sample file: `--max-resident 2` (models load on demand, 1–2 s each)
+  peaks at **7.5 GB** and took the same total time as `--preload`, which keeps all five models
+  loaded and peaks at **14.6 GB**. Use `--max-resident 2` unless the laptop has 24 GB or more.
+* `llm-router bench` writes `artifacts/cpu_profile.json`, which the latency predictions use. The
+  shipped profile was measured on a 3-thread server CPU, so a laptop is usually faster.
+* The prebuilt `llama-cpp-python` CPU wheel needs AVX2. On an older CPU, build it from source
+  (`pip install llama-cpp-python --no-binary :all:`), or run llama.cpp's `llama-server` per model
+  and pass `--backend server --server-urls urls.json` (`{"model-id": "http://127.0.0.1:8081"}`).
 
-If `llama-cpp-python` cannot load a model architecture, run llama.cpp's `llama-server` for each
-model and pass `--backend server --server-urls urls.json` (`{"model-id": "http://127.0.0.1:8081"}`).
+## What the demo shows
+
+For every question: the mode, the chosen model and why, a table of every model's predicted
+quality and latency, the routing time (35–70 ms; about 0.5 s for the first question while the embedder loads), then the streamed answer with its real
+wall-clock time. A real transcript of the sample file, produced by the commands above on a clean
+CPU-only machine, is in [reports/demo/](reports/demo/).
+
+## Models
+
+| id | Hugging Face repo | size | role |
+|---|---|---|---|
+| qwen3-0.6b | unsloth/Qwen3-0.6B-GGUF (Q4_K_M) | 0.6B | fastest; the cheapest model that suffices on 57% of answerable questions |
+| qwen3-1.7b | unsloth/Qwen3-1.7B-GGUF (Q4_K_M) | 1.7B | mid generalist |
+| qwen2.5-coder-1.5b | Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF (Q4_K_M) | 1.5B | same size, different specialty |
+| granite-4.2-3b | ibm-granite/granite-4.2-3b-GGUF (Q4_K_M) | 3B | different family; strong at arithmetic and code |
+| qwen3-4b | Qwen/Qwen3-4B-GGUF (Q4_K_M) | 4B | strongest; with thinking on, the `deep` mode |
+
+All Apache-2.0. The pool was chosen from measured complementarity: no model is best everywhere.
+Granite misses fewer arithmetic and code requirements than Qwen3-4B; Qwen3-4B leads on tool calls,
+summaries and classification.
 
 ## How it works
 
 ```
-question ──► embed (bge-small, ONNX) + text features ──► quality / depth / length predictors per arm
-                                                              │
-       CPU speed profile of this machine (llm-router bench) ──┤──► predicted latency per arm
-                                                              ▼
-                                          routing mode (utility) ──► chosen arm ──► local model (llama.cpp)
+question ─► embed (bge-small, ONNX, CPU) ─► cluster router: graded past questions near this one
+                                             → expected quality and answer length per model
+                                                         │
+     CPU speed profile of this machine (llm-router bench)┼─► predicted latency per model
+                                                         ▼
+                                     routing mode (utility) ─► chosen model ─► llama.cpp on CPU
 ```
 
-* **Arms** are a model plus its generation settings, so Qwen3.5-4B with thinking and without
-  thinking are separate options.
-* The **predictors** are trained on a labelled matrix: about 6k prompts × every arm, answered by
-  the real quantized models and graded automatically (execution, exact/numeric match, official
-  IFEval checkers) or by a larger judge model with a validated rubric.
-* The prompts are organised around the **internal AI tools of a large company**: developer
-  assistant, knowledge Q&A over documents, summarisation, triage/extraction, analyst maths and
-  tables, tool calling, drafting/rewriting, and general knowledge.
-* An **out-of-distribution guard** shrinks predictions toward the per-arm averages when a question
-  looks unlike anything in training. Routing then degrades to "best single model for this mode"
-  instead of trusting an extrapolation.
+* **The algorithm (cluster routing).** Training questions are grouped into 64 clusters of
+  similar meaning. For each cluster and model we keep the average graded quality and answer
+  length, shrunk towards the topic average when the cluster is small. A new question takes the
+  estimates of its nearest clusters. Latency = measured CPU speed × predicted prompt and answer
+  length. The mode then trades quality against latency.
+* **Why this one.** I reviewed rule-based, topic, per-question learned (kNN, matrix factorisation,
+  BERT classifiers as in RouteLLM), cascade, LLM-as-router and bandit routers
+  ([docs/literature.md](docs/literature.md)). Recent benchmarks find simple predictors match
+  complex ones. I implemented over a dozen router variants behind one interface; the cluster router was
+  selected on validation data and pre-registered before the test sets were opened.
+* **Training data.** 3,426 questions from 20 public datasets, organised around a company's
+  internal AI tools: developer assistant, document Q&A, summarisation, triage and extraction,
+  analyst maths and tables, tool calling, drafting, general knowledge. All five models answered
+  every question (the real quantised files the demo runs), graded by execution, exact or numeric
+  match, the official IFEval checkers, or a validated 20B judge.
+* **Safe fallback.** When a question looks unlike anything in training, estimates shrink to the
+  topic averages: routing degrades to topic routing, never to a wild guess.
 
 ## Results
 
-Full report: [reports/test/results.md](reports/test/results.md). Pre-registration:
-[reports/prereg.md](reports/prereg.md), committed before the test split was opened.
+The rival is **trained topic routing** (a classifier picks the task type, then the best model for
+that type), the strong baseline used in practice. Scores are path AUC: the area under the
+quality–latency curve traced by each router across operating points fixed before testing.
 
-* **The benchmark:**
-  - 3,426 questions from 20 public datasets, grouped into 8 internal-tool use cases;
-  - five models answered every question: Qwen3 0.6B, 1.7B and 4B, Qwen2.5-Coder 1.5B and Granite 4.2 3B;
-  - answers were graded automatically, or by a 20B judge for summaries and rewrites.
-* **Pre-registered claim (test split, 479 questions):** the validation-selected router (cluster
-  routing, 64 clusters) against trained topic routing:
-  - **+0.002 AUC, 95% CI −0.008 to +0.011. Not significant.**
-* **Exploratory, not claimed:**
-  - kNN with topic fallback: +0.010, CI +0.000 to +0.020;
-  - kNN on the 0.6B model's own hidden states: +0.009, CI −0.005 to +0.023.
-* **Supporting evidence:**
-  - our router is ahead in 4 of 5 split seeds;
-  - it wins on triage/extraction and drafting, and ties on the other six use cases;
-  - kNN's lead grows with training data (+0.004 at 240 questions, +0.010 at 2,400);
-  - the shuffled-label control shows no gain.
-* **Rivals that lose clearly:**
-  - RouteLLM's released classifier, −0.11;
-  - a confidence cascade, −0.10.
-* **Rivals that match topic routing:** Arch-Router as topic picker, −0.005.
-* **Headroom:** a perfect per-question oracle reaches 0.79 AUC, against 0.62 for topic routing.
-* **Richer question descriptions (exploratory, validation split):** none beat the topic table by a
-  margin we can detect at about 400 questions, and every interval includes zero:
-  - a card per question written by a 4B model (topics, fields, expected answer, pitfalls): −0.003;
-  - predicted skill requirements: +0.007;
-  - the 0.6B model's own hidden states: +0.012.
-  Reports: [cards](reports/cards/results.md), [skills](reports/skills/results.md).
-* **Judge checks** ([reports/judges/agreement.md](reports/judges/agreement.md)):
-  - the 20B judge recovers the automatic graders' pass/fail with AUC 0.77 (525 answers);
-  - it agrees with a second judge family, Phi-4, at weighted kappa 0.71 on correctness (330 answers);
-  - a blind Claude audit of 144 requirement-level verdicts agrees 80% (kappa 0.64).
-* **Where models fail** ([reports/facets/facets.md](reports/facets/facets.md)): grading answers
-  requirement by requirement shows no model is best at everything. Granite 3B misses fewer
-  arithmetic, reasoning and code requirements than Qwen3-4B; Qwen3-4B leads on tool calls, summaries
-  and classification. The 0.6B model hallucinates on 19% of requirements, against 7% for the 4B.
+* **Fresh held-out test (1,584 new questions, never used in development):** the shipped cluster
+  router beats topic routing by **+0.0072 AUC, 95% CI +0.0029 to +0.0113**
+  ([reports/fresh_test/results.md](reports/fresh_test/results.md)). That test's pre-registered
+  primary, a finer-topic + neighbours router, was **not** confirmed (+0.0030, CI −0.0037 to
+  +0.0094); the cluster router was a declared secondary.
+* **First locked test (479 questions):** the cluster router was +0.002 (CI −0.008 to +0.011): not
+  significant on its own. The larger fresh test is the stronger evidence.
+* **The shipped artifact, mode by mode, on the fresh test** ([reports/shipped/fresh/modes.md](reports/shipped/fresh/modes.md)):
 
-The shipped router is the pre-registered selection (cluster routing). Its modes are fitted on
-validation data.
+  | mode | ours: quality / latency | topic routing | quality gain (95% CI) |
+  |---|---|---|---|
+  | fast | 0.460 / 6.3 s, **91% within budget** | 0.430 / 6.5 s, 85% within budget | +0.030 [+0.013, +0.049] |
+  | balanced | 0.558 / 11.1 s | 0.521 / 8.7 s | +0.036 [+0.023, +0.051] (and 2.4 s slower) |
+  | accurate | 0.658 / 25.4 s | 0.653 / 25.1 s | +0.005 [−0.002, +0.011] |
+
+  Always using Qwen3-4B gives 0.657 at 25.5 s. Fast mode reaches 70% of its quality at a quarter
+  of the latency; accurate mode matches it.
+* **Against RouteLLM** on its own setting (strong vs weak model, development cross-validation):
+  RouteLLM's released BERT 0.49 APGR, retrained BERT 0.57, matrix factorisation 0.56, topic routing
+  0.58, our finer-topic + neighbours router 0.60 ([reports/standard/routellm.md](reports/standard/routellm.md)).
+* **Headroom:** a per-question oracle reaches 0.77 AUC against 0.59 for topic routing (development data). Most of what a
+  router can learn here is answer length (latency); which model answers correctly varies from
+  question to question in ways neighbours barely predict.
+
+### What did not work (kept in, with numbers)
+
+* **Answer-space router with a density feature** (questions mapped by their reference answers;
+  sparse regions sent to bigger models): pre-registered and failed, −0.0075 vs topic routing.
+  Sparse questions do not need bigger models more than dense ones.
+* **Adding the 3 most similar solved examples to the prompt:** no quality gain for any model
+  (−0.006 to +0.012 overall); only at similarity ≥ 0.90 a small gain, while CPU latency doubles.
+* **Cascades** (try small, escalate when unsure): −0.10 AUC: every escalation pays for two answers.
+* **Embedding spaces tuned to model success, LLM-written question cards, a larger embedder:**
+  none significantly better than the plain embedding.
+
+Full gap analysis against the routing literature: [docs/gap_analysis.md](docs/gap_analysis.md).
+
+## Production
+
+[docs/production_design.md](docs/production_design.md) has the architecture diagram and the plan:
+a gateway with a policy layer (data class → allowed models) in front of a stateless router
+service, live latency instead of a static profile, logging of every decision, sampled judging,
+an evaluation gate (must beat topic routing with no use-case regression), then shadow → canary →
+rollout, and later bandit exploration.
 
 ## Reproducing the research
 
-The research steps run on a GPU box. They are written for an AWS spot instance and are resumable
-after preemption.
+The research steps run on a GPU box (AWS spot instances) and are resumable after preemption.
 
 ```bash
 scripts/remote.sh push                                   # from the workstation
-bash scripts/bootstrap_remote.sh                         # on the box: env + llama.cpp (CUDA)
+bash scripts/gpu_setup.sh                                # on a bare box: NVIDIA driver + container toolkit
+bash scripts/bootstrap_remote.sh                         # env + llama.cpp (CUDA)
 python -m llm_router.data.build_benchmark                # data/benchmark.jsonl
 python scripts/download_models.py && python scripts/download_models.py --judges --max-vram-gb 15
-bash scripts/label_all.sh data/benchmark.jsonl           # every arm answers every prompt (graded)
-python -m llm_router.judge --judge-id gpt-oss-20b --url http://127.0.0.1:8099 --prompts-filter judge_reference
-python scripts/run_experiments.py --stage dev            # model/feature choices, test split untouched
-# write and commit reports/prereg.md (see reports/prereg_TEMPLATE.md), then:
-python scripts/run_experiments.py --stage test
-python scripts/make_report.py reports/test
+bash scripts/label_all.sh data/benchmark.jsonl           # every model answers every prompt (graded)
+python scripts/run_experiments.py --stage dev            # choices made on development data only
+python scripts/run_experiments.py --stage test           # after reports/prereg.md is committed
+python scripts/fresh_test.py --candidate fine_resid_knn  # second held-out test (reports/prereg_fresh.md)
+python scripts/shipped_modes_fresh.py                    # the shipped artifact on the fresh test
 ```
 
-Evaluation protocol highlights (details in `reports/test/results.md`):
-
-* **Basic routers are tuned as hard as ours.** Length, keyword rules, zero-shot semantic category,
-  and category with gold labels all use the same data, the same tuning budget and the same
-  decision rule.
-* **No optimism from the test set.** Curves are traced over operating points fixed before seeing
-  test labels; a hull over test points would inflate noisy routers. A shuffled-label control
-  must show no gain.
-* **Statistics:**
-  * paired stratified bootstrap and matched-latency permutation tests, with Holm correction;
-  * leave-one-use-case-out and repeated splits;
-  * learning curves and label-source variants;
-  * a blind fresh question set, judged head-to-head;
-  * an end-to-end replay through this CLI.
+Protocol: rivals get the same data, tuning budget and decision rule; claims are written down and
+committed before a test set is opened; curves use only operating points fixed before testing; paired
+bootstrap intervals; a shuffled-label control must show no gain.
 
 ## Repository map
 
 ```
-configs/          models & arms, datasets, benchmark sizes, use-case exemplars
+configs/          models & arms, datasets, use-case exemplars
 src/llm_router/   graders, benchmark builder, labelling, judge, routers, modes, evaluation, CLI
-scripts/          remote bootstrap, model download, labelling, CPU benchmark, experiments, report
-docs/             literature review
-reports/          results and figures
-samples/          stand-in sample input file
+artifacts/router/ the shipped router (cluster) + topic-routing baseline + mode settings
+scripts/          remote setup, model download, labelling, CPU benchmark, experiments, reports
+docs/             literature review, gap analysis, production design, submission checklist
+reports/          pre-registrations, results, demo transcript
+samples/          sample input file
 tests/            unit tests (pytest)
 ```

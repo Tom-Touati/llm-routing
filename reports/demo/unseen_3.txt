@@ -1,0 +1,21 @@
+router: cluster | arms: qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, 
+granite-4.2-3b | trained on 3426 labelled prompts
+╭─ question ───────────────────────────────────────────────────────────────────╮
+│ A train leaves at 09:40 and arrives at 13:05. How long is the trip in        │
+│ minutes?                                                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency
+  qwen3-0.6b                   0.41           3.7s
+  qwen3-1.7b                   0.59           6.7s
+  qwen3-4b                     0.69          12.2s
+→ qwen2.5-coder-1.5b           0.52           2.5s
+  granite-4.2-3b               0.62          16.7s
+mode=fast  selected=qwen2.5-coder-1.5b  (best predicted quality within the 4.7s 
+budget)  routing 603 ms
+loaded qwen2.5-coder-1.5b in 1.0s (not resident yet; use --preload to load all 
+models up front)
+qwen2.5-coder-1.5b answering…
+55 minutes
+Explanation: To find the duration of the trip, we need to calculate the difference between the arrival time and the departure time. The departure time is 09:40 and the arrival time is 13:05. Subtracting the departure time from the arrival time gives us the duration of the trip. This can be done by subtracting the hours and minutes separately. The difference in hours is 13 - 9 = 4 hours, and the difference in minutes is 05 - 40 = -35 minutes. Since we are looking for the duration in minutes, we need to convert the negative minutes to positive. Therefore, the duration of the trip is 4 hours and 35 minutes, which is equivalent to 55 minutes.
+latency 10.7s (predicted 2.5s), first token 4.8s
+

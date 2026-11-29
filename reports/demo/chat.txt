@@ -1,0 +1,42 @@
+router: cluster | arms: qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, 
+granite-4.2-3b | trained on 3426 labelled prompts
+interactive mode: type a question; ':mode <fast|balanced|accurate|deep>', 
+':compare', ':q'
+balanced> ╭─ question ───────────────────────────────────────────────────────────────────╮
+│ What is the boiling point of water at sea level in Fahrenheit?               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency
+  qwen3-0.6b                   0.42           2.6s
+  qwen3-1.7b                   0.58           4.6s
+→ qwen3-4b                     0.68           9.9s
+  qwen2.5-coder-1.5b           0.47           2.0s
+  granite-4.2-3b               0.55          27.6s
+mode=balanced  selected=qwen3-4b  (highest predicted quality (0.68); worth the 
+extra latency in 'balanced' mode)  routing 603 ms
+loaded qwen3-4b in 2.5s (not resident yet; use --preload to load all models up 
+front)
+qwen3-4b answering…
+212°F. At sea level, the standard atmospheric pressure is 1 atmosphere, and water boils at 212°F (100°C).
+latency 12.7s (predicted 9.9s), first token 9.8s
+
+balanced> accurate> ╭─ question ───────────────────────────────────────────────────────────────────╮
+│ Write a SQL query that returns the 5 customers with the highest total order  │
+│ value.                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency
+  qwen3-0.6b                   0.34           3.2s
+  qwen3-1.7b                   0.47           5.4s
+→ qwen3-4b                     0.54          10.3s
+  qwen2.5-coder-1.5b           0.50           2.4s
+  granite-4.2-3b               0.49          20.1s
+mode=accurate  selected=qwen3-4b  (highest predicted quality (0.54); worth the 
+extra latency in 'accurate' mode)  routing 31 ms
+qwen3-4b answering…
+SELECT customer_id, SUM(order_value) AS total_value
+FROM orders
+GROUP BY customer_id
+ORDER BY total_value DESC
+LIMIT 5;
+latency 8.9s (predicted 10.3s), first token 6.4s
+
+accurate> 

@@ -1,0 +1,5 @@
+ok    qwen3-0.6b (cached)
+ok    qwen3-1.7b (cached)
+ok    qwen3-4b (cached)
+ok    qwen2.5-coder-1.5b (cached)
+ok    granite-4.2-3b (cached)

@@ -17,6 +17,28 @@
 
 ## Architecture
 
+```mermaid
+flowchart LR
+  T["Internal tools<br/>chat · IDE plug-in · ticket triage · BI assistant · agents"] -->|"OpenAI-compatible API<br/>+ tool id, mode, data class, budget"| GW
+  subgraph GW["LLM gateway"]
+    direction TB
+    A["AuthN/Z · rate limits · request log"] --> P["Policy engine<br/>data class → allowed models<br/>per-tool default mode · budgets"]
+    P --> C["Semantic cache"]
+    C --> R["Router service (stateless, < 20 ms)<br/>embed → quality + length per model<br/>→ live latency → mode utility<br/>OOD guard → topic fallback"]
+    R --> F["Resilience<br/>timeouts · circuit breakers · next-best model"]
+  end
+  F --> M["Model fleet + registry<br/>small and large on-prem models<br/>capabilities · live speed · health"]
+  M -->|"answer"| T
+  R -. "every decision + inputs" .-> L[("Telemetry & feedback store<br/>decision · output · latency<br/>user feedback · sampled judge scores")]
+  M -. "live speed / queue depth" .-> R
+  L --> O["Offline pipeline<br/>active labelling where routers disagree<br/>judge validation · retraining"]
+  O --> G{"Evaluation gate<br/>beats topic routing,<br/>no use-case regression"}
+  G -->|"pass"| S["Shadow → canary 5–10% → all tools"]
+  S --> R
+```
+
+The same design as text:
+
 ```
  internal tools (chat, IDE plug-in, ticket triage, BI assistant, agents)
         │  OpenAI-compatible API + routing hints (tool id, mode, data class, budget)

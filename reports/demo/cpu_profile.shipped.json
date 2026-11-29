@@ -1,0 +1,69 @@
+{
+  "machine": {
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "threads": 3
+  },
+  "models": {
+    "qwen3-0.6b": {
+      "prefill_tps": 181.611,
+      "decode_tps": 23.72,
+      "load_s": 6.837,
+      "overhead_s": 0.05
+    },
+    "qwen3-1.7b": {
+      "prefill_tps": 69.163,
+      "decode_tps": 11.276,
+      "load_s": 10.467,
+      "overhead_s": 0.05
+    },
+    "qwen3-4b": {
+      "prefill_tps": 27.209,
+      "decode_tps": 5.257,
+      "load_s": 23.564,
+      "overhead_s": 0.05
+    },
+    "qwen2.5-coder-1.5b": {
+      "prefill_tps": 76.926,
+      "decode_tps": 14.096,
+      "load_s": 9.951,
+      "overhead_s": 0.05
+    },
+    "granite-4.2-3b": {
+      "prefill_tps": 31.882,
+      "decode_tps": 6.261,
+      "load_s": 19.988,
+      "overhead_s": 0.05
+    },
+    "llama-3.2-1b": {
+      "prefill_tps": 96.332,
+      "decode_tps": 17.234,
+      "load_s": 2.376,
+      "overhead_s": 0.05,
+      "measured": "ip-172-31-76-45 2026-11-29 threads=3"
+    },
+    "phi-4-mini": {
+      "prefill_tps": 30.639,
+      "decode_tps": 5.469,
+      "load_s": 4.389,
+      "overhead_s": 0.05,
+      "measured": "ip-172-31-76-45 2026-11-29 threads=3"
+    }
+  },
+  "calibration": {
+    "qwen3-1.7b": {
+      "now": {
+        "prefill_tps": 64.527,
+        "decode_tps": 11.566,
+        "load_s": 2.869,
+        "overhead_s": 0.05
+      },
+      "profile": {
+        "prefill_tps": 69.163,
+        "decode_tps": 11.276,
+        "load_s": 10.467,
+        "overhead_s": 0.05
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+router: cluster | arms: qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, 
+granite-4.2-3b | trained on 3426 labelled prompts
+╭─ question ───────────────────────────────────────────────────────────────────╮
+│ Translate to French: The meeting is moved to Thursday at 3 pm, please bring  │
+│ the budget draft.                                                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      selected arm        pred. quality  pred. latency  why                
+ fast      qwen2.5-coder-1.5b  0.54           3.3s           best predicted     
+                                                             quality within the 
+                                                             4.7s budget        
+ balanced  qwen3-1.7b          0.68           7.7s           best               
+                                                             quality/latency    
+                                                             trade-off under    
+                                                             'balanced'         
+ accurate  qwen3-4b            0.75           14.1s          highest predicted  
+                                                             quality (0.75);    
+                                                             worth the extra    
+                                                             latency in         
+                                                             'accurate' mode    
+ deep      qwen3-4b            0.75           14.1s          highest predicted  
+                                                             quality (0.75);    
+                                                             worth the extra    
+                                                             latency in 'deep'  
+                                                             mode               
+                                                             (depth-weighted)   
+balanced → loaded qwen3-1.7b in 1.2s (not resident yet; use --preload to load all models up
+front)
+qwen3-1.7b answering…
+La réunion est déplacée le jeudi à 15 h, veuillez apporter le draft du budget.
+
+Explication : La phrase a été traduite en français en conservant le sens original. "Moved to Thursday at 3 pm" est traduit comme "déplacée le jeudi à 15 h" (3 pm = 15 h). "Please bring the budget draft" est traduit comme "veuillez apporter le draft du budget".
+latency 9.5s (predicted 7.7s), first token 5.5s
+

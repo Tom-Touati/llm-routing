@@ -1,0 +1,32 @@
+router: cluster | arms: qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, 
+granite-4.2-3b | trained on 3426 labelled prompts
+╭─ question ───────────────────────────────────────────────────────────────────╮
+│ Our API returns HTTP 429 for some clients after a deploy. List three likely  │
+│ causes and how to check each.                                                │
+╰──────────────────────────────────────────────────────────────────────────────╯
+arm                   pred. quality  pred. latency
+  qwen3-0.6b                   0.40           3.6s
+→ qwen3-1.7b                   0.53           5.6s
+  qwen3-4b                     0.59          11.1s
+  qwen2.5-coder-1.5b           0.47           2.5s
+  granite-4.2-3b               0.51          23.3s
+mode=balanced  selected=qwen3-1.7b  (best quality/latency trade-off under 
+'balanced')  routing 620 ms
+loaded qwen3-1.7b in 1.2s (not resident yet; use --preload to load all models up
+front)
+qwen3-1.7b answering…
+**Three likely causes and how to check each:**
+
+1. **Rate Limiting:**  
+   - Check the API's rate limiting configuration.  
+   - Use a tool like Postman or curl to send requests and observe the rate limit status.
+
+2. **Incorrect API Key or Token:**  
+   - Verify that the API key or token is correctly configured and valid.  
+   - Test the API with a different key or token to see if the issue persists.
+
+3. **Misconfigured API Endpoint:**  
+   - Confirm that the client is sending requests to the correct endpoint.  
+   - Check the API documentation for the correct URL and parameters.
+latency 10.6s (predicted 5.6s), first token 5.3s
+

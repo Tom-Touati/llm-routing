@@ -1,0 +1,71 @@
+# Submission checklist: each requirement of the assignment, with its evidence
+
+Assignment: *Take-Home Assignment: LLM Routing* (build a local, no-cost router and demonstrate how
+it selects between open-source language models). Every row below was checked on 2026-11-29.
+Machine-level checks (clean install, models, demo, tests) ran on a fresh CPU-only Ubuntu machine
+with the GPU hidden, following the README word for word: [reports/demo/](../reports/demo/).
+
+## Objective and constraints
+
+| requirement | status | evidence |
+|---|---|---|
+| Research LLM-routing approaches | done | [docs/literature.md](literature.md): rule-based, topic/semantic, per-question learned (kNN, MF, BERT as in RouteLLM, RouterDC), cascades (FrugalGPT, AutoMix), LLM-as-router (Arch-Router), bandits; [docs/gap_analysis.md](gap_analysis.md) compares our evaluation to LLMRouterBench, RouteLLM and RouterBench |
+| Choose one and implement a working router | done | cluster router, selected on validation data and pre-registered ([reports/prereg.md](../reports/prereg.md)); shipped in `artifacts/router/`; code in `src/llm_router/routers/` |
+| At least two small open models from Hugging Face | done | five GGUF models (0.6B–4B, Qwen3, Qwen2.5-Coder, Granite 4.2), all Apache-2.0, downloaded by `scripts/download_models.py` ([configs/models.yaml](../configs/models.yaml)) |
+| Runs locally; no paid APIs, cloud services, credits or subscriptions | done | inference by llama.cpp (`llama-cpp-python`) on CPU; embeddings by fastembed (ONNX, CPU); no API key anywhere in the demo path. The GPU servers were only used offline to build training labels |
+| Small models that run comfortably on a laptop | done | largest is 4B at 4-bit (2.5 GB); measured peak memory on the sample file: 7.5 GB with `--max-resident 2`, 14.6 GB with all five preloaded, same total time ([reports/demo/SUMMARY.txt](../reports/demo/SUMMARY.txt)) |
+
+## 1. Build
+
+| requirement | status | evidence |
+|---|---|---|
+| Review several routing algorithms and select one | done | literature review above; over a dozen variants implemented and compared under one protocol ([reports/test/results.md](../reports/test/results.md), [reports/fresh_test/results.md](../reports/fresh_test/results.md)) |
+| Route between 2+ local Hugging Face models | done | the router chooses among the five models per question; transcript shows several different models chosen for the sample file |
+| Selected model and routing decision visible | done | every answer prints the mode, chosen model, one-line reason, a table of predicted quality and latency for all five, routing time, and with `--vs-basic` topic routing's pick ([reports/demo/sample_run.txt](../reports/demo/sample_run.txt)) |
+| Clear setup and run instructions | done | [README.md](../README.md) quick start; followed verbatim on a clean machine (install, download, bench, run) |
+
+## 2. Demonstrate
+
+| requirement | status | evidence |
+|---|---|---|
+| Router works with the separate sample-input file | done | `llm-router run samples/sample_inputs.txt --vs-basic`: all 10 questions answered, three different models chosen (Qwen3-4B 7, Qwen3-1.7B 2, Qwen2.5-Coder 1), routing 36–69 ms ([reports/demo/sample_run.txt](../reports/demo/sample_run.txt), [sample_transcript.jsonl](../reports/demo/sample_transcript.jsonl)). Any file of questions works (`.txt`, `.jsonl`, `.json`, `.csv`) |
+| 3 additional questions given in the interview | ready | `llm-router chat --max-resident 2` (interactive) or `llm-router ask "..."`; rehearsed with three unseen questions and the interactive mode ([unseen_1.txt](../reports/demo/unseen_1.txt), [unseen_2.txt](../reports/demo/unseen_2.txt), [unseen_3.txt](../reports/demo/unseen_3.txt), [chat.txt](../reports/demo/chat.txt)) |
+| Selected model and generated output for every question | done | same transcripts: model, reason, then the full streamed answer |
+| Runs live on the presenter's machine | to do on the day | run `llm-router bench` once on the laptop (measures its CPU speed), then the sample file. Validated on a CPU-only machine; the laptop itself is not available to this check |
+
+## Presentation (15 minutes, 5–8 slides)
+
+| requirement | status | evidence |
+|---|---|---|
+| 5–8 slides | done | 8 slides: deck "Local LLM Router" (claude.ai artifact, exports to PowerPoint/PDF) |
+| Routing algorithms reviewed | done | slide 2 "Six ways to choose a model" |
+| Selected approach | done | slide 3 "Predict quality and latency per model, then let the mode choose" |
+| Implementation and demo | done | slides 3 and 6 (modes, CLI commands) and the live demo |
+| Key trade-offs | done | slides 5–7: results with confidence intervals, modes, "Topic routing is hard to beat; latency is the lever" |
+| Stages to production | done | slide 8: gateway, policy layer, feedback loop, stages 0–4 |
+
+## Production thinking and bonus
+
+| requirement | status | evidence |
+|---|---|---|
+| How to evolve the prototype into production | done | [docs/production_design.md](production_design.md): priorities, assumptions, stages with exit criteria, what must be built, failure modes |
+| Bonus: architecture chart or diagram | done | Mermaid diagram in [docs/production_design.md](production_design.md) (renders on GitHub) and slide 8 |
+
+## Deliverables
+
+| deliverable | where |
+|---|---|
+| Code: router and supporting files | `src/llm_router/`, `artifacts/router/`, `scripts/`, `configs/`; 31 unit tests pass (`pytest`) |
+| README: local setup and run steps | [README.md](../README.md) |
+| Slides | "Local LLM Router" deck (8 slides) |
+| Demo: live local execution | `llm-router run samples/sample_inputs.txt` and `llm-router chat --max-resident 2`; rehearsal transcripts in [reports/demo/](../reports/demo/) |
+
+## Known limits, stated up front
+
+* The headline gain over topic routing is real but small: +0.0072 AUC on 1,584 fresh questions
+  (CI +0.0029 to +0.0113). The first, smaller test was not significant (+0.002).
+* Latency predictions are the weakest part: in the rehearsal, real answer times ran 1.2–2.6x the
+  prediction on most questions (labelling jobs shared that CPU). Run `llm-router bench` on the demo
+  laptop with nothing else running. Model load time is reported separately.
+* The routing data covers eight internal-tool use cases in English; questions far from them fall
+  back to topic routing.
