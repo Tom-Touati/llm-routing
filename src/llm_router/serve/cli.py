@@ -86,8 +86,7 @@ def show_route(rq, engine, idx: int | None = None):
         sims = ", ".join(f"{s['sim']:.2f}" for s in rq.shots)
         line += f"\n[dim]adding {len(rq.shots)} similar solved example(s) to the prompt (similarity {sims})[/dim]"
     if "halluc_warning" in ex:
-        line += (f"
-[yellow]high hallucination risk for this question ({ex['halluc_warning']:.0%}): "
+        line += (f"\n[yellow]high hallucination risk for this question ({ex['halluc_warning']:.0%}): "
                  f"verify the answer against a source[/yellow]")
     if rq.basic_arm:
         same = "same" if rq.basic_arm == rq.arm else "differs"
