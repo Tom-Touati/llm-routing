@@ -1,0 +1,234 @@
+[
+ {
+  "prompt_id": "arc_challenge:Mercury_417143",
+  "system": "Answer the multiple-choice question. Think briefly if needed, then end with a final line of the form 'Answer: <letter>'.",
+  "request": "Felipe made a visual model of an estuary ecosystem on a poster. He colored the ocean water blue and the river water yellow. Which would be the best color for him to use to visually represent the estuary?\n\nA. yellow\nB. blue\nC. orange\nD. green",
+  "reference_answers": [
+   "Answer: D",
+   "Option D"
+  ],
+  "answers": {
+   "A": "Answer: D. green.",
+   "B": "Answer: B",
+   "C": "The estuary is where a river meets the ocean, so it is a mix of freshwater (from the river) and saltwater (from the ocean). In a visual model, the estuary should represent the mixture of both. Since Felipe has already used blue for the ocean and yellow for the river, the best color to represent the estuary would be a color that blends both, which is typically a **green** or **gray** tone. Among the options, **green** is the most appropriate choice as it visually represents the mixture of the two water types.\n\nAnswer: D. green",
+   "D": "The estuary is where the ocean and river meet, so it should represent a transitional area. The ocean water is blue, and the river water is yellow. The best color to represent the estuary would be a color that shows a transition between the two. Orange is a warm color that could represent the mixing of the two, but it's not as clear a transition as yellow and blue. Green is not typically used for estuaries.\n\nAnswer: B",
+   "E": "The estuary is the mixing zone between the ocean and the river.  \nFelipe already colored the ocean water blue and the river water yellow.  \nThe estuary itself is the area where these two bodies meet, so a color that best represents that mixed environment would be a blend or intermediate between blue and yellow.\n\nAmong the given choices, the only color that can serve as a neutral or intermediate representing the mixed zone is **blue** (or possibly yellow, but blue is more natural for water).  \n- Yellow alone would emphasize the river, not the mixing.  \n- Blue alone would emphasize the ocean, not the mixing.  \n- Orange is too warm and not typical for estuarine water.  \n- Green is not appropriate for water color in this context.\n\nThus, the best color to visually represent the estuary is the one that naturally fits the mixed water, which is blue (since the ocean water is already blue).\n\nAnswer: B"
+  }
+ },
+ {
+  "prompt_id": "arc_challenge:Mercury_404841",
+  "system": "Answer the multiple-choice question. Think briefly if needed, then end with a final line of the form 'Answer: <letter>'.",
+  "request": "Which of these will result in the least gravitational attraction?\n\nA. two 2g objects 2 meters apart\nB. two 2g objects 4 meters apart\nC. two 1g objects 6 meters apart\nD. two 1g objects 8 meters apart",
+  "reference_answers": [
+   "Answer: D",
+   "Option D"
+  ],
+  "answers": {
+   "A": "To determine which configuration will result in the least gravitational attraction, we need to use the formula for gravitational force:\n\n\\[ F = G \\frac{m_1 m_2}{r^2} \\]\n\nwhere:\n- \\( F \\) is the gravitational force,\n- \\( G \\) is the gravitational constant (\\( 6.674 \\times 10^{-11} \\, \\text{N} \\cdot \\text{m}^2 \\cdot \\text{kg}^{-1} \\)),\n- \\( m_1 \\) and \\( m_2 \\) are the masses of the two objects,\n- \\( r \\) is the distance between the centers of the two objects.\n\nGiven that the masses \\( m_1 \\) and \\( m_2 \\) are both 2 grams, we can simplify the formula to:\n\n\\[ F = G \\frac{2 \\cdot 2}{r^2} = G \\frac{4}{r^2} \\]\n\nNow, let's calculate the gravitational force for each option:\n\n**Option A: two 2g objects 2 meters apart**\n\\[ F_A = G \\frac{4}{2^2} = G \\frac{4}{4} = G \\]\n\n**Option B: two 2g objects 4 meters apart**\n\\[ F_B = G \\frac{4}{4^2} = G \\frac{4}{16} = G \\frac{1}{4} = \\frac{G}{4} \\]\n\n**Option C: two 1g objects 6 meters apart**\n\\[ F_C = G \\frac{1 \\cdot 1}{6^2} = G \\frac{1}{36} \\]\n\n**Option D: two 1g objects 8 meters apart**\n\\[ F_D = G \\frac{1 \\cdot 1}{8^2} = G \\frac{1}{64} \\]\n\nComparing the gravitational forces:\n- \\( F_A = G \\)\n- \\( F_B = \\frac{G}{4} \\)\n- \\( F_C = \\frac{G}{36} \\)\n- \\( F_D = \\frac{G}{64} \\)\n\nThe smallest force is \\( \\frac{G}{64} \\), which corresponds to option D.\n\nAnswer: D",
+   "B": "The gravitational force between two objects is given by Newton's law of gravitation: $ F = G \\frac{m_1 m_2}{r^2} $, where $ G $ is the gravitational constant, $ m_1 $ and $ m_2 $ are the masses, and $ r $ is the distance between them. The force is inversely proportional to the square of the distance.\n\nTo find the least gravitational attraction, we compare the forces for each option:\n\n- **A.** $ F = G \\frac{(2g)(2g)}{2^2} = G \\frac{4g^2}{4} = G g^2 $\n- **B.** $ F = G \\frac{(2g)(2g)}{4^2} = G \\frac{4g^2}{16} = G \\frac{g^2}{4} $\n- **C.** $ F = G \\frac{(1g)(1g)}{6^2} = G \\frac{g^2}{36} $\n- **D.** $ F = G \\frac{(1g)(1g)}{8^2} = G \\frac{g^2}{64} $\n\nThe smallest force is in **D**, as $ \\frac{1}{64} $ is the smallest value.\n\nAnswer: D",
+   "C": "To determine which option results in the least gravitational attraction, we need to understand how gravitational force depends on the masses and distance between two objects.\n\nThe gravitational force between two masses is given by Newton's law:\n\n\\[\nF = G \\frac{m_1 m_2}{r^2}\n\\]\n\nwhere:\n- \\( G \\) is the gravitational constant,\n- \\( m_1 \\) and \\( m_2 \\) are the masses,\n- \\( r \\) is the distance between the centers of the masses.\n\nIn all options, the two objects have the same mass (either 2g or 1g), and we are comparing the gravitational attraction between two identical masses.\n\nWe are asked which option results in the *least* gravitational attraction. So we want the smallest force \\( F \\).\n\nLet’s compute (or compare) the force for each option using the formula. Since \\( G \\) and the masses are the same across comparable options, we can compare the ratio \\( \\frac{m^2}{r^2} \\) (since \\( m_1 = m_2 = m \\), so \\( m_1 m_2 = m^2 \\)).\n\nOption A: two 2g objects, 2 meters apart.\n- Mass per object: 2g = 0.002 kg (but we can keep in grams or use consistent units; ratio matters).\n- Force proportional to \\( (2g)^2 / (2\\ \\text{m})^2 = (4g^2) / (4\\ \\text{m}^2) = g^2 / m^2 \\) — but better to use actual numeric ratio.\n- Actually, we can just compare the expression \\( m^2 / r^2 \\).\n\nLet’s define:\n- For A: \\( m = 2g \\), \\( r = 2 \\) m → \\( m^2 / r^2 = (2g)^2 / (2)^2 = (4g^2) / 4 = g^2 \\).\n- For B: two 2g objects, 4 m apart → \\( m^2 / r^2 = (2g)^2 / (4)^2 = 4g^2 / 16 = g^2 / 4 \\).\n- For C: two 1g objects",
+   "D": "The gravitational attraction between two objects depends on their masses and the distance between them. According to Newton's law of universal gravitation, the force of attraction is inversely proportional to the square of the distance between the objects and directly proportional to the product of their masses.\n\nAmong the options, the least gravitational attraction occurs when the product of the masses is the smallest and the distance is the largest. \n\nOption B has the smallest mass product (2g × 2g = 4g²) and the largest distance (4 meters), while Option D has the smallest mass product (1g × 1g = 1g²) and the largest distance (8 meters). \n\nSince the product of the masses is smaller in Option D, the gravitational attraction is less than in Option B.\n\nAnswer: D",
+   "E": "Answer: D. two 1g objects 8 meters apart."
+  }
+ },
+ {
+  "prompt_id": "arc_challenge:MEA_2011_8_19",
+  "system": "Answer the multiple-choice question. Think briefly if needed, then end with a final line of the form 'Answer: <letter>'.",
+  "request": "Which of the following is made of atoms?\n\nA. gravity\nB. light\nC. heat\nD. air",
+  "reference_answers": [
+   "Answer: D",
+   "Option D"
+  ],
+  "answers": {
+   "A": "The question asks which of the following is made of atoms.\n\n- A. gravity: This is a force, not composed of atoms.\n- B. light: This is an electromagnetic wave; it is not made of atoms (though photons are quanta of light, they are not discrete atoms).\n- C. heat: This is a form of energy transfer, not a material composed of atoms.\n- D. air: Air is a mixture of gases (mostly nitrogen and oxygen), and gases are made of atoms (molecules are made of atoms, but the substance itself is composed of atoms).\n\nThus, air is made of atoms.\n\nAnswer: D\n\nBut let's double-check the wording: \"Which of the following is made of atoms?\" Air is indeed composed of atoms (the molecules are made of atoms, but the substance is atomic in nature). Typically in such multiple-choice questions, \"air\" is accepted as being made of atoms.\n\nThe other options are clearly not made of atoms.\n\nSo the correct answer is D.\n\nAnswer: D\n</think>\nThe question asks which option is made of atoms.\n\n- A. gravity is a force, not composed of atoms.\n- B. light is an electromagnetic wave; it consists of photons (quantum excitations), not discrete atoms.\n- C. heat is a form of thermal energy, not a material made of atoms.\n- D. air is a mixture of gases (primarily nitrogen and oxygen). Gases are composed of atoms (molecules are formed from atoms, but the substance itself is built from atoms). Therefore, air is made of atoms.\n\nThus, the correct answer is D.\n\nAnswer: D",
+   "B": "Answer: D",
+   "C": "Answer: D. air.",
+   "D": "D. air\n\nAnswer: D",
+   "E": "The question asks which of the options is made of atoms. Let's analyze each choice:\n\n- **A. Gravity**: Gravity is a force, not made of atoms.\n- **B. Light**: Light is made of photons, which are particles, but not atoms.\n- **C. Heat**: Heat is a form of energy, not made of atoms.\n- **D. Air**: Air is composed of various gases, such as nitrogen, oxygen, and others, which are made of atoms.\n\nTherefore, **D. Air** is made of atoms.\n\nAnswer: D"
+  }
+ },
+ {
+  "prompt_id": "arc_challenge:Mercury_SC_400594",
+  "system": "Answer the multiple-choice question. Think briefly if needed, then end with a final line of the form 'Answer: <letter>'.",
+  "request": "A student conducted an investigation and found that the results supported the hypothesis. To make sure the results are reliable, the student should\n\nA. make a graph.\nB. write a report.\nC. use a different procedure.\nD. repeat the same procedure.",
+  "reference_answers": [
+   "Answer: D",
+   "Option D"
+  ],
+  "answers": {
+   "A": "To ensure the reliability of the results, the student should repeat the same procedure. This is a fundamental step in scientific investigation to verify that the results are consistent and not due to random chance or error.\n\nAnswer: D",
+   "B": "To ensure the results are reliable, the student should repeat the same procedure. This helps confirm that the results are consistent and not due to chance or error.\n\nAnswer: D",
+   "C": "Answer: D. repeat the same procedure.",
+   "D": "To ensure the reliability of the results, the student should repeat the same procedure. Repeating the experiment helps verify consistency and confirms that the findings are not due to chance or error.  \n\nAnswer: D. repeat the same procedure.",
+   "E": "Answer: D"
+  }
+ },
+ {
+  "prompt_id": "arc_challenge:Mercury_407664",
+  "system": "Answer the multiple-choice question. Think briefly if needed, then end with a final line of the form 'Answer: <letter>'.",
+  "request": "Which describes only a physical change?\n\nA. baking a cake\nB. frying an egg\nC. burning a piece of toast\nD. squeezing the juice from fruit",
+  "reference_answers": [
+   "Answer: D",
+   "Option D"
+  ],
+  "answers": {
+   "A": "Answer: B. frying an egg.",
+   "B": "To determine which option describes only a physical change, let's analyze each choice:\n\n- A. Baking a cake: This involves heating cake batter, which causes chemical changes (e.g., starches and proteins denature, sugar may caramelize). It is not a pure physical change.\n- B. Frying an egg: Heating an egg causes physical changes (e.g., the egg solidifies, changes texture, may separate), but also involves chemical changes (e.g., proteins coagulate). So it's not purely physical.\n- C. Burning a piece of toast: Burning involves combustion, which is a chemical reaction (oxidation). This produces new substances (e.g., CO₂, H₂O, ash). It is a chemical change, not purely physical.\n- D. Squeezing the juice from fruit: Squeezing fruit applies mechanical force. The fruit’s structure is altered (e.g., juice released, pulp compressed), but no new chemical substances are formed. The juice is the same liquid as originally in the fruit (just separated). This is a physical change—only the state (liquid vs. solid/pulp) changes, not the chemical composition.\n\nThus, only D describes a physical change (and it is indeed only a physical change, as no new chemicals are created).\n\nAnswer: D\n\nBut the instruction says: \"end with a final line of the form 'Answer: <letter>'.\" So I'll output that.\n\nAnswer: D\n</think>\nAnswer: D",
+   "C": "Answer: A",
+   "D": "All the options involve some form of physical change, but **burning a piece of toast** is a **chemical change** because it involves a reaction that changes the chemical composition of the substance. The other options (baking, frying, and squeezing) are primarily physical changes as they do not alter the chemical structure of the ingredients.\n\nAnswer: C",
+   "E": "A physical change involves a change in the physical properties of a substance without altering its chemical composition. \n\nBaking a cake, frying an egg, and burning a piece of toast all involve chemical changes because they alter the chemical structure of the substances involved.\n\nSqueezing the juice from fruit is a physical change because it involves the separation of the liquid from the solid fruit without changing the chemical composition.\n\nAnswer: D"
+  }
+ },
+ {
+  "prompt_id": "arc_challenge:NYSEDREGENTS_2013_8_10",
+  "system": "Answer the multiple-choice question. Think briefly if needed, then end with a final line of the form 'Answer: <letter>'.",
+  "request": "A dialysis machine can be used to remove waste from a patient's blood. Which human body system works in a similar way?\n\nA. reproductive\nB. excretory\nC. digestive\nD. endocrine",
+  "reference_answers": [
+   "Answer: B",
+   "Option B"
+  ],
+  "answers": {
+   "A": "Answer: B",
+   "B": "The dialysis machine removes waste from a patient's blood, which is similar to how the excretory system works in the human body. The excretory system (including kidneys) filters waste and removes it from the blood.\n\nAnswer: B",
+   "C": "Answer: B. excretory",
+   "D": "B. excretory\n\nAnswer: B",
+   "E": "The excretory system is responsible for removing waste from the body, similar to how a dialysis machine removes waste from a patient's blood. \n\nAnswer: B. excretory"
+  }
+ },
+ {
+  "prompt_id": "arc_challenge:MCAS_2004_8_23",
+  "system": "Answer the multiple-choice question. Think briefly if needed, then end with a final line of the form 'Answer: <letter>'.",
+  "request": "An airplane takes off from Boston for the 980 km trip to Detroit. The plane lands two hours later. Which of the following best describes the average speed and direction of the airplane's flight?\n\nA. 325 km/h W\nB. 490 km/h W\nC. 980 km/h W\nD. 1960 km/h W",
+  "reference_answers": [
+   "Answer: B",
+   "Option B"
+  ],
+  "answers": {
+   "A": "The airplane travels 980 km in 2 hours. To find the average speed, we divide the distance by the time: $ \\frac{980 \\text{ km}}{2 \\text{ h}} = 490 \\text{ km/h} $. The direction is west, as the trip is from Boston to Detroit. \n\nAnswer: B",
+   "B": "Answer: A. 325 km/h W.",
+   "C": "To determine the average speed and direction of the airplane's flight, we need to consider both the distance traveled and the time taken.\n\n1. **Distance Traveled**: The airplane travels 980 km.\n2. **Time Taken**: The plane lands two hours later, so the time taken is 2 hours.\n\nThe average speed is calculated by dividing the total distance by the total time taken. The formula for average speed is:\n\n\\[\n\\text{Average speed} = \\frac{\\text{Total distance}}{\\text{Total time}}\n\\]\n\nSubstituting the given values:\n\n\\[\n\\text{Average speed} = \\frac{980 \\text{ km}}{2 \\text{ hours}} = 490 \\text{ km/h}\n\\]\n\nThe direction of the flight is the same as the direction from Boston to Detroit, which is west.\n\nTherefore, the best description of the average speed and direction of the airplane's flight is:\n\n\\boxed{B}",
+   "D": "The problem states that an airplane takes off from Boston for a 980 km trip to Detroit and lands two hours later. This implies the total distance traveled is 980 km, and the total time taken is 2 hours.\n\nTo find the average speed, divide the total distance by the total time:\n\n\\[\n\\text{Average speed} = \\frac{980 \\text{ km}}{2 \\text{ hours}} = 490 \\text{ km/h}.\n\\]\n\nThe direction is given as from Boston to Detroit, which is westward (W).\n\nThus, the average speed is 490 km/h and the direction is west.\n\nAmong the options:\n\n- A. 325 km/h W → incorrect speed.\n- B. 490 km/h W → correct speed and direction.\n- C. 980 km/h W → incorrect speed (it would be the speed if the time were 1 hour).\n- D. 1960 km/h W → incorrect speed.\n\nTherefore, the correct answer is B.\n\nAnswer: B",
+   "E": "The airplane travels 980 km in 2 hours, so its average speed is 980 km / 2 h = 490 km/h. Since it is flying from Boston to Detroit, which is to the west, the direction is west. \n\nAnswer: B. 490 km/h W"
+  }
+ },
+ {
+  "prompt_id": "banking77:2662",
+  "system": "You triage customer-support messages for a bank. Choose the single best intent from this list and reply with the intent name only:\nactivate_my_card, age_limit, apple_pay_or_google_pay, atm_support, automatic_top_up, balance_not_updated_after_bank_transfer, balance_not_updated_after_cheque_or_cash_deposit, beneficiary_not_allowed, cancel_transfer, card_about_to_expire, card_acceptance, card_arrival, card_delivery_estimate, card_linking, card_not_working, card_payment_fee_charged, card_payment_not_recognised, card_payment_wrong_exchange_rate, card_swallowed, cash_withdrawal_charge, cash_withdrawal_not_recognised, change_pin, compromised_card, contactless_not_working, country_support, declined_card_payment, declined_cash_withdrawal, declined_transfer, direct_debit_payment_not_recognised, disposable_card_limits, edit_personal_details, exchange_charge, exchange_rate, exchange_via_app, extra_charge_on_statement, failed_transfer, fiat_currency_support, get_disposable_virtual_card, get_physical_card, getting_spare_card, getting_virtual_card, lost_or_stolen_card, lost_or_stolen_phone, order_physical_card, passcode_forgotten, pending_card_payment, pending_cash_withdrawal, pending_top_up, pending_transfer, pin_blocked, receiving_money, Refund_not_showing_up, request_refund, reverted_card_payment?, supported_cards_and_currencies, terminate_account, top_up_by_bank_transfer_charge, top_up_by_card_charge, top_up_by_cash_or_cheque, top_up_failed, top_up_limits, top_up_reverted, topping_up_by_card, transaction_charged_twice, transfer_fee_charged, transfer_into_account, transfer_not_received_by_recipient, transfer_timing, unable_to_verify_identity, verify_my_identity, verify_source_of_funds, verify_top_up, virtual_card_not_working, visa_or_mastercard, why_verify_identity, wrong_amount_of_cash_received, wrong_exchange_rate_for_cash_withdrawal",
+  "request": "Which support intent does this customer message belong to?\n\"My top up was denied in the app.\"",
+  "reference_answers": [
+   "top_up_failed"
+  ],
+  "answers": {
+   "A": "pending_card_payment",
+   "B": "top_up_failed",
+   "C": "declined_card_payment",
+   "D": "top_up_failed",
+   "E": "pending_top_up"
+  }
+ },
+ {
+  "prompt_id": "banking77:3036",
+  "system": "You triage customer-support messages for a bank. Choose the single best intent from this list and reply with the intent name only:\nactivate_my_card, age_limit, apple_pay_or_google_pay, atm_support, automatic_top_up, balance_not_updated_after_bank_transfer, balance_not_updated_after_cheque_or_cash_deposit, beneficiary_not_allowed, cancel_transfer, card_about_to_expire, card_acceptance, card_arrival, card_delivery_estimate, card_linking, card_not_working, card_payment_fee_charged, card_payment_not_recognised, card_payment_wrong_exchange_rate, card_swallowed, cash_withdrawal_charge, cash_withdrawal_not_recognised, change_pin, compromised_card, contactless_not_working, country_support, declined_card_payment, declined_cash_withdrawal, declined_transfer, direct_debit_payment_not_recognised, disposable_card_limits, edit_personal_details, exchange_charge, exchange_rate, exchange_via_app, extra_charge_on_statement, failed_transfer, fiat_currency_support, get_disposable_virtual_card, get_physical_card, getting_spare_card, getting_virtual_card, lost_or_stolen_card, lost_or_stolen_phone, order_physical_card, passcode_forgotten, pending_card_payment, pending_cash_withdrawal, pending_top_up, pending_transfer, pin_blocked, receiving_money, Refund_not_showing_up, request_refund, reverted_card_payment?, supported_cards_and_currencies, terminate_account, top_up_by_bank_transfer_charge, top_up_by_card_charge, top_up_by_cash_or_cheque, top_up_failed, top_up_limits, top_up_reverted, topping_up_by_card, transaction_charged_twice, transfer_fee_charged, transfer_into_account, transfer_not_received_by_recipient, transfer_timing, unable_to_verify_identity, verify_my_identity, verify_source_of_funds, verify_top_up, virtual_card_not_working, visa_or_mastercard, why_verify_identity, wrong_amount_of_cash_received, wrong_exchange_rate_for_cash_withdrawal",
+  "request": "Which support intent does this customer message belong to?\n\"Is there any documentation needed for the identity check?\"",
+  "reference_answers": [
+   "verify_my_identity"
+  ],
+  "answers": {
+   "A": "verify_source_of_funds",
+   "B": "verify_my_identity",
+   "C": "verify_identity",
+   "D": "verify_my_identity",
+   "E": "verify_my_identity"
+  }
+ },
+ {
+  "prompt_id": "banking77:2124",
+  "system": "You triage customer-support messages for a bank. Choose the single best intent from this list and reply with the intent name only:\nactivate_my_card, age_limit, apple_pay_or_google_pay, atm_support, automatic_top_up, balance_not_updated_after_bank_transfer, balance_not_updated_after_cheque_or_cash_deposit, beneficiary_not_allowed, cancel_transfer, card_about_to_expire, card_acceptance, card_arrival, card_delivery_estimate, card_linking, card_not_working, card_payment_fee_charged, card_payment_not_recognised, card_payment_wrong_exchange_rate, card_swallowed, cash_withdrawal_charge, cash_withdrawal_not_recognised, change_pin, compromised_card, contactless_not_working, country_support, declined_card_payment, declined_cash_withdrawal, declined_transfer, direct_debit_payment_not_recognised, disposable_card_limits, edit_personal_details, exchange_charge, exchange_rate, exchange_via_app, extra_charge_on_statement, failed_transfer, fiat_currency_support, get_disposable_virtual_card, get_physical_card, getting_spare_card, getting_virtual_card, lost_or_stolen_card, lost_or_stolen_phone, order_physical_card, passcode_forgotten, pending_card_payment, pending_cash_withdrawal, pending_top_up, pending_transfer, pin_blocked, receiving_money, Refund_not_showing_up, request_refund, reverted_card_payment?, supported_cards_and_currencies, terminate_account, top_up_by_bank_transfer_charge, top_up_by_card_charge, top_up_by_cash_or_cheque, top_up_failed, top_up_limits, top_up_reverted, topping_up_by_card, transaction_charged_twice, transfer_fee_charged, transfer_into_account, transfer_not_received_by_recipient, transfer_timing, unable_to_verify_identity, verify_my_identity, verify_source_of_funds, verify_top_up, virtual_card_not_working, visa_or_mastercard, why_verify_identity, wrong_amount_of_cash_received, wrong_exchange_rate_for_cash_withdrawal",
+  "request": "Which support intent does this customer message belong to?\n\"Can i change my PIN at the ATM?\"",
+  "reference_answers": [
+   "change_pin"
+  ],
+  "answers": {
+   "A": "change_pin",
+   "B": "change_pin",
+   "C": "change_pin",
+   "D": "change_pin",
+   "E": "change_pin"
+  }
+ },
+ {
+  "prompt_id": "banking77:600",
+  "system": "You triage customer-support messages for a bank. Choose the single best intent from this list and reply with the intent name only:\nactivate_my_card, age_limit, apple_pay_or_google_pay, atm_support, automatic_top_up, balance_not_updated_after_bank_transfer, balance_not_updated_after_cheque_or_cash_deposit, beneficiary_not_allowed, cancel_transfer, card_about_to_expire, card_acceptance, card_arrival, card_delivery_estimate, card_linking, card_not_working, card_payment_fee_charged, card_payment_not_recognised, card_payment_wrong_exchange_rate, card_swallowed, cash_withdrawal_charge, cash_withdrawal_not_recognised, change_pin, compromised_card, contactless_not_working, country_support, declined_card_payment, declined_cash_withdrawal, declined_transfer, direct_debit_payment_not_recognised, disposable_card_limits, edit_personal_details, exchange_charge, exchange_rate, exchange_via_app, extra_charge_on_statement, failed_transfer, fiat_currency_support, get_disposable_virtual_card, get_physical_card, getting_spare_card, getting_virtual_card, lost_or_stolen_card, lost_or_stolen_phone, order_physical_card, passcode_forgotten, pending_card_payment, pending_cash_withdrawal, pending_top_up, pending_transfer, pin_blocked, receiving_money, Refund_not_showing_up, request_refund, reverted_card_payment?, supported_cards_and_currencies, terminate_account, top_up_by_bank_transfer_charge, top_up_by_card_charge, top_up_by_cash_or_cheque, top_up_failed, top_up_limits, top_up_reverted, topping_up_by_card, transaction_charged_twice, transfer_fee_charged, transfer_into_account, transfer_not_received_by_recipient, transfer_timing, unable_to_verify_identity, verify_my_identity, verify_source_of_funds, verify_top_up, virtual_card_not_working, visa_or_mastercard, why_verify_identity, wrong_amount_of_cash_received, wrong_exchange_rate_for_cash_withdrawal",
+  "request": "Which support intent does this customer message belong to?\n\"how much do you charge to accept transfers\"",
+  "reference_answers": [
+   "top_up_by_bank_transfer_charge"
+  ],
+  "answers": {
+   "A": "transfer_fee_charged",
+   "B": "card_payment_fee_charged",
+   "C": "top_up_failed",
+   "D": "transfer_fee_charged",
+   "E": "acceptance_charged"
+  }
+ },
+ {
+  "prompt_id": "banking77:1701",
+  "system": "You triage customer-support messages for a bank. Choose the single best intent from this list and reply with the intent name only:\nactivate_my_card, age_limit, apple_pay_or_google_pay, atm_support, automatic_top_up, balance_not_updated_after_bank_transfer, balance_not_updated_after_cheque_or_cash_deposit, beneficiary_not_allowed, cancel_transfer, card_about_to_expire, card_acceptance, card_arrival, card_delivery_estimate, card_linking, card_not_working, card_payment_fee_charged, card_payment_not_recognised, card_payment_wrong_exchange_rate, card_swallowed, cash_withdrawal_charge, cash_withdrawal_not_recognised, change_pin, compromised_card, contactless_not_working, country_support, declined_card_payment, declined_cash_withdrawal, declined_transfer, direct_debit_payment_not_recognised, disposable_card_limits, edit_personal_details, exchange_charge, exchange_rate, exchange_via_app, extra_charge_on_statement, failed_transfer, fiat_currency_support, get_disposable_virtual_card, get_physical_card, getting_spare_card, getting_virtual_card, lost_or_stolen_card, lost_or_stolen_phone, order_physical_card, passcode_forgotten, pending_card_payment, pending_cash_withdrawal, pending_top_up, pending_transfer, pin_blocked, receiving_money, Refund_not_showing_up, request_refund, reverted_card_payment?, supported_cards_and_currencies, terminate_account, top_up_by_bank_transfer_charge, top_up_by_card_charge, top_up_by_cash_or_cheque, top_up_failed, top_up_limits, top_up_reverted, topping_up_by_card, transaction_charged_twice, transfer_fee_charged, transfer_into_account, transfer_not_received_by_recipient, transfer_timing, unable_to_verify_identity, verify_my_identity, verify_source_of_funds, verify_top_up, virtual_card_not_working, visa_or_mastercard, why_verify_identity, wrong_amount_of_cash_received, wrong_exchange_rate_for_cash_withdrawal",
+  "request": "Which support intent does this customer message belong to?\n\"Can you cancel my purchase?\"",
+  "reference_answers": [
+   "request_refund"
+  ],
+  "answers": {
+   "A": "cancel_transfer",
+   "B": "The customer message \"Can you cancel my purchase?\" does not clearly map to any of the provided intents, as the intents are focused on banking operations (card-related, transfers, transactions, verification, etc.). This message seems unrelated to banking support (e.g., card cancellation, transfer cancellation, or transaction issues). Therefore, it does not fit any single intent in the list.\n\nHowever, the instruction requires choosing the *single best intent* from the list. Since none of the intents perfectly match \"cancel my purchase\" (which might be a retail or e-commerce purchase, not a bank transaction), the safest choice is to pick an intent that is most relevant if we interpret \"purchase\" as a bank-related purchase (e.g., a card purchase or transaction). But looking at the list, there is no intent for retail purchase cancellation.\n\nGiven the strict requirement to pick *one* intent from the provided list and the message is clearly not about banking (e.g., card, transfer, balance, etc.), the best we can do is select an intent that is closest or indicates no match. However, the instruction says: \"Choose the single best intent from this list and reply with the intent name only.\" It implies there is an intent that fits.\n\nLet's re-examine the message: \"Can you cancel my purchase?\" In banking context, a \"purchase\" could refer to a card purchase (e.g., buying a gift card, or a transaction on the card). But the intents include:\n\n- cancel_transfer (cancels a transfer, not a purchase)\n- transfer_not_received_by_recipient (not cancellation)\n- transfer_fee_charged, etc.\n\nThere is no intent for canceling a retail purchase. The closest might be \"cancel_transfer\", but that's for transfers, not a purchase.\n\nAlternatively, maybe the user meant \"cancel my card purchase\" (like a card order), but still not covered.\n\nGiven the list, none directly matches. The instruction says to choose the single best intent. In such cases, we should pick the intent that is most relevant if we assume the purchase is a bank transaction (e.g., a card purchase that resulted in a charge). But the message is vague.\n\nHowever, the problem likely expects that the message does not belong to any intent, but we must pick one. Usually in such tasks, if it's clearly outside, we might",
+   "C": "cancel_transfer",
+   "D": "cancel_transfer",
+   "E": "cancel_transfer"
+  }
+ },
+ {
+  "prompt_id": "banking77:1115",
+  "system": "You triage customer-support messages for a bank. Choose the single best intent from this list and reply with the intent name only:\nactivate_my_card, age_limit, apple_pay_or_google_pay, atm_support, automatic_top_up, balance_not_updated_after_bank_transfer, balance_not_updated_after_cheque_or_cash_deposit, beneficiary_not_allowed, cancel_transfer, card_about_to_expire, card_acceptance, card_arrival, card_delivery_estimate, card_linking, card_not_working, card_payment_fee_charged, card_payment_not_recognised, card_payment_wrong_exchange_rate, card_swallowed, cash_withdrawal_charge, cash_withdrawal_not_recognised, change_pin, compromised_card, contactless_not_working, country_support, declined_card_payment, declined_cash_withdrawal, declined_transfer, direct_debit_payment_not_recognised, disposable_card_limits, edit_personal_details, exchange_charge, exchange_rate, exchange_via_app, extra_charge_on_statement, failed_transfer, fiat_currency_support, get_disposable_virtual_card, get_physical_card, getting_spare_card, getting_virtual_card, lost_or_stolen_card, lost_or_stolen_phone, order_physical_card, passcode_forgotten, pending_card_payment, pending_cash_withdrawal, pending_top_up, pending_transfer, pin_blocked, receiving_money, Refund_not_showing_up, request_refund, reverted_card_payment?, supported_cards_and_currencies, terminate_account, top_up_by_bank_transfer_charge, top_up_by_card_charge, top_up_by_cash_or_cheque, top_up_failed, top_up_limits, top_up_reverted, topping_up_by_card, transaction_charged_twice, transfer_fee_charged, transfer_into_account, transfer_not_received_by_recipient, transfer_timing, unable_to_verify_identity, verify_my_identity, verify_source_of_funds, verify_top_up, virtual_card_not_working, visa_or_mastercard, why_verify_identity, wrong_amount_of_cash_received, wrong_exchange_rate_for_cash_withdrawal",
+  "request": "Which support intent does this customer message belong to?\n\"There is a strange payment on my statement. What should I do?\"",
+  "reference_answers": [
+   "card_payment_not_recognised"
+  ],
+  "answers": {
+   "A": "transaction_charged_twice",
+   "B": "card_payment_not_recognised",
+   "C": "balance_not_updated_after_bank_transfer",
+   "D": "transaction_charged_twice",
+   "E": "verify_source_of_funds"
+  }
+ },
+ {
+  "prompt_id": "banking77:325",
+  "system": "You triage customer-support messages for a bank. Choose the single best intent from this list and reply with the intent name only:\nactivate_my_card, age_limit, apple_pay_or_google_pay, atm_support, automatic_top_up, balance_not_updated_after_bank_transfer, balance_not_updated_after_cheque_or_cash_deposit, beneficiary_not_allowed, cancel_transfer, card_about_to_expire, card_acceptance, card_arrival, card_delivery_estimate, card_linking, card_not_working, card_payment_fee_charged, card_payment_not_recognised, card_payment_wrong_exchange_rate, card_swallowed, cash_withdrawal_charge, cash_withdrawal_not_recognised, change_pin, compromised_card, contactless_not_working, country_support, declined_card_payment, declined_cash_withdrawal, declined_transfer, direct_debit_payment_not_recognised, disposable_card_limits, edit_personal_details, exchange_charge, exchange_rate, exchange_via_app, extra_charge_on_statement, failed_transfer, fiat_currency_support, get_disposable_virtual_card, get_physical_card, getting_spare_card, getting_virtual_card, lost_or_stolen_card, lost_or_stolen_phone, order_physical_card, passcode_forgotten, pending_card_payment, pending_cash_withdrawal, pending_top_up, pending_transfer, pin_blocked, receiving_money, Refund_not_showing_up, request_refund, reverted_card_payment?, supported_cards_and_currencies, terminate_account, top_up_by_bank_transfer_charge, top_up_by_card_charge, top_up_by_cash_or_cheque, top_up_failed, top_up_limits, top_up_reverted, topping_up_by_card, transaction_charged_twice, transfer_fee_charged, transfer_into_account, transfer_not_received_by_recipient, transfer_timing, unable_to_verify_identity, verify_my_identity, verify_source_of_funds, verify_top_up, virtual_card_not_working, visa_or_mastercard, why_verify_identity, wrong_amount_of_cash_received, wrong_exchange_rate_for_cash_withdrawal",
+  "request": "Which support intent does this customer message belong to?\n\"Can it automatically top-up money if there isn't much left?\"",
+  "reference_answers": [
+   "automatic_top_up"
+  ],
+  "answers": {
+   "A": "automatic_top_up",
+   "B": "automatic_top_up",
+   "C": "top_up_failed",
+   "D": "auto_top_up",
+   "E": "top_up_by_card_charge"
+  }
+ },
+ {
+  "prompt_id": "bfcl_v3_ast:live_multiple_562-155-2",
+  "system": "You can call the following functions (JSON schemas):\n[{\"type\": \"function\", \"function\": {\"name\": \"Buses_3_FindBus\", \"description\": \"Search for a bus itinerary between two specified cities on a given date. Note that the provided function is in Python 3 syntax.\", \"parameters\": {\"type\": \"object\", \"required\": [\"from_city\", \"to_city\", \"departure_date\"], \"properties\": {\"from_city\": {\"type\": \"string\", \"description\": \"The city to depart from, in the format of 'City, State' (e.g., 'Los Angeles, CA').\"}, \"to_city\": {\"type\": \"string\", \"description\": \"The destination city of the trip, in the format of 'City, State' (e.g., 'New York, NY').\"}, \"departure_date\": {\"type\": \"string\", \"description\": \"The date of departure, in the format 'YYYY-MM-DD' (e.g., '2023-04-15').\"}, \"num_passengers\": {\"type\": \"integer\", \"description\": \"The number of tickets required for the trip.\", \"enum\": [1, 2, 3, 4, 5], \"default\": 1}, \"category\": {\"type\": \"string\", \"description\": \"The type of bus route based on the number of stops.\", \"enum\": [\"direct\", \"one-stop\"], \"default\": \"direct\"}}}}}, {\"type\": \"function\", \"function\": {\"name\": \"Buses_3_BuyBusTicket\", \"description\": \"Purchase bus tickets for a specified route, date, and time with the option to include additional luggage. Note that the provided function is in Python 3 syntax.\", \"parameters\": {\"type\": \"object\", \"required\": [\"from_city\", \"to_city\", \"departure_date\", \"departure_time\"], \"properties\": {\"from_city\": {\"type\": \"string\", \"description\": \"The city of origin for the trip, such as 'New York, NY'.\"}, \"to_city\": {\"type\": \"string\", \"description\": \"The destination city for the trip, such as 'Boston, MA'.\"}, \"departure_date\": {\"type\": \"string\", \"description\": \"The date of departure in the format 'YYYY-MM-DD'.\"}, \"departure_time\": {\"type\": \"string\", \"description\": \"The time of departure in 24-hour format 'HH:MM'.\"}, \"num_passengers\": {\"type\": \"integer\", \"description\": \"The number of passengers for whom the tickets are being purchased.\", \"enum\": [1, 2, 3, 4, 5], \"default\": 1}, \"additional_luggage\": {\"type\": \"boolean\", \"description\": \"Indicates whether additional luggage space is required.\", \"default\": false}}}}}, {\"type\": \"function\", \"function\": {\"name\": \"Events_3_FindEvents\", \"description\": \"Finds and lists cultural events, such as concerts and plays, that are scheduled to occur in a specified city. Note that the provided function is in Python 3 syntax.\", \"parameters\": {\"type\": \"object\", \"required\": [\"event_type\", \"city\"], \"properties\": {\"event_type\": {\"type\": \"string\", \"description\": \"The category of the cultural event.\", \"enum\": [\"Music\", \"Theater\"]}, \"city\": {\"type\": \"string\", \"description\": \"The name of the city where the event is happening, formatted as 'City, State' or 'City' if the city does not have a state. For example, 'New York, NY' or 'Paris'.\"}, \"date\": {\"type\": \"string\", \"description\": \"The date of the event, formatted as 'YYYY-MM-DD'. If not specified, any date is considered.\", \"default\": \"any\"}}}}}, {\"type\": \"function\", \"function\": {\"name\": \"Events_3_BuyEventTickets\", \"description\": \"Purchase tickets for a specified cultural event on a particular date in a specified city. Note that the provided function is in Python 3 syntax.\", \"parameters\": {\"type\": \"object\", \"required\": [\"event_name\", \"number_of_tickets\", \"date\", \"city\"], \"properties\": {\"event_name\": {\"type\": \"string\", \"description\": \"The name of the artist or the play for which tickets are being purchased.\"}, \"number_of_tickets\": {\"type\": \"integer\", \"description\": \"The total number of tickets to be reserved for the event.\", \"enum\": [1, 2, 3, 4, 5, 6, 7, 8, 9]}, \"date\": {\"type\": \"string\", \"description\": \"The date of the event, in the format 'YYYY-MM-DD'.\"}, \"city\": {\"type\": \"string\", \"description\": \"The city where the event is located, expected in the format of 'City, State', such as 'New York, NY'.\"}}}}}, {\"type\": \"function\", \"function\": {\"name\": \"Hotels_2_BookHouse\", \"description\": \"Book the selected house for given dates and the specified number of adults. The location must be in the format of 'City, State', such as 'New York, NY'. Note that the provided function is in Python 3 syntax.\", \"parameters\": {\"type\": \"object\", \"required\": [\"where_to\", \"number_of_adults\", \"check_in_date\", \"check_out_date\"], \"properties\": {\"where_to\": {\"type\": \"string\", \"description\": \"The location of the house in the format of 'City, State', such as 'Berkeley, CA' or 'New York, NY'.\"}, \"number_of_adults\": {\"type\": \"integer\", \"description\": \"The number of adults for the reservation. Must be a positive integer.\"}, \"check_in_date\": {\"type\": \"string\", \"description\": \"The start date for the reservation in the format 'YYYY-MM-DD'.\"}, \"check_out_date\": {\"type\": \"string\", \"description\": \"The end date for the reservation in the format 'YYYY-MM-DD'.\"}}}}}, {\"type\": \"function\", \"function\": {\"name\": \"Hotels_2_SearchHouse\", \"description\": \"Search for available houses for rent at a specified location with optional filters such as laundry service availability, number of adults, and rating. Note that the provided function is in Python 3 syntax.\", \"parameters\": {\"type\": \"object\", \"required\": [\"where_to\"], \"properties\": {\"where_to\": {\"type\": \"string\", \"description\": \"The location of the house to search for, in the format of 'City, State' or 'City, Country'. For example, 'San Francisco, CA' or 'Paris, France'.\"}, \"has_laundry_service\": {\"type\": \"string\", \"description\": \"Flag indicating if the house should include laundry service.\", \"enum\": [\"True\", \"False\", \"dontcare\"], \"default\": \"dontcare\"}, \"number_of_adults\": {\"type\": \"integer\", \"description\": \"The number of adults for the reservation. Select 'dontcare' if no specific number is required.\", \"enum\": [\"1\", \"2\", \"3\", \"4\", \"5\", \"dontcare\"], \"default\": \"dontcare\"}, \"rating\": {\"type\": \"number\", \"description\": \"The minimum review rating of the house on a scale from 1.0 to 5.0, with higher numbers indicating better ratings. Select 'dontcare' to include all ratings. This is a float type value.\", \"default\": \"dontcare\", \"format\": \"float\"}}}}}]\n\nDecide which function call(s) answer the user's request. Reply with only a JSON list of calls, e.g. [{\"name\": \"fn\", \"arguments\": {\"arg\": 1}}]. Use exactly the function and argument names given.",
+  "request": "Find any Theater events in Seattle, WA?",
+  "reference_answers": [
+   "[{\"name\": \"Events_3_FindEvents\", \"arguments\": {\"event_type\": \"Theater\", \"city\": \"Seattle, WA\", \"date\": \"any\"}}]"
+  ],
+  "answers": {
+   "A": "{\"name\": \"Events_3_FindEvents\", \"arguments\": {\"event_type\": \"Theater\", \"city\": \"Seattle, WA\"}}",
+   "B": "[{\"name\": \"Events_3_FindEvents\", \"arguments\": {\"event_type\": \"Theater\", \"city\": \"Seattle, WA\", \"date\": \"any\"}}]",
+   "C": "[{\"name\": \"Events_3_FindEvents\", \"arguments\": {\"event_type\": \"Theater\", \"city\": \"Seattle, WA\"}}]",
+   "D": "```json\n[\n  {\n    \"name\": \"Events_3_FindEvents\",\n    \"arguments\": {\n      \"event_type\": \"Theater\",\n      \"city\": \"Seattle, WA\"\n    }\n  }\n]\n```",
+   "E": "To find Theater events in Seattle, WA, I'll use the `Events_3_FindEvents` function. This function requires the event type (which is \"Theater\" in this case) and the city (formatted as \"Seattle, WA\"). The date is optional, so I'll proceed without it.\n\nHere's the function call:\n\n[{\"name\": \"Events_3_FindEvents\", \"arguments\": {\"event_type\": \"Theater\", \"city\": \"Seattle, WA\"}}]"
+  }
+ }
+]

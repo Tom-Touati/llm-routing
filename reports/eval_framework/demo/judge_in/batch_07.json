@@ -1,0 +1,229 @@
+[
+ {
+  "prompt_id": "xlam_function_calling:53848",
+  "system": "You can call the following functions (JSON schemas):\n[{\"name\": \"movie_details\", \"description\": \"Returns detailed information about a specific movie from the YTS API, including optional data such as cast information and images.\", \"parameters\": {\"movie_id\": {\"description\": \"The YTS ID of the movie. Defaults to 10.\", \"type\": \"int, optional\", \"default\": \"10\"}, \"imdb_id\": {\"description\": \"The IMDB ID of the movie in YTS. Defaults to 10.\", \"type\": \"int, optional\", \"default\": \"10\"}, \"with_cast\": {\"description\": \"If set to True, includes additional information about the movie's cast in the response. Defaults to None.\", \"type\": \"bool, optional\", \"default\": \"false\"}, \"with_images\": {\"description\": \"If set to True, includes URLs of related images in the response. Defaults to None.\", \"type\": \"bool, optional\", \"default\": \"false\"}}}]\n\nDecide which function call(s) answer the user's request. Reply with only a JSON list of calls, e.g. [{\"name\": \"fn\", \"arguments\": {\"arg\": 1}}]. Use exactly the function and argument names given.",
+  "request": "Can you get the movie details for YTS ID 88? I would also like to see any related images.",
+  "reference_answers": [
+   "[{\"name\": \"movie_details\", \"arguments\": {\"movie_id\": 88, \"with_images\": true}}]"
+  ],
+  "answers": {
+   "A": "[{\"name\": \"movie_details\", \"arguments\": {\"movie_id\": 88, \"with_images\": true}}]",
+   "B": "{\n  \"name\": \"movie_details\",\n  \"arguments\": {\n    \"movie_id\": 88,\n    \"with_cast\": false,\n    \"with_images\": true\n  }\n}",
+   "C": "{\"name\": \"movie_details\", \"arguments\": {\"movie_id\": 88, \"with_images\": true}}",
+   "D": "```json\n[\n  {\"name\": \"movie_details\", \"arguments\": {\"movie_id\": 88, \"with_images\": true}}\n]\n```",
+   "E": "[{\"name\": \"movie_details\", \"arguments\": {\"movie_id\": 88, \"with_images\": True}}]"
+  }
+ },
+ {
+  "prompt_id": "xlam_function_calling:21029",
+  "system": "You can call the following functions (JSON schemas):\n[{\"name\": \"consumers_detail\", \"description\": \"Get detailed information of a consumer using the RapidAPI TrustPilot endpoint.\", \"parameters\": {\"is_id\": {\"description\": \"The ID of the consumer, as returned from the `/business-units/get-reviews` endpoint.\", \"type\": \"str\", \"default\": \"5f9c424654404f0019fb19fc\"}}}, {\"name\": \"domain\", \"description\": \"Fetch domain data using the Neostrada Domains API.\", \"parameters\": {\"domain_id\": {\"description\": \"The ID of the domain to fetch data for.\", \"type\": \"str\", \"default\": \"576517\"}}}, {\"name\": \"search\", \"description\": \"Searches blogs by a given keyword using the specified RapidAPI key.\", \"parameters\": {\"search\": {\"description\": \"The keyword to search for in the blogs.\", \"type\": \"str\", \"default\": \"luxurious\"}}}]\n\nDecide which function call(s) answer the user's request. Reply with only a JSON list of calls, e.g. [{\"name\": \"fn\", \"arguments\": {\"arg\": 1}}]. Use exactly the function and argument names given.",
+  "request": "Search for 'tech innovations' in blogs and give me the domain details for 'newtech.io'",
+  "reference_answers": [
+   "[{\"name\": \"search\", \"arguments\": {\"search\": \"tech innovations\"}}, {\"name\": \"domain\", \"arguments\": {\"domain_id\": \"newtech.io\"}}]"
+  ],
+  "answers": {
+   "A": "[{\"name\": \"search\", \"arguments\": {\"search\": \"tech innovations\"}}, {\"name\": \"domain\", \"arguments\": {\"domain_id\": \"newtech.io\"}}]",
+   "B": "[\n  {\"name\": \"search\", \"arguments\": {\"search\": \"tech innovations\"}},\n  {\"name\": \"domain\", \"arguments\": {\"domain_id\": \"newtech.io\"}}\n]",
+   "C": "To address your request, I'll perform two separate actions:\n\n1. Search blogs for 'tech innovations' using the `search` function.\n2. Fetch domain details for 'newtech.io' using the `domain` function.\n\nHere are the function calls:\n\n[\n  {\n    \"name\": \"search\",\n    \"arguments\": {\n      \"search\": \"tech innovations\"\n    }\n  },\n  {\n    \"name\": \"domain\",\n    \"arguments\": {\n      \"domain_id\": \"newtech.io\"\n    }\n  }\n]",
+   "D": "[{\"name\": \"search\", \"arguments\": {\"search\": \"tech innovations\"}}, {\"name\": \"domain\", \"arguments\": {\"domain_id\": \"newtech.io\"}}]",
+   "E": "[{\"name\": \"search\", \"arguments\": {\"search\": \"tech innovations\"}}, {\"name\": \"domain\", \"arguments\": {\"domain_id\": \"newtech.io\"}}]"
+  }
+ },
+ {
+  "prompt_id": "xlam_function_calling:26734",
+  "system": "You can call the following functions (JSON schemas):\n[{\"name\": \"image_generation_endpoint\", \"description\": \"Generates an image using the Bruzu API with the specified width, height, and background image URL. The API key for the Toolbench RapidAPI is also required to authenticate the request.\", \"parameters\": {\"width\": {\"description\": \"The width of the generated image. Defaults to 500.\", \"type\": \"int, optional\", \"default\": \"500\"}, \"backgroundimage\": {\"description\": \"The URL of the background image. Defaults to 'https://source.unsplash.com/500x500/'.\", \"type\": \"str, optional\", \"default\": \"https://source.unsplash.com/500x500/\"}, \"height\": {\"description\": \"The height of the generated image. Defaults to 500.\", \"type\": \"int, optional\", \"default\": \"500\"}}}, {\"name\": \"user_follower_list\", \"description\": \"Fetches the follower list of a specified TikTok user.\", \"parameters\": {\"user_id\": {\"description\": \"The ID of the TikTok user whose followers are to be fetched.\", \"type\": \"str\", \"default\": \"107955\"}, \"time\": {\"description\": \"The start time for fetching followers. Default is '0'.\", \"type\": \"str, optional\", \"default\": \"0\"}, \"count\": {\"description\": \"The number of followers to fetch. Maximum is 200. Default is '50'.\", \"type\": \"str, optional\", \"default\": \"50\"}}}, {\"name\": \"get_streamer_info\", \"description\": \"Retrieves information about a Twitch streamer using the provided channel name.\", \"parameters\": {\"channel\": {\"description\": \"The name of the Twitch channel for which information is being retrieved.\", \"type\": \"str\", \"default\": \"xqc\"}}}]\n\nDecide which function call(s) answer the user's request. Reply with only a JSON list of calls, e.g. [{\"name\": \"fn\", \"arguments\": {\"arg\": 1}}]. Use exactly the function and argument names given.",
+  "request": "Check if the Twitch channel 'streamerZ' is currently live.",
+  "reference_answers": [
+   "[{\"name\": \"get_streamer_info\", \"arguments\": {\"channel\": \"streamerZ\"}}]"
+  ],
+  "answers": {
+   "A": "To check if the Twitch channel 'streamerZ' is currently live, I'll use the `get_streamer_info` function. This function retrieves streamer information, including whether they are live.\n\nHere's the function call:\n\n[{\"name\": \"get_streamer_info\", \"arguments\": {\"channel\": \"streamerZ\"}}]",
+   "B": "[{\"name\": \"get_streamer_info\", \"arguments\": {\"channel\": \"streamerZ\"}}]",
+   "C": "{\"name\": \"get_streamer_info\", \"arguments\": {\"channel\": \"streamerZ\"}}",
+   "D": "[]",
+   "E": "[{\"name\": \"get_streamer_info\", \"arguments\": {\"channel\": \"streamerZ\"}}]"
+  }
+ },
+ {
+  "prompt_id": "xlam_function_calling:13828",
+  "system": "You can call the following functions (JSON schemas):\n[{\"name\": \"random_company\", \"description\": \"Generates a list of fake companies using the specified RapidAPI endpoint.\", \"parameters\": {\"size\": {\"description\": \"The number of fake companies to generate. Defaults to 5.\", \"type\": \"int, optional\", \"default\": \"5\"}}}]\n\nDecide which function call(s) answer the user's request. Reply with only a JSON list of calls, e.g. [{\"name\": \"fn\", \"arguments\": {\"arg\": 1}}]. Use exactly the function and argument names given.",
+  "request": "Create a list of 3 fake companies for a small business project.",
+  "reference_answers": [
+   "[{\"name\": \"random_company\", \"arguments\": {\"size\": 3}}]"
+  ],
+  "answers": {
+   "A": "[{\"name\": \"random_company\", \"arguments\": {\"size\": \"3\"}}]",
+   "B": "{\"name\": \"random_company\", \"arguments\": {\"size\": 3}}",
+   "C": "[{\"name\": \"random_company\", \"arguments\": {\"size\": 3}}]",
+   "D": "[{\"name\": \"random_company\", \"arguments\": {\"size\": 3}}]",
+   "E": "```json\n[\n  {\"name\": \"random_company\", \"arguments\": {\"size\": 3}}\n]\n```"
+  }
+ },
+ {
+  "prompt_id": "xlam_function_calling:49900",
+  "system": "You can call the following functions (JSON schemas):\n[{\"name\": \"get_litecoin_block_by_hash_or_height\", \"description\": \"Fetches detailed information about a Litecoin block by its hash or height.\", \"parameters\": {\"hash\": {\"description\": \"The hash or height of the Litecoin block you want to retrieve details for.\", \"type\": \"str\", \"default\": \"1234314\"}}}]\n\nDecide which function call(s) answer the user's request. Reply with only a JSON list of calls, e.g. [{\"name\": \"fn\", \"arguments\": {\"arg\": 1}}]. Use exactly the function and argument names given.",
+  "request": "I need the details of the Litecoin block with hash '000001e5613c9a0f0ca1978df2802379a4f57c4c12818a881f9758b13b2e4f8c' and the block at height '1500000'.",
+  "reference_answers": [
+   "[{\"name\": \"get_litecoin_block_by_hash_or_height\", \"arguments\": {\"hash\": \"000001e5613c9a0f0ca1978df2802379a4f57c4c12818a881f9758b13b2e4f8c\"}}, {\"name\": \"get_litecoin_block_by_hash_or_height\", \"arguments\": {\"hash\": \"1500000\"}}]"
+  ],
+  "answers": {
+   "A": "[{\"name\": \"get_litecoin_block_by_hash_or_height\", \"arguments\": {\"hash\": \"000001e5613c9a0f0ca1978df2802379a4f57c4c12818a881f9758b13b2e4f8c\"}}], {\"name\": \"get_litecoin_block_by_hash_or_height\", \"arguments\": {\"hash\": \"1500000\"}}]",
+   "B": "[{\"name\": \"get_litecoin_block_by_hash_or_height\", \"arguments\": {\"hash\": \"000001e5613c9a0f0ca1978df2802379a4f57c4c12818a881f9758b13b2e4f8c\"}}, {\"name\": \"get_litecoin_block_by_hash_or_height\", \"arguments\": {\"hash\": \"1500000\"}}]",
+   "C": "I'll retrieve the details for the Litecoin block using the provided hash and height. Since the function accepts either a hash or height, I'll use the hash first, as it's more specific.\n\n[{\"name\": \"get_litecoin_block_by_hash_or_height\", \"arguments\": {\"hash\": \"000001e5613c9a0f0ca1978df2802379a4f57c4c12818a881f9758b13b2e4f8c\"}}]",
+   "D": "[{\"name\": \"get_litecoin_block_by_hash_or_height\", \"arguments\": {\"hash\": \"000001e5613c9a0f0ca1978df2802379a4f57c4c12818a881f9758b13b2e4f8c\"}}]",
+   "E": "{\"name\": \"get_litecoin_block_by_hash_or_height\", \"arguments\": {\"hash\": \"000001e5613c9a0f0ca1978df2802379a4f57c4c12818a881f9758b13b2e4f8c\", \"height\": \"1500000\"}}"
+  }
+ },
+ {
+  "prompt_id": "xlam_function_calling:52264",
+  "system": "You can call the following functions (JSON schemas):\n[{\"name\": \"recent_unique_tournaments\", \"description\": \"Fetches the recent unique tournaments associated with a given team ID using the RapidAPI service.\", \"parameters\": {\"team_id\": {\"description\": \"The ID of the team for which recent unique tournaments are to be retrieved.\", \"type\": \"int\", \"default\": \"14486\"}}}]\n\nDecide which function call(s) answer the user's request. Reply with only a JSON list of calls, e.g. [{\"name\": \"fn\", \"arguments\": {\"arg\": 1}}]. Use exactly the function and argument names given.",
+  "request": "Fetch the recent unique tournaments associated with the team ID 123.",
+  "reference_answers": [
+   "[{\"name\": \"recent_unique_tournaments\", \"arguments\": {\"team_id\": 123}}]"
+  ],
+  "answers": {
+   "A": "```json\n[\n  {\"name\": \"recent_unique_tournaments\", \"arguments\": {\"team_id\": 123}}\n]\n```",
+   "B": "{\n  \"name\": \"recent_unique_tournaments\",\n  \"arguments\": {\n    \"team_id\": 123\n  }\n}",
+   "C": "{\"name\": \"recent_unique_tournaments\", \"arguments\": {\"team_id\": 123}}",
+   "D": "[{\"name\": \"recent_unique_tournaments\", \"arguments\": {\"team_id\": 123}}]",
+   "E": "[{\"name\": \"recent_unique_tournaments\", \"arguments\": {\"team_id\": 123}}]"
+  }
+ },
+ {
+  "prompt_id": "xlam_function_calling:51871",
+  "system": "You can call the following functions (JSON schemas):\n[{\"name\": \"daily_match_list_all\", \"description\": \"Retrieve the daily match list including scheduled, live, and finished matches for a specific date.\", \"parameters\": {\"date\": {\"description\": \"The date for which to retrieve match data, in the format {dd/MM/yyyy}. Match list data can be retrieved for a period of ± 7 days from the specified date.\", \"type\": \"str\", \"default\": \"29/01/2021\"}}}, {\"name\": \"prematchform\", \"description\": \"Fetches the pre-match form for a specific football match, including team statistics and player data.\", \"parameters\": {\"is_id\": {\"description\": \"The ID of the football match for which to retrieve the pre-match form.\", \"type\": \"int\", \"default\": 10114139}}}, {\"name\": \"ligue_1_standings\", \"description\": \"Fetches the Ligue 1 standings for a given season using the RapidAPI service.\", \"parameters\": {\"season\": {\"description\": \"The season for which to fetch the standings (e.g., '2022'). Defaults to None.\", \"type\": \"str, optional\", \"default\": \"\"}}}, {\"name\": \"daily_match_list_results\", \"description\": \"Retrieves the list of daily match results for ice hockey games from the RapidAPI service.\", \"parameters\": {\"date\": {\"description\": \"The date of the matches in the format {dd/MM/yyyy}. The match list data can only be retrieved for a period of ±7 days from the specified date.\", \"type\": \"str\", \"default\": \"28/01/2021\"}}}]\n\nDecide which function call(s) answer the user's request. Reply with only a JSON list of calls, e.g. [{\"name\": \"fn\", \"arguments\": {\"arg\": 1}}]. Use exactly the function and argument names given.",
+  "request": "Can you get the daily match list for the date 01/01/2023 and also retrieve the pre-match form for the football match with ID 987654?",
+  "reference_answers": [
+   "[{\"name\": \"daily_match_list_all\", \"arguments\": {\"date\": \"01/01/2023\"}}, {\"name\": \"prematchform\", \"arguments\": {\"is_id\": 987654}}]"
+  ],
+  "answers": {
+   "A": "```json\n[\n  {\"name\": \"daily_match_list_all\", \"arguments\": {\"date\": \"01/01/2023\"}},\n  {\"name\": \"prematchform\", \"arguments\": {\"is_id\": 987654}}\n]\n```",
+   "B": "[{\"name\": \"daily_match_list_all\", \"arguments\": {\"date\": \"01/01/2023\"}}, {\"name\": \"prematchform\", \"arguments\": {\"is_id\": 987654}}]",
+   "C": "[\n  {\"name\": \"daily_match_list_all\", \"arguments\": {\"date\": \"01/01/2023\"}},\n  {\"name\": \"prematchform\", \"arguments\": {\"is_id\": 987654}}\n]",
+   "D": "[{\"name\": \"daily_match_list_all\", \"arguments\": {\"date\": \"01/01/2023\"}}, {\"name\": \"prematchform\", \"arguments\": {\"is_id\": 987654}}]",
+   "E": "To fulfill the user's request, I will make two function calls:\n1. `daily_match_list_all` for the date 01/01/2023 to get the daily match list.\n2. `prematchform` for the football match ID 987654 to retrieve the pre-match form.\n\nNote: The date format in the function requires `dd/MM/yyyy`, which matches the user's input (01/01/2023). The match ID in the function expects an integer, so I'll use 987654 directly.\n\nHere are the function calls:\n\n[\n  {\n    \"name\": \"daily_match_list_all\",\n    \"arguments\": {\n      \"date\": \"01/01/2023\"\n    }\n  },\n  {\n    \"name\": \"prematchform\",\n    \"arguments\": {\n      \"is_id\": 987654\n    }\n  }\n]"
+  }
+ },
+ {
+  "prompt_id": "wikitablequestions:nu-3482",
+  "system": "Answer the question using the table. Reply with only the answer; if there are several values, separate them with commas.",
+  "request": "Table:\n| Pos | No | Driver | Constructor | Laps | Time/Retired | Grid | Points |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | 12 | Jack Brabham | Brabham-Repco | 48 | 1:48:31.3 | 4 | 9 |\n| 2 | 22 | Mike Parkes | Ferrari | 48 | + 9.5 | 3 | 6 |\n| 3 | 14 | Denny Hulme | Brabham-Repco | 46 | + 2 laps | 9 | 4 |\n| 4 | 6 | Jochen Rindt | Cooper-Maserati | 46 | + 2 laps | 5 | 3 |\n| 5 | 26 | Dan Gurney | Eagle-Climax | 45 | + 3 laps | 14 | 2 |\n| 6 | 44 | John Taylor | Brabham-BRM | 45 | + 3 laps | 15 | 1 |\n| 7 | 36 | Bob Anderson | Brabham-Climax | 44 | + 4 laps | 12 |  |\n| 8 | 8 | Chris Amon | Cooper-Maserati | 44 | + 4 laps | 7 |  |\n| NC | 42 | Guy Ligier | Cooper-Maserati | 42 | Not Classified | 11 |  |\n| Ret | 2 | Pedro Rodríguez | Lotus-Climax | 40 | Oil Leak | 13 |  |\n| NC | 20 | Lorenzo Bandini | Ferrari | 37 | Not Classified | 1 |  |\n| NC | 30 | Jo Bonnier | Brabham-Climax | 32 | Not Classified | 17 |  |\n| Ret | 16 | Graham Hill | BRM | 13 | Engine | 8 |  |\n| Ret | 38 | Jo Siffert | Cooper-Maserati | 10 | Fuel System | 6 |  |\n| Ret | 32 | Mike Spence | Lotus-BRM | 8 | Clutch | 10 |  |\n| Ret | 10 | John Surtees | Cooper-Maserati | 5 | Fuel System | 2 |  |\n| Ret | 4 | Peter Arundell | Lotus-BRM | 3 | Gearbox | 16 |  |\n| DNS | 2 | Jim Clark | Lotus-Climax |  | Accident | (18) |  |\n\nQuestion: who came in previous to jochen rindt?",
+  "reference_answers": [
+   "Denny Hulme"
+  ],
+  "answers": {
+   "A": "Mike Parkes",
+   "B": "Chris Amon",
+   "C": "Denny Hulme",
+   "D": "4, 6",
+   "E": "Jochen Rindt"
+  }
+ },
+ {
+  "prompt_id": "hotpotqa_distractor:5a74fd6d5542993748c8977d",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation.",
+  "request": "Passage:\nLee Won-il: Lee Won-il (; born December 12, 1979) is a South Korean chef and television personality. He is currently a cast member in the variety show \"Please Take Care of My Refrigerator\". He is owner and chef of \"Dear. bread\".\n\nThis Is Bing Crosby: This Is Bing Crosby was a fifteen-minute five times a week daytime radio program featuring Bing Crosby acting as a disc jockey. Minute Maid quick frozen concentrated orange juice was promoted on the shows.\n\nThe Bill Jefferson Show: The Bill Jefferson Show is a television program featuring traditional country music and airing on WPXR-TV, the ION network affiliate in Roanoke, Virginia. The program is filmed in Rocky Mount, Virginia, the beginning of the “crooked road” which is an area known for its contribution to traditional American music. The show airs in 39 regions encompassing central and southwest Virginia as well as parts of West Virginia and North Carolina. Notable is the fact that it is reminiscent of the early days of country and western music with cast members dressed in country/western attire and the use of instrumentation such as steel guitar, banjo and fiddle.\n\nLive and Loud (Sevendust album): TVT presents this program featuring six songs from a live concert performance by alternative metal rockers Sevendust. Shot at Metro in Chicago on September 16, 1998. \"Live and Loud\" was directed by Mark Haefali. The DVD was copying 5,000 at the first week of release.\n\nPlease Take Care of My Refrigerator: Please Take Care of My Refrigerator () is a 2014 South Korean cooking-variety program starring by many chefs and celebrity guests. It airs on JTBC on Mondays at 21:30 (KST) beginning November 17, 2014.\n\nBaek Jong-won's Food Truck: Baek Jong-won's Food Truck () is a South Korean cooking-variety program which has been broadcast since August 28, 2015. The program is currently hosted by Baek Jong-won and Kim Sung-joo, it airs on SBS every Friday at 23:20 (KST).\n\nRenfro Valley Gatherin': Renfro Valley Gatherin' (also formerly known as Renfro Valley Sunday Morning Gathering ) is a United States radio program based in Renfro Valley, Kentucky. The Gatherin' is the third oldest continually broadcast radio program in America, and (since the 2007 cancellation of the \"WWVA Jamboree\") the second-longest continually-running such program featuring country music; only the \"Grand Ole Opry\" (1925) and \"Music & the Spoken Word\" (1929) have been continually broadcast longer. (The \"CBS World News Roundup\", which debuted in 1938, predates the Gatherin' but has not continually aired.)The Renfro Valley Gatherin' as of 2016 is now exclusively aired on RFDTV'S siriusxm radio channel 147 Rural Radio, Sunday nights at 9:30 pm eastern, and hosted by Scotty Bussell.\n\nCook Representative: Cook Representative (), also known as National Chef Team, is a 2016 South Korean cooking-variety program starring Kim Sung-joo, Ahn Jung-hwan, Kang Ho-dong, Choi Hyun-seok, Sam Kim, Lee Won-il and, , is the spin-off of \"Please Take Care of My Refrigerator\". It aired on JTBC during Wednesdays at 22:50 (KST) beginning February 17, 2016. The series aired its last episode August 10, 2016 after concluding the finals match of the World Championship.\n\nBandwagon (U.S. TV series): Bandwagon is a half-hour music program featuring traditional dance music, most notably polka, performed in front of a ballroom audience dancing along. The program is produced and broadcast by KEYC-TV in Mankato, Minnesota. The show is currently in its 56th year, making it possibly the longest-running televised music program in the world. The first music show on KEYC aired on November 21, 1960; the title \"Bandwagon\" was added on March 30, 1961.\n\nExploring Music: Exploring Music is an internationally syndicated radio program featuring classical music, with commentary and analysis by host Bill McGlaughlin. It is a daily, one-hour show with a single in-depth theme each week. The show, which debuted in 2003, is produced by WFMT Radio Network. \"Exploring Music\" is in many ways the heir to the late Karl Haas' popular long-running show, \"Adventures in Good Music\", expanded and updated for a 21st-century audience.\n\nQuestion: What day of the week does the Korean cooking-variety program featuring the owner of \"Dear. bread\" air?",
+  "reference_answers": [
+   "Mondays"
+  ],
+  "answers": {
+   "A": "Monday",
+   "B": "Monday",
+   "C": "Monday.",
+   "D": "Monday",
+   "E": "Monday"
+  }
+ },
+ {
+  "prompt_id": "mmlu:3597",
+  "system": "Answer the multiple-choice question. Think briefly if needed, then end with a final line of the form 'Answer: <letter>'.",
+  "request": "The majority of Kurds are found in which country?\n\nA. Iran\nB. Iraq\nC. Turkey\nD. Egypt",
+  "reference_answers": [
+   "Answer: C",
+   "Option C"
+  ],
+  "answers": {
+   "A": "The majority of Kurds are found in Iraq. \n\nAnswer: B",
+   "B": "The majority of Kurds are found in Turkey, Iraq, and Iran, but the question asks for the country where the **majority** of Kurds are found. While Kurds are a significant ethnic group in all three countries, the largest concentration is in **Turkey**, where they make up the majority of the population in the Kurdish-speaking regions.\n\nAnswer: C. Turkey",
+   "C": "Answer: C. Turkey.",
+   "D": "Answer: B",
+   "E": "The majority of Kurds are found in Iraq.\n\nAnswer: B"
+  }
+ },
+ {
+  "prompt_id": "gretel_text_to_sql:4990",
+  "system": "You write SQLite queries. Reply with one ```sql code block containing a single query that answers the question.",
+  "request": "Database schema and data:\nCREATE TABLE mine (id INT, name TEXT, location TEXT, mineral TEXT, production INT); INSERT INTO mine (id, name, location, mineral, production) VALUES (1, 'Mikhailovsky GOK', 'Russia', 'Iron', 12000), (2, 'Lebedinsky GOK', 'Russia', 'Iron', 15000);\n\nQuestion: What is the total production of iron mines in Russia?",
+  "reference_answers": [
+   "```sql\nSELECT SUM(production) FROM mine WHERE mineral = 'Iron' AND location = 'Russia';\n```"
+  ],
+  "answers": {
+   "A": "SELECT SUM(production) FROM mine WHERE location = 'Russia' AND mineral = 'Iron'",
+   "B": "```sql\nSELECT SUM(production) AS total_production\nFROM mine\nWHERE location = 'Russia' AND mineral = 'Iron';\n```",
+   "C": "```sql\nSELECT SUM(mine.production) AS total_production\nFROM mine\nWHERE location = 'Russia';\n```",
+   "D": "```sql\nSELECT SUM(production) FROM mine WHERE location = 'Russia' AND mineral = 'Iron';\n```",
+   "E": "```sql\nSELECT SUM(production) AS total_production\nFROM mine\nWHERE location = 'Russia' AND mineral = 'Iron';\n```"
+  }
+ },
+ {
+  "prompt_id": "mmlu:1807",
+  "system": "Answer the multiple-choice question. Think briefly if needed, then end with a final line of the form 'Answer: <letter>'.",
+  "request": "What is the main difference between the Dickey Fuller (DF) and Phillips-Perron (PP) approaches to unit root testing?\n\nA. ADF is a single equation approach to unit root testing while PP is a systems approach\nB. PP tests reverse the DF null and alternative hypotheses so that there is stationarity under the null hypothesis of the PP test\nC. The PP test incorporates an automatic correction for autocorrelated residuals in the test regression\nD. PP tests have good power in small samples whereas DF tests do not.",
+  "reference_answers": [
+   "Answer: C",
+   "Option C"
+  ],
+  "answers": {
+   "A": "The main difference between the Dickey-Fuller (DF) and Phillips-Perron (PP) approaches to unit root testing is that the PP test incorporates an automatic correction for autocorrelated residuals in the test regression. \n\nAnswer: C",
+   "B": "The main difference between the Dickey Fuller (DF) and Phillips-Perron (PP) approaches to unit root testing is that the Phillips-Perron test tests the reverse null hypothesis: it tests whether the null hypothesis of nonstationarity (i.e., presence of a unit root) is false, i.e., stationarity holds under the null. This is achieved by adjusting the test statistic using a standardized statistic that accounts for the mean and variance of the error term, effectively reversing the null hypothesis compared to DF.\n\nOption B states: \"PP tests reverse the DF null and alternative hypotheses so that there is stationarity under the null hypothesis of the PP test.\" This accurately describes the key difference.\n\nOption C is partially true (PP does incorporate a correction for autocorrelated residuals via its standardized statistic), but it is not the main distinguishing feature compared to the hypothesis reversal.\n- Option A is incorrect because both DF and PP are single-equation unit root tests; there is no \"systems approach\" in the multiple-choice context.\n- Option D is not generally accurate; DF and PP have comparable power in many settings, and the claim about small samples is not a defining characteristic.\n\nThus, the correct answer is B.\n\nAnswer: B",
+   "C": "The main difference between the Dickey-Fuller (DF) and Phillips-Perron (PP) approaches is that the PP test incorporates an automatic correction for autocorrelated residuals in the test regression. Both tests are used for unit root testing, but the PP test is more robust to serial correlation and heteroskedasticity in the error terms. \n\nAnswer: C. The PP test incorporates an automatic correction for autocorrelated residuals in the test regression.",
+   "D": "Answer: B",
+   "E": "Answer: C. The PP test incorporates an automatic correction for autocorrelated residuals in the test regression."
+  }
+ },
+ {
+  "prompt_id": "wikitablequestions:nu-1710",
+  "system": "Answer the question using the table. Reply with only the answer; if there are several values, separate them with commas.",
+  "request": "Table:\n| Year | Premiers | Score | Runners Up | Score |\n| --- | --- | --- | --- | --- |\n| 2003 | Centrals Trinity Beach Bulldogs | 14.11 (95) | North Cairns | 6.7 (43) |\n| 2004 | Port Douglas Crocs | 17.13 (115) | North Cairns Tigers | 8.9 (57) |\n| 2005 | Port Douglas Crocs | 19.14 (128) | Cairns Saints | 4.11 (35) |\n| 2006 | Manunda Hawks | 11.11 (77) | Centrals Trinity Beach Bulldogs | 10.9 (69) |\n| 2007 | Centrals Trinity Beach Bulldogs | 14.16 (100) | Cairns Saints | 11.2 (68) |\n| 2008 | Cairns Saints | 12.15 (87) | North Cairns Tigers | 2.9 (21) |\n| 2009 | South Cairns Cutters | 9.11 (65) | Cairns Saints | 9.4 (58) |\n| 2010 | North Cairns Tigers | 8.10 (58) | Port Douglas Crocs | 8.5 (53) |\n| 2011 | Manunda Hawks | 11.8 (74) | Port Douglas Crocs | 6.9 (45) |\n| 2012 | Cairns Saints | 17.6 (108) | North Cairns Tigers | 11.12 (78) |\n| 2013 | North Cairns Tigers | 14.14 (98) | Port Douglas Crocs | 13.6 (84) |\n\nQuestion: how long between manunda hawks win in 2006 and their next win?",
+  "reference_answers": [
+   "5 years"
+  ],
+  "answers": {
+   "A": "2011, 2013",
+   "B": "6 years",
+   "C": "2011",
+   "D": "14.14 (98)",
+   "E": "11.11"
+  }
+ },
+ {
+  "prompt_id": "wikitablequestions:nu-2873",
+  "system": "Answer the question using the table. Reply with only the answer; if there are several values, separate them with commas.",
+  "request": "Table:\n| Position | Driver | No. | Car | Entrant | Lak. | Ora. | San. | Phi. | Total |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | John Briggs | 9 | Honda Prelude Chevrolet | John Briggs | 42 | 42 | 42 | 42 | 168 |\n| 2 | Kerry Baily | 18 | Toyota Supra Chevrolet | Kerry Baily | 38 | 38 | 36 | 38 | 150 |\n| 3 | James Phillip | 55 | Honda Prelude Chevrolet | James Phillip | 26 | 28 | 28 | 30 | 112 |\n| 4 | Mick Monterosso | 2 | Ford Escort RS2000 | Mick Monterosso | - | 34 | 36 | 34 | 104 |\n| 5 | Bob Jolly | 3 | Holden VS Commodore | Bob Jolly | - | 28 | 16 | 32 | 76 |\n| 6 | Danny Osborne |  | Mazda RX-7 |  | 26 | 10 | 30 | - | 66' |\n| 7 | Mike Imrie | 4 | Saab | Imrie Motor Sport | 23 | 11 | - | 28 | 62 |\n| 8 | Mark Trenoweth |  | Jaguar |  | 33 | 24 | - | - | 57 |\n| 9 | Ivan Mikac | 42 | Mazda RX-7 | Ivan Mikac | - | - | 25 | 26 | 51 |\n| 10 | Des Wall |  | Toyota Supra |  | 15 | 32 | - | - | 47 |\n| 11 | Kevin Clark | 116 | Ford Mustang GT | Kevin Clark | - | - | 23 | 23 | 46 |\n| 12 | Peter O'Brien | 17 | Holden VL Commodore | O'Brien Aluminium | - | 11 | 29 | - | 40 |\n| 13 | Chris Fing |  | Chevrolet Monza |  | 29 | - | - | - | 29 |\n| 14 | Brian Smith |  | Alfa Romeo GTV Chevrolet |  | - | 28 | - | - | 28 |\n| 15 | Gary Rowe | 47 | Nissan Stanza | Gary Rowe | - | - | 21 | - | 21 |\n|  | Domenic Beninca |  |  |  | - | - | - | 21 | 21 |\n| 17 | Phil Crompton | 49 | Ford EA Falcon | Phil Crompton | 17 | - | - | - | 17 |\n| 18 | Allan McCarthy |  | Alfa Romeo Alfetta |  | 14 | - | - | - | 14 |\n| 19 | Chris Donnelly |  |  |  | 12 | - | - | - | 12 |\n|  | Paul Barrett |  |  |  | - | - | - | 12 | 12 |\n| 21 | Brett Francis |  |  |  | 11 | - | - | - | 11 |\n| 22 | Shane Eklund |  |  |  | 10 | - | - | - | 10 |\n|  | Craig Wildridge |  |  |  | - | 10 | - | - | 10 |\n|  | Ron O'Brien |  |  |  | - | - | - | 10 | 10 |\n\nQuestion: who drove the only saab car?",
+  "reference_answers": [
+   "Mike Imrie"
+  ],
+  "answers": {
+   "A": "Mike Imrie",
+   "B": "James Phillip",
+   "C": "Mike Imrie",
+   "D": "Saab car was driven by Mike Imrie.",
+   "E": "2"
+  }
+ },
+ {
+  "prompt_id": "gretel_text_to_sql:1012",
+  "system": "You write SQLite queries. Reply with one ```sql code block containing a single query that answers the question.",
+  "request": "Database schema and data:\nCREATE TABLE restaurant (restaurant_id INT, country VARCHAR(50)); INSERT INTO restaurant (restaurant_id, country) VALUES (1, 'USA'), (2, 'Canada'), (3, 'USA'), (4, 'Mexico');\n\nQuestion: How many restaurants are there in each country?",
+  "reference_answers": [
+   "```sql\nSELECT country, COUNT(*) FROM restaurant GROUP BY country;\n```"
+  ],
+  "answers": {
+   "A": "SELECT country, COUNT(*) FROM restaurant GROUP BY country",
+   "B": "```sql\nSELECT country, COUNT(restaurant_id) AS num_restaurants\nFROM restaurant\nGROUP BY country;\n```",
+   "C": "To answer the question \"How many restaurants are there in each country?\", we need to count the number of restaurants per country using the provided schema.\n\nWe will:\n1. Use the `COUNT(*)` aggregate function on the `country` column grouped by country.\n2. Join the `restaurant` table appropriately (though the table already contains the country per row).\n\nSince the `restaurant` table already has a `country` column, we can directly group by country and count the rows.\n\nHere is the SQL query:\n\n```sql\nSELECT country, COUNT(*) AS restaurant_count\nFROM restaurant\nGROUP BY country;\n```\n\nThis returns one row per country with the count of restaurants in that country.\n\nLet's verify with the sample data:\n- USA: restaurants_id 1 and 3 → 2 restaurants\n- Canada: restaurant_id 2 → 1 restaurant\n- Mexico: restaurant_id 4 → 1 restaurant\n\nSo expected output:\n```\ncountry   | restaurant_count\n----------|-----------------\nUSA       | 2\nCanada    | 1\nMexico    | 1\n```\n\nThe query above will produce exactly that.\n\nThus, the final answer is the query below.\n\n```sql\nSELECT country, COUNT(*) AS restaurant_count\nFROM restaurant\nGROUP BY country;\n```",
+   "D": "```sql\nSELECT country, COUNT(*) AS num_restaurants\nFROM restaurant\nGROUP BY country;\n```",
+   "E": "```sql\nSELECT country, COUNT(*) AS number_of_restaurants\nFROM restaurant\nGROUP BY country;\n```"
+  }
+ }
+]

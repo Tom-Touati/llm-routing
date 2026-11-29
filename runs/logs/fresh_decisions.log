@@ -1,0 +1,4 @@
+fine_resid_knn: resid_knn[k=96,t=0.05,s=8.0,rel=1,source], 1584 rows
+topic_trained: topic[trained], 1584 rows
+cluster: cluster[k=16,s=5.0], 1584 rows
+fine_topic: fine_topic[s=20.0,C=3.0], 1584 rows

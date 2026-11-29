@@ -137,9 +137,7 @@ def reference_text(rec):
     refs = references_for(rec) or []
     g = rec.get("gold", {})
     if not refs and isinstance(g, dict) and g.get("tests"):
-        refs = ["(graded by running these hidden tests)
-" + str(g.get("setup", "")) + "
-" + str(g["tests"])[:1500]]
+        refs = ["(graded by running these hidden tests)\n" + str(g.get("setup", "")) + "\n" + str(g["tests"])[:1500]]
     if s and s not in refs:
         refs = [s] + refs
     return refs[:3]

@@ -55,6 +55,12 @@ def load_records(ids=None) -> dict:
     return recs
 
 
+def emb_ids(ids, recs) -> np.ndarray:
+    """bge-small embeddings of each prompt's routing text, through the loader's per-prompt cache (data/cache)."""
+    from llm_router.matrix import embed_cached
+    return embed_cached(list(ids), [recs[i]["user"] for i in ids], "BAAI/bge-small-en-v1.5", "fastembed")
+
+
 def load_answers(ids, arms) -> dict:
     """(prompt_id, arm) -> label row (text, score, tokens), from every label directory."""
     out = {}
@@ -174,9 +180,9 @@ def sanity(dec: Decisions, recs, tau, a, emb_fn) -> list[dict]:
         tr = [l.strip() for l in open(a.train_ids, encoding="utf-8") if l.strip()]
         inter = len(set(tr) & set(dec.ids))
         try:
-            Xte = emb_fn([recs[i]["user"] for i in dec.ids])
+            Xte = emb_ids(list(dec.ids), recs)
             trr = load_records(set(tr))
-            Xtr = emb_fn([trr[i]["user"] for i in tr if i in trr])
+            Xtr = emb_ids([i for i in tr if i in trr], trr)
             mx = np.concatenate([(Xte[s:s + 512] @ Xtr.T).max(1) for s in range(0, n, 512)])
             nd = int((mx >= 0.95).sum())
         except Exception as e:  # embedder unavailable
@@ -239,6 +245,20 @@ def sanity(dec: Decisions, recs, tau, a, emb_fn) -> list[dict]:
                        f"slope {slope:.2f}; reliability (pred, real, n): " + ", ".join(f"({a_:.2f},{b_:.2f},{c})" for a_, b_, c in rel)))
         S.append(check("relative prediction carries signal (corr of within-question deviations > 0)", bool(rcorr > 0),
                        round(rcorr, 4), "correlation of pred_q - row mean with true_q - row mean"))
+    # 6b. predicted latency calibrated per arm (needs pred_latency_s): median realised / predicted within [0.5, 2],
+    #     on all questions and on the questions where the router actually chose that arm (selection makes it worse)
+    if "pred_latency_s" in dec.rows[0]:
+        PL = np.array([[float(r["pred_latency_s"][x]) for x in dec.arms] for r in dec.rows])
+        for k, x in enumerate(dec.arms):
+            ratio = dec.L[:, k] / np.maximum(PL[:, k], 1e-3)
+            chosen = np.zeros(n, bool)
+            for m in dec.modes:
+                chosen |= dec.choice[m] == k
+            rc = float(np.median(ratio[chosen])) if chosen.sum() >= 10 else float("nan")
+            worst = {m: float(np.median(ratio[dec.choice[m] == k])) for m in dec.modes if (dec.choice[m] == k).sum() >= 10}
+            ok = 0.5 <= np.median(ratio) <= 2 and all(0.5 <= v <= 2 for v in worst.values())
+            S.append(check(f"predicted latency calibrated [{x}]", bool(ok), round(float(np.median(ratio)), 2),
+                           "median realised/predicted; when chosen, per mode: " + ", ".join(f"{m} {v:.2f}" for m, v in worst.items())))
     # 7. graders give full marks to the gold answer
     try:
         from llm_router.answer_space import load_golden, shot_answer
@@ -368,6 +388,7 @@ def main():
     ap.add_argument("--engine", action="store_true", help="also check the shipped demo router (determinism, overhead, paraphrases)")
     ap.add_argument("--paraphrases", default=str(ROOT / "data" / "paraphrases_agent.jsonl"))
     ap.add_argument("--best3")
+    ap.add_argument("--drop-near-dups", action="store_true", help="drop questions with cos >= 0.95 to a --train-ids prompt")
     ap.add_argument("--overhead-ms", type=float, default=150.0, help="router overhead budget (p95), machine-dependent")
     ap.add_argument("--reference", help="decisions.jsonl of a reference router on the same questions (paired loss slices)")
     ap.add_argument("--B", type=int, default=2000)
@@ -377,6 +398,16 @@ def main():
     rows = list(read_jsonl(a.decisions))
     if a.quality == "judge":
         rows = [r for r in rows if r.get("judge_q")]
+    if a.drop_near_dups:
+        assert a.train_ids, "--drop-near-dups needs --train-ids"
+        tr = [l.strip() for l in open(a.train_ids, encoding="utf-8") if l.strip()]
+        rec_all = load_records({r["prompt_id"] for r in rows} | set(tr))
+        trk = [i for i in tr if i in rec_all]
+        Xtr = emb_ids(trk, rec_all)
+        Xte = emb_ids([r["prompt_id"] for r in rows], rec_all)
+        mx = np.concatenate([(Xte[s:s + 512] @ Xtr.T).max(1) for s in range(0, len(rows), 512)])
+        print(f"dropping {int((mx >= 0.95).sum())} of {len(rows)} questions that near-duplicate training (cos >= 0.95)")
+        rows = [r for r, m in zip(rows, mx) if m < 0.95]
     dec = Decisions(rows, a.quality)
     recs = load_records(set(dec.ids))
     graders = [recs.get(i, {}).get("grader", "?") for i in dec.ids]
@@ -387,7 +418,7 @@ def main():
     pool = load_pool(arm_ids=dec.arms)
     params = [pool.models[pool.arm(x).model].params_b for x in dec.arms]
 
-    def emb_fn(texts):
+    def emb_fn(texts):  # texts are recs[...]["user"]; embed via the per-prompt cache when ids are known
         from llm_router.features import get_embedder
         return get_embedder("BAAI/bge-small-en-v1.5", "fastembed").encode(texts)
 

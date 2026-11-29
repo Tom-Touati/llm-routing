@@ -1,0 +1,234 @@
+[
+ {
+  "prompt_id": "squad_v2:5725d42a89a1e219009abf5a",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation. If the passage does not contain the answer, reply exactly 'unanswerable'.",
+  "request": "Passage:\nIn the 1970s, the city was the subject of a song, \"Walking Into Fresno\", written by Hall Of Fame guitarist Bill Aken and recorded by Bob Gallion of the world-famous \"WWVA Jamboree\" radio and television show in Wheeling, West Virginia. Aken, adopted by Mexican movie actress Lupe Mayorga, grew up in the neighboring town of Madera and his song chronicled the hardships faced by the migrant farm workers he saw as a child. Aken also made his first TV appearance playing guitar on the old country-western show at The Fresno Barn.\n\nQuestion: In what town did Bill Aiken grow up?",
+  "reference_answers": [
+   "Madera"
+  ],
+  "answers": {
+   "A": "Madera",
+   "B": "Madera",
+   "C": "Madera",
+   "D": "Madera.",
+   "E": "Madera"
+  }
+ },
+ {
+  "prompt_id": "triviaqa_nocontext:tc_2850",
+  "system": "Answer the question with a short phrase (a few words). No explanation.",
+  "request": "Which mammal constructs a lodge in which to store food, rear young, and pass the winter?",
+  "reference_answers": [
+   "Beaver",
+   "Beaver, Beaverdams, Beaver house, Beavers, Beaver pelt"
+  ],
+  "answers": {
+   "A": "Groundhog",
+   "B": "Snowshoe hare",
+   "C": "Bear",
+   "D": "Marmot.",
+   "E": "A marmot"
+  }
+ },
+ {
+  "prompt_id": "triviaqa_nocontext:qb_622",
+  "system": "Answer the question with a short phrase (a few words). No explanation.",
+  "request": "Which British politician became Member of Parliament for Epping in October 1924?",
+  "reference_answers": [
+   "Winston Churchill",
+   "Winston Churchill, Tango (cat), Death and state funeral of Winston Churchill, Churchillian, State funeral of Winston Churchill"
+  ],
+  "answers": {
+   "A": "R. A. Butler",
+   "B": "Epping ward, Member of Parliament for Epping, October 1924.",
+   "C": "H. G. Wells",
+   "D": "David Lloyd George",
+   "E": "Who is the British politician? The answer is: Sir William Whitelaw? Wait, I need to recall. Actually, I think it's someone else. Let me think: In October 1924, the Member of Parliament for Epping was... I'm not sure. But the instruction says to answer with a short phrase (a few words). I need the name.\n</think>\nWho is the British politician?"
+  }
+ },
+ {
+  "prompt_id": "triviaqa_nocontext:sfq_4355",
+  "system": "Answer the question with a short phrase (a few words). No explanation.",
+  "request": "Which famous Englishman was born in Lichfield in Staffordshire in 1709?",
+  "reference_answers": [
+   "DR SAMUEL JOHNSON",
+   "DR SAMUEL JOHNSON, Johnsonism, The Great Cham Of Literature, Doctor Johnson, Probus Brittanicus"
+  ],
+  "answers": {
+   "A": "William Shakespeare",
+   "B": "John Wesley",
+   "C": "Sir William IV",
+   "D": "William Wilberforce",
+   "E": "Benjamin Franklin"
+  }
+ },
+ {
+  "prompt_id": "triviaqa_nocontext:bt_1978",
+  "system": "Answer the question with a short phrase (a few words). No explanation.",
+  "request": "Which English city has the most canals",
+  "reference_answers": [
+   "Birmingham",
+   "Birmingham, County Borough of Birmingham, Birmingham overspill, Metropolitan Borough of Birmingham, B'Ham"
+  ],
+  "answers": {
+   "A": "London",
+   "B": "Liverpool",
+   "C": "London",
+   "D": "London",
+   "E": "London"
+  }
+ },
+ {
+  "prompt_id": "triviaqa_nocontext:qb_9445",
+  "system": "Answer the question with a short phrase (a few words). No explanation.",
+  "request": "The Paragons originally recorded which 1980 hit single by Blondie?",
+  "reference_answers": [
+   "The Tide is High",
+   "The Tide is High, Tide Is High (Get The Feeling), The Tide Is High (song), The Tide Is High (Get The Feeling), The Tide Is High"
+  ],
+  "answers": {
+   "A": "\"Rise Up\"",
+   "B": "Rapture",
+   "C": "\"Heart of Gold\"",
+   "D": "The Paragons originally recorded \"I'm a Star\" by Blondie.",
+   "E": "\"Parachutes\""
+  }
+ },
+ {
+  "prompt_id": "triviaqa_nocontext:qg_3932",
+  "system": "Answer the question with a short phrase (a few words). No explanation.",
+  "request": "October 27, 1858 saw the birth of what totally bad assed US president, the 26th, who spent time as a North Dakota rancher before becoming assistant Secretary of the Navy in 1899?",
+  "reference_answers": [
+   "Theodore Roosevelt",
+   "Theodore Roosevelt, T Ros, Feddy Roosevelt, 26th President of the United States, Trust Buster"
+  ],
+  "answers": {
+   "A": "Abraham Lincoln",
+   "B": "William Howard Taft",
+   "C": "Benjamin Harrison",
+   "D": "The 26th US president, born on October 27, 1858, was a bad ass.",
+   "E": "Who is the answer?  \nThe question asks: “October 27, 1858 saw the birth of what totally bad assed US president, the 26th, who spent time as a North Dakota rancher before becoming assistant Secretary of the Navy in 1899?”\n\nWe need to identify a U.S. president born on October 27, 1858, who is the 26th president, spent time as a North Dakota rancher, and became assistant Secretary of the Navy in 1899.\n\nLet’s verify known U.S. presidents:\n\n- The 26th U.S. president was William McKinley (served 1897–1901). He was born on September 29, 1848, not October 27, 1858. So not him.\n\n- The 26th president is indeed McKinley, but his birth date is wrong.\n\n- The 26th president is not McKinley? Wait: Let's list U.S. presidents by number:\n\n1. George Washington\n2. John Adams\n3. Thomas Jefferson\n4. James Madison\n5. James Monroe\n6. John Quincy Adams\n7. Andrew Jackson\n8. Martin Van Buren\n9. William Henry Harrison\n10. John Tyler\n11. James K. Polk\n12. Zachary Taylor\n13. Millard Fillmore\n14. Franklin Pierce\n15. James Buchanan\n16. Abraham Lincoln\n17. Andrew Johnson\n18. Ulysses S. Grant\n19. Rutherford B. Hayes\n20. James A. Garfield\n21. Chester A. Arthur\n22. Grover Cleveland (first term)\n23. Benjamin Harrison\n24. Grover Cleveland (second term)\n25. William McKinley\n26. Theodore Roosevelt\n\nWait: Actually, the numbering is tricky because of two terms.\n\nStandard numbering:\n\n- 1: Washington\n- 2: Adams\n- 3: Jefferson\n- 4: Madison\n- 5: Monroe\n- 6: John Quincy Adams\n- 7: Jackson\n- 8: Van Buren\n- 9: William Henry Harrison\n- 10: John Tyler\n- 11: James K. Polk\n- 12: Zachary Taylor\n- 13: Millard Fillmore\n- 14: Franklin Pierce\n- 15: James Buchanan"
+  }
+ },
+ {
+  "prompt_id": "triviaqa_nocontext:qz_2404",
+  "system": "Answer the question with a short phrase (a few words). No explanation.",
+  "request": "What is the scientific name given to tea?",
+  "reference_answers": [
+   "Camellia Sinensis",
+   "Camellia Sinensis, Camelia sinensis, Camellias sinensis var. assamica, Tea Plant, Camellia sinensis sinensis"
+  ],
+  "answers": {
+   "A": "Camellia sinensis",
+   "B": "Camellia sinensis",
+   "C": "Camellia sinensis",
+   "D": "Camellia sinensis",
+   "E": "The scientific name given to tea is **Camellia**."
+  }
+ },
+ {
+  "prompt_id": "wikitablequestions:nu-1352",
+  "system": "Answer the question using the table. Reply with only the answer; if there are several values, separate them with commas.",
+  "request": "Table:\n| Name | Sport | Event | Placing | Performance |\n| --- | --- | --- | --- | --- |\n| Shaul Ladani | Athletics | Men's 50 km walk | 19 | 4:24:38.6\\n(also entered for 20 km walk, but did not start) |\n| Esther Shahamorov | Athletics | Women's 100 m | Semifinal (5th) | 11.49 |\n| Esther Shahamorov | Athletics | Women's 100 m hurdles | Semifinal | Did not start (left Munich before the semifinal) |\n| Dan Alon | Fencing | Men's foil | Second round | W5–L5 (1R 3-2, 2R 2-3) |\n| Yehuda Weissenstein | Fencing | Men's foil | Second round | W2–L8 (1R 2-3, 2R 0-5) |\n| Yair Michaeli | Sailing | Flying Dutchman | 23 | 28-22-22-19-25-19-DNS = 171 pts\\n(left Kiel before 7th race) |\n| Itzhak Nir | Sailing | Flying Dutchman | 23 | 28-22-22-19-25-19-DNS = 171 pts\\n(left Kiel before 7th race) |\n| Henry Hershkowitz | Shooting | 50 metre rifle prone | 23 | 593/600 |\n| Henry Hershkowitz | Shooting | 50 metre rifle three positions | 46 | 1114/1200 |\n| Zelig Stroch | Shooting | 50 metre rifle prone | 57 | 589/600 |\n| Shlomit Nir | Swimming | Women's 100 m breaststroke | Heats (8th) | 1:20.90 |\n| Shlomit Nir | Swimming | Women's 200 m breaststroke | Heats (6th) | 2:53.60 |\n| David Berger | Weightlifting | Light-heavyweight <82.5 kg | — | J:132.5 C:122.5 S:— T:— |\n| Ze'ev Friedman | Weightlifting | Bantamweight <56 kg | 12 | J:102.5 C:102.5 S:125 T:330 |\n| Yossef Romano | Weightlifting | Middleweight <75 kg | — | (retired injured on third attempt to press 137.5kg) |\n| Gad Tsobari | Wrestling | Freestyle — Light Flyweight <48 kg | Group stage | 0W–2L |\n| Eliezer Halfin | Wrestling | Freestyle — Lightweight <68 kg | Group stage | 1W–2L |\n| Mark Slavin | Wrestling | Greco-Roman — Middleweight <82 kg | — | (taken hostage before his scheduled event) |\n\nQuestion: what event did shaul ladani enter but not compete in?",
+  "reference_answers": [
+   "20 km walk"
+  ],
+  "answers": {
+   "A": "Men's 50 km walk",
+   "B": "Men's 50 km walk",
+   "C": "50 km walk",
+   "D": "50 km walk",
+   "E": "Women's 20 km walk"
+  }
+ },
+ {
+  "prompt_id": "wikitablequestions:nu-3234",
+  "system": "Answer the question using the table. Reply with only the answer; if there are several values, separate them with commas.",
+  "request": "Table:\n| Year | Wins (majors) | Earnings ($) | Rank |\n| --- | --- | --- | --- |\n| 1985 | 0 | 0 | - |\n| 1986 | 0 | 113,245 | 77 |\n| 1987 | 1 | 297,378 | 33 |\n| 1988 | 0 | 156,068 | 75 |\n| 1989 | 0 | 278,760 | 44 |\n| 1990 | 1 | 537,172 | 20 |\n| 1991 | 1 | 686,361 | 8 |\n| 1992 | 3 | 1,191,630 | 2 |\n| 1993 | 2 | 777,059 | 12 |\n| 1994 | 0 | 474,219 | 33 |\n| 1995 | 1 | 1,111,999 | 6 |\n| 1996 | 1 | 1,211,139 | 7 |\n| 1997 | 2 (1) | 1,635,953 | 3 |\n| 1998 | 1 | 1,541,152 | 11 |\n| 1999 | 0 | 2,475,328 | 3 |\n| 2000 | 0 | 2,337,765 | 9 |\n| 2001 | 1 | 3,169,463 | 5 |\n| 2002 | 0 | 2,056,160 | 21 |\n| 2003 | 4 | 6,081,896 | 3 |\n| 2004 | 0 | 3,075,092 | 10 |\n| 2005 | 0 | 2,658,779 | 13 |\n| 2006 | 1 | 2,747,206 | 16 |\n| 2007 | 0 | 1,016,489 | 96 |\n| 2008 | 1 | 1,695,237 | 48 |\n| 2009 | 0 | 1,622,401 | 52 |\n| 2010 | 0 | 1,214,472 | 73 |\n| 2011 | 0 | 1,056,300 | 88 |\n| 2012 | 0 | 989,753 | 100 |\n| 2013 | 0 | 303,470 | 165 |\n| Career* | 20 (1) | 42,511,946 | 6 |\n\nQuestion: what year had the highest earnings?",
+  "reference_answers": [
+   "2003"
+  ],
+  "answers": {
+   "A": "2003",
+   "B": "1996",
+   "C": "2003, 2001, 2006",
+   "D": "2006",
+   "E": "2007, 2008, 2003, 2001, 2009, 2006, 2004, 2002, 2005, 2007, 2008, 2003, 2001, 2009, 2006, 2004, 2002, 2005, 2007, 2008, 2003, 2001, 2009, 2006, 2004, 2002, 2005, 2007, 2008, 2003, 2001, 2009, 2006, 2004, 2002, 2005, 2007, 2008, 2003, 2001, 2009, 2006, 2004, 2002, 2005, 2007, 2008, 2003, 2001, 2009, 2006, 2004, 2002, 2005, 2007, 2008, 2003, 2001, 2009, 2006, 2004, 2002, 2005, 2007, 2008, 2003, 2001, 2009, 2006, 2004, 2002, 2005, 2007, 2008, 2003, 2001, 2009, 2006, 2004, 2002, 2005, 2007, 2008, 2003, 2001, 20"
+  }
+ },
+ {
+  "prompt_id": "wikitablequestions:nu-1229",
+  "system": "Answer the question using the table. Reply with only the answer; if there are several values, separate them with commas.",
+  "request": "Table:\n| # | Title | Featured guest(s) | Producer(s) | Time | Sample (s) |\n| --- | --- | --- | --- | --- | --- |\n| 1 | \"Hog\" |  | Battlecat | 4:24 | *\"3 Time Felons\" by Westside Connection |\n| 2 | \"Where Y'all From\" |  | Battlecat | 1:11 |  |\n| 3 | \"Fuckin Wit uh House Party\" |  | Battlecat | 4:49 | *\"Hollywood Squares\" by Bootsy's Rubber Band\\n*\"(Not Just) Knee Deep\" by Funkadelic |\n| 4 | \"The Shadiest One\" | CJ Mac | Ant Banks | 4:26 |  |\n| 5 | \"Can't Hold Back\" | Ice Cube | Skooby Doo | 3:34 | *\"Ain't No Half-Steppin'\" by Big Daddy Kane |\n| 6 | \"Keep Hustlin\" | E-40 & Too Short | Young Tre | 3:39 | *\"Yearning for Your Love\" by The Gap Band\\n*\"Intimate Connection\" by Kleeer |\n| 7 | \"Just Clownin'\" |  | Battlecat | 3:59 | *\"(Not Just) Knee Deep\" by Funkadelic\\n*\"Too Tight for Light\" by Funkadelic |\n| 8 | \"The Autobiography\" |  | Crazy Toones | 1:21 |  |\n| 9 | \"Worldwide Gunnin'\" |  | Skooby Doo | 3:25 |  |\n| 10 | \"Like That\" | Ice Cube, Daz Dillinger & CJ Mac | Daz Dillinger | 4:29 | *\"Just Rhymin' With Biz\" by Big Daddy Kane\\n*\"West Up!\" by WC and the Maad Circle |\n| 11 | \"Call It What You Want\" |  | Crazy Toones | 4:29 | *\"Knucklehead\" by Grover Washington, Jr. |\n| 12 | \"Rich Rollin'\" |  | Dutch | 3:40 |  |\n| 13 | \"Cheddar\" | Mack 10 & Ice Cube | Mo-Suave-A | 4:12 | *\"Gotta Get My Hands on Some (Money)\" by The Fatback Band |\n| 14 | \"Bank Lick\" |  | WC | 0:49 |  |\n| 15 | \"It's All Bad\" |  | Battlecat | 4:15 | *\"Chocolate City\" by Parliament |\n| 16 | \"Better Days\" | Ron Banks | Barr Nine | 3:53 | *\"It's Gonna Be Alright\" by Crimies |\n| 17 | \"The Outcome\" |  | Douglas Coleman | 2:45 |  |\n\nQuestion: how many tracks are on wc's album the shadiest one?",
+  "reference_answers": [
+   "17"
+  ],
+  "answers": {
+   "A": "1",
+   "B": "1",
+   "C": "13",
+   "D": "1",
+   "E": "1, 4"
+  }
+ },
+ {
+  "prompt_id": "wikitablequestions:nu-247",
+  "system": "Answer the question using the table. Reply with only the answer; if there are several values, separate them with commas.",
+  "request": "Table:\n| Team | No | Driver | Class | Rounds |\n| --- | --- | --- | --- | --- |\n| Josef Kaufmann Racing | 4 | Robin Frijns |  | All |\n| Josef Kaufmann Racing | 5 | Hannes van Asseldonk | R | All |\n| Josef Kaufmann Racing | 6 | Petri Suvanto | R | All |\n| Mücke Motorsport | 7 | Maciej Bernacik | R | All |\n| Mücke Motorsport | 8 | Timmy Hansen |  | All |\n| EuroInternational | 11 | Daniil Kvyat | R | All |\n| EuroInternational | 12 | Carlos Sainz, Jr. | R | All |\n| EuroInternational | 14 | Michael Lewis |  | All |\n| DAMS | 15 | Javier Tarancón |  | All |\n| DAMS | 16 | Dustin Sofyan |  | 5 |\n| DAMS | 16 | Luciano Bacheta |  | 7–8 |\n| DAMS | 17 | Fahmi Ilyas |  | 1–6 |\n| DAMS | 17 | Dustin Sofyan |  | 8 |\n| Eifelland Racing | 18 | Facundo Regalia |  | All |\n| Eifelland Racing | 19 | Côme Ledogar |  | All |\n| Eifelland Racing | 20 | Marc Coleselli | R | All |\n| Fortec Motorsport | 24 | Jack Harvey |  | All |\n| Fortec Motorsport | 25 | George Katsinis |  | All |\n| Fortec Motorsport | 26 | Christof von Grünigen |  | All |\n\nQuestion: what are the total number of times all appears under the rounds column?",
+  "reference_answers": [
+   "15"
+  ],
+  "answers": {
+   "A": ",",
+   "B": "3",
+   "C": "6",
+   "D": "All, All, All, All, All, All, All, All, All, 5, 7–8, 1–6, 8",
+   "E": "5"
+  }
+ },
+ {
+  "prompt_id": "wikitablequestions:nu-2322",
+  "system": "Answer the question using the table. Reply with only the answer; if there are several values, separate them with commas.",
+  "request": "Table:\n| Result | Encrypted | Result | Encrypted | Result | Encrypted | Result | Encrypted | Result | Encrypted |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 0 | 57 | 19 | 108 | 38 | 113 | 57 | 91 | 76 | 79 |\n| 1 | 109 | 20 | 125 | 39 | 116 | 58 | 37 | 77 | 65 |\n| 2 | 60 | 21 | 82 | 40 | 121 | 59 | 92 | 78 | 49 |\n| 3 | 46 | 22 | 69 | 41 | 102 | 60 | 51 | 79 | 67 |\n| 4 | 84 | 23 | 111 | 42 | 114 | 61 | 100 | 80 | 66 |\n| 5 | 86 | 24 | 107 | 43 | 36 | 62 | 76 | 81 | 54 |\n| 6 | 97 | 25 | 78 | 44 | 40 | 63 | 43 | 82 | 118 |\n| 7 | 99 | 26 | 58 | 45 | 119 | 64 | 81 | 83 | 94 |\n| 8 | 96 | 27 | 35 | 46 | 101 | 65 | 59 | 84 | 61 |\n| 9 | 117 | 28 | 63 | 47 | 52 | 66 | 62 | 85 | 73 |\n| 10 | 89 | 29 | 71 | 48 | 123 | 67 | 85 | 86 | 95 |\n| 11 | 42 | 30 | 34 | 49 | 87 | 68 | 33 | 87 | 48 |\n| 12 | 77 | 31 | 105 | 50 | 80 | 69 | 112 | 88 | 47 |\n| 13 | 75 | 32 | 64 | 51 | 41 | 70 | 74 | 89 | 56 |\n| 14 | 39 | 33 | 53 | 52 | 72 | 71 | 83 | 90 | 124 |\n| 15 | 88 | 34 | 122 | 53 | 45 | 72 | 55 | 91 | 106 |\n| 16 | 126 | 35 | 93 | 54 | 90 | 73 | 50 | 92 | 115 |\n| 17 | 120 | 36 | 38 | 55 | 110 | 74 | 70 | 93 | 98 |\n| 18 | 68 | 37 | 103 | 56 | 44 | 75 | 104 |  |  |\n\nQuestion: between 0 and 20, how many of the encrypted numbers are greater than 99?",
+  "reference_answers": [
+   "6"
+  ],
+  "answers": {
+   "A": "1",
+   "B": "We are asked: between 0 and 20 (inclusive), how many of the encrypted numbers are greater than 99?\n\nWe have a table with rows labeled by Result (0 through 18), and each row contains several encrypted values.\n\nFor each Result from 0 to 20, we need to look at all encrypted numbers in that row and count how many are > 99.\n\nBut note: the table has two columns: \"Encrypted\" and \"Result\". Actually, the table is structured as:\n\n| Result | Encrypted | Result | Encrypted | ... |\n\nSo each row has two Result values? Wait, let's re-express the table clearly.\n\nThe table is given as:\n\n| Result | Encrypted | Result | Encrypted | Result | Encrypted | Result | Encrypted | Result | Encrypted |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 0 | 57 | 19 | 108 | 38 | 113 | 57 | 91 | 76 | 79 |\n| 1 | 109 | 20 | 125 | 39 | 116 | 58 | 37 | 77 | 65 |\n| 2 | 60 | 21 | 82 | 40 | 121 | 59 | 92 | 78 | 49 |\n| 3 | 46 | 22 | 69 | 41 | 102 | 60 | 51 | 79 | 67 |\n| 4 | 84 | 23 | 111 | 42 | 114 | 61 | 100 | 80 | 66 |\n| 5 | 86 | 24 | 107 | 43 | 36 | 62 | 76 | 81 | 54 |\n| 6 | 97 | 25 | 78 | 44 | 40 | 63 | 43 | 82 | 118 |\n| 7 | 99 | 26 | 58 | 45 | 119 | 64 | 81 | 83 | 94 |\n| 8 | 96 | 27 | 35 | 46 | 101 | 65 | 59 | 84 | 61 |\n| 9 | 117 | 28 | 63 | 47 | 52 |",
+   "C": "109,125,102,114,119,101,110,103,104,115,112,126,120,123,122,121,116,113,111,107,106,105,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,",
+   "D": "15, 16, 17, 18, 19, 20",
+   "E": "5, 6"
+  }
+ },
+ {
+  "prompt_id": "wikitablequestions:nu-1743",
+  "system": "Answer the question using the table. Reply with only the answer; if there are several values, separate them with commas.",
+  "request": "Table:\n| Date | Time | Opponent# | Rank# | Site | TV | Result | Attendance |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| September 1 | 2:30 PM | #9 (FCS) Northern Iowa* | #12 | Camp Randall Stadium • Madison, WI | BTN | W 26–21 | 79,568 |\n| September 8 | 3:00 PM | at Oregon State* | #13 | Reser Stadium • Corvallis, OR | FX | L 7–10 | 42,189 |\n| September 15 | 7:00 PM | Utah State* | #22 | Camp Randall Stadium • Madison, WI | BTN | W 16–14 | 79,332 |\n| September 22 | 11:00 AM | UTEP* | #24 | Camp Randall Stadium • Madison, WI | ESPN2 | W 37–26 | 79,806 |\n| September 29 | 7:00 PM | at #20 Nebraska | #23 | Memorial Stadium • Lincoln, NE | ABC | L 27–30 | 85,962 |\n| October 6 | 2:30 PM | Illinois |  | Camp Randall Stadium • Madison, WI | ABC/ESPN2 | W 31–14 | 80,096 |\n| October 13 | 11:00 AM | at Purdue |  | Ross-Ade Stadium • West Lafayette, IN | BTN | W 38–14 | 46,007 |\n| October 20 | 11:00 AM | Minnesota |  | Camp Randall Stadium • Madison, WI (Paul Bunyan's Axe) | ESPNU | W 38–13 | 80,587 |\n| October 27 | 2:30 PM | Michigan State | #25 | Camp Randall Stadium • Madison, WI | ABC/ESPN2 | L 13–16 OT | 80,538 |\n| November 10 | 11:00 AM | at Indiana |  | Memorial Stadium • Bloomington, IN | ESPN2 | W 62–14 | 43,240 |\n| November 17 | 2:30 PM | Ohio State |  | Camp Randall Stadium • Madison, WI | ABC/ESPN2 | L 14–21 OT | 80,112 |\n| November 24 | 2:30 PM | at Penn State |  | Beaver Stadium • University Park, PA | ESPN2 | L 21–24 OT | 93,505 |\n| December 1 | 7:00 PM | vs. #14 Nebraska |  | Lucas Oil Stadium • Indianapolis, IN (Big Ten Championship Game) | FOX | W 70–31 | 41,260 |\n| January 1, 2013 | 4:10 PM | vs. #8 Stanford | #23 | Rose Bowl • Pasadena, CA (Rose Bowl) | ESPN | L 14–20 | 93,259 |\n\nQuestion: what is the number of opponents?",
+  "reference_answers": [
+   "14"
+  ],
+  "answers": {
+   "A": "14",
+   "B": "7",
+   "C": "13",
+   "D": "12",
+   "E": "14"
+  }
+ },
+ {
+  "prompt_id": "wikitablequestions:nu-2539",
+  "system": "Answer the question using the table. Reply with only the answer; if there are several values, separate them with commas.",
+  "request": "Table:\n| Date | Rnd | Race Name | Circuit | City/Location | Pole position | Winning driver | Winning team | Report |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | April 8 | Autoworks 200 | Phoenix International Raceway | Phoenix, Arizona | Rick Mears | Rick Mears | Team Penske | Report |\n| 2 | April 22 | Toyota Long Beach Grand Prix | Streets of Long Beach | Long Beach, California | Al Unser, Jr. | Al Unser, Jr. | Galles-Kraco Racing | Report |\n| 3 | May 27 | 74th Indianapolis 500 | Indianapolis Motor Speedway | Speedway, Indiana | Emerson Fittipaldi | Arie Luyendyk | Doug Shierson Racing | Report |\n| 4 | June 3 | Miller Genuine Draft 200 | Milwaukee Mile | West Allis, Wisconsin | Rick Mears | Al Unser, Jr. | Galles-Kraco Racing | Report |\n| 5 | June 17 | Valvoline Grand Prix of Detroit | Streets of Detroit | Detroit, Michigan | Michael Andretti | Michael Andretti | Newman/Haas Racing | Report |\n| 6 | June 24 | Budweiser/G.I.Joe's 200 | Portland International Raceway | Portland, Oregon | Danny Sullivan | Michael Andretti | Newman/Haas Racing | Report |\n| 7 | July 8 | Budweiser Grand Prix of Cleveland | Cleveland Burke Lakefront Airport | Cleveland, Ohio | Rick Mears | Danny Sullivan | Team Penske | Report |\n| 8 | July 15 | Marlboro Grand Prix at the Meadowlands | Meadowlands Sports Complex | East Rutherford, New Jersey | Michael Andretti | Michael Andretti | Newman/Haas Racing | Report |\n| 9 | July 22 | Molson Indy Toronto | Exhibition Place | Toronto, Ontario | Danny Sullivan | Al Unser, Jr. | Galles-Kraco Racing | Report |\n| 10 | August 5 | Marlboro 500 | Michigan International Speedway | Brooklyn, Michigan | Emerson Fittipaldi | Al Unser, Jr. | Galles-Kraco Racing | Report |\n| 11 | August 26 | Texaco/Havoline Grand Prix of Denver | Streets of Denver | Denver, Colorado | Teo Fabi | Al Unser, Jr. | Galles-Kraco Racing | Report |\n| 12 | September 2 | Molson Indy Vancouver | Streets of Vancouver | Vancouver, British Columbia | Michael Andretti | Al Unser, Jr. | Galles-Kraco Racing | Report |\n| 13 | September 16 | Red Roof Inns 200 | Mid-Ohio Sports Car Course | Lexington, Ohio | Michael Andretti | Michael Andretti | Newman/Haas Racing | Report |\n| 14 | September 23 | Texaco/Havoline 200 | Road America | Elkhart Lake, Wisconsin | Danny Sullivan | Michael Andretti | Newman/Haas Racing | Report |\n| NC | October 6 | Marlboro Challenge | Nazareth Speedway | Nazareth, Pennsylvania | Michael Andretti | Rick Mears | Team Penske | Report |\n| 15 | October 7 | Bosch Spark Plug Grand Prix | Nazareth Speedway | Nazareth, Pennsylvania | Bobby Rahal | Emerson Fittipaldi | Team Penske | Report |\n| 16 | October 21 | Champion Spark Plug 300K | Laguna Seca Raceway | Monterey, California | Danny Sullivan | Danny Sullivan | Team Penske | Report |\n\nQuestion: what is team penske's number of wins between april 8th to october 21st?",
+  "reference_answers": [
+   "5"
+  ],
+  "answers": {
+   "A": "Team Penske's number of wins between April 8th to October 21st is 2.",
+   "B": "2",
+   "C": "1, 15",
+   "D": "5",
+   "E": "5"
+  }
+ }
+]

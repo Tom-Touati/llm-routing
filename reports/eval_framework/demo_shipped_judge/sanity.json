@@ -1,0 +1,154 @@
+[
+ {
+  "check": "no train/test id overlap",
+  "status": "PASS",
+  "value": 0,
+  "detail": "3426 training ids"
+ },
+ {
+  "check": "no near-duplicates of training in test (cos >= 0.95)",
+  "status": "PASS",
+  "value": 0,
+  "detail": "max similarity 0.949, median 0.792"
+ },
+ {
+  "check": "oracle >= router >= worst arm [fast]",
+  "status": "PASS",
+  "value": 0.4118,
+  "detail": "oracle 0.7990, worst arm 0.3922"
+ },
+ {
+  "check": "oracle >= router >= worst arm [balanced]",
+  "status": "PASS",
+  "value": 0.5,
+  "detail": "oracle 0.7990, worst arm 0.3922"
+ },
+ {
+  "check": "oracle >= router >= worst arm [accurate]",
+  "status": "PASS",
+  "value": 0.6912,
+  "detail": "oracle 0.7990, worst arm 0.3922"
+ },
+ {
+  "check": "always-arm means reproduce the label files",
+  "status": "PASS",
+  "value": 0.0,
+  "detail": "5 arms compared (auto-graded rows)"
+ },
+ {
+  "check": "mode ordering: latency non-decreasing",
+  "status": "PASS",
+  "value": [
+   7.09,
+   13.2,
+   32.06
+  ],
+  "detail": "fast <= balanced <= accurate"
+ },
+ {
+  "check": "mode ordering: quality non-decreasing",
+  "status": "PASS",
+  "value": [
+   0.4118,
+   0.5,
+   0.6912
+  ],
+  "detail": "fast <= balanced <= accurate (0.005 tolerance)"
+ },
+ {
+  "check": "choice distribution not degenerate [fast]",
+  "status": "PASS",
+  "value": {
+   "qwen3-0.6b": 0.52,
+   "qwen3-1.7b": 0.294,
+   "qwen3-4b": 0.01,
+   "qwen2.5-coder-1.5b": 0.167,
+   "granite-4.2-3b": 0.01
+  },
+  "detail": "max share < 0.95 and >= 2 arms above 5%"
+ },
+ {
+  "check": "choice distribution not degenerate [balanced]",
+  "status": "PASS",
+  "value": {
+   "qwen3-0.6b": 0.137,
+   "qwen3-1.7b": 0.392,
+   "qwen3-4b": 0.245,
+   "qwen2.5-coder-1.5b": 0.167,
+   "granite-4.2-3b": 0.059
+  },
+  "detail": "max share < 0.95 and >= 2 arms above 5%"
+ },
+ {
+  "check": "choice distribution not degenerate [accurate]",
+  "status": "PASS",
+  "value": {
+   "qwen3-0.6b": 0.0,
+   "qwen3-1.7b": 0.0,
+   "qwen3-4b": 0.853,
+   "qwen2.5-coder-1.5b": 0.0,
+   "granite-4.2-3b": 0.147
+  },
+  "detail": "max share < 0.95 and >= 2 arms above 5%"
+ },
+ {
+  "check": "calibration: expected calibration error < 0.10",
+  "status": "PASS",
+  "value": 0.0481,
+  "detail": "slope 0.74; reliability (pred, real, n): (0.27,0.37,27), (0.37,0.32,36), (0.45,0.49,142), (0.55,0.56,154), (0.64,0.51,90), (0.73,0.74,61)"
+ },
+ {
+  "check": "relative prediction carries signal (corr of within-question deviations > 0)",
+  "status": "PASS",
+  "value": 0.3207,
+  "detail": "correlation of pred_q - row mean with true_q - row mean"
+ },
+ {
+  "check": "graders give 1.0 to the gold answer",
+  "status": "PASS",
+  "value": 1.0,
+  "detail": "88 questions with a formattable gold answer"
+ },
+ {
+  "check": "CPU decode speed decreases with model size",
+  "status": "PASS",
+  "value": {
+   "qwen3-0.6b": 23.72,
+   "qwen2.5-coder-1.5b": 14.1,
+   "qwen3-1.7b": 11.28,
+   "granite-4.2-3b": 6.26,
+   "qwen3-4b": 5.26
+  },
+  "detail": "params_b ascending"
+ },
+ {
+  "check": "mean realised latency per arm (CPU profile x actual tokens)",
+  "status": "INFO",
+  "value": {
+   "qwen3-0.6b": 5.0,
+   "qwen3-1.7b": 13.04,
+   "qwen3-4b": 32.79,
+   "qwen2.5-coder-1.5b": 11.52,
+   "granite-4.2-3b": 38.71
+  },
+  "detail": "not required to be monotone: an arm that writes longer answers is slower than a bigger one"
+ },
+ {
+  "check": "router overhead p95 < 150 ms",
+  "status": "FAIL",
+  "value": 280.5,
+  "detail": "median 38.2 ms over 102 routings; measured on DESKTOP-QL1VDLR (8 logical CPUs, OMP_NUM_THREADS=3)"
+ },
+ {
+  "check": "shuffled-label control: fine_resid_knn gain vs topic ~0",
+  "status": "PASS",
+  "value": -0.0001,
+  "detail": "CI [-0.0048, +0.0049] with labels shuffled within use case (development CV); real labels +0.0099"
+ },
+ {
+  "check": "best-of-3 judge position bias",
+  "status": "n/a",
+  "value": null,
+  "detail": "no runs/judge_best3 file yet"
+ }
+]

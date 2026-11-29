@@ -1,0 +1,236 @@
+[
+ {
+  "prompt_id": "mmlu:12363",
+  "system": "Answer the multiple-choice question. Think briefly if needed, then end with a final line of the form 'Answer: <letter>'.",
+  "request": "A 78-year-old man, who underwent coronary angiography with stent placement 8 years ago, comes to the office for a routine health maintenance examination. The patient reports no new symptoms except for shortness of breath and fatigue during exercise that began 3 months ago when he tried to increase the distance of his daily walk from 1 mile to 3 miles. He has not had orthopnea, paroxysmal nocturnal dyspnea, or chest pain. Additional medical history is significant for hypertension, coronary artery disease, dyslipidemia, and polymyalgia rheumatica. The patient also has a heart murmur that was discovered at an armed forces screening physical examination at age 18 years, but it did not prevent him from serving in the military. Medications are metoprolol, atorvastatin, lisinopril, omeprazole, and a low dose of prednisone every other day. The patient is active and manages a small farm. BMI is 26 kg/m2 . Vital signs are temperature 37.0°C (98.6°F), pulse 60/min, respirations 18/min, and blood pressure 124/61 mm Hg. Cardiac examination discloses a normal S1, pronounced S2, and a grade 2/6 late systolic murmur heard at the right upper parasternal border. Pulses are normal in contour. Results of laboratory studies are within the reference ranges. ECG shows no abnormalities. Which of the following is the most appropriate next step in management?\n\nA. Decrease the dose of metoprolol\nB. Increase the dose of prednisone\nC. Obtain serum vitamin D concentration\nD. Order a transthoracic echocardiography",
+  "reference_answers": [
+   "Answer: D",
+   "Option D"
+  ],
+  "answers": {
+   "A": "Answer: C",
+   "B": "The patient has a history of coronary artery disease, hypertension, and dyslipidemia, and presents with new-onset shortness of breath and fatigue on exertion. These symptoms are consistent with a possible left ventricular ejection fraction (LVEF) reduction or left ventricular dysfunction. The presence of a grade 2/6 systolic murmur and the absence of other cardiac abnormalities suggest a possible valvular or subvalvular dysfunction. \n\nGiven the patient's age, history of coronary artery disease, and the presence of a heart murmur, a transthoracic echocardiogram (TTE) is the most appropriate next step to evaluate for left ventricular dysfunction, valvular disease, or other structural heart disease.\n\nAnswer: D. Order a transthoracic echocardiography",
+   "C": "The patient is a 78-year-old man with prior coronary angiography and stent placement 8 years ago. He now reports exertional shortness of breath and fatigue, beginning 3 months ago, with no orthopnea, paroxysmal nocturnal dyspnea, or chest pain. He has a normal cardiac exam (normal S1, pronounced S2, grade 2/6 systolic murmur), normal vital signs, and normal ECG. Labs are within range.\n\nGiven the clinical picture—new exertional dyspnea in an elderly patient with prior stenting, no severe cardiac signs, and no classic signs of heart failure (e.g., pulmonary congestion, elevated JVP, severe pulmonary signs)—the most appropriate next step is to evaluate the underlying cardiac structure and function to determine if the new symptoms are due to cardiac pathology (e.g., stenosis, valve issue, remodeling, or new pathology). Transthoracic echocardiography is the standard test to assess heart size, wall motion, valve function, and chamber pressures, which can help differentiate between cardiac and non-cardiac causes of exertional breathlessness.\n\nOther options are less appropriate:\n- Decreasing metoprolol (A) is not indicated without evidence of inadequate control or side effects; the patient’s symptoms are exertional, not due to bradycardia or inadequate beta-blocker effect.\n- Increasing prednisone (B) is not indicated; prednisone is for polymyalgia rheumatica, which is already managed, and increasing dose is not supported by symptoms.\n- Obtaining serum vitamin D (C) is not relevant to this presentation; there is no indication of vitamin D deficiency causing exertional dyspnea.\n\nThus, the most appropriate next step is to obtain a transthoracic echocardiography to evaluate cardiac structure and function.\n\nAnswer: D\n\nNote: The answer must be in the required format: \"Answer: <letter>\".\n</think>\nAnswer: D",
+   "D": "Answer: D. Order a transthoracic echocardiography.",
+   "E": "The patient has a history of coronary artery disease, hypertension, dyslipidemia, and polymyalgia rheumatica. He is on medications including metoprolol, atorvastatin, lisinopril, omeprazole, and prednisone. He has a heart murmur that was present since young adulthood and is described as a grade 2/6 late systolic murmur at the right upper parasternal border. The ECG is normal, and all laboratory studies are within reference ranges. The patient is experiencing fatigue and shortness of breath during exercise, which may be related to his cardiovascular status. Given the presence of a heart murmur and the possibility of underlying cardiac pathology, especially in a patient with a history of coronary artery disease and hypertension, the most appropriate next step is to evaluate the cardiac structure and function. Transthoracic echocardiography is the most appropriate next step in this scenario. \n\nAnswer: D. Order a transthoracic echocardiography."
+  }
+ },
+ {
+  "prompt_id": "mmlu:5487",
+  "system": "Answer the multiple-choice question. Think briefly if needed, then end with a final line of the form 'Answer: <letter>'.",
+  "request": "In general, how does tripling the sample size change the confidence interval size?\n\nA. It triples the interval size.\nB. It divides the interval size by 3.\nC. It multiples the interval size by 1.732.\nD. It divides the interval size by 1.732.",
+  "reference_answers": [
+   "Answer: D",
+   "Option D"
+  ],
+  "answers": {
+   "A": "To determine how tripling the sample size affects the confidence interval size, we need to understand the relationship between the sample size and the confidence interval.\n\nThe formula for the confidence interval for a population mean is given by:\n\\[ \\text{Confidence Interval} = \\left( \\bar{x} - z \\frac{\\sigma}{\\sqrt{n}}, \\bar{x} + z \\frac{\\sigma}{\\sqrt{n}} \\right) \\]\nwhere:\n- \\(\\bar{x}\\) is the sample mean,\n- \\(z\\) is the critical value from the standard normal distribution corresponding to the desired confidence level,\n- \\(\\sigma\\) is the population standard deviation,\n- \\(n\\) is the sample size.\n\nWhen the sample size \\(n\\) is increased, the standard error of the mean \\(\\frac{\\sigma}{\\sqrt{n}}\\) decreases. This is because the standard error is inversely proportional to the square root of the sample size. Therefore, if we triple the sample size, the standard error will be:\n\\[ \\frac{\\sigma}{\\sqrt{3n}} = \\frac{\\sigma}{\\sqrt{n}} \\cdot \\frac{1}{\\sqrt{3}} = \\frac{\\sigma}{\\sqrt{3n}} \\cdot \\frac{\\sqrt{3}}{\\sqrt{3}} = \\frac{\\sigma \\sqrt{3}}{3n} \\]\n\nSince the standard error is smaller when the sample size is larger, the margin of error (which is \\(z \\frac{\\sigma}{\\sqrt{n}}\\)) will also be smaller. This means that the confidence interval will be narrower.\n\nTherefore, tripling the sample size will decrease the confidence interval size.\n\nAnswer: B",
+   "B": "When you triple the sample size, the standard error of the estimate decreases (since it is inversely proportional to the square root of the sample size). A smaller standard error leads to narrower confidence intervals.\n\nSpecifically, if the original confidence interval has a certain width, tripling the sample size reduces the standard error by a factor of √3 (because SE ∝ 1/√n). Since the confidence interval width is approximately 2 × SE (for a two-sided interval), tripling the sample size reduces the interval width by a factor of √3.\n\nThus, the interval size becomes smaller, not larger.\n\nAmong the options:\n\nA. It triples the interval size. → Incorrect (interval gets smaller).\nB. It divides the interval size by 3. → Incorrect (division by 3 is too large a reduction).\nC. It multiples the interval size by 1.732. → Incorrect (interval gets smaller, not larger).\nD. It divides the interval size by 1.732. → Correct (interval width is divided by √3 ≈ 1.732).\n\nAnswer: D",
+   "C": "Tripling the sample size reduces the margin of error by a factor of √3, which is approximately 1.732. Therefore, the confidence interval size is divided by 1.732.\n\nAnswer: D. It divides the interval size by 1.732.",
+   "D": "Tripling the sample size reduces the standard error, which in turn decreases the width of the confidence interval. The width of the confidence interval is proportional to the standard error, and the standard error decreases by a factor of $\\sqrt{3}$ when the sample size triples. Therefore, the confidence interval size is divided by $\\sqrt{3}$, which is approximately 1.732.\n\nAnswer: D. It divides the interval size by 1.732.",
+   "E": "Answer: D. It divides the interval size by 1.732."
+  }
+ },
+ {
+  "prompt_id": "squad_v1:57275273dd62a815002e9b16",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation.",
+  "request": "Passage:\nAlso part of the library is the aforementioned Selznick library, the Cinerama Productions/Palomar theatrical library and the Selmur Productions catalog that the network acquired some years back, and the in-house productions it continues to produce (such as America's Funniest Home Videos, General Hospital, and ABC News productions), although Disney–ABC Domestic Television (formerly known as Buena Vista Television) handles domestic television distribution, while Disney–ABC International Television (formerly known as Buena Vista International Television) handles international television distribution.\n\nQuestion: What ABC division handles domestic television distribution?",
+  "reference_answers": [
+   "Disney–ABC Domestic Television"
+  ],
+  "answers": {
+   "A": "ABC",
+   "B": "Disney–ABC Domestic Television",
+   "C": "Disney–ABC Domestic Television",
+   "D": "Disney–ABC Domestic Television",
+   "E": "Disney–ABC Domestic Television"
+  }
+ },
+ {
+  "prompt_id": "squad_v1:572fcc43b2c2fd140056847d",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation.",
+  "request": "Passage:\nReserved matters are subjects that are outside the legislative competence of the Scotland Parliament. The Scottish Parliament is unable to legislate on such issues that are reserved to, and dealt with at, Westminster (and where Ministerial functions usually lie with UK Government ministers). These include abortion, broadcasting policy, civil service, common markets for UK goods and services, constitution, electricity, coal, oil, gas, nuclear energy, defence and national security, drug policy, employment, foreign policy and relations with Europe, most aspects of transport safety and regulation, National Lottery, protection of borders, social security and stability of UK's fiscal, economic and monetary system.\n\nQuestion: What is the name of matters outside the legislative ability of the Scottish Parliament?",
+  "reference_answers": [
+   "Reserved",
+   "Reserved, Reserved matters"
+  ],
+  "answers": {
+   "A": "Reserved matters",
+   "B": "reserved matters",
+   "C": "Reserved matters.",
+   "D": "Reserved matters",
+   "E": "reserved matters"
+  }
+ },
+ {
+  "prompt_id": "squad_v1:57293f353f37b3190047819f",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation.",
+  "request": "Passage:\nIPCC author Richard Lindzen has made a number of criticisms of the TAR. Among his criticisms, Lindzen has stated that the WGI Summary for Policymakers (SPM) does not faithfully summarize the full WGI report. For example, Lindzen states that the SPM understates the uncertainty associated with climate models. John Houghton, who was a co-chair of TAR WGI, has responded to Lindzen's criticisms of the SPM. Houghton has stressed that the SPM is agreed upon by delegates from many of the world's governments, and that any changes to the SPM must be supported by scientific evidence.\n\nQuestion: What did Houghton say is necessary for any changes to the SPM?",
+  "reference_answers": [
+   "scientific evidence",
+   "scientific evidence, must be supported by scientific evidence"
+  ],
+  "answers": {
+   "A": "scientific evidence",
+   "B": "supported by scientific evidence.",
+   "C": "scientific evidence",
+   "D": "Scientific evidence",
+   "E": "Scientific evidence."
+  }
+ },
+ {
+  "prompt_id": "squad_v1:56f8989f9e9bad19000a01a7",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation.",
+  "request": "Passage:\nAt the time of the Marburg Colloquy, Suleiman the Magnificent was besieging Vienna with a vast Ottoman army. Luther had argued against resisting the Turks in his 1518 Explanation of the Ninety-five Theses, provoking accusations of defeatism. He saw the Turks as a scourge sent to punish Christians by God, as agents of the Biblical apocalypse that would destroy the antichrist, whom Luther believed to be the papacy, and the Roman Church. He consistently rejected the idea of a Holy War, \"as though our people were an army of Christians against the Turks, who were enemies of Christ. This is absolutely contrary to Christ's doctrine and name\". On the other hand, in keeping with his doctrine of the two kingdoms, Luther did support non-religious war against the Turks. In 1526, he argued in Whether Soldiers can be in a State of Grace that national defence is reason for a just war. By 1529, in On War against the Turk, he was actively urging Emperor Charles V and the German people to fight a secular war against the Turks. He made clear, however, that the spiritual war against an alien faith was separate, to be waged through prayer and repentance. Around the time of the Siege of Vienna, Luther wrote a prayer for national deliverance from the Turks, asking God to \"give to our emperor perpetual victory over our enemies\".\n\nQuestion: Since Luther believed that the Turks were sent by God, what was their purpose?",
+  "reference_answers": [
+   "destroy the antichrist",
+   "destroy the antichrist, punish"
+  ],
+  "answers": {
+   "A": "as a scourge sent to punish Christians by God, as agents of the Biblical apocalypse that would destroy the antichrist, whom Luther believed to be the papacy, and the Roman Church",
+   "B": "their purpose.",
+   "C": "to punish Christians",
+   "D": "To punish Christians.",
+   "E": "To punish Christians by God"
+  }
+ },
+ {
+  "prompt_id": "squad_v1:5725be0fec44d21400f3d4a7",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation.",
+  "request": "Passage:\nIt became clear that managing the Apollo program would exceed the capabilities of Robert R. Gilruth's Space Task Group, which had been directing the nation's manned space program from NASA's Langley Research Center. So Gilruth was given authority to grow his organization into a new NASA center, the Manned Spacecraft Center (MSC). A site was chosen in Houston, Texas, on land donated by Rice University, and Administrator Webb announced the conversion on September 19, 1961. It was also clear NASA would soon outgrow its practice of controlling missions from its Cape Canaveral Air Force Station launch facilities in Florida, so a new Mission Control Center would be included in the MSC.\n\nQuestion: Where was the Manned Spacecraft Center located?",
+  "reference_answers": [
+   "Houston, Texas",
+   "Houston, Texas, Houston"
+  ],
+  "answers": {
+   "A": "Houston, Texas.",
+   "B": "Houston",
+   "C": "Houston, Texas",
+   "D": "Houston, Texas",
+   "E": "Houston, Texas."
+  }
+ },
+ {
+  "prompt_id": "squad_v1:56de3e414396321400ee26d8",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation.",
+  "request": "Passage:\nThe legendary religious zeal of the Normans was exercised in religious wars long before the First Crusade carved out a Norman principality in Antioch. They were major foreign participants in the Reconquista in Iberia. In 1018, Roger de Tosny travelled to the Iberian Peninsula to carve out a state for himself from Moorish lands, but failed. In 1064, during the War of Barbastro, William of Montreuil led the papal army and took a huge booty.\n\nQuestion: What year did Roger de Tosny fail to accomplish what he set out to do?",
+  "reference_answers": [
+   "1018",
+   "1018, 1064"
+  ],
+  "answers": {
+   "A": "1018",
+   "B": "1018",
+   "C": "1018",
+   "D": "1018",
+   "E": "1018"
+  }
+ },
+ {
+  "prompt_id": "squad_v1:571127a5a58dae1900cd6cc4",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation.",
+  "request": "Passage:\nThe first full-scale working railway steam locomotive was built by Richard Trevithick in the United Kingdom and, on 21 February 1804, the world's first railway journey took place as Trevithick's unnamed steam locomotive hauled a train along the tramway from the Pen-y-darren ironworks, near Merthyr Tydfil to Abercynon in south Wales. The design incorporated a number of important innovations that included using high-pressure steam which reduced the weight of the engine and increased its efficiency. Trevithick visited the Newcastle area later in 1804 and the colliery railways in north-east England became the leading centre for experimentation and development of steam locomotives.\n\nQuestion: In what country was a full-scale working railway steam locomotive first invented?",
+  "reference_answers": [
+   "United Kingdom"
+  ],
+  "answers": {
+   "A": "United Kingdom.",
+   "B": "United Kingdom",
+   "C": "United Kingdom",
+   "D": "United Kingdom",
+   "E": "United Kingdom"
+  }
+ },
+ {
+  "prompt_id": "squad_v2:5ad27fb9d7d075001a429784",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation. If the passage does not contain the answer, reply exactly 'unanswerable'.",
+  "request": "Passage:\nIt was only the orbit of the planet Mercury that Newton's Law of Gravitation seemed not to fully explain. Some astrophysicists predicted the existence of another planet (Vulcan) that would explain the discrepancies; however, despite some early indications, no such planet could be found. When Albert Einstein formulated his theory of general relativity (GR) he turned his attention to the problem of Mercury's orbit and found that his theory added a correction, which could account for the discrepancy. This was the first time that Newton's Theory of Gravity had been shown to be less correct than an alternative.\n\nQuestion: Albert Einstein formulated what law?",
+  "reference_answers": [
+   "unanswerable"
+  ],
+  "answers": {
+   "A": "Theory of General Relativity",
+   "B": "unanswerable",
+   "C": "Albert Einstein formulated his theory of general relativity.",
+   "D": "general relativity",
+   "E": "General Relativity"
+  }
+ },
+ {
+  "prompt_id": "squad_v2:5ad0301577cf76001a686db6",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation. If the passage does not contain the answer, reply exactly 'unanswerable'.",
+  "request": "Passage:\nThe concept environmental determinism served as a moral justification for domination of certain territories and peoples. It was believed that a certain person's behaviours were determined by the environment in which they lived and thus validated their domination. For example, people living in tropical environments were seen as \"less civilized\" therefore justifying colonial control as a civilizing mission. Across the three waves of European colonialism (first in the Americas, second in Asia and lastly in Africa), environmental determinism was used to categorically place indigenous people in a racial hierarchy. This takes two forms, orientalism and tropicality.\n\nQuestion:  Humans in tropical environments were not considered what?",
+  "reference_answers": [
+   "unanswerable"
+  ],
+  "answers": {
+   "A": "unanswerable",
+   "B": "civilized",
+   "C": "civilized",
+   "D": "less civilized",
+   "E": "civilized"
+  }
+ },
+ {
+  "prompt_id": "squad_v2:5733faaf4776f41900661630",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation. If the passage does not contain the answer, reply exactly 'unanswerable'.",
+  "request": "Passage:\nFollowing the death of Braddock, William Shirley assumed command of British forces in North America. At a meeting in Albany in December 1755, he laid out his plans for 1756. In addition to renewing the efforts to capture Niagara, Crown Point and Duquesne, he proposed attacks on Fort Frontenac on the north shore of Lake Ontario and an expedition through the wilderness of the Maine district and down the Chaudière River to attack the city of Quebec. Bogged down by disagreements and disputes with others, including William Johnson and New York's Governor Sir Charles Hardy, Shirley's plan had little support.\n\nQuestion: In what meeting did Shirley lay out plans for 1756?",
+  "reference_answers": [
+   "Albany",
+   "Albany, meeting in Albany in December 1755, Albany in December 1755, a meeting in Albany"
+  ],
+  "answers": {
+   "A": "Albany meeting.",
+   "B": "Albany",
+   "C": "1755",
+   "D": "Albany",
+   "E": "Albany"
+  }
+ },
+ {
+  "prompt_id": "squad_v2:57274e0d708984140094dbe8",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation. If the passage does not contain the answer, reply exactly 'unanswerable'.",
+  "request": "Passage:\nThe modern trend in design is toward integration of previously separated specialties, especially among large firms. In the past, architects, interior designers, engineers, developers, construction managers, and general contractors were more likely to be entirely separate companies, even in the larger firms. Presently, a firm that is nominally an \"architecture\" or \"construction management\" firm may have experts from all related fields as employees, or to have an associated company that provides each necessary skill. Thus, each such firm may offer itself as \"one-stop shopping\" for a construction project, from beginning to end. This is designated as a \"design build\" contract where the contractor is given a performance specification and must undertake the project from design to construction, while adhering to the performance specifications.\n\nQuestion: What kind of contract is given when the contractor is given a performance specification and must undertake the project from design to construction, while adhering to the performance specifications?",
+  "reference_answers": [
+   "\"design build\" contract",
+   "\"design build\" contract, design build"
+  ],
+  "answers": {
+   "A": "design build contract",
+   "B": "design build contract",
+   "C": "design build",
+   "D": "Design build contract",
+   "E": "design build"
+  }
+ },
+ {
+  "prompt_id": "squad_v2:5acf9d3477cf76001a685515",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation. If the passage does not contain the answer, reply exactly 'unanswerable'.",
+  "request": "Passage:\nIn the fall quarter of 2014, the University of Chicago enrolled 5,792 students in the College, 3,468 students in its four graduate divisions, 5,984 students in its professional schools, and 15,244 students overall. In the 2012 Spring Quarter, international students comprised almost 19% of the overall study body, over 26% of students were domestic ethnic minorities, and about 44% of enrolled students were female. Admissions to the University of Chicago is highly selective. The middle 50% band of SAT scores for the undergraduate class of 2015, excluding the writing section, was 1420–1530, the average MCAT score for entering students in the Pritzker School of Medicine in 2011 was 36, and the median LSAT score for entering students in the Law School in 2011 was 171. In 2015, the College of the University of Chicago had an acceptance rate of 7.8% for the Class of 2019, the lowest in the college's history.\n\nQuestion: The University enrolled 5,984 students in the College  and how many in its professional schools?",
+  "reference_answers": [
+   "unanswerable"
+  ],
+  "answers": {
+   "A": "5,984",
+   "B": "5,984",
+   "C": "5,984",
+   "D": "5984",
+   "E": "5,984"
+  }
+ },
+ {
+  "prompt_id": "squad_v2:5ad2623dd7d075001a429092",
+  "system": "Answer using only the passage. Reply with the shortest phrase that answers the question (a few words), no explanation. If the passage does not contain the answer, reply exactly 'unanswerable'.",
+  "request": "Passage:\nAccording to International Monetary Fund economists, inequality in wealth and income is negatively correlated with the duration of economic growth spells (not the rate of growth). High levels of inequality prevent not just economic prosperity, but also the quality of a country's institutions and high levels of education. According to IMF staff economists, \"if the income share of the top 20 percent (the rich) increases, then GDP growth actually declines over the medium term, suggesting that the benefits do not trickle down. In contrast, an increase in the income share of the bottom 20 percent (the poor) is associated with higher GDP growth. The poor and the middle class matter the most for growth via a number of interrelated economic, social, and political channels.\"\n\nQuestion: What is positively correlated to the duration of economic growth?",
+  "reference_answers": [
+   "unanswerable"
+  ],
+  "answers": {
+   "A": "low inequality",
+   "B": "income share of the bottom 20 percent",
+   "C": "unanswerable",
+   "D": "Inequality",
+   "E": "negative correlation"
+  }
+ }
+]
