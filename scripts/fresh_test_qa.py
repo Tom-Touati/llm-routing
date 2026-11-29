@@ -230,12 +230,27 @@ def extras(pool, arms, tst, Qt, choices, recs, dens) -> dict:
     # few-shot: same prompts, same arms, with and without the retrieved examples
     fs_dir = ROOT / "runs" / "labels_fewshot"
     fs, fs_lat = {}, {}
+    profs = {}
+
+    def prof(a):   # extra arms (phi-4-mini, llama-3.2-1b) are not in the five-model pool
+        if a not in profs:
+            profs[a] = pool.profile_for_arm(a) if a in pool.arm_ids else load_pool(arm_ids=[a]).profile_for_arm(a)
+        return profs[a]
+
+    lat_of = lambda a, g: float(prof(a).latency(np.array([g["prompt_tokens"]], float), np.array([g["completion_tokens"]], float))[0])
     for f in fs_dir.glob("*.jsonl") if fs_dir.exists() else []:
         for g in read_jsonl(f):
             fs[(g["prompt_id"], g["arm"])] = g["score"]
             # latency WITH the examples: the CPU must read the longer prompt (profile x real prompt and answer tokens)
-            fs_lat[(g["prompt_id"], g["arm"])] = float(pool.profile_for_arm(g["arm"]).latency(
-                np.array([g["prompt_tokens"]], float), np.array([g["completion_tokens"]], float))[0])
+            fs_lat[(g["prompt_id"], g["arm"])] = lat_of(g["arm"], g)
+    # extra arms: their answers WITHOUT examples come from their own fresh labels
+    extra_base = {}
+    for a in sorted({k[1] for k in fs} - set(arms)):
+        lf = ROOT / "runs" / "labels_more" / f"{a}.jsonl"
+        if lf.exists():
+            for g in read_jsonl(lf):
+                if g.get("score") is not None:
+                    extra_base[(g["prompt_id"], a)] = (g["score"], lat_of(a, g))
     if fs:
         shots = {r["id"]: r["shot_sims"][0] for r in read_jsonl(ROOT / "data" / "fewshot_fresh.jsonl")}
         bins = [(0.75, 0.8), (0.8, 0.85), (0.85, 0.9), (0.9, 1.01)]
@@ -243,14 +258,22 @@ def extras(pool, arms, tst, Qt, choices, recs, dens) -> dict:
         for x in sorted({k[1] for k in fs}):
             for lo, hi in bins:
                 pr = [p for p in shots if lo <= shots[p] < hi and (p, x) in fs and p in pos]
-                if x in arms and pr:
+                if x not in arms:
+                    pr = [p for p in pr if (p, x) in extra_base]
+                if not pr:
+                    continue
+                if x in arms:
                     k = arms.index(x)
                     base = np.array([Qt[pos[p], k] for p in pr])
-                    shot = np.array([fs[(p, x)] for p in pr])
-                    per.setdefault(x, {})[f"{lo:.2f}-{hi:.2f}"] = {
-                        "n": len(pr), "without": float(np.nanmean(base)), "with": float(np.mean(shot)), "lift_ci": boot_ci(shot - base),
-                        "latency_without": float(np.mean([tst.L[pos[p], k] for p in pr])),
-                        "latency_with": float(np.mean([fs_lat[(p, x)] for p in pr]))}
+                    lat0 = [tst.L[pos[p], k] for p in pr]
+                else:
+                    base = np.array([extra_base[(p, x)][0] for p in pr])
+                    lat0 = [extra_base[(p, x)][1] for p in pr]
+                shot = np.array([fs[(p, x)] for p in pr])
+                per.setdefault(x, {})[f"{lo:.2f}-{hi:.2f}"] = {
+                    "n": len(pr), "without": float(np.nanmean(base)), "with": float(np.mean(shot)),
+                    "lift_ci": boot_ci(np.nan_to_num(shot - base)),
+                    "latency_without": float(np.mean(lat0)), "latency_with": float(np.mean([fs_lat[(p, x)] for p in pr]))}
         out["fewshot_lift"] = per
         # routing + few-shot: same choices; realised quality uses the few-shot answer when top-1 sim >= theta
         theta_curve = {}

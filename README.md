@@ -168,6 +168,10 @@ quality–latency curve traced by each router across operating points fixed befo
 * 10% are avoidable misses, where a model that was no slower would have succeeded.
 * MMLU (23% of the lost value) and text-to-SQL (13%) do not improve with more training data.
   Banking77 triage, ARC, FinQA, HotpotQA and SQuAD v2 do, so that is where to collect labels.
+* Hallucination, wherever the task can check it ([reports/hallucination/results.md](reports/hallucination/results.md)):
+  Qwen3-4B and Granite 16–17%, the three small models 23%. Closed-book trivia is 72–88% confabulation.
+  A hallucination penalty in the router cuts fast mode's rate from 21.2% to 19.7% at no quality cost.
+  Most hallucinations need abstention or retrieval, not a different routing choice.
 * Broken outputs (cut off, no parseable function call, invalid JSON) hit 3% of chosen answers. A
   strict output check that retries on the next-best model adds +0.011 quality (CI +0.005 to +0.017)
   for 0.4 s more per answer.

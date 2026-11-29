@@ -34,6 +34,45 @@ which questions the tiny model can handle.
 Caveats: the learning curves use 3 random subsamples and have no confidence intervals. Datasets
 with under 50 test questions (MBPP 22, IFEval 22, structured extraction 11) are too small to diagnose.
 
+## Hallucination
+
+Details: [../hallucination/results.md](../hallucination/results.md) (`scripts/hallucination.py`).
+
+**What counts.** An answer that invents something the task can check. That means:
+- answering a question the passage cannot answer;
+- an "answer" whose words are not in the passage;
+- a confident wrong trivia answer;
+- a function, argument or value that was not offered;
+- a table, column or Python API that does not exist;
+- an intent not in the list;
+- an extracted value not in the document.
+
+63% of fresh-test questions are checkable this way. Multiple choice, maths and drafting are not:
+a wrong answer there is not a hallucination.
+
+**How reliable the label is.** Against the 20B judge's hallucination flags on 494 answers, it agrees
+82% of the time, but the kappa is only 0.28. The two measure related but different things, so treat
+the rates as indicative.
+
+| model | Qwen3-0.6B | Qwen3-1.7B | Qwen3-4B | Qwen2.5-Coder-1.5B | Granite-3B |
+|---|---|---|---|---|---|
+| hallucination rate (checkable answers) | 23% | 23% | 17% | 23% | 16% |
+
+Where it concentrates:
+- **Closed-book trivia:** 72–88% of answers are confabulations. No model says "I don't know".
+- **Unanswerable reading questions (SQuAD v2):** Qwen3-1.7B and the coder answer anyway about half the time, against about 20% for the others.
+- **Banking triage:** the same two invent intents that are not on the list (27–33%), while Granite almost never does (2%).
+
+**Using it in the router.** I tested a per-question prediction of each model's hallucination risk,
+learned like the quality prediction, subtracted as a penalty. At the same speed:
+- **Fast mode:** hallucinations fall from 21.2% to 19.7% (−1.5 points, CI −2.2 to −0.9), with no quality cost (+0.006).
+- **Balanced mode:** a simpler penalty using each model's average rate does as well, −0.7 points.
+- **Accurate mode:** nothing changes, because it already uses the most reliable model.
+
+**Conclusion.** Routing can shave hallucinations a little for free. Most of them, though, come
+from questions no small model knows the answer to. Those need abstention (a prompt that allows
+"I don't know", or a confidence threshold) or retrieval, not a different routing choice.
+
 ## Handling broken outputs: an output guard
 
 After the chosen model answers, cheap checks that need no reference answer flag a broken output.

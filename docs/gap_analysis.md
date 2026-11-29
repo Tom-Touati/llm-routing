@@ -102,4 +102,5 @@ Ordered by how much each would change a reader's conclusion and how cheap it is 
 | 11 embedding backbone | bge-large done (dev CV): best router +0.0110 vs +0.0099 with bge-small; kNN +0.0083 vs +0.0030. mxbai-embed-large running on box C | reports/cv/emb_BAAI_bge-large-en-v1_5/results.md |
 | 12 corroboration | noted above | |
 | 13 per-domain errors (added) | closed (fresh test): 21% of questions no model solves; the router misses a cheaper solver on 10%; regret concentrated in MMLU (23%) and text-to-SQL (13%), where more data does not help; data helps banking77, ARC, FinQA, HotpotQA, SQuAD v2 | reports/error_analysis/domains.md |
+| 15 hallucination (added) | closed (fresh test): automatic label on the 63% of questions where it is checkable (agreement with the 20B judge 82%, kappa 0.28); 4B and Granite 16-17%, small models 23%; a per-question hallucination penalty cuts fast mode's rate by 1.5 points at no quality cost | reports/hallucination/results.md |
 | 14 broken outputs (added) | closed (fresh test): a strict gold-free output check + retry on the next-best model adds +0.011 quality for +0.4 s in balanced mode | reports/error_analysis/guard.md |
