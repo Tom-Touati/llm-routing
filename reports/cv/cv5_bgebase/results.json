@@ -1,0 +1,180 @@
+{
+ "n": 2886,
+ "folds": 5,
+ "train_frac": 1.0,
+ "summary": {
+  "no_routing": {
+   "auc": 0.5817586634203755,
+   "gain_vs_rival": -0.011802527012445219,
+   "ci": [
+    -0.015880243813377524,
+    -0.007616436249772457
+   ],
+   "p_le_0": 1.0,
+   "gap_recovered": -0.0658376489175291
+  },
+  "topic_trained": {
+   "auc": 0.5935611904328207,
+   "gain_vs_rival": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "p_le_0": 1.0,
+   "gap_recovered": 0.0
+  },
+  "fine_resid_knn": {
+   "auc": 0.600431236596102,
+   "gain_vs_rival": 0.00687004616328124,
+   "ci": [
+    0.0010334663297722646,
+    0.011858682636285924
+   ],
+   "p_le_0": 0.006666666666666667,
+   "gap_recovered": 0.03832295294629621
+  },
+  "resid_knn": {
+   "auc": 0.6009456619839607,
+   "gain_vs_rival": 0.0073844715511399706,
+   "ci": [
+    0.002242990826118177,
+    0.012195301326054587
+   ],
+   "p_le_0": 0.0033333333333333335,
+   "gap_recovered": 0.04119255519710182
+  },
+  "knn": {
+   "auc": 0.5977787254175275,
+   "gain_vs_rival": 0.004217534984706783,
+   "ci": [
+    -0.001393034051005831,
+    0.009440620090741165
+   ],
+   "p_le_0": 0.06333333333333334,
+   "gap_recovered": 0.023526536929568454
+  },
+  "cluster": {
+   "auc": 0.5979559630828255,
+   "gain_vs_rival": 0.0043947726500047635,
+   "ci": [
+    0.0001010519929152215,
+    0.008473732415332738
+   ],
+   "p_le_0": 0.023333333333333334,
+   "gap_recovered": 0.02451521597860148
+  },
+  "oracle": {
+   "auc": 0.7728283302304393,
+   "gain_vs_rival": 0.17926713979761855,
+   "ci": [
+    0.17089506923922673,
+    0.18825556835407084
+   ],
+   "p_le_0": 0.0,
+   "gap_recovered": 1.0
+  }
+ },
+ "per_use_case": {
+  "analyst": {
+   "no_routing": -0.0008360474789360639,
+   "topic_trained": 0.0,
+   "fine_resid_knn": 0.0036154364612702716,
+   "resid_knn": 0.0019462216200787363,
+   "knn": 0.0029706486994037773,
+   "cluster": 0.001793437516541374
+  },
+  "developer": {
+   "no_routing": -0.007180712136486578,
+   "topic_trained": 0.0,
+   "fine_resid_knn": -0.0023825768117498036,
+   "resid_knn": -0.0008792731035024426,
+   "knn": -0.003288095326252405,
+   "cluster": -0.008287072239675675
+  },
+  "drafting_rewriting": {
+   "no_routing": -0.03228699997523454,
+   "topic_trained": 0.0,
+   "fine_resid_knn": -0.02690876547754606,
+   "resid_knn": -0.0238950345910669,
+   "knn": -0.02486129515956692,
+   "cluster": -0.026113292904082597
+  },
+  "general_knowledge": {
+   "no_routing": 0.0009195906080123883,
+   "topic_trained": 0.0,
+   "fine_resid_knn": -0.004632787924871873,
+   "resid_knn": -0.0086087148166345,
+   "knn": -0.007867207210506266,
+   "cluster": -0.0026416205886281574
+  },
+  "knowledge_qa_context": {
+   "no_routing": 0.009625938492359931,
+   "topic_trained": 0.0,
+   "fine_resid_knn": 0.053136636963998174,
+   "resid_knn": 0.0533106264788763,
+   "knn": 0.04712280523229606,
+   "cluster": 0.04946542211436167
+  },
+  "tool_calling": {
+   "no_routing": 0.009242810296258674,
+   "topic_trained": 0.0,
+   "fine_resid_knn": -0.0007109468940327268,
+   "resid_knn": 0.0026600073514968514,
+   "knn": 0.0011866752049141116,
+   "cluster": 0.0020925620711721438
+  },
+  "triage_extraction": {
+   "no_routing": 0.005431027644342334,
+   "topic_trained": 0.0,
+   "fine_resid_knn": 0.015587004087953327,
+   "resid_knn": 0.013777116673396872,
+   "knn": 0.008836527341905764,
+   "cluster": 0.0031490383273136136
+  }
+ },
+ "picked": {
+  "no_routing": [
+   "arm_mean",
+   "arm_mean",
+   "arm_mean",
+   "arm_mean",
+   "arm_mean"
+  ],
+  "topic_trained": [
+   "topic[trained]",
+   "topic[trained]",
+   "topic[trained]",
+   "topic[trained]",
+   "topic[trained]"
+  ],
+  "fine_resid_knn": [
+   "resid_knn[k=32,t=0.05,s=32.0,rel=1,source]",
+   "resid_knn[k=96,t=0.05,s=8.0,rel=1,source]",
+   "resid_knn[k=96,t=0.05,s=8.0,rel=1,source]",
+   "resid_knn[k=96,t=0.05,s=32.0,rel=1,source]",
+   "resid_knn[k=96,t=0.05,s=8.0,rel=1,source]"
+  ],
+  "resid_knn": [
+   "resid_knn[k=96,t=0.05,s=32.0,rel=1,use_case]",
+   "resid_knn[k=96,t=0.05,s=8.0,rel=1,use_case]",
+   "resid_knn[k=96,t=0.05,s=32.0,rel=1,use_case]",
+   "resid_knn[k=96,t=0.05,s=8.0,rel=1,use_case]",
+   "resid_knn[k=96,t=0.05,s=32.0,rel=1,use_case]"
+  ],
+  "knn": [
+   "knn[k=32,prior=topic]",
+   "knn[k=32,prior=topic]",
+   "knn[k=16,prior=topic]",
+   "knn[k=16,prior=topic]",
+   "knn[k=32,prior=topic]"
+  ],
+  "cluster": [
+   "cluster[k=32,s=5.0]",
+   "cluster[k=16,s=5.0]",
+   "cluster[k=32,s=5.0]",
+   "cluster[k=32,s=5.0]",
+   "cluster[k=32,s=20.0]"
+  ]
+ },
+ "elapsed_s": 1999.9709079265594
+}

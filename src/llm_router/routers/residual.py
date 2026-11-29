@@ -148,11 +148,15 @@ def _hand_z(data, mu=None, sd=None):
 
 class ResidualKNNRouter(_ResidualBase):
     def __init__(self, k: int = 64, temperature: float = 0.05, shrink: float = 16.0, relative: bool = True,
-                 level: str = "use_case"):
+                 level: str = "use_case", gate: float | None = None, gate_width: float = 0.02):
         super().__init__(TokenModel("knn"))
         self.k, self.temperature, self.shrink, self.relative, self.level = k, temperature, shrink, relative, level
+        # gate: neighbour corrections are applied only when the closest training question is at least this
+        # similar (smooth step); otherwise the router is exactly the (fine) topic router. Fixed, not tuned:
+        # validation is in-distribution and cannot see the out-of-distribution cost the gate protects against.
+        self.gate, self.gate_width = gate, gate_width
         self.ood_guard = True
-        self.name = f"resid_knn[k={k},t={temperature},s={shrink},rel={int(relative)},{level}]"
+        self.name = f"resid_knn[k={k},t={temperature},s={shrink},rel={int(relative)},{level}" + (f",gate={gate}]" if gate else "]")
 
     def _fit_residual(self, data, P, R):
         self.emb_, self.R_ = data.emb, np.where(np.isfinite(R), R, 0.0)
@@ -165,7 +169,10 @@ class ResidualKNNRouter(_ResidualBase):
         w = np.exp((s - s.max(axis=1, keepdims=True)) / self.temperature)
         n_eff = w.sum(1) ** 2 / np.maximum((w ** 2).sum(1), 1e-12)
         mean = np.einsum("nk,nka->na", w, self.R_[nn]) / w.sum(1, keepdims=True)
-        return (n_eff / (n_eff + self.shrink))[:, None] * mean
+        r = (n_eff / (n_eff + self.shrink))[:, None] * mean
+        if self.gate is not None:
+            r = r / (1 + np.exp(-(s.max(axis=1) - self.gate) / self.gate_width))[:, None]
+        return r
 
 
 class ResidualRidgeRouter(_ResidualBase):
@@ -322,6 +329,9 @@ def residual_specs():
         RouterSpec("fine_resid_knn", False, [lambda k=k, s=s: ResidualKNNRouter(k=k, temperature=0.05, shrink=s, level="source")
                                              for k in (32, 96) for s in (8.0, 32.0)],
                    note="fine-topic estimate + neighbour residuals"),
+        RouterSpec("fine_resid_knn_gated", False, [lambda k=k, s=s: ResidualKNNRouter(k=k, temperature=0.05, shrink=s, level="source", gate=0.85)
+                                                   for k in (32, 96) for s in (8.0, 32.0)],
+                   note="fine_resid_knn whose corrections switch off when no training question is >= 0.85 similar"),
         RouterSpec("stack", False, [lambda: StackRouter([m for _, m in stack_members], [n for n, _ in stack_members])],
                    note="stacked blend of topic, knn, cluster, resid_knn, resid_ridge"),
     ]

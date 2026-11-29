@@ -1,0 +1,156 @@
+{
+ "n": 2886,
+ "folds": 5,
+ "train_frac": 1.0,
+ "summary": {
+  "no_routing": {
+   "auc": 0.5817586634203755,
+   "gain_vs_rival": -0.011802527012445219,
+   "ci": [
+    -0.015880243813377524,
+    -0.007616436249772457
+   ],
+   "p_le_0": 1.0,
+   "gap_recovered": -0.0658376489175291
+  },
+  "topic_trained": {
+   "auc": 0.5935611904328207,
+   "gain_vs_rival": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "p_le_0": 1.0,
+   "gap_recovered": 0.0
+  },
+  "fine_topic": {
+   "auc": 0.5976749371731374,
+   "gain_vs_rival": 0.004113746740316615,
+   "ci": [
+    0.0011353685174734563,
+    0.00699272961466725
+   ],
+   "p_le_0": 0.006666666666666667,
+   "gap_recovered": 0.02294757837359808
+  },
+  "fine_resid_knn": {
+   "auc": 0.603443060702323,
+   "gain_vs_rival": 0.009881870269502269,
+   "ci": [
+    0.0046695014794144235,
+    0.014576153478870105
+   ],
+   "p_le_0": 0.0,
+   "gap_recovered": 0.05512371246988314
+  },
+  "fine_resid_knn_gated": {
+   "auc": 0.602041499720221,
+   "gain_vs_rival": 0.00848030928740029,
+   "ci": [
+    0.0035158669328624547,
+    0.01274634300417351
+   ],
+   "p_le_0": 0.0,
+   "gap_recovered": 0.04730543086130582
+  },
+  "oracle": {
+   "auc": 0.7728283302304393,
+   "gain_vs_rival": 0.17926713979761855,
+   "ci": [
+    0.17089506923922673,
+    0.18825556835407084
+   ],
+   "p_le_0": 0.0,
+   "gap_recovered": 1.0
+  }
+ },
+ "per_use_case": {
+  "analyst": {
+   "no_routing": -0.0008360474789360639,
+   "topic_trained": 0.0,
+   "fine_topic": 1.9357187739044157e-05,
+   "fine_resid_knn": 0.005182918556691951,
+   "fine_resid_knn_gated": 0.001713611257270986
+  },
+  "developer": {
+   "no_routing": -0.007180712136486578,
+   "topic_trained": 0.0,
+   "fine_topic": -0.002946420860725385,
+   "fine_resid_knn": -0.0004796164023570526,
+   "fine_resid_knn_gated": -0.007154385938086039
+  },
+  "drafting_rewriting": {
+   "no_routing": -0.03228699997523454,
+   "topic_trained": 0.0,
+   "fine_topic": -0.001310408537056884,
+   "fine_resid_knn": -0.018449805845586753,
+   "fine_resid_knn_gated": -0.01868378791845504
+  },
+  "general_knowledge": {
+   "no_routing": 0.0009195906080123883,
+   "topic_trained": 0.0,
+   "fine_topic": 0.0019471037830403048,
+   "fine_resid_knn": -0.005775117602579094,
+   "fine_resid_knn_gated": 0.0008528172701943726
+  },
+  "knowledge_qa_context": {
+   "no_routing": 0.009625938492359931,
+   "topic_trained": 0.0,
+   "fine_topic": 0.04478470259659273,
+   "fine_resid_knn": 0.05962551145599515,
+   "fine_resid_knn_gated": 0.05412374638404016
+  },
+  "tool_calling": {
+   "no_routing": 0.009242810296258674,
+   "topic_trained": 0.0,
+   "fine_topic": 0.0009852890174784634,
+   "fine_resid_knn": 0.005527921870520591,
+   "fine_resid_knn_gated": 0.005361495893966062
+  },
+  "triage_extraction": {
+   "no_routing": 0.005431027644342334,
+   "topic_trained": 0.0,
+   "fine_topic": -0.0010772275931264508,
+   "fine_resid_knn": 0.020678219962104838,
+   "fine_resid_knn_gated": 0.020380357503420377
+  }
+ },
+ "picked": {
+  "no_routing": [
+   "arm_mean",
+   "arm_mean",
+   "arm_mean",
+   "arm_mean",
+   "arm_mean"
+  ],
+  "topic_trained": [
+   "topic[trained]",
+   "topic[trained]",
+   "topic[trained]",
+   "topic[trained]",
+   "topic[trained]"
+  ],
+  "fine_topic": [
+   "fine_topic[s=20.0,C=3.0]",
+   "fine_topic[s=20.0,C=1.0]",
+   "fine_topic[s=5.0,C=3.0]",
+   "fine_topic[s=20.0,C=3.0]",
+   "fine_topic[s=20.0,C=3.0]"
+  ],
+  "fine_resid_knn": [
+   "resid_knn[k=32,t=0.05,s=32.0,rel=1,source]",
+   "resid_knn[k=96,t=0.05,s=32.0,rel=1,source]",
+   "resid_knn[k=32,t=0.05,s=32.0,rel=1,source]",
+   "resid_knn[k=32,t=0.05,s=32.0,rel=1,source]",
+   "resid_knn[k=96,t=0.05,s=32.0,rel=1,source]"
+  ],
+  "fine_resid_knn_gated": [
+   "resid_knn[k=32,t=0.05,s=32.0,rel=1,source,gate=0.85]",
+   "resid_knn[k=96,t=0.05,s=32.0,rel=1,source,gate=0.85]",
+   "resid_knn[k=32,t=0.05,s=8.0,rel=1,source,gate=0.85]",
+   "resid_knn[k=32,t=0.05,s=32.0,rel=1,source,gate=0.85]",
+   "resid_knn[k=96,t=0.05,s=32.0,rel=1,source,gate=0.85]"
+  ]
+ },
+ "elapsed_s": 183.29599571228027
+}
