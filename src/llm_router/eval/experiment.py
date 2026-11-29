@@ -33,6 +33,15 @@ class RouterSpec:
     note: str = ""
 
 
+def _with_tokens(router, kind: str):
+    """Same router, different answer-length model (isolates the latency lever)."""
+    from ..routers.tokens import TokenModel
+
+    router.token_model = TokenModel(kind)
+    router.name = f"{router.name}+{kind}len"
+    return router
+
+
 def default_specs(centroids: dict | None = None, fast: bool = False, external: dict | None = None,
                   skills: dict | None = None) -> list[RouterSpec]:
     """Router families. Basic = rule-based and topic routing (plus no routing); every family gets
@@ -49,6 +58,12 @@ def default_specs(centroids: dict | None = None, fast: bool = False, external: d
                    note="regex keyword rules + length -> per-model success (data-tuned rules)"),
         RouterSpec("topic_trained", True, [lambda s=s, c=c: TopicRouter("trained", smoothing=s, C=c) for s in sm for c in (0.3, 3.0)],
                    note="trained topic classifier + best-model-per-topic table (production-style topic routing)"),
+        RouterSpec("topic_trained_knnlen", True, [lambda s=s, c=c: _with_tokens(TopicRouter("trained", smoothing=s, C=c), "knn")
+                                                  for s in sm for c in (0.3, 3.0)],
+                   note="topic routing given the kNN answer-length model the learned routers use (length-matched rival)"),
+        RouterSpec("topic_trained_ridgelen", True, [lambda s=s, c=c: _with_tokens(TopicRouter("trained", smoothing=s, C=c), "ridge")
+                                                    for s in sm for c in (0.3, 3.0)],
+                   note="topic routing with the ridge answer-length model"),
         RouterSpec("topic_gold", True, [lambda s=s: TopicRouter("gold", smoothing=s) for s in sm], deployable=False,
                    note="true topic + best-model-per-topic table (upper bound for any topic router)"),
     ]

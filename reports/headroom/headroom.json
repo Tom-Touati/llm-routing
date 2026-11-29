@@ -1,0 +1,142 @@
+{
+ "n": 2886,
+ "arms": [
+  "qwen3-0.6b",
+  "qwen3-1.7b",
+  "qwen3-4b",
+  "qwen2.5-coder-1.5b",
+  "granite-4.2-3b"
+ ],
+ "latency_range": [
+  1.9787048017640199,
+  13.959049888672244
+ ],
+ "ladder": {
+  "no_routing": {
+   "pred_latency": 0.5700417320863101,
+   "true_latency": 0.5929248916944454
+  },
+  "topic_trained": {
+   "pred_latency": 0.5831044871420412,
+   "true_latency": 0.6055176694953481
+  },
+  "fine_topic": {
+   "pred_latency": 0.5868672765750185,
+   "true_latency": 0.6083596503990563
+  },
+  "fine_resid_knn": {
+   "pred_latency": 0.5946568979829288,
+   "true_latency": 0.6098802740453769
+  },
+  "oracle": {
+   "true_latency": 0.7695934199224901
+  }
+ },
+ "granularity": {
+  "use_case (8)": {
+   "in_sample": 0.6104080991861378,
+   "cross_fitted": 0.6048882259643866
+  },
+  "source (20)": {
+   "in_sample": 0.6170361513447744,
+   "cross_fitted": 0.6100405573054555
+  },
+  "kmeans 50": {
+   "in_sample": 0.6223588053195872,
+   "cross_fitted": 0.6009968730474738
+  },
+  "kmeans 100": {
+   "in_sample": 0.6333817892319354,
+   "cross_fitted": 0.597812738071763
+  },
+  "kmeans 200": {
+   "in_sample": 0.6485206356357986,
+   "cross_fitted": 0.5789961765786684
+  },
+  "kmeans 400": {
+   "in_sample": 0.6675221254566844,
+   "cross_fitted": 0.5683633100604671
+  },
+  "kmeans 800": {
+   "in_sample": 0.6895099486173988,
+   "cross_fitted": 0.5524679400768051
+  },
+  "per question (oracle)": {
+   "in_sample": 0.7695934199224901,
+   "cross_fitted": null
+  }
+ },
+ "noise": {
+  "oracle_on_draws": 0.933417915194186,
+  "knows_probabilities": 0.6323906717882275,
+  "luck_inflation": 0.30102724340595854,
+  "note": "probabilities = isotonic-calibrated OOF predictions of the best learned router; they are smoother than the truth, so the inflation is an upper bound and the ceiling below a lower bound",
+  "ceiling_estimate": 0.46856617651653154
+ },
+ "pool": {
+  "without qwen3-0.6b": {
+   "oracle": 0.7747573427124169,
+   "topic": 0.6201219644258467
+  },
+  "without qwen3-1.7b": {
+   "oracle": 0.7504137722499646,
+   "topic": 0.5684921611479308
+  },
+  "without qwen3-4b": {
+   "oracle": 0.732870649638549,
+   "topic": 0.5654366961333233
+  },
+  "without qwen2.5-coder-1.5b": {
+   "oracle": 0.7498679438064075,
+   "topic": 0.5774380935598663
+  },
+  "without granite-4.2-3b": {
+   "oracle": 0.7416839966245896,
+   "topic": 0.5716774214231798
+  }
+ },
+ "per_use_case": {
+  "analyst": {
+   "n": 536,
+   "topic": 0.5365267549260495,
+   "best_router": 0.5437870462426633,
+   "oracle": 0.7288458686293124
+  },
+  "developer": {
+   "n": 463,
+   "topic": 0.49893672333821515,
+   "best_router": 0.49858809348433814,
+   "oracle": 0.6770811759033462
+  },
+  "drafting_rewriting": {
+   "n": 278,
+   "topic": 0.725509250648869,
+   "best_router": 0.7063235725553444,
+   "oracle": 0.8904917250462631
+  },
+  "general_knowledge": {
+   "n": 514,
+   "topic": 0.6413342568228018,
+   "best_router": 0.6349201758283323,
+   "oracle": 0.7995439892994214
+  },
+  "knowledge_qa_context": {
+   "n": 391,
+   "topic": 0.6483444764709239,
+   "best_router": 0.7100293326002494,
+   "oracle": 0.8719654326380726
+  },
+  "tool_calling": {
+   "n": 391,
+   "topic": 0.47831714481027765,
+   "best_router": 0.4848711561949796,
+   "oracle": 0.6129639826551097
+  },
+  "triage_extraction": {
+   "n": 313,
+   "topic": 0.5549278327954821,
+   "best_router": 0.5834110815026055,
+   "oracle": 0.7585314797184486
+  }
+ }
+}

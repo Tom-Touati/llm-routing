@@ -44,3 +44,11 @@ of any training prompt are dropped. Tuning: inner validation split of the traini
 ## Power (stated in advance)
 With N = 8,000 the test has about 4,000 prompts (95% CI half-width about 0.0035 AUC) and training has about
 9,000 prompts. A gain under about +0.004 will probably not be detected.
+
+## Amendment 1 (2026-11-29, third-wave labelling running; no third-wave label has been read)
+Added key secondaries 5-6, same statistic:
+5. `fine_resid_knn` vs `topic_trained_knnlen` (topic routing given the same kNN length model): the gain from quality
+   prediction alone.
+6. Length lever: `topic_trained_ridgelen` and `fine_resid_knn_ridgelen` (ridge length model, R2 about 0.6 on log
+   tokens in development vs about 0.45 for kNN) vs `topic_trained`. Descriptive.
+Primary unchanged.

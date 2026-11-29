@@ -299,6 +299,12 @@ class StackRouter(QualityRouter):
         return {a: dict(zip(self.member_names, map(float, w))) for a, w in zip(self.arm_ids, self.w_)}
 
 
+def _ridgelen(r):
+    r.token_model = TokenModel("ridge")
+    r.name += "+ridgelen"
+    return r
+
+
 def residual_specs():
     from ..eval.experiment import RouterSpec
     from .baselines import TopicRouter
@@ -332,6 +338,9 @@ def residual_specs():
         RouterSpec("fine_resid_knn_gated", False, [lambda k=k, s=s: ResidualKNNRouter(k=k, temperature=0.05, shrink=s, level="source", gate=0.85)
                                                    for k in (32, 96) for s in (8.0, 32.0)],
                    note="fine_resid_knn whose corrections switch off when no training question is >= 0.85 similar"),
+        RouterSpec("fine_resid_knn_ridgelen", False, [lambda k=k, s=s: _ridgelen(ResidualKNNRouter(k=k, temperature=0.05, shrink=s, level="source"))
+                                                      for k in (32, 96) for s in (8.0, 32.0)],
+                   note="fine_resid_knn with the ridge answer-length model"),
         RouterSpec("stack", False, [lambda: StackRouter([m for _, m in stack_members], [n for n, _ in stack_members])],
                    note="stacked blend of topic, knn, cluster, resid_knn, resid_ridge"),
     ]

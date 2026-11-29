@@ -93,3 +93,10 @@ Grid addition: MLP target in {direct quality, residual over the cross-fitted top
 estimate + MLP output, as in routers/residual.py)}. Reason: development CV already showed a direct MLP below topic
 routing (-0.006) while topic-residual models were above it, so both are in the grid and the CV selection rule
 above decides. Nothing else changes.
+
+## Amendment 2 (2026-11-29, before this session has read any second-wave fresh_test label or result)
+Development analysis (reports/headroom/) found that much of every learned router's gain over `topic_trained` comes
+from its per-question answer-length predictor (kNN), while `topic_trained` predicts length with a global per-arm
+median. Added key secondary 4: the frozen candidate vs `topic_trained_knnlen` (the same topic router given the kNN
+length model the candidate uses), same statistic. It isolates the gain from quality prediction. The primary and its
+decision rule are unchanged.
