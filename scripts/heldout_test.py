@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -43,6 +44,15 @@ CUTOFF_NEXT_DAY = True
 
 
 def guard(prereg: str):
+    # On a server without git history: LLMR_PREREG_SHA256 = sha256 of `git show HEAD:<prereg>` (LF line endings),
+    # taken on the workstation; the file here must hash to exactly that committed copy.
+    pinned = os.environ.get("LLMR_PREREG_SHA256")
+    if pinned:
+        import hashlib
+        got = hashlib.sha256((ROOT / prereg).read_text(encoding="utf-8").replace("\r\n", "\n").encode()).hexdigest()
+        if got != pinned:
+            sys.exit(f"{prereg} differs from the committed copy (LLMR_PREREG_SHA256)")
+        return
     committed = subprocess.run(["git", "-C", str(ROOT), "show", f"HEAD:{prereg}"], capture_output=True, text=True).stdout
     if not committed or committed.replace("\r\n", "\n") != (ROOT / prereg).read_text(encoding="utf-8").replace("\r\n", "\n"):
         sys.exit(f"{prereg} must be committed and unchanged")
