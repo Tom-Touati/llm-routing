@@ -38,7 +38,8 @@ from llm_router.splits import split_assign  # noqa: E402
 
 MAIN = FT.MAIN_ARMS
 EMB = FT.EMB
-CUTOFF = "21:00"
+CUTOFF = "21:00"  # prereg_scale amendment 2: "06:00" (next day) if the wave is relabelled after box B was lost
+CUTOFF_NEXT_DAY = False
 
 
 def guard(prereg: str):
@@ -50,7 +51,9 @@ def guard(prereg: str):
 def wave3_ids():
     """Third-wave ids in chunks completed by every arm before 21:00 UTC (prereg_scale.md)."""
     log = (ROOT / "runs" / "logs" / "label_wave3.log").read_text(encoding="utf-8", errors="ignore").splitlines()
-    starts = [int(l.split()[1]) for l in log if l.startswith("CHUNK_DONE") and l.split()[2] <= CUTOFF]
+    def in_time(hhmm):
+        return (hhmm <= CUTOFF) if not CUTOFF_NEXT_DAY else (hhmm >= "12:00" or hhmm <= "06:00")
+    starts = [int(l.split()[1]) for l in log if l.startswith("CHUNK_DONE") and in_time(l.split()[2])]
     ids = [l.strip() for l in open(ROOT / "data" / "wave3_ids.txt") if l.strip()]
     return [i for s in starts for i in ids[s:s + 2000]], starts
 

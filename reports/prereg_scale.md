@@ -52,3 +52,11 @@ Added key secondaries 5-6, same statistic:
 6. Length lever: `topic_trained_ridgelen` and `fine_resid_knn_ridgelen` (ridge length model, R2 about 0.6 on log
    tokens in development vs about 0.45 for kNN) vs `topic_trained`. Descriptive.
 Primary unchanged.
+
+## Amendment 2 (2026-11-29 ~18:40 UTC; no third-wave label has been read or copied off the labelling box)
+The second GPU box, which was labelling the third wave, became unreachable at about 18:20 UTC before any label was
+synced. The rule for N is replaced, independently of any result:
+- If that box's disk is recovered, its labels are used, counting chunks completed by every arm before 21:00 UTC as before.
+- Otherwise the third wave is relabelled from scratch, in the same chunk order with identical settings, on the first
+  GPU that becomes free. N = the chunks completed by every arm before 06:00 UTC on 2026-11-30, minimum 4,000 as before.
+Everything else is unchanged.

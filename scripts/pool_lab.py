@@ -55,6 +55,19 @@ def auc(q, lat, Q, L, lo, hi):
     return float(C.path_area(x, y, lo, hi))
 
 
+BUDGETS = (5.0, 10.0, 15.0, 25.0, 40.0)
+
+
+def strict(q, lat, Q, L, lo, hi, n=256):
+    """AUC over a fixed latency range where a budget below the pool's fastest operating point scores 0 (it cannot be
+    met), plus quality at fixed mean-latency budgets (None when the pool cannot meet the budget)."""
+    x, y, _ = C.path_curve(C.sweep_tradeoff("x", q, lat, Q, L))
+    grid = np.linspace(lo, hi, n)
+    vals = np.where(grid < x[0], 0.0, np.interp(grid, x, y, right=y[-1]))
+    at = {f"q@{b:g}s": (None if b < x[0] else float(np.interp(b, x, y, right=y[-1]))) for b in BUDGETS}
+    return float(vals.mean()), at
+
+
 def task_table_oof(data, folds, cols):
     """Cross-fitted per-dataset mean quality and mean log length for the given arm columns."""
     Q, T = data.Q[:, cols], np.log1p(data.T[:, cols])
@@ -82,9 +95,10 @@ def subsets():
             ids = [data.arm_ids[c] for c in cols]
             qh, th = task_table_oof(data, folds, cols)
             lat = predicted_latency(pool, ids, data.prompt_tokens, th)
-            singles = [auc(np.eye(len(cols))[[k] * len(Q)], L, Q, L, lo, hi) for k in range(len(cols))]
-            rows.append({"arms": ids, "oracle": auc(Qz, L, Q, L, lo, hi), "best_single": max(singles),
-                         "task_router": auc(qh, lat, Q, L, lo, hi)})
+            singles = [strict(np.eye(len(cols))[[k] * len(Q)], L, Q, L, lo, hi)[0] for k in range(len(cols))]
+            tr_auc, tr_at = strict(qh, lat, Q, L, lo, hi)
+            rows.append({"arms": ids, "oracle": strict(Qz, L, Q, L, lo, hi)[0], "best_single": max(singles),
+                         "task_router": tr_auc, **{f"router {k}": v for k, v in tr_at.items()}})
     for r in rows:
         r["router_gain_over_single"] = r["task_router"] - r["best_single"]
         r["headroom"] = r["oracle"] - r["best_single"]
@@ -92,12 +106,16 @@ def subsets():
     out = ROOT / "reports" / "standard"
     (out / "pool_subsets.json").write_text(json.dumps(rows, indent=1))
     L = ["# Which pool is worth routing over? (development, first wave, 7 arms)", "",
-         "AUC over one latency range for all subsets; 'task router' = cross-fitted best model per dataset (learnable).", "",
-         "| pool | n | best single | task router | router - single | oracle |", "|---|---|---|---|---|---|"]
+         "AUC over one latency range for all subsets; a budget a pool cannot meet scores 0. 'task router' = cross-fitted best "
+         "model per dataset (learnable). q@Ns = the task router's quality at a mean latency of N seconds ('-' = cannot meet it).", "",
+         "| pool | n | best single | task router | router - single | oracle | " + " | ".join(f"q@{b:g}s" for b in BUDGETS) + " |",
+         "|---|---|---|---|---|---|" + "---|" * len(BUDGETS)]
     default = next(r for r in rows if sorted(r["arms"]) == sorted(MAIN))
+    fq = lambda v: "-" if v is None else f"{v:.3f}"
     for r in rows[:15] + [default]:
         L.append(f"| {', '.join(r['arms'])}{' (default)' if r is default else ''} | {len(r['arms'])} | {r['best_single']:.4f} | "
-                 f"{r['task_router']:.4f} | {r['router_gain_over_single']:+.4f} | {r['oracle']:.4f} |")
+                 f"{r['task_router']:.4f} | {r['router_gain_over_single']:+.4f} | {r['oracle']:.4f} | "
+                 + " | ".join(fq(r[f'router q@{b:g}s']) for b in BUDGETS) + " |")
     by_n = {}
     for r in rows:
         by_n.setdefault(len(r["arms"]), []).append(r["task_router"])
