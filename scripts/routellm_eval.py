@@ -59,12 +59,15 @@ def main():
     groups = cv_lab.dup_groups(data.emb_q)
     folds = cv_lab.make_folds(data.ids, np.array([f"{u}|{s}" for u, s in zip(data.use_case, data.source)]), groups, 5)
     qw, qs = np.nan_to_num(d2.Q[:, 0]), np.nan_to_num(d2.Q[:, 1])
-    scores = {k: np.zeros(len(d2)) for k in ("routellm_sw", "routellm_mf", "topic_trained", "fine_topic", "fine_resid_knn")}
+    scores = {k: np.zeros(len(d2)) for k in ("routellm_sw", "routellm_sw_g1e2", "routellm_sw_g1e4", "routellm_mf", "topic_trained", "fine_topic", "fine_resid_knn")}
     specs = {s.family: s for s in default_specs(None, fast=True) + residual_specs()}
     for f in range(5):
         tr, te = np.flatnonzero(folds != f), np.flatnonzero(folds == f)
         dtr, dte = d2.subset(tr), d2.subset(te)
         scores["routellm_sw"][te] = SWRankingRouter(WEAK, STRONG).fit(dtr).score(dte)
+        # fairness: sharper similarity weighting than the paper's gamma = 10 (reported as development variants)
+        scores["routellm_sw_g1e2"][te] = SWRankingRouter(WEAK, STRONG, gamma=1e2).fit(dtr).score(dte)
+        scores["routellm_sw_g1e4"][te] = SWRankingRouter(WEAK, STRONG, gamma=1e4).fit(dtr).score(dte)
         scores["routellm_mf"][te] = MFRouteLLM(WEAK, STRONG).fit(dtr).score(dte)
         inner = split_assign(dtr.ids, dtr.use_case, seed=14 + f, frac=(0.82, 0.18, 0.0))
         itr, iva = dtr.subset(np.flatnonzero(inner == "train")), dtr.subset(np.flatnonzero(inner == "val"))
