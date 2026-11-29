@@ -218,10 +218,13 @@ def extras(pool, arms, tst, Qt, choices, recs, dens) -> dict:
     pos = {p: k for k, p in enumerate(ids)}
     # few-shot: same prompts, same arms, with and without the retrieved examples
     fs_dir = ROOT / "runs" / "labels_fewshot"
-    fs = {}
+    fs, fs_lat = {}, {}
     for f in fs_dir.glob("*.jsonl") if fs_dir.exists() else []:
         for g in read_jsonl(f):
             fs[(g["prompt_id"], g["arm"])] = g["score"]
+            # latency WITH the examples: the CPU must read the longer prompt (profile x real prompt and answer tokens)
+            fs_lat[(g["prompt_id"], g["arm"])] = float(pool.profile_for_arm(g["arm"]).latency(
+                np.array([g["prompt_tokens"]], float), np.array([g["completion_tokens"]], float))[0])
     if fs:
         shots = {r["id"]: r["shot_sims"][0] for r in read_jsonl(ROOT / "data" / "fewshot_fresh.jsonl")}
         bins = [(0.75, 0.8), (0.8, 0.85), (0.85, 0.9), (0.9, 1.01)]
@@ -233,20 +236,26 @@ def extras(pool, arms, tst, Qt, choices, recs, dens) -> dict:
                     k = arms.index(x)
                     base = np.array([Qt[pos[p], k] for p in pr])
                     shot = np.array([fs[(p, x)] for p in pr])
-                    per.setdefault(x, {})[f"{lo:.2f}-{hi:.2f}"] = {"n": len(pr), "without": float(np.nanmean(base)),
-                                                                  "with": float(np.mean(shot)), "lift_ci": boot_ci(shot - base)}
+                    per.setdefault(x, {})[f"{lo:.2f}-{hi:.2f}"] = {
+                        "n": len(pr), "without": float(np.nanmean(base)), "with": float(np.mean(shot)), "lift_ci": boot_ci(shot - base),
+                        "latency_without": float(np.mean([tst.L[pos[p], k] for p in pr])),
+                        "latency_with": float(np.mean([fs_lat[(p, x)] for p in pr]))}
         out["fewshot_lift"] = per
         # routing + few-shot: same choices; realised quality uses the few-shot answer when top-1 sim >= theta
         theta_curve = {}
         for theta in (0.75, 0.8, 0.85, 0.9):
             row = {}
             for name, ch in choices.items():
-                qs = []
+                qs, ls = [], []
                 for i, p in enumerate(ids):
                     x = arms[ch[i]]
                     use = p in shots and shots[p] >= theta and (p, x) in fs
                     qs.append(fs[(p, x)] if use else Qt[i, ch[i]])
-                row[name] = float(np.nanmean(qs))
+                    ls.append(fs_lat[(p, x)] if use else tst.L[i, ch[i]])
+                row[name] = {"quality": float(np.nanmean(qs)), "latency_s": float(np.mean(ls))}
+            for name, ch in choices.items():   # same choices without examples, for reference
+                row[name + " (no examples)"] = {"quality": float(np.nanmean([Qt[i, ch[i]] for i in range(len(ids))])),
+                                                 "latency_s": float(np.mean([tst.L[i, ch[i]] for i in range(len(ids))]))}
             theta_curve[theta] = row
         out["fewshot_routing"] = theta_curve
     # best-of-3: local judge's pick among the router's top three
@@ -320,14 +329,16 @@ def write_md(res):
                   f"Latency {b['latency_s']:.1f}s vs {b['latency_always_4b']:.1f}s for always-4B. Pick minus 4B: "
                   f"[{b['pick_minus_4b_ci'][0]:+.3f}, {b['pick_minus_4b_ci'][1]:+.3f}]."]
         if "fewshot_lift" in ex:
-            L += ["", "## Few-shot retrieval: quality lift by top-1 similarity", "", "| arm | sim bin | n | without | with | lift CI |", "|---|---|---|---|---|---|"]
+            L += ["", "## Few-shot retrieval: quality and CPU latency by top-1 similarity", "",
+                  "| arm | sim bin | n | quality without | with | lift 95% CI | latency without (s) | with (s) |", "|---|---|---|---|---|---|---|---|"]
             for x, bb in ex["fewshot_lift"].items():
                 for b, v in bb.items():
-                    L.append(f"| {x} | {b} | {v['n']} | {v['without']:.3f} | {v['with']:.3f} | [{v['lift_ci'][0]:+.3f}, {v['lift_ci'][1]:+.3f}] |")
-            L += ["", "Routing + few-shot (same choices; examples used when top-1 similarity >= theta), realised quality:", "",
+                    L.append(f"| {x} | {b} | {v['n']} | {v['without']:.3f} | {v['with']:.3f} | [{v['lift_ci'][0]:+.3f}, {v['lift_ci'][1]:+.3f}] | "
+                             f"{v['latency_without']:.1f} | {v['latency_with']:.1f} |")
+            L += ["", "Routing + few-shot (same choices; examples used when top-1 similarity >= theta): quality / latency (s)", "",
                   "| theta | " + " | ".join(ex["fewshot_routing"][0.75]) + " |", "|---|" + "---|" * len(ex["fewshot_routing"][0.75])]
             for th, row in ex["fewshot_routing"].items():
-                L.append(f"| {th} | " + " | ".join(f"{v:.3f}" for v in row.values()) + " |")
+                L.append(f"| {th} | " + " | ".join(f"{v['quality']:.3f} / {v['latency_s']:.1f}" for v in row.values()) + " |")
     (OUT / "results.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
