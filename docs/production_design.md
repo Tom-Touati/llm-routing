@@ -163,11 +163,167 @@ Per tool and per mode, with service-level objectives and error budgets:
 | Quality | judge score on a 1–2% sample (calibrated against human review each quarter), task success (tool executed, code compiled, ticket resolved), user feedback | the label the router learns from | sampled score drops by more than its CI |
 | Answer checks | check failure rate and retry rate per model | expected about 4% in balanced mode | doubles |
 | Hallucination | warning rate (expected about 13% in balanced), grounding-check failures, abstentions | rises before users notice wrong answers | warning rate +5 points |
-| Cost | GPU-seconds and tokens per tool and mode | budget per team | above budget |
+| Conversations | rephrase rate, escalations and model switches per conversation, turns to resolution | live signals of a wrong routing choice | rephrase rate +3 points |
+| Cost | GPU-seconds and tokens per tool and mode; cost per correct answer | budget per team | above budget, or +50% vs the same hour last week |
+| Security | injection and jailbreak flags, PII and secret detections, tool calls outside scope, model-mix shifts per user | attacks show up as spikes | any spike over baseline |
 | Drift | similarity of new questions to the training set (share below 0.75), topic mix | the router only knows its training distribution | share of unfamiliar questions doubles |
 
 Each drift alert triggers active labelling of the new kind of question. Every metric is logged with the
 router and model versions, so a regression can be traced to a release.
+
+## Conversations: evaluating every turn and switching models
+
+The prototype routes single questions. Real use is multi-turn, so the router decides per turn, from signals
+it observes live.
+
+**Signals evaluated in real time, every turn, at no extra model call:**
+- the answer checks and the hallucination-risk warning (already in the demo);
+- the user rephrasing or repeating the question: high embedding similarity to their previous turn;
+- explicit dissatisfaction ("that's wrong", "no"), thumbs down, an abandoned answer;
+- tool errors, or code that fails to run;
+- the conversation drifting to a new topic: the new turn is far from the conversation so far.
+
+**Adapting the model.** Each turn is routed with the conversation as context. A failed turn, or a
+dissatisfaction signal, raises the bar: the next turn goes to a stronger model or a stricter mode. This is
+escalation on evidence, not on every turn. A blanket cascade cost −0.10 AUC here, while a check-triggered
+retry gained +0.016 for 0.6 s.
+
+**The cost of switching.** A model that joins mid-conversation must first re-read the whole history. The
+model already in use keeps it in its KV cache and only reads the new turn. Measured CPU prefill speed
+(4 threads):
+
+| history to re-read | Qwen3-0.6B | Qwen3-1.7B | Qwen3-4B | Granite-3B |
+|---|---|---|---|---|
+| 500 tokens | 7 s | 10 s | 23 s | 24 s |
+| 2,000 tokens | 26 s | 40 s | 93 s | 97 s |
+| 8,000 tokens | 105 s | 160 s | 373 s | 390 s |
+
+On a GPU server the same re-read takes about a second, so the switching policy depends on where models run:
+- **On laptops or CPU:** stay on the same model by default. Switch only on an escalation signal, and pass the
+  new model a short summary (a few hundred tokens) instead of the full history.
+- **On GPUs:** switch freely per turn, but use hysteresis (switch only when the predicted gain clears a
+  margin), so the conversation does not flip-flop between models. Keep sessions sticky to a replica so
+  prefix caching works.
+- **Either way:** the switch cost goes into the router's latency estimate as history tokens ÷ prefill speed.
+  The router then weighs it like any other latency.
+
+**Handover between model families.** Chat templates and tokenizers differ, so the gateway keeps the
+conversation in a neutral format and renders it per model. Tool-call history is replayed as plain messages
+when the new model has a different tool format. The response metadata names the model for every turn, so
+the user and the logs can see the switch.
+
+## Context management
+
+- **Budget per model.** Each model has its own context window and its own prefill speed, so history,
+  retrieved documents and tool schemas are trimmed to a per-model token budget before routing. The
+  router's latency estimate counts them.
+- **Compaction.** When a conversation exceeds its budget, older turns are summarised by a small model.
+  Pinned facts are kept verbatim: the user's goal, constraints, IDs, decisions. The summary is versioned
+  with the conversation.
+- **Retrieval instead of recall.** On closed-book questions the small models confabulate 72–88% of the
+  time, so knowledge questions get retrieved passages. Retrieval also feeds the grounding check (the
+  answer's words must appear in the passages).
+- **Tool schemas are context too.** Send only the tools relevant to the request (retrieved by embedding),
+  not the whole registry. Long schema lists slow every prefill and raise the wrong-function rate.
+- **Caching:**
+  - prefix caching for system prompts and tool schemas;
+  - an exact-match response cache for repeated questions;
+  - a semantic cache only for read-only, non-personal questions, with a high similarity threshold.
+
+## Learning from production data
+
+**What gets logged, per turn.** The question, the conversation context hash, the routing inputs and
+decision (predicted quality, latency and risk per model, the mode), the answer, checks, retries, real
+latency, tool calls and results, and every feedback signal. Each record carries the router and model
+versions and the data class.
+
+**Consent and privacy first.**
+- Logging follows each tool's data class: confidential tools log hashes and metrics, not text.
+- PII is redacted before storage. Retention limits and deletion on request apply to logs and to every
+  dataset built from them.
+
+**Turning traffic into labels.** Most traffic has no ground truth, so labels come from several sources:
+- **Implicit signals:** a rephrase, a thumbs down, an abandoned answer, a failed tool call or test. These
+  are noisy, so they are used as weights, not as truth.
+- **Judge sampling:** 1–2% of turns, judged by a large model with a rubric calibrated against human
+  review each quarter.
+- **Active labelling:** answers from several models on the questions where routers disagree, where
+  drift detection flags unfamiliar questions, or where the hallucination risk is high. This is where a
+  label is worth the most: more data helped banking triage and reading QA, not MMLU or SQL.
+- **Counterfactual logging:** a small exploration rate (a few % of low-stakes traffic sent to a random
+  allowed model), with the propensity logged. A new router can then be evaluated offline on logged
+  traffic with inverse-propensity weighting before it ever serves.
+
+**Dataset hygiene.**
+- Deduplicate against the frozen benchmark (cosine 0.95, as in every test here) so training never sees
+  test questions.
+- Split by time, so evaluation is always on newer traffic than training.
+- Keep the frozen benchmark plus a rolling fresh sample as the release gate.
+
+## Cost monitoring
+
+The prototype measures cost as CPU seconds. In production, cost is GPU-seconds and tokens per model,
+priced per pool, attributed per tool, team and mode.
+
+- **Cost per correct answer** is the metric that matters, not cost per call. On the fresh test, in CPU
+  seconds per correct answer:
+
+  | always Qwen3-0.6B | fast | balanced | accurate | always Qwen3-4B | always Granite |
+  |---|---|---|---|---|---|
+  | 10.1 | 13.7 | 19.9 | 38.6 | 38.8 | 62.7 |
+
+  Pair it with a quality floor per tool, or the cheapest model always looks best.
+- **Budgets per team, enforced at the gateway.** As a team nears its budget, its default mode steps down
+  (`accurate` → `balanced` → `fast`), with a notice. It is never silently cut off.
+- **Anomaly alerts:** cost per hour against the same hour last week, by tool; a sudden rise in tokens per
+  request (prompt bloat, runaway agent loops); retries and hedged requests as a share of cost.
+- **Chargeback reports** per team. Unit economics include retrieval, tools and judging, not just
+  generation.
+
+## Security flagging
+
+Each detection is logged, counted per tool, and alerted when it spikes.
+
+- **Prompt injection and jailbreaks:** a classifier on inputs and on tool outputs and retrieved documents,
+  which carry indirect injection. Flagged content is quoted as data, and the turn is routed to a
+  stricter policy.
+- **Data leakage:**
+  - PII and secrets (keys, tokens) are detected in inputs and outputs;
+  - confidential data classes never reach models outside their allow-list, because policy runs before
+    routing;
+  - outputs are scanned for secrets before display.
+- **Tool abuse:** calls outside a tool's scope, unusual targets, unusually many write calls, data
+  exfiltration patterns (large reads followed by an outbound call). Writes need confirmation.
+- **Abuse of the router:** prompts crafted to force the most expensive model, caught by budgets and by
+  unusual model-mix shifts per user.
+- **Supply chain:** model files are pinned by hash and signed, router artifacts are versioned and
+  immutable, and serving images are scanned.
+- **Audit:** every decision, flag and override is kept, for investigations and model-risk reviews.
+
+## More to plan for
+
+- **User control.** Users or tools may override the mode or pin a model; overrides are logged and become
+  labels.
+- **Distillation from traffic.** Where the router keeps sending a frequent kind of question to a big model,
+  fine-tune a small model on the big model's verified answers. The router then learns to use it.
+  Routing data shows where distillation pays.
+- **Speculative decoding.** A small model drafts and the big model verifies, which makes the big model
+  cheaper on long answers. It changes the latency estimates the router uses.
+- **Model lifecycle.**
+  - Onboarding needs at least 200 labelled questions (the onboarding experiment).
+  - Deprecation is announced, with traffic drained via the router.
+  - Tools can pin model versions for reproducibility.
+- **Experimentation.** A/B tests with sequential statistics and guardrail metrics (hallucination warnings,
+  check failures, cost), plus offline replay and inverse-propensity evaluation before any A/B test.
+- **Multi-tenancy and fairness.** Per-tenant quotas and priority classes. Quality monitored per language
+  and per user group, not only overall.
+- **Human review queues.** Warned or declined answers in high-stakes tools go to a reviewer. Their verdicts
+  become labels.
+- **Resilience beyond a pool:** a second region, a degraded CPU-only mode with small models, and a
+  documented incident runbook.
+- **Compliance:** retention limits, deletion on request, model cards per model and per router release,
+  and an evaluation record per release.
+- **Energy:** report energy per correct answer next to cost. Routing to small models is the largest lever.
 
 ## Stages
 

@@ -213,6 +213,16 @@ Full gap analysis against the routing literature: [docs/gap_analysis.md](docs/ga
   and hallucination warning, and graceful degradation.
 * **Monitoring per tool and mode:** latency against each mode's promise, predicted ÷ real latency,
   load, a judged sample, check-failure and warning rates, drift.
+* **Conversations and context:** every turn is routed, with escalation only on evidence (a failed check,
+  a rephrase, a thumbs down). Switching models mid-conversation costs a re-read of the history: 2,000
+  tokens take Qwen3-4B 93 s on a CPU and about 1 s on a GPU. So on CPU the router stays with the current
+  model and hands over a summary when it must switch. Each model gets a token budget; old turns are
+  summarised and knowledge questions get retrieval.
+* **Learning from production:** logging with consent and redaction, implicit signals, a judged sample,
+  active labelling where routers disagree, and a small exploration rate so new routers can be evaluated
+  offline on real traffic.
+* **Cost and security:** cost per correct answer (fast 13.7 s, accurate 38.6 s of CPU), team budgets
+  that step the mode down, injection, leakage and tool-abuse flags, and signed model files.
 * **Rollout:** shadow → canary → all tools behind a weekly evaluation gate → continuous learning.
 
 ## Reproducing the research
