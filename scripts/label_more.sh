@@ -7,7 +7,8 @@ ROOT=~/llm_routing
 cd $ROOT
 N=${1:-4000}
 IDS=data/more_ids_$N.txt
-[ -f "$IDS" ] || { echo "missing $IDS"; exit 2; }
+[ -f "$IDS" ] || head -n "$N" data/more_ids_4000.txt > "$IDS"   # balanced prefix (prereg_fresh amendment 2)
+[ "$(wc -l < "$IDS")" -eq "$N" ] || { echo "bad $IDS"; exit 2; }
 bash scripts/detect_machine.sh >/dev/null
 VRAM=$(jq .vram_mb ~/machine_profile.json)
 if   [ "$VRAM" -ge 22000 ]; then PAR=64
