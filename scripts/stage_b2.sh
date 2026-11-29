@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Answer-space work, GPU stage 2: few-shot generations on the fresh test (7 arms) and the best-of-3 local judge
+# (qwen3-4b, served once for both). Inputs pushed separately: data/fewshot_fresh.jsonl, data/fewshot_fresh_ids.txt,
+# reports/answer_space/fresh/best3_triples.jsonl. Models are downloaded and deleted one at a time.
+set -uo pipefail
+ROOT=~/llm_routing; cd $ROOT
+PY=$ROOT/.venv/bin/python
+export HF_HOME=$ROOT/.hf_cache
+[ -x ~/llama.cpp/build/bin/llama-server ] && ! docker image inspect ghcr.io/ggml-org/llama.cpp:server-cuda >/dev/null 2>&1 && export LLMR_NATIVE=1
+mkdir -p runs/labels_fewshot runs/judge_best3 runs/logs
+drop() {
+  local REAL; REAL=$(readlink -f models/$1.gguf)
+  case "$REAL" in "$(readlink -f $ROOT)"/.hf_cache/*) rm -f "$REAL" models/$1.gguf; echo "deleted $1";; *) echo "kept $REAL";; esac
+}
+for MID in qwen3-4b qwen3-0.6b qwen3-1.7b qwen2.5-coder-1.5b granite-4.2-3b llama-3.2-1b phi-4-mini; do
+  $PY scripts/download_models.py --ids "$MID" || { echo "skip $MID"; continue; }
+  KV_BUDGET=98304 bash scripts/serve_model.sh "$MID" 8090 32 6656 || { echo "skip $MID (server)"; continue; }
+  if [ -f data/fewshot_fresh.jsonl ]; then
+    $PY -m llm_router.labelling.run_generation --arm "$MID" --url http://127.0.0.1:8090 --bench data/fewshot_fresh.jsonl \
+        --workers 32 --ids-file data/fewshot_fresh_ids.txt --out-dir runs/labels_fewshot
+  fi
+  if [ "$MID" = qwen3-4b ] && [ -f reports/answer_space/fresh/best3_triples.jsonl ]; then
+    $PY scripts/judge_best3.py --triples reports/answer_space/fresh/best3_triples.jsonl --url http://127.0.0.1:8090 \
+        --judge-id qwen3-4b --workers 32
+    echo BEST3_DONE
+  fi
+  bash scripts/stop_model.sh "$MID"; sleep 3
+  echo "FEWSHOT_DONE $MID $(date -u +%H:%M)"
+  drop "$MID"
+done
+df -h ~ | tail -1
+echo STAGE_B2_DONE

@@ -62,7 +62,7 @@ def main():
     if a.judges:
         entries = [j for j in cfg["judges"] if j.get("min_vram_gb", 0) <= a.max_vram_gb]
     if a.ids:
-        allm = cfg["models"] + cfg.get("fallback_models", []) + cfg.get("judges", [])
+        allm = cfg["models"] + cfg.get("extra_models", []) + cfg.get("fallback_models", []) + cfg.get("judges", [])
         entries = [m for m in allm if m["id"] in a.ids]
     failed = []
     for e in entries:

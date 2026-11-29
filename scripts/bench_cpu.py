@@ -93,11 +93,16 @@ def main():
     ap.add_argument("--server-bin")
     ap.add_argument("--models-dir", default=str(ROOT / "models"))
     ap.add_argument("--out", default=str(ROOT / "artifacts" / "cpu_profile.json"))
+    ap.add_argument("--ids", nargs="*", help="only these models")
+    ap.add_argument("--merge", action="store_true", help="update --out in place, keeping other models")
+    ap.add_argument("--calibrate", nargs="*", default=[], help="models re-measured only to compare with --out (not written)")
     a = ap.parse_args()
     pool = load_pool()
     res = {"machine": {"platform": platform.platform(), "processor": platform.processor(), "threads": a.threads},
            "models": {}}
-    for mid in pool.models:
+    if a.merge and Path(a.out).exists():
+        res = json.loads(Path(a.out).read_text())
+    for mid in (a.ids if a.ids is not None else list(pool.models)) + a.calibrate:
         path = str(Path(a.models_dir) / f"{mid}.gguf")
         if not Path(path).exists():
             print(f"skip {mid}: {path} missing")
@@ -105,7 +110,13 @@ def main():
         r = bench_server(a.server_bin, path, a.threads, a.n_prompt, a.n_gen) if a.server_bin else \
             bench_llama_cpp(path, a.threads, a.n_prompt, a.n_gen)
         r["overhead_s"] = 0.05
+        if mid in a.calibrate:
+            old = res["models"].get(mid, {})
+            res.setdefault("calibration", {})[mid] = {"now": {k: round(v, 3) for k, v in r.items()}, "profile": old}
+            print(f"calibration {mid}: decode now {r['decode_tps']:.1f} vs profile {old.get('decode_tps')}")
+            continue
         res["models"][mid] = {k: round(v, 3) for k, v in r.items()}
+        res["models"][mid]["measured"] = f"{platform.node()} {time.strftime('%Y-%m-%d')} threads={a.threads}"
         print(f"{mid:22s} prefill {r['prefill_tps']:7.1f} tok/s  decode {r['decode_tps']:6.1f} tok/s  load {r['load_s']:.1f}s")
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, indent=2))

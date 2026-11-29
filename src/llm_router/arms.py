@@ -79,10 +79,10 @@ def default_profile(params_b: float) -> CpuProfile:
 def load_pool(config_path: str | Path | None = None, profile_path: str | Path | None = None,
               arm_ids: list[str] | None = None) -> Pool:
     cfg = load_yaml(config_path or repo_path("configs", "models.yaml"))
-    models = {m["id"]: ModelSpec(**m) for m in cfg["models"]}
+    models = {m["id"]: ModelSpec(**m) for m in cfg["models"] + cfg.get("extra_models", [])}
     arms = [Arm(**a) for a in cfg["arms"]]
-    if arm_ids:
-        arms = [a for a in arms if a.id in arm_ids]
+    if arm_ids:  # extra (same-size comparison) arms only when asked for by id
+        arms = [a for a in arms + [Arm(**x) for x in cfg.get("extra_arms", [])] if a.id in arm_ids]
     profiles = {mid: default_profile(spec.params_b) for mid, spec in models.items()}
     ppath = Path(profile_path or repo_path("artifacts", "cpu_profile.json"))
     if ppath.exists():

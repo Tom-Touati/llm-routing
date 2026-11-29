@@ -25,13 +25,15 @@ def messages_for(rec: dict) -> list[dict]:
     msgs = []
     if rec.get("system"):
         msgs.append({"role": "system", "content": rec["system"]})
+    for shot in rec.get("shots") or []:   # retrieved worked examples (few-shot), as earlier turns
+        msgs += [{"role": "user", "content": shot["user"]}, {"role": "assistant", "content": shot["answer"]}]
     msgs.append({"role": "user", "content": rec["user"]})
     return msgs
 
 
 def label_arm(arm_id: str, url: str, bench: str, out_dir: str, workers: int = 16, limit: int | None = None,
               ids: set[str] | None = None, retries: int = 3) -> int:
-    pool = load_pool()
+    pool = load_pool(arm_ids=[arm_id])  # also finds the extra same-size arms
     arm = pool.arm(arm_id)
     out = f"{out_dir}/{arm_id}.jsonl"
     done = {k[0] for k in done_keys(out, ("prompt_id",))}

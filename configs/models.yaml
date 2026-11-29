@@ -19,6 +19,16 @@ models:
   - {id: qwen2.5-coder-1.5b, repo: Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF, file: "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf", params_b: 1.5, family: qwen2.5-coder, license: apache-2.0}
   - {id: granite-4.2-3b, repo: ibm-granite/granite-4.2-3b-GGUF, file: "*Q4_K_M.gguf", params_b: 3.0, family: granite, license: apache-2.0}
 
+# Same-size comparisons (exploratory, prereg_answer_space.md): only loaded when asked for by arm id,
+# so every five-arm result and the shipped demo are unchanged.
+extra_models:
+  - {id: phi-4-mini, repo: bartowski/microsoft_Phi-4-mini-instruct-GGUF, file: "*Q4_K_M.gguf", params_b: 3.8, family: phi4, license: mit}
+  - {id: llama-3.2-1b, repo: bartowski/Llama-3.2-1B-Instruct-GGUF, file: "*Q4_K_M.gguf", params_b: 1.2, family: llama3.2, license: llama3.2-community}
+
+# Offline only (labels, golden answers): never shipped. Restored here; the earlier entries lived only on the old box.
+judges:
+  - {id: gpt-oss-20b, repo: ggml-org/gpt-oss-20b-GGUF, file: "*mxfp4*.gguf", params_b: 21.0, family: gpt-oss, license: apache-2.0, min_vram_gb: 14}
+
 fallback_models:
   - {id: qwen3.5-0.8b, repo: unsloth/Qwen3.5-0.8B-GGUF, file: "*Q4_K_M.gguf", params_b: 0.8, family: qwen3.5, license: apache-2.0}
   - {id: qwen3.5-2b,   repo: unsloth/Qwen3.5-2B-GGUF,   file: "*Q4_K_M.gguf", params_b: 2.0, family: qwen3.5, license: apache-2.0}
@@ -34,3 +44,7 @@ arms:
   - {id: qwen2.5-coder-1.5b, model: qwen2.5-coder-1.5b, thinking: false, max_tokens: 512}
   - {id: granite-4.2-3b,     model: granite-4.2-3b,     thinking: false, max_tokens: 512}
   - {id: qwen3-4b-think,     model: qwen3-4b,           thinking: true,  max_tokens: 1536, deep_capable: true, subset_file: data/think_subset.txt}
+
+extra_arms:
+  - {id: phi-4-mini,         model: phi-4-mini,         thinking: false, max_tokens: 512}
+  - {id: llama-3.2-1b,       model: llama-3.2-1b,       thinking: false, max_tokens: 512}

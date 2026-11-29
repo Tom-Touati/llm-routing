@@ -19,7 +19,7 @@ TOTAL=$((PAR * CTX)); [ $TOTAL -gt $KV_BUDGET ] && TOTAL=$KV_BUDGET
 ARGS="--port $PORT --host 0.0.0.0 -ngl $NGL --parallel $PAR -c $TOTAL --kv-unified -ctk q8_0 -ctv q8_0 --jinja --flash-attn on --cont-batching --metrics --cache-ram ${CACHE_RAM_MIB:-1024}"
 NAME=llmr_$(echo "$MID" | tr -c 'a-zA-Z0-9_\n' '_')
 IMAGE=ghcr.io/ggml-org/llama.cpp:server-cuda
-if docker info 2>/dev/null | grep nvidia >/dev/null; then
+if [ "${LLMR_NATIVE:-0}" != 1 ] && docker info 2>/dev/null | grep nvidia >/dev/null; then
   docker rm -f "$NAME" >/dev/null 2>&1 || true
   mkdir -p ~/.nv_cache
   # Persist the CUDA JIT cache: without it every container start recompiles kernels for the GPU (~2 min).
