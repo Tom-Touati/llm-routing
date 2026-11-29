@@ -1,0 +1,228 @@
+{
+ "n": 1584,
+ "modes": {
+  "fast (all checks)": {
+   "fires": 0.08270202020202021,
+   "false_alarm": 0.31297709923664124,
+   "causes": {
+    "repetition": 62,
+    "no call": 31,
+    "cut off": 28,
+    "unknown function": 6,
+    "SQL syntax": 3,
+    "invalid JSON": 1
+   },
+   "no_guard": {
+    "quality": 0.4599313465749693,
+    "latency_s": 6.3281712779132455
+   },
+   "guard_next": {
+    "quality": 0.47634548798911075,
+    "latency_s": 7.4961692589205855,
+    "quality_gain": 0.016414141414141416,
+    "quality_gain_ci": [
+     0.009154040404040404,
+     0.02462121212121212
+    ],
+    "extra_latency_s": 1.1679979810073404,
+    "recovered_on_fired": 0.25190839694656486
+   },
+   "guard_4b": {
+    "quality": 0.4912865654301882,
+    "latency_s": 9.455950506591094,
+    "quality_gain": 0.03135521885521885,
+    "quality_gain_ci": [
+     0.022727272727272728,
+     0.04019360269360269
+    ],
+    "extra_latency_s": 3.127779228677849,
+    "recovered_on_fired": 0.3893129770992366
+   }
+  },
+  "fast (strict: no repetition check)": {
+   "fires": 0.043560606060606064,
+   "false_alarm": 0.13043478260869565,
+   "causes": {
+    "no call": 31,
+    "cut off": 28,
+    "unknown function": 6,
+    "SQL syntax": 3,
+    "invalid JSON": 1
+   },
+   "no_guard": {
+    "quality": 0.4599313465749693,
+    "latency_s": 6.3281712779132455
+   },
+   "guard_next": {
+    "quality": 0.46971670011032285,
+    "latency_s": 6.769535139893916,
+    "quality_gain": 0.009785353535353536,
+    "quality_gain_ci": [
+     0.004419191919191919,
+     0.015782828282828284
+    ],
+    "extra_latency_s": 0.44136386198067196,
+    "recovered_on_fired": 0.2608695652173913
+   },
+   "guard_4b": {
+    "quality": 0.4799229290665519,
+    "latency_s": 7.90064296926741,
+    "quality_gain": 0.01999158249158249,
+    "quality_gain_ci": [
+     0.013252314814814812,
+     0.027146464646464648
+    ],
+    "extra_latency_s": 1.5724716913541652,
+    "recovered_on_fired": 0.463768115942029
+   }
+  },
+  "balanced (all checks)": {
+   "fires": 0.0726010101010101,
+   "false_alarm": 0.48695652173913045,
+   "causes": {
+    "repetition": 69,
+    "no call": 23,
+    "cut off": 15,
+    "unknown function": 7,
+    "invalid JSON": 1
+   },
+   "no_guard": {
+    "quality": 0.5579532817845219,
+    "latency_s": 11.092573022572243
+   },
+   "guard_next": {
+    "quality": 0.5682647295959696,
+    "latency_s": 12.613103020163797,
+    "quality_gain": 0.010311447811447813,
+    "quality_gain_ci": [
+     0.0027356902356902362,
+     0.017992424242424244
+    ],
+    "extra_latency_s": 1.520529997591557,
+    "recovered_on_fired": 0.25217391304347825
+   },
+   "guard_4b": {
+    "quality": 0.5749987363299763,
+    "latency_s": 14.104613971302882,
+    "quality_gain": 0.017045454545454544,
+    "quality_gain_ci": [
+     0.010732323232323232,
+     0.023989898989898988
+    ],
+    "extra_latency_s": 3.012040948730644,
+    "recovered_on_fired": 0.25217391304347825
+   }
+  },
+  "balanced (strict: no repetition check)": {
+   "fires": 0.02904040404040404,
+   "false_alarm": 0.1956521739130435,
+   "causes": {
+    "no call": 23,
+    "cut off": 15,
+    "unknown function": 7,
+    "invalid JSON": 1
+   },
+   "no_guard": {
+    "quality": 0.5579532817845219,
+    "latency_s": 11.092573022572243
+   },
+   "guard_next": {
+    "quality": 0.5690012615825016,
+    "latency_s": 11.537011055497343,
+    "quality_gain": 0.011047979797979798,
+    "quality_gain_ci": [
+     0.005366161616161616,
+     0.017045454545454544
+    ],
+    "extra_latency_s": 0.4444380329251019,
+    "recovered_on_fired": 0.43478260869565216
+   },
+   "guard_4b": {
+    "quality": 0.5699482312794714,
+    "latency_s": 12.173522273167286,
+    "quality_gain": 0.011994949494949494,
+    "quality_gain_ci": [
+     0.006944444444444444,
+     0.017676767676767676
+    ],
+    "extra_latency_s": 1.0809492505950462,
+    "recovered_on_fired": 0.43478260869565216
+   }
+  },
+  "accurate (all checks)": {
+   "fires": 0.05808080808080808,
+   "false_alarm": 0.4891304347826087,
+   "causes": {
+    "repetition": 52,
+    "no call": 20,
+    "cut off": 12,
+    "unknown function": 6,
+    "SQL syntax": 1,
+    "code syntax": 1
+   },
+   "no_guard": {
+    "quality": 0.6575983607056588,
+    "latency_s": 25.355076016611857
+   },
+   "guard_next": {
+    "quality": 0.6654371654194634,
+    "latency_s": 27.697788125844067,
+    "quality_gain": 0.007838804713804713,
+    "quality_gain_ci": [
+     0.002472643097643098,
+     0.013625841750841753
+    ],
+    "extra_latency_s": 2.3427121092322127,
+    "recovered_on_fired": 0.20652173913043478
+   },
+   "guard_4b": {
+    "quality": 0.6595449095272076,
+    "latency_s": 28.355115533031263,
+    "quality_gain": 0.0019465488215488216,
+    "quality_gain_ci": [
+     5.2609427609427634e-05,
+     0.004471801346801347
+    ],
+    "extra_latency_s": 3.0000395164194043,
+    "recovered_on_fired": 0.043478260869565216
+   }
+  },
+  "accurate (strict: no repetition check)": {
+   "fires": 0.025252525252525252,
+   "false_alarm": 0.225,
+   "causes": {
+    "no call": 20,
+    "cut off": 12,
+    "unknown function": 6,
+    "SQL syntax": 1,
+    "code syntax": 1
+   },
+   "no_guard": {
+    "quality": 0.6575983607056588,
+    "latency_s": 25.355076016611857
+   },
+   "guard_next": {
+    "quality": 0.665489774847073,
+    "latency_s": 26.28651745637134,
+    "quality_gain": 0.007891414141414142,
+    "quality_gain_ci": [
+     0.003472222222222222,
+     0.012626262626262626
+    ],
+    "extra_latency_s": 0.9314414397594806,
+    "recovered_on_fired": 0.35
+   },
+   "guard_4b": {
+    "quality": 0.6594923000995981,
+    "latency_s": 26.603119235421484,
+    "quality_gain": 0.001893939393939394,
+    "quality_gain_ci": [
+     0.0,
+     0.004419191919191919
+    ],
+    "extra_latency_s": 1.2480432188096218,
+    "recovered_on_fired": 0.075
+   }
+  }
+ }
+}

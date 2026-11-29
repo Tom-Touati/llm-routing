@@ -135,6 +135,43 @@ quality–latency curve traced by each router across operating points fixed befo
   router can learn here is answer length (latency); which model answers correctly varies from
   question to question in ways neighbours barely predict.
 
+### How to read the metrics
+
+* **Quality**: the average grade per answer, from 0 to 1 (1 = the code ran, the number matched, the call was right).
+* **Latency**: seconds per answer on a laptop CPU (measured model speed × answer length).
+* **AUC**: a router's average quality over every speed budget between the fastest model (4 s) and the
+  slowest (36 s). +0.0072 means about 7 more correct answers per 1,000 questions at the same speed.
+* **95% interval**: the gain recomputed on 2,000 resamples of the test questions. If the whole interval
+  is above zero, the gain is not luck.
+* **Compared with the cheapest correct model (hindsight)**: for each question, the *target* is the
+  cheapest model that answered it correctly. A perfect router picks it every time. Example with a small
+  model (4 s) and a big one (25 s):
+
+  | question | small | big | target |
+  |---|---|---|---|
+  | Q1 | ✔ | ✔ | small: 1 point, 4 s |
+  | Q2 | ✗ | ✔ | big: 1 point, 25 s |
+  | Q3 | ✗ | ✔ | big: 1 point, 25 s |
+  | Q4 | ✗ | ✗ | nobody right: cheapest, 0 points, 4 s |
+
+  The target averages 0.75 points in 14.5 s. "Always big" also gets 0.75 points, so
+  quality ÷ target = 1.00, but in 25 s, so time ÷ target = 1.72. "Always small" gets
+  0.25 ÷ 0.75 = 0.33 in 4 ÷ 14.5 = 0.28 of the time. Only a perfect router scores 1 on both. On the
+  fresh test the target scores 0.79 in 8.7 s; fast mode reaches 58% of that quality in 0.73× the time,
+  and accurate mode 83% in 2.9× the time ([reports/shipped/fresh/ratios.md](reports/shipped/fresh/ratios.md)).
+
+### Where it fails, and what fixes each part
+
+[reports/error_analysis/findings.md](reports/error_analysis/findings.md):
+
+* 21% of questions no model answers: a pool limit, not a routing one.
+* 10% are avoidable misses, where a model that was no slower would have succeeded.
+* MMLU (23% of the lost value) and text-to-SQL (13%) do not improve with more training data.
+  Banking77 triage, ARC, FinQA, HotpotQA and SQuAD v2 do, so that is where to collect labels.
+* Broken outputs (cut off, no parseable function call, invalid JSON) hit 3% of chosen answers. A
+  strict output check that retries on the next-best model adds +0.011 quality (CI +0.005 to +0.017)
+  for 0.4 s more per answer.
+
 ### What did not work (kept in, with numbers)
 
 * **Answer-space router with a density feature** (questions mapped by their reference answers;

@@ -95,9 +95,11 @@ Ordered by how much each would change a reader's conclusion and how cheap it is 
 | 4 onboarding a new model | closed (dev): with 25-100 labels a new model hurts routing (up to -0.02); about 200 labels recovers; full labels: phi +0.005, llama 0. Rule: at least 200 labelled questions before enabling a model | reports/standard/onboarding.md |
 | 5 out of distribution | pre-registered (6089795); labelling moved to the first T4 after stage 2 (box B lost) | reports/prereg_ood.md |
 | 6 RouteLLM retrained | closed (dev, its two-model setting): APGR BERT retrained 0.565, MF 0.559, SW 0.514-0.541 (gamma 10-10^4), released BERT 0.492; topic 0.577, ours 0.603 | reports/standard/routellm.md |
-| 7 label noise | 600 questions x 4 samples x 5 arms queued (stage 2); analysis ready | scripts/noise_ceiling.py |
-| 8 contamination | completion probe queued (stage 2) | scripts/contamination_probe.py |
+| 7 label noise | closed (dev, 600 questions x 4 samples at T=0.7 x 5 models): samples disagree on 16% of cells, greedy label = sample majority on 94%; split-half reliability of the per-question profile 0.86 (0.92 for 4 samples). Oracle on expected success 0.780 vs 0.789 on greedy labels, so the oracle gap is mostly real, not noise; routers rank the same on either label | reports/standard/noise_ceiling.md |
+| 8 contamination | closed (7 models): public questions reproduced verbatim (8 words) 5.8-9.3% vs 0-2% for never-published agent-written ones; the overlap gap is significant for every model but similar across models (LCS gap 0.03-0.13), so it inflates absolute scores a little and does not favour one model in routing | reports/standard/contamination.md |
 | 9 traffic mix | closed (dev): gain positive under all six mixes | reports/standard/calibration_mix.md |
 | 10 calibration | closed (dev): ECE 0.02-0.06; recalibration does not help routing | reports/standard/calibration_mix.md |
-| 11 embedding backbone | re-queued on the workstation (box B lost) | reports/cv/emb_* |
+| 11 embedding backbone | bge-large done (dev CV): best router +0.0110 vs +0.0099 with bge-small; kNN +0.0083 vs +0.0030. mxbai-embed-large running on box C | reports/cv/emb_BAAI_bge-large-en-v1_5/results.md |
 | 12 corroboration | noted above | |
+| 13 per-domain errors (added) | closed (fresh test): 21% of questions no model solves; the router misses a cheaper solver on 10%; regret concentrated in MMLU (23%) and text-to-SQL (13%), where more data does not help; data helps banking77, ARC, FinQA, HotpotQA, SQuAD v2 | reports/error_analysis/domains.md |
+| 14 broken outputs (added) | closed (fresh test): a strict gold-free output check + retry on the next-best model adds +0.011 quality for +0.4 s in balanced mode | reports/error_analysis/guard.md |
