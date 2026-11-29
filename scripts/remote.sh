@@ -12,7 +12,7 @@ case "${1:-}" in
   push)
     tar -C "$ROOT" -czf - --exclude=.venv --exclude=.git --exclude=models --exclude=runs \
         --exclude='*.pyc' --exclude=__pycache__ src scripts configs tests pyproject.toml README.md samples docs \
-        data/benchmark.jsonl $( [ -f "$ROOT/data/benchmark_more.jsonl" ] && echo data/benchmark_more.jsonl data/more_split.json $(cd "$ROOT" && ls data/more_ids_*.txt 2>/dev/null) reports/prereg_fresh.md ) data/pilot_ids.txt data/think_subset.txt data/main_ids.txt reports/prereg.md reports/prereg_exploratory_hidden.md $( [ -f "$ROOT/data/fresh_set.jsonl" ] && echo data/fresh_set.jsonl ) 2>/dev/null \
+        data/benchmark.jsonl $( [ -f "$ROOT/data/benchmark_more.jsonl" ] && echo data/benchmark_more.jsonl data/more_split.json $(cd "$ROOT" && ls data/more_ids_*.txt 2>/dev/null) reports/prereg_fresh.md ) $( [ -f "$ROOT/data/wave3_ids.txt" ] && echo data/wave3_ids.txt ) $( [ -f "$ROOT/data/fresh_set_agent.jsonl" ] && echo data/fresh_set_agent.jsonl ) data/pilot_ids.txt data/think_subset.txt data/main_ids.txt reports/prereg.md reports/prereg_exploratory_hidden.md $( [ -f "$ROOT/data/fresh_set.jsonl" ] && echo data/fresh_set.jsonl ) 2>/dev/null \
       | $SSH "$HOST" 'mkdir -p ~/llm_routing && tar -xzf - -C ~/llm_routing && sed -i "s/$//" ~/llm_routing/scripts/*.sh && chmod +x ~/llm_routing/scripts/*.sh'
     echo pushed ;;
   pull)
