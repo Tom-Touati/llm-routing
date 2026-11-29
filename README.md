@@ -184,6 +184,11 @@ quality–latency curve traced by each router across operating points fixed befo
 * **Adding the 3 most similar solved examples to the prompt:** no quality gain for any model
   (−0.006 to +0.012 overall); only at similarity ≥ 0.90 a small gain, while CPU latency doubles.
 * **Cascades** (try small, escalate when unsure): −0.10 AUC: every escalation pays for two answers.
+* **An LLM as router** (Qwen3-1.7B or 4B asked which model should answer, or how hard the question is;
+  [reports/llm_router/results.md](reports/llm_router/results.md)). Asking it to name a model is worse than
+  not routing (−0.024). Its best variant, a difficulty rating on top of topic routing, gains +0.006 but
+  stays below the cluster router. Its own 5–9 s per question on a CPU (13–22 s for the 4B) makes every
+  variant lose clearly (−0.035 to −0.17). It names Qwen3-4B 71% of the time and almost never the 0.6B.
 * **Embedding spaces tuned to model success, LLM-written question cards, a larger embedder:**
   none significantly better than the plain embedding.
 

@@ -19,7 +19,7 @@ with the GPU hidden, following the README word for word: [reports/demo/](../repo
 
 | requirement | status | evidence |
 |---|---|---|
-| Review several routing algorithms and select one | done | literature review above; over a dozen variants implemented and compared under one protocol ([reports/test/results.md](../reports/test/results.md), [reports/fresh_test/results.md](../reports/fresh_test/results.md)) |
+| Review several routing algorithms and select one | done | literature review above; over a dozen variants implemented and compared under one protocol, including RouteLLM's routers retrained and an LLM as router ([reports/llm_router/results.md](../reports/llm_router/results.md)) ([reports/test/results.md](../reports/test/results.md), [reports/fresh_test/results.md](../reports/fresh_test/results.md)) |
 | Route between 2+ local Hugging Face models | done | the router chooses among the five models per question; transcript shows several different models chosen for the sample file |
 | Selected model and routing decision visible | done | every answer prints the mode, chosen model, one-line reason, a table of predicted quality and latency for all five, routing time, and with `--vs-basic` topic routing's pick ([reports/demo/sample_run.txt](../reports/demo/sample_run.txt)) |
 | Clear setup and run instructions | done | [README.md](../README.md) quick start; followed verbatim on a clean machine (install, download, bench, run) |
