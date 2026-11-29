@@ -34,6 +34,13 @@
       "decode_tps": 6.261,
       "load_s": 19.988,
       "overhead_s": 0.05
+    },
+    "llama-3.2-1b": {
+      "prefill_tps": 96.332,
+      "decode_tps": 17.234,
+      "load_s": 2.376,
+      "overhead_s": 0.05,
+      "measured": "ip-172-31-76-45 2026-11-29 threads=3"
     }
   }
 }

@@ -167,5 +167,9 @@ def onboarding():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=["subsets", "onboarding"])
+    ap.add_argument("--new", nargs="*", help="restrict the new arms (default: both)")
     a = ap.parse_args()
+    if a.new:
+        NEW[:] = a.new
+        ALL[:] = MAIN + NEW
     subsets() if a.what == "subsets" else onboarding()

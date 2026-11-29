@@ -1,0 +1,68 @@
+{
+ "family": "qa_resid_aw1_dens",
+ "cv_tags": "qa_dev,qa_dev_golden",
+ "cv_source_of_best": "qa_dev_golden",
+ "cv_gain_vs_topic_trained": 0.003754654275661129,
+ "cv_ci": [
+  -0.002074629074856088,
+  0.009794988703632627
+ ],
+ "configs_picked_per_fold": [
+  "qa_dens[t=resid,aw=1.0,d=1,pen=0.0,w=64]",
+  "qa_dens[t=resid,aw=1.0,d=1,pen=1.0,w=64]",
+  "qa_dens[t=resid,aw=1.0,d=1,pen=1.0,w=64]",
+  "qa_dens[t=resid,aw=1.0,d=1,pen=1.0,w=64]",
+  "qa_dens[t=resid,aw=1.0,d=1,pen=0.5,w=64]"
+ ],
+ "n_families_compared": 12,
+ "all_families": {
+  "qa_direct_aw0_nodens": {
+   "gain": 0.0024604722558867476,
+   "run": "qa_dev"
+  },
+  "qa_direct_aw0_dens": {
+   "gain": -0.0015230146735798478,
+   "run": "qa_dev"
+  },
+  "qa_direct_aw0.5_nodens": {
+   "gain": 0.003189498130963031,
+   "run": "qa_dev_golden"
+  },
+  "qa_direct_aw0.5_dens": {
+   "gain": -0.0004453641372947903,
+   "run": "qa_dev_golden"
+  },
+  "qa_direct_aw1_nodens": {
+   "gain": 0.0014996255716634987,
+   "run": "qa_dev_golden"
+  },
+  "qa_direct_aw1_dens": {
+   "gain": -0.0010242829924912433,
+   "run": "qa_dev_golden"
+  },
+  "qa_resid_aw0_nodens": {
+   "gain": 0.0029508912151566813,
+   "run": "qa_dev"
+  },
+  "qa_resid_aw0_dens": {
+   "gain": 0.0013143436800119312,
+   "run": "qa_dev"
+  },
+  "qa_resid_aw0.5_nodens": {
+   "gain": 0.002991914218514191,
+   "run": "qa_dev_golden"
+  },
+  "qa_resid_aw0.5_dens": {
+   "gain": 0.0024385653533336438,
+   "run": "qa_dev_golden"
+  },
+  "qa_resid_aw1_nodens": {
+   "gain": 0.003361811543235338,
+   "run": "qa_dev_golden"
+  },
+  "qa_resid_aw1_dens": {
+   "gain": 0.003754654275661129,
+   "run": "qa_dev_golden"
+  }
+ }
+}
