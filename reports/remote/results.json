@@ -174,6 +174,26 @@
     "latency_s": 27.400670687615523
    }
   },
+  "topic + difficulty, all questions": {
+   "auc": 0.5765998331931542,
+   "gain_vs_topic": -0.00043443771718065793,
+   "gain_ci": [
+    -0.0011842967976734785,
+    0.00028492927101233514
+   ],
+   "fast": {
+    "quality": 0.4619738133799526,
+    "latency_s": 7.422959693242774
+   },
+   "balanced": {
+    "quality": 0.5305106674252179,
+    "latency_s": 13.210475752083193
+   },
+   "accurate": {
+    "quality": 0.6518864319647484,
+    "latency_s": 26.97150179546259
+   }
+  },
   "remote -> 4B (flag 10% of familiar)": {
    "auc": 0.5740970250083,
    "gain_vs_topic": -0.002937245902034924,
@@ -214,6 +234,26 @@
     "latency_s": 26.99101811498583
    }
   },
+  "remote -> topic + difficulty (flag 10% of familiar)": {
+   "auc": 0.5778329357583244,
+   "gain_vs_topic": 0.0007986648479895164,
+   "gain_ci": [
+    -0.0013877018925066737,
+    0.0028874695197914162
+   ],
+   "fast": {
+    "quality": 0.4568652377768481,
+    "latency_s": 7.972497828462944
+   },
+   "balanced": {
+    "quality": 0.543603852543895,
+    "latency_s": 13.644006716573745
+   },
+   "accurate": {
+    "quality": 0.6538782157434476,
+    "latency_s": 26.98804192958907
+   }
+  },
   "remote -> 4B (flag 20% of familiar)": {
    "auc": 0.5905881022308932,
    "gain_vs_topic": 0.013553831320558318,
@@ -252,6 +292,26 @@
    "accurate": {
     "quality": 0.6522388407755333,
     "latency_s": 26.97215912703745
+   }
+  },
+  "remote -> topic + difficulty (flag 20% of familiar)": {
+   "auc": 0.5771596156737241,
+   "gain_vs_topic": 0.0001253447633892124,
+   "gain_ci": [
+    -0.0017679254093138502,
+    0.00188826953011415
+   ],
+   "fast": {
+    "quality": 0.45572842384213813,
+    "latency_s": 7.6220270221103
+   },
+   "balanced": {
+    "quality": 0.5408674530976613,
+    "latency_s": 13.39754851602935
+   },
+   "accurate": {
+    "quality": 0.6522388407755333,
+    "latency_s": 26.968713249637247
    }
   }
  },
@@ -311,6 +371,21 @@
     "latency_s": 25.575016427909823
    }
   },
+  "flag 10% of familiar -> topic + difficulty": {
+   "flagged": 0.14393939393939395,
+   "fast": {
+    "quality": 0.46052057216419495,
+    "latency_s": 6.496747270791831
+   },
+   "balanced": {
+    "quality": 0.571346138927379,
+    "latency_s": 11.527167653121397
+   },
+   "accurate": {
+    "quality": 0.6572746874653188,
+    "latency_s": 25.575016427909823
+   }
+  },
   "flag 20% of familiar -> 4B": {
    "flagged": 0.26325757575757575,
    "fast": {
@@ -339,6 +414,21 @@
    "accurate": {
     "quality": 0.6578366255272569,
     "latency_s": 25.590224702107673
+   }
+  },
+  "flag 20% of familiar -> topic + difficulty": {
+   "flagged": 0.26325757575757575,
+   "fast": {
+    "quality": 0.45732816272178545,
+    "latency_s": 6.2863820934609596
+   },
+   "balanced": {
+    "quality": 0.5705377722099213,
+    "latency_s": 11.411249407683039
+   },
+   "accurate": {
+    "quality": 0.6578366255272569,
+    "latency_s": 25.579718416595902
    }
   }
  }

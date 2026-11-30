@@ -125,8 +125,9 @@
     "k": 5,
     "flag_familiar": 0.2,
     "heavy_arm": "qwen3-4b",
-    "fallback": "heavy",
+    "fallback": "topic_difficulty",
     "modes": [
+      "fast",
       "balanced",
       "accurate",
       "deep"

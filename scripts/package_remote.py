@@ -33,7 +33,7 @@ ART = ROOT / "artifacts" / "router"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--flag", type=float, default=0.10)
-    ap.add_argument("--fallback", choices=["heavy", "topic"], default="heavy")
+    ap.add_argument("--fallback", choices=["heavy", "topic", "topic_difficulty"], default="topic_difficulty")
     a_ = ap.parse_args()
     meta = json.loads((ART / "router.json").read_text())
     arms = meta["arm_ids"]
@@ -52,6 +52,21 @@ def main():
     t = float(np.quantile(vs, 1 - a_.flag))
     D = Detectors(train.emb, train.use_case)
     np.savez_compressed(ART / "novelty.npz", emb=train.emb.astype(np.float16), own=D.own.astype(np.float32))
+    if a_.fallback == "topic_difficulty":
+        import pickle
+
+        from llm_router.eval.ratios import default_tau
+        from llm_router.io_utils import read_jsonl
+        from llm_router.routers.base import QualityRouter
+        from llm_router.routers.difficulty import TopicDifficulty
+
+        graders = {}
+        for p in ("benchmark.jsonl", "benchmark_more.jsonl"):
+            graders.update({r["id"]: r["grader"] for r in read_jsonl(ROOT / "data" / p)})
+        td = TopicDifficulty().fit(train, QualityRouter.load(ART / "basic.pkl"), default_tau([graders[i] for i in train.ids]))
+        with open(ART / "difficulty.pkl", "wb") as fh:
+            pickle.dump(td, fh)
+        print("difficulty slope per model:", dict(zip(arms, np.round(td.b_, 3))))
     meta["remote"] = {"detector": "local_knn5", "threshold": t, "k": 5, "flag_familiar": a_.flag,
                       "heavy_arm": "qwen3-4b", "fallback": a_.fallback,
                       "modes": ["balanced", "accurate", "deep"] if a_.fallback == "heavy" else ["fast", "balanced", "accurate", "deep"], "n_reference": int(len(train)),

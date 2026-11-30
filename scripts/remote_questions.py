@@ -38,6 +38,9 @@ from llm_router.matrix import build_router_data  # noqa: E402
 from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency  # noqa: E402
 from llm_router.routers.base import QualityRouter  # noqa: E402
 from llm_router.splits import split_assign  # noqa: E402
+from llm_router.eval.ratios import default_tau  # noqa: E402
+from llm_router.io_utils import read_jsonl  # noqa: E402
+from llm_router.routers.difficulty import TopicDifficulty  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
 from remote_detect import Detectors  # noqa: E402
 
@@ -74,6 +77,9 @@ def main():
     proto_c, proto_t = QualityRouter.load(ART / "router.pkl"), QualityRouter.load(ART / "basic.pkl")
     deep_capable = [pool.arm(a).deep_capable for a in arms]
     modes = {m: ModeConfig(**meta["modes"][m]) for m in ("fast", "balanced", "accurate")}
+    graders = {}
+    for p_ in ("benchmark.jsonl", "benchmark_more.jsonl"):
+        graders.update({r["id"]: r["grader"] for r in read_jsonl(ROOT / "data" / p_)})
 
     rows_q, rows_l, rows_choice = [], [], {}
     det = {}
@@ -97,13 +103,17 @@ def main():
         pc, pt = rc.predict(rem), rt.predict(rem)
         lc = predicted_latency(pool, arms, rem.prompt_tokens, pc.tokens)
         lt = predicted_latency(pool, arms, rem.prompt_tokens, pt.tokens)
+        td = TopicDifficulty().fit(tr, rt, default_tau([graders[i] for i in tr.ids]))
+        qd = td.adjust(rem, pt.q)
         force = np.zeros_like(pc.q)
         force[:, k4] = 1e6          # always the heavy model, whatever the speed setting
-        pol = {"cluster": (pc.q, lc, None, None), "topic": (pt.q, lt, None, None), "always 4B": (force, lc, None, None)}
+        pol = {"cluster": (pc.q, lc, None, None), "topic": (pt.q, lt, None, None), "always 4B": (force, lc, None, None),
+               "topic + difficulty, all questions": (qd, lt, None, None)}
         for p in LEVELS:
             f = flags[p][:, None]
             pol[f"remote -> 4B (flag {int(p*100)}% of familiar)"] = (np.where(f, force, pc.q), lc, flags[p], "4B")
             pol[f"remote -> topic routing (flag {int(p*100)}% of familiar)"] = (np.where(f, pt.q, pc.q), np.where(f, lt, lc), flags[p], "topic")
+            pol[f"remote -> topic + difficulty (flag {int(p*100)}% of familiar)"] = (np.where(f, qd, pc.q), np.where(f, lt, lc), flags[p], "topic")
         for name, (q, l, flag, kind) in pol.items():
             ch = rows_choice.setdefault(name, {"sweep": [[] for _ in lam], **{m: [] for m in modes}})
             for j, lm in enumerate(lam):
@@ -162,18 +172,20 @@ def main():
     pc, ptp = rc.predict(fr), rtp.predict(fr)
     lc = predicted_latency(pool, arms, fr.prompt_tokens, pc.tokens)
     ltp = predicted_latency(pool, arms, fr.prompt_tokens, ptp.tokens)
+    qdf = TopicDifficulty().fit(train, rtp, default_tau([graders[i] for i in train.ids])).adjust(fr, ptp.q)
     Qf, Lf = np.where(np.isfinite(fr.Q), fr.Q, 0.0), fr.L
     jf = np.arange(len(fr))
     fam_cost = {}
     for p in [0.0] + LEVELS:
         fl = sf > np.quantile(vs, 1 - p) if p > 0 else np.zeros(len(fr), bool)
-        for kind in (["4B", "topic routing"] if p > 0 else ["-"]):
+        for kind in (["4B", "topic routing", "topic + difficulty"] if p > 0 else ["-"]):
             row = {"flagged": float(fl.mean())}
             for m, cfg in modes.items():
                 mask = arm_mask(cfg, arms, deep_capable)
-                if kind == "topic routing":
+                if kind in ("topic routing", "topic + difficulty"):
                     f = fl[:, None]
-                    c = np.asarray(decide(cfg, replace(pc, q=np.where(f, ptp.q, pc.q)), np.where(f, ltp, lc), mask), int)
+                    alt = ptp.q if kind == "topic routing" else qdf
+                    c = np.asarray(decide(cfg, replace(pc, q=np.where(f, alt, pc.q)), np.where(f, ltp, lc), mask), int)
                 else:
                     c = np.asarray(decide(cfg, pc, lc, mask), int)
                     if kind == "4B" and m != "fast":

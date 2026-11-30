@@ -84,6 +84,12 @@ class RouterEngine:
         self.halluc_penalty = meta.get("halluc_penalty", {})
         # Remote questions (scripts/package_remote.py): far from every labelled training question -> heavy model.
         self.remote = meta.get("remote")
+        self.difficulty = None
+        if (self.dir / "difficulty.pkl").exists():
+            import pickle
+
+            with open(self.dir / "difficulty.pkl", "rb") as fh:
+                self.difficulty = pickle.load(fh)
         self.novelty_emb = None
         if self.remote and (self.dir / "novelty.npz").exists():
             nz = np.load(self.dir / "novelty.npz")
@@ -159,9 +165,12 @@ class RouterEngine:
         fallback = (self.remote or {}).get("fallback", "heavy")      # "heavy" model or "topic" routing
         is_remote = (remote_score is not None and remote_score > float(self.remote["threshold"])
                      and mode in self.remote.get("modes", []))
-        if is_remote and fallback == "topic" and self.basic is not None:
-            # unfamiliar question: trust the coarse topic table, not clusters that never saw this kind of request
+        if is_remote and fallback in ("topic", "topic_difficulty") and self.basic is not None:
+            # unfamiliar question: trust the coarse topic table (shifted by a general difficulty measure), not
+            # clusters that never saw this kind of request
             pred_d = self.basic.predict(x)
+            if fallback == "topic_difficulty" and self.difficulty is not None:
+                pred_d = replace(pred_d, q=self.difficulty.adjust(x, pred_d.q))
             lat = predicted_latency(self.pool, self.arm_ids, x.prompt_tokens, pred_d.tokens)
             choice = int(decide(cfg, pred_d, lat, mask)[0])
         elif is_remote and self.remote.get("heavy_arm") in self.arm_ids:
@@ -177,8 +186,9 @@ class RouterEngine:
             exp.extras["remoteness"] = remote_score
         if is_remote:
             exp.extras["remote"] = True
-            how = ("routed by topic instead of by similar questions" if fallback == "topic"
-                   else "sent to the heavier model")
+            how = {"topic": "routed by topic instead of by similar questions",
+                   "topic_difficulty": "routed by topic and difficulty instead of by similar questions"}.get(
+                       fallback, "sent to the heavier model")
             exp.reason = (f"new kind of question (far from every labelled question: remoteness {remote_score:.2f} > "
                           f"{float(self.remote['threshold']):.2f}): {how}, {self.arm_ids[choice]}")
             ranking = [self.arm_ids[choice]] + [a for a in ranking if a != self.arm_ids[choice]]

@@ -12,10 +12,13 @@ Leave one dataset out (16 folds, 4865 questions from the held-out datasets). Det
 | cluster | 0.463 · 10.2 s | 0.554 · 14.4 s | 0.654 · 27.0 s | 0.5740, -0.0030 [-0.0054, -0.0008] |
 | topic | 0.462 · 7.4 s | 0.541 · 13.8 s | 0.652 · 27.0 s | 0.5770, +0.0000 [+0.0000, +0.0000] |
 | always 4B | 0.656 · 27.4 s | 0.656 · 27.4 s | 0.656 · 27.4 s | 0.6562, +0.0792 [+0.0730, +0.0860] |
+| topic + difficulty, all questions | 0.462 · 7.4 s | 0.531 · 13.2 s | 0.652 · 27.0 s | 0.5766, -0.0004 [-0.0012, +0.0003] |
 | remote -> 4B (flag 10% of familiar) | 0.463 · 10.2 s | 0.589 · 19.2 s | 0.655 · 27.1 s | 0.5741, -0.0029 [-0.0076, +0.0017] |
 | remote -> topic routing (flag 10% of familiar) | 0.457 · 8.0 s | 0.549 · 13.9 s | 0.654 · 27.0 s | 0.5783, +0.0013 [-0.0009, +0.0033] |
+| remote -> topic + difficulty (flag 10% of familiar) | 0.457 · 8.0 s | 0.544 · 13.6 s | 0.654 · 27.0 s | 0.5778, +0.0008 [-0.0014, +0.0029] |
 | remote -> 4B (flag 20% of familiar) | 0.463 · 10.2 s | 0.615 · 22.8 s | 0.656 · 27.3 s | 0.5906, +0.0136 [+0.0072, +0.0194] |
 | remote -> topic routing (flag 20% of familiar) | 0.456 · 7.6 s | 0.548 · 13.8 s | 0.652 · 27.0 s | 0.5775, +0.0005 [-0.0013, +0.0022] |
+| remote -> topic + difficulty (flag 20% of familiar) | 0.456 · 7.6 s | 0.541 · 13.4 s | 0.652 · 27.0 s | 0.5772, +0.0001 [-0.0018, +0.0019] |
 
 AUC caveat: a speed budget below a policy's fastest point is credited with that point's quality, so always-4B's AUC is flattered; compare policies by mode.
 
@@ -26,8 +29,10 @@ AUC caveat: a speed budget below a policy's fastest point is credited with that 
 | no detection | 0% | 0.466 · 7.0 s | 0.575 · 11.8 s | 0.657 · 25.6 s |
 | flag 10% of familiar -> 4B | 14% | 0.466 · 7.0 s | 0.583 · 12.6 s | 0.657 · 25.6 s |
 | flag 10% of familiar -> topic routing | 14% | 0.461 · 6.5 s | 0.570 · 11.6 s | 0.657 · 25.6 s |
+| flag 10% of familiar -> topic + difficulty | 14% | 0.461 · 6.5 s | 0.571 · 11.5 s | 0.657 · 25.6 s |
 | flag 20% of familiar -> 4B | 26% | 0.466 · 7.0 s | 0.591 · 14.1 s | 0.658 · 25.6 s |
 | flag 20% of familiar -> topic routing | 26% | 0.457 · 6.3 s | 0.568 · 11.6 s | 0.658 · 25.6 s |
+| flag 20% of familiar -> topic + difficulty | 26% | 0.457 · 6.3 s | 0.571 · 11.4 s | 0.658 · 25.6 s |
 
 Per held-out dataset (caught at 10% / 20%):
 
