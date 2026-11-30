@@ -29,6 +29,7 @@ Rule stated before looking: k = 0.11 (from the user's demo judgment: +0.10 quali
 | exploratory hybrid: k = 0.08 per doubling + 0.02 per second beyond 15 s | 0.558 | -0.007 | 10.0 | -0.4 | 17.7 | 7.4 | 2.60x | 22% | 35% | 16% | 14% | 14% |
 | exploratory hybrid: k = 0.10 per doubling + 0.01 per second beyond 15 s | 0.536 | -0.030** | 9.0 | -1.4 | 18.1 | 6.1 | 2.16x | 28% | 41% | 5% | 14% | 12% |
 | exploratory hybrid: k = 0.10 per doubling + 0.02 per second beyond 15 s | 0.520 | -0.046** | 8.1 | -2.3 | 15.5 | 5.7 | 2.01x | 33% | 36% | 3% | 15% | 12% |
+| exploratory hybrid: k = 0.08 per doubling + 0.02 per second beyond 20 s | 0.584 | +0.019** | 11.7 | +1.2 | 22.2 | 8.2 | 2.89x | 15% | 37% | 24% | 14% | 11% |
 | always qwen3-0.6b | 0.376 | -0.190** | 4.1 | -6.3 | 8.8 | 2.9 | 1.01x | 100% | 0% | 0% | 0% | 0% |
 | always qwen3-1.7b | 0.539 | -0.027** | 10.6 | +0.2 | 23.2 | 7.4 | 2.61x | 0% | 100% | 0% | 0% | 0% |
 | always qwen3-4b | 0.661 | +0.095** | 25.7 | +15.2 | 55.4 | 18.7 | 6.62x | 0% | 0% | 100% | 0% | 0% |

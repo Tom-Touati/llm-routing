@@ -33,7 +33,8 @@ OUT = repo_path("reports", "balanced_tradeoff")
 GRID = [0.03, 0.05, 0.07, 0.09, 0.10, 0.11, 0.13, 0.15, 0.2, 0.3]
 LAMS = [0.005, 0.01, 0.0173, 0.025, 0.03, 0.04, 0.06, 0.1]
 # exploratory hybrid: the log rule plus a linear cost for every reference second beyond 15 s
-HYBRID = [(k, l, 15.0) for k in (0.08, 0.10) for l in (0.01, 0.02)]
+HYBRID = [(k, l, 15.0) for k in (0.08, 0.10) for l in (0.01, 0.02)] + [(0.08, 0.02, 20.0)]   # 20 s: post hoc, from the
+                                                                                            # research (docs/tradeoff_calibration.md)
 STATED = {"gain": 0.10, "risk_gain": 0.05, "halluc_weight": 1.0, "slowdown": 31.4 / 11.8}
 
 

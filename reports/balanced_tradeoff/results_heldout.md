@@ -27,6 +27,7 @@
 | exploratory hybrid: k = 0.08 per doubling + 0.02 per second beyond 15 s | 0.715 | -0.011** | 9.9 | -0.4 | 17.6 | 6.6 | 4.70x | 1% | 46% | 24% | 9% | 19% |
 | exploratory hybrid: k = 0.10 per doubling + 0.01 per second beyond 15 s | 0.679 | -0.046** | 7.6 | -2.7 | 16.9 | 4.5 | 3.22x | 9% | 55% | 4% | 12% | 19% |
 | exploratory hybrid: k = 0.10 per doubling + 0.02 per second beyond 15 s | 0.674 | -0.052** | 6.5 | -3.7 | 11.6 | 4.2 | 3.00x | 11% | 58% | 3% | 12% | 16% |
+| exploratory hybrid: k = 0.08 per doubling + 0.02 per second beyond 20 s | 0.715 | -0.011** | 11.5 | +1.2 | 19.0 | 7.2 | 5.14x | 1% | 38% | 32% | 7% | 22% |
 | always qwen3-0.6b | 0.547 | -0.179** | 2.1 | -8.2 | 3.6 | 1.4 | 1.01x | 100% | 0% | 0% | 0% | 0% |
 | always qwen3-1.7b | 0.701 | -0.025** | 5.2 | -5.1 | 8.4 | 4.2 | 2.99x | 0% | 100% | 0% | 0% | 0% |
 | always qwen3-4b | 0.803 | +0.077** | 15.6 | +5.4 | 22.7 | 13.7 | 9.78x | 0% | 0% | 100% | 0% | 0% |

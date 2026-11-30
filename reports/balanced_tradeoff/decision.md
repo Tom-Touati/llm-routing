@@ -19,12 +19,35 @@ below is the honest one.
 Demo messages (T4 demo checkout, balanced): "how to python code a list" → coder (was 4B); "explain how transformers
 use attention" → 1.7B (was 4B); "prove that sqrt 2 is irrational" → 0.6B (was 1.7B); "how much is 2+2" and "write a
 SQL query for the 5 most recent orders" → 4B (were 1.7B); "toaster oven", "taverna", "what's the capital of Canada?"
-stay on the 4B (their predicted quality gap, not the price of waiting); small talk goes to the 0.6B (no-task gate).
+stay on the 4B (the cluster router's predicted quality gap: none of them is flagged unfamiliar, so the fallback weight
+below does not touch them); small talk goes to the 0.6B (no-task gate).
 
 **Limits and open checks:**
 - The price is on total time; the research (docs/tradeoff_calibration.md) suggests pricing the *perceived* wait
   (load, prefill, thinking, and generation slower than reading speed) and starting the absolute term at 20 s. Neither
   is built.
 - The realistic-conversations round (real first-turn messages, judge-graded) is the deciding check; not in yet.
-- The unfamiliar-question fallback's 4B ×1.15 weight (which keeps "summarise this: …" on the 4B) was not re-measured.
 - Without the hallucination penalty in these tables (not stored with the predictions).
+
+## Exploratory checks added after shipping
+
+**Long-wait threshold at 20 s instead of 15 s** (post hoc, from docs/tradeoff_calibration.md): validation +0.019**
+but +1.2 s mean and p90 22.2 s; held out the same quality as 15 s (−0.011**) at +1.2 s mean and p90 19.0 s. 15 s stays.
+
+**Unfamiliar-question fallback weight** (Qwen3-4B counted ×1.0 / ×1.05 / ×1.15, shipped ×1.15), demo messages, balanced,
+with the simple-request gate switched off so that only the fallback is measured:
+
+| message | flagged unfamiliar | ×1.0 | ×1.05 | ×1.15 |
+|---|---|---|---|---|
+| summarise this: the meeting moved to Friday and Dana will send the agenda | yes | qwen3-1.7b | qwen3-4b | qwen3-4b |
+| toaster oven, taverna, how much is 2+2, what's the capital of Canada?, SQL for the 5 most recent orders | no | qwen3-4b | qwen3-4b | qwen3-4b |
+| how to python code a list | no | coder | coder | coder |
+| explain how transformers use attention | no | qwen3-1.7b | qwen3-1.7b | qwen3-1.7b |
+| prove that sqrt 2 is irrational | no | qwen3-0.6b | qwen3-0.6b | qwen3-0.6b |
+
+Only the unfamiliar message moves. On the never-used datasets the ×1.15 decision rests on reports/remote (balanced 0.559
+at 14.9 s vs 0.554 at 14.4 s for the router alone); not re-measured under the new balanced rule.
+
+**Interaction to check:** with the simple-request gate (wired in by another agent at 08:42 on the T4 demo checkout) on,
+every demo message above except the proof went to qwen2.5-coder-1.5b, including "taverna" (P(very simple) = 100%;
+the policy's own note: coder 0.51 vs 4B 0.65 on such requests) and "explain how transformers use attention".
