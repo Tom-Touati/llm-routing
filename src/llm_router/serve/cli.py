@@ -267,6 +267,8 @@ def main(argv=None):
     if args.cmd == "bench":
         sys.exit(bench(args, view))
     engine = build_engine(args, view)
+    if args.mode not in engine.mode_names:
+        sys.exit(f"mode {args.mode!r} is not in this router artifact; choose from {', '.join(engine.mode_names)}")
     demo = Demo(engine, view, args)
     if args.cmd == "run":
         qs = read_questions(args.file)
