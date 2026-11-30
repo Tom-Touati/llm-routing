@@ -32,4 +32,4 @@ Explain the difference between a process and a thread, and when you would use ea
 
 Prove that the square root of 2 is irrational.
 
-Draft a short, friendly Slack announcement in Hebrew telling the team that the office will be closed next Thursday for maintenance and that everyone should work from home.
+Our biggest customer just emailed that a data export from our product contained another customer's records. Draft the first reply to them and list the three things we must do in the next hour.

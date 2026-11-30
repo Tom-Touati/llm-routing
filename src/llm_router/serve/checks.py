@@ -94,6 +94,9 @@ def check_answer(question: str, answer: str, cut_off: bool = False) -> str | Non
                 if isinstance(v, str) and len(v) >= 3 and not re.search(r"\d", v) and normalize_answer(v) not in src:
                     return f"extracted value not in the text ({v[:40]})"
     sql = _code(a, "sql")
+    if sql is None:                       # an unfenced query at the start of the answer
+        m = re.match(r"(?is)\s*((?:select|with)\b.*?)(?:;|\n\s*\n|$)", a)
+        sql = m.group(1) if m else None
     if sql and re.search(r"create table", question, re.I):
         stmts = re.findall(r"(?is)(create table.*?;|insert into.*?;)", question)
         con = sqlite3.connect(":memory:")

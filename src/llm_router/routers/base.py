@@ -125,7 +125,9 @@ class QualityRouter:
     def ood_gate(self, data: RouterData) -> np.ndarray | None:
         if not self.ood_guard or not hasattr(self, "ood_ref_"):
             return None
-        maxsim = (data.emb @ self.ood_ref_.T.astype(np.float32)).max(axis=1)
+        if getattr(self, "_ood_ref32", None) is None:           # float32 copy, made once per process (not pickled)
+            self._ood_ref32 = self.ood_ref_.astype(np.float32).T
+        maxsim = (data.emb @ self._ood_ref32).max(axis=1)
         return 1 / (1 + np.exp(-(maxsim - self.ood_s0_) / self.ood_tau_))
 
     def _ood_fallback(self, data: RouterData) -> np.ndarray:
@@ -149,6 +151,11 @@ class QualityRouter:
             tokens = np.expm1(g[:, None] * np.log1p(tokens) + (1 - g[:, None]) * self.token_model.global_[None, :])
         return Prediction(q=np.clip(q, 0, 1), tokens=tokens, q_std=q_std,
                           depth=None if depth is None else np.clip(depth, 0, 1), extras=extras)
+
+    def __getstate__(self):
+        state = self.__dict__.copy()
+        state.pop("_ood_ref32", None)
+        return state
 
     def save(self, path: str | Path) -> None:
         Path(path).parent.mkdir(parents=True, exist_ok=True)

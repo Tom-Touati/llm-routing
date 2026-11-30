@@ -114,11 +114,13 @@ question ─► embed (bge-small, ONNX, CPU) ─► cluster router: graded past 
   ([docs/literature.md](docs/literature.md)). Recent benchmarks find simple predictors match
   complex ones. I implemented over a dozen router variants behind one interface; the cluster router was
   selected on validation data and pre-registered before the test sets were opened.
-* **Training data.** 3,426 questions from 20 public datasets, organised around a company's
+* **Training data.** The shipped artifact is trained on every labelled question: 24,879 from 20
+  public datasets in three labelling waves (3,426 + 4,000 + 17,453), organised around a company's
   internal AI tools: developer assistant, document Q&A, summarisation, triage and extraction,
   analyst maths and tables, tool calling, drafting, general knowledge. All five models answered
-  every question (the real quantised files the demo runs), graded by execution, exact or numeric
-  match, the official IFEval checkers, or a validated 20B judge.
+  every question (the real quantised files the demo runs): 124,395 answers, graded by execution,
+  exact or numeric match, the official IFEval checkers, or a validated 20B judge. The cluster count
+  and shrinkage were re-tuned on the full corpus (64 clusters, shrinkage 20, as before).
 * **Unfamiliar questions.** A detector measures how far a question sits from its closest labelled
   training questions, relative to how tightly those sit together. This local-density ratio was
   the best of five detectors, with AUROC 0.77 on unseen datasets. Above a threshold set so that

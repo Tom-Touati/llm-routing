@@ -36,8 +36,19 @@ class TokenModel:
         pt = np.log1p(np.asarray(data.prompt_tokens, dtype=float))[:, None]
         return np.hstack([data.emb, 0.3 * (H - self.hmu_) / self.hsd_, pt])
 
+    def _ref32(self) -> np.ndarray:
+        """float32 copy of the stored half-precision embeddings, made once per process (not pickled)."""
+        if getattr(self, "_emb32", None) is None:
+            self._emb32 = self.emb.astype(np.float32).T
+        return self._emb32
+
+    def __getstate__(self):
+        state = self.__dict__.copy()
+        state.pop("_emb32", None)
+        return state
+
     def _knn_log(self, data):
-        sims = data.emb @ self.emb.T.astype(np.float32)
+        sims = data.emb @ self._ref32()
         k = min(self.k, sims.shape[1])
         nn = np.argpartition(-sims, k - 1, axis=1)[:, :k]
         out = np.empty((len(data), self.logT.shape[1]))
@@ -55,7 +66,7 @@ class TokenModel:
             return np.expm1(np.clip(0.5 * self.ridge_.predict(self._X(data)) + 0.5 * self._knn_log(data), 0, None))
         if self.kind == "mean" or getattr(self, "emb", None) is None:
             return np.tile(np.expm1(self.global_), (n, 1))
-        sims = data.emb @ self.emb.T.astype(np.float32)
+        sims = data.emb @ self._ref32()
         k = min(self.k, sims.shape[1])
         nn = np.argpartition(-sims, k - 1, axis=1)[:, :k]
         out = np.empty((n, self.logT.shape[1]))

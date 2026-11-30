@@ -52,3 +52,13 @@ def test_grounded_short_answer():
     assert check_answer(q, "Osnabrueck and Muenster") is None
     assert "not found in the provided text" in check_answer(q, "Vienna Austria")
     assert check_answer(q, "The passage does not mention it.") is None
+
+
+def test_unfenced_sql_is_checked_too():
+    q = ("Given the tables CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, country TEXT); CREATE TABLE "
+         "orders (id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL); write a SQL query for the top country.")
+    bad = "SELECT country, SUM(amount) FROM orders GROUP BY country\n\nExplanation: sums the amounts."
+    good = ("SELECT c.country, SUM(o.amount) FROM orders o JOIN customers c ON c.id = o.customer_id "
+            "GROUP BY c.country ORDER BY 2 DESC LIMIT 1;\n\nExplanation: joins the tables.")
+    assert "does not exist" in check_answer(q, bad)
+    assert check_answer(q, good) is None
