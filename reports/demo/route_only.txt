@@ -51,16 +51,22 @@ than the reference)
 │ as JSON: "Invoice INV-20931 from Northwind Ltd. Amount due: $4,812.50.       │
 │ Please pay by 15 January 2027."                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- mode      model               quality  time   why                              
- fast      qwen3-0.6b          0.45     17.2s  best predicted quality within    
-                                               the 20.8s planning budget        
- balanced  qwen2.5-coder-1.5b  0.56     31.1s  best quality-for-time trade-off  
-                                               in balanced mode                 
- accurate  qwen3-4b            0.68     87.2s  highest predicted quality        
-                                               (0.68), worth the extra time in  
-                                               accurate mode                    
- deep      granite-4.2-3b      0.62     83.3s  best quality-for-time trade-off  
-                                               in deep mode (depth-weighted)    
+ mode                    model           quality  time   why                    
+ fast (as accurate)      qwen3-4b        0.68     87.2s  highest predicted      
+                                                         quality (0.68), worth  
+                                                         the extra time in      
+                                                         accurate mode          
+ balanced (as accurate)  qwen3-4b        0.68     87.2s  highest predicted      
+                                                         quality (0.68), worth  
+                                                         the extra time in      
+                                                         accurate mode          
+ accurate                qwen3-4b        0.68     87.2s  highest predicted      
+                                                         quality (0.68), worth  
+                                                         the extra time in      
+                                                         accurate mode          
+ deep                    granite-4.2-3b  0.62     83.3s  best quality-for-time  
+                                                         trade-off in deep mode 
+                                                         (depth-weighted)       
 ╭─ Q5 ─────────────────────────────────────────────────────────────────────────╮
 │ Rewrite this email to sound more professional: "hey, the report is late      │
 │ again, need it by tomorrow or we're in trouble."                             │
@@ -121,16 +127,22 @@ than the reference)
 │ "start"]}}]. Reply with the function call as JSON. Request: "Book the Orion  │
 │ room on 2027-02-03 from 14:00 for two hours."                                │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- mode      model               quality  time   why                              
- fast      qwen2.5-coder-1.5b  0.51     20.2s  best predicted quality within    
-                                               the 20.8s planning budget        
- balanced  qwen3-1.7b          0.54     24.7s  best quality-for-time trade-off  
-                                               in balanced mode                 
- accurate  qwen3-4b            0.61     60.9s  highest predicted quality        
-                                               (0.61), worth the extra time in  
-                                               accurate mode                    
- deep      granite-4.2-3b      0.53     62.1s  best quality-for-time trade-off  
-                                               in deep mode (depth-weighted)    
+ mode                    model           quality  time   why                    
+ fast (as accurate)      qwen3-4b        0.61     60.9s  highest predicted      
+                                                         quality (0.61), worth  
+                                                         the extra time in      
+                                                         accurate mode          
+ balanced (as accurate)  qwen3-4b        0.61     60.9s  highest predicted      
+                                                         quality (0.61), worth  
+                                                         the extra time in      
+                                                         accurate mode          
+ accurate                qwen3-4b        0.61     60.9s  highest predicted      
+                                                         quality (0.61), worth  
+                                                         the extra time in      
+                                                         accurate mode          
+ deep                    granite-4.2-3b  0.53     62.1s  best quality-for-time  
+                                                         trade-off in deep mode 
+                                                         (depth-weighted)       
 ╭─ Q9 ─────────────────────────────────────────────────────────────────────────╮
 │ Write a Python function that returns the n-th Fibonacci number using         │
 │ memoization.                                                                 │
@@ -238,17 +250,21 @@ than the reference)
                                                (0.65), worth the extra time in  
                                                deep mode (depth-weighted)       
 ╭─ Q16 ────────────────────────────────────────────────────────────────────────╮
-│ Draft a short, friendly Slack announcement in Hebrew telling the team that   │
-│ the office will be closed next Thursday for maintenance and that everyone    │
-│ should work from home.                                                       │
+│ Our biggest customer just emailed that a data export from our product        │
+│ contained another customer's records. Draft the first reply to them and list │
+│ the three things we must do in the next hour.                                │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- mode      model       quality  time   why                                      
- fast      qwen3-1.7b  0.62     13.9s  best predicted quality within the 20.8s  
-                                       planning budget                          
- balanced  qwen3-4b    0.71     36.8s  highest predicted quality (0.71), worth  
-                                       the extra time in balanced mode          
- accurate  qwen3-4b    0.71     36.8s  highest predicted quality (0.71), worth  
-                                       the extra time in accurate mode          
- deep      qwen3-4b    0.71     36.8s  highest predicted quality (0.71), worth  
-                                       the extra time in deep mode              
-                                       (depth-weighted)                         
+ mode                    model     quality  time   why                          
+ fast (as accurate)      qwen3-4b  0.71     24.5s  highest predicted quality    
+                                                   (0.71), worth the extra time 
+                                                   in accurate mode             
+ balanced (as accurate)  qwen3-4b  0.71     24.5s  highest predicted quality    
+                                                   (0.71), worth the extra time 
+                                                   in accurate mode             
+ accurate                qwen3-4b  0.71     24.5s  highest predicted quality    
+                                                   (0.71), worth the extra time 
+                                                   in accurate mode             
+ deep                    qwen3-4b  0.71     24.5s  highest predicted quality    
+                                                   (0.71), worth the extra time 
+                                                   in deep mode                 
+                                                   (depth-weighted)             

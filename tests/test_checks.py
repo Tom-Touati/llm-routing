@@ -62,3 +62,13 @@ def test_unfenced_sql_is_checked_too():
             "GROUP BY c.country ORDER BY 2 DESC LIMIT 1;\n\nExplanation: joins the tables.")
     assert "does not exist" in check_answer(q, bad)
     assert check_answer(q, good) is None
+
+
+def test_function_call_shapes():
+    q = ('You have these functions: [{"name": "book_room", "description": "Book a room", "parameters": {"type": "object", '
+         '"properties": {"room": {"type": "string"}, "hours": {"type": "number"}}}}]. Reply with the function call as JSON.')
+    for ok in ('{"name": "book_room", "arguments": {"room": "Orion", "hours": 2}}',
+               '{"function": "book_room", "parameters": {"room": "Orion", "hours": 2}}',
+               '{"function": {"name": "book_room", "arguments": "{\\"room\\": \\"Orion\\"}"}}'):
+        assert check_answer(q, ok) is None, ok
+    assert "not offered" in check_answer(q, '{"function": "cancel_room", "parameters": {"room": "Orion"}}')

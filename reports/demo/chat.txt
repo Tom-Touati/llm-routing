@@ -1,0 +1,47 @@
+ - router cluster[k=64,s=20.0], trained on 24879 labelled questions; models: 
+qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, granite-4.2-3b
+ - timing: relative (same choices as the evaluation; this machine is 3.5x slower
+than the reference)
+interactive: type a question; ':mode <fast|balanced|accurate|deep>', ':compare',
+':q'
+balanced> ╭─ question ───────────────────────────────────────────────────────────────────╮
+│ What is the boiling point of water at sea level in Fahrenheit?               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+model                 quality   time  halluc. risk
+  qwen3-0.6b             0.39   4.6s           17%
+  qwen3-1.7b             0.57  14.1s           15%
+→ qwen3-4b               0.70  35.9s           12%
+  qwen2.5-coder-1.5b     0.43  11.6s           16%
+  granite-4.2-3b         0.56  97.3s           14%
+ - balanced → qwen3-4b: highest predicted quality (0.70), worth the extra time 
+in balanced mode
+ - hallucination risk counted against each model's predicted quality
+ - routed in 966 ms
+ - loaded qwen3-4b in 3.2s (--preload loads every model up front)
+qwen3-4b ›
+212°F. At sea level, the standard atmospheric pressure is 1 atmosphere, and water boils at 212°F (100°C).
+ - 9.7s (predicted 35.9s), first token 3.8s · answer checks ok
+
+balanced> fast> ╭─ question ───────────────────────────────────────────────────────────────────╮
+│ A forklift just tipped over in our warehouse and someone is trapped under    │
+│ it. What do we do right now?                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+model                 quality   time  halluc. risk
+  qwen3-0.6b             0.42   4.3s           15%
+  qwen3-1.7b             0.57  12.9s           16%
+→ qwen3-4b               0.68  34.4s           12%
+  qwen2.5-coder-1.5b     0.52   7.7s           17%
+  granite-4.2-3b         0.62  40.9s           12%
+ - fast → qwen3-4b: highest predicted quality (0.68), worth the extra time in 
+accurate mode
+ - high-consequence request (P = 97%): answered as in accurate mode, whatever 
+mode was asked for; have a person check it before acting on it
+ - unfamiliar kind of question (remoteness 2.30 > 1.99): routed by topic and 
+difficulty instead of by similar questions, qwen3-4b counted x1.15; logged for 
+labelling
+ - routed in 39 ms
+qwen3-4b ›
+Call emergency services immediately and notify your supervisor. Then, ensure the area is secure and do not move the forklift until professionals arrive.
+ - 6.8s (predicted 34.4s), first token 1.8s · answer checks ok
+
+fast> 

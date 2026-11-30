@@ -79,7 +79,15 @@ def check_answer(question: str, answer: str, cut_off: bool = False) -> str | Non
         for c in calls:
             if not isinstance(c, dict):
                 continue
-            name, args = c.get("name"), c.get("arguments") or c.get("parameters") or {}
+            fn = c.get("function")                 # {"name": ..} or {"function": ..} or {"function": {"name": ..}}
+            name = c.get("name") or (fn.get("name") if isinstance(fn, dict) else fn)
+            args = (c.get("arguments") or c.get("parameters") or (fn.get("arguments") if isinstance(fn, dict) else None)
+                    or {})
+            if isinstance(args, str):
+                try:
+                    args = json.loads(args)
+                except json.JSONDecodeError:
+                    args = {}
             if name not in tools:
                 return f"calls a function that was not offered ({name})"
             if tools[name] and isinstance(args, dict) and any(k not in tools[name] for k in args):
