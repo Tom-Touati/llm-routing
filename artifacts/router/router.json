@@ -121,11 +121,12 @@
   "halluc_warn": 0.18146372698970045,
   "remote": {
     "detector": "local_knn5",
-    "threshold": 1.5713959730569282,
+    "threshold": 2.0432318108100667,
     "k": 5,
-    "flag_familiar": 0.2,
+    "flag_familiar": 0.1,
     "heavy_arm": "qwen3-4b",
     "fallback": "topic_difficulty",
+    "heavy_weight": 1.15,
     "modes": [
       "fast",
       "balanced",

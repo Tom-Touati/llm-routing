@@ -123,15 +123,18 @@
    ],
    "fast": {
     "quality": 0.4633743162283726,
-    "latency_s": 10.246860822553227
+    "latency_s": 10.246860822553227,
+    "share_4b": 0.07297019527235354
    },
    "balanced": {
     "quality": 0.5536435758672771,
-    "latency_s": 14.436107211788846
+    "latency_s": 14.436107211788846,
+    "share_4b": 0.408016443987667
    },
    "accurate": {
     "quality": 0.6537411825128893,
-    "latency_s": 27.00845449292913
+    "latency_s": 27.00845449292913,
+    "share_4b": 0.9239465570400822
    }
   },
   "topic": {
@@ -143,15 +146,18 @@
    ],
    "fast": {
     "quality": 0.4619738133799526,
-    "latency_s": 7.422959693242774
+    "latency_s": 7.422959693242774,
+    "share_4b": 0.0
    },
    "balanced": {
     "quality": 0.5409419855646552,
-    "latency_s": 13.774196296343487
+    "latency_s": 13.774196296343487,
+    "share_4b": 0.296813977389517
    },
    "accurate": {
     "quality": 0.652091981810586,
-    "latency_s": 26.978794266343396
+    "latency_s": 26.978794266343396,
+    "share_4b": 0.9447070914696813
    }
   },
   "always 4B": {
@@ -163,15 +169,18 @@
    ],
    "fast": {
     "quality": 0.6562371604994124,
-    "latency_s": 27.400670687615523
+    "latency_s": 27.400670687615523,
+    "share_4b": 1.0
    },
    "balanced": {
     "quality": 0.6562371604994124,
-    "latency_s": 27.400670687615523
+    "latency_s": 27.400670687615523,
+    "share_4b": 1.0
    },
    "accurate": {
     "quality": 0.6562371604994124,
-    "latency_s": 27.400670687615523
+    "latency_s": 27.400670687615523,
+    "share_4b": 1.0
    }
   },
   "topic + difficulty, all questions": {
@@ -183,15 +192,18 @@
    ],
    "fast": {
     "quality": 0.4619738133799526,
-    "latency_s": 7.422959693242774
+    "latency_s": 7.422959693242774,
+    "share_4b": 0.0
    },
    "balanced": {
     "quality": 0.5305106674252179,
-    "latency_s": 13.210475752083193
+    "latency_s": 13.210475752083193,
+    "share_4b": 0.26002055498458376
    },
    "accurate": {
     "quality": 0.6518864319647484,
-    "latency_s": 26.97150179546259
+    "latency_s": 26.97150179546259,
+    "share_4b": 0.943884892086331
    }
   },
   "remote -> 4B (flag 10% of familiar)": {
@@ -203,15 +215,18 @@
    ],
    "fast": {
     "quality": 0.4633743162283726,
-    "latency_s": 10.246860822553227
+    "latency_s": 10.246860822553227,
+    "share_4b": 0.07297019527235354
    },
    "balanced": {
     "quality": 0.589137883582605,
-    "latency_s": 19.202780367925822
+    "latency_s": 19.202780367925822,
+    "share_4b": 0.5660842754367934
    },
    "accurate": {
     "quality": 0.6550412281458939,
-    "latency_s": 27.10915196003505
+    "latency_s": 27.10915196003505,
+    "share_4b": 0.9434737923946557
    }
   },
   "remote -> topic routing (flag 10% of familiar)": {
@@ -223,15 +238,18 @@
    ],
    "fast": {
     "quality": 0.4568652377768481,
-    "latency_s": 7.972497828462944
+    "latency_s": 7.972497828462944,
+    "share_4b": 0.015416238437821172
    },
    "balanced": {
     "quality": 0.5491885864122876,
-    "latency_s": 13.924436578365768
+    "latency_s": 13.924436578365768,
+    "share_4b": 0.34141829393627954
    },
    "accurate": {
     "quality": 0.6538782157434476,
-    "latency_s": 26.99101811498583
+    "latency_s": 26.99101811498583,
+    "share_4b": 0.9282631038026722
    }
   },
   "remote -> topic + difficulty (flag 10% of familiar)": {
@@ -243,15 +261,133 @@
    ],
    "fast": {
     "quality": 0.4568652377768481,
-    "latency_s": 7.972497828462944
+    "latency_s": 7.972497828462944,
+    "share_4b": 0.015416238437821172
    },
    "balanced": {
     "quality": 0.543603852543895,
-    "latency_s": 13.644006716573745
+    "latency_s": 13.644006716573745,
+    "share_4b": 0.3227132579650565
    },
    "accurate": {
     "quality": 0.6538782157434476,
-    "latency_s": 26.98804192958907
+    "latency_s": 26.98804192958907,
+    "share_4b": 0.9278520041109969
+   }
+  },
+  "remote -> topic + difficulty, heavy x1.1 (flag 10% of familiar)": {
+   "auc": 0.5745217191317682,
+   "gain_vs_topic": -0.002512551778566685,
+   "gain_ci": [
+    -0.004934198093777953,
+    -0.00026928959789616636
+   ],
+   "fast": {
+    "quality": 0.4568652377768481,
+    "latency_s": 7.972497828462944,
+    "share_4b": 0.015416238437821172
+   },
+   "balanced": {
+    "quality": 0.5570673674462588,
+    "latency_s": 14.67938068673242,
+    "share_4b": 0.4349434737923947
+   },
+   "accurate": {
+    "quality": 0.6550412281458939,
+    "latency_s": 27.10915196003505,
+    "share_4b": 0.9434737923946557
+   }
+  },
+  "remote -> topic + difficulty, heavy x1.15 (flag 10% of familiar)": {
+   "auc": 0.5730190418768148,
+   "gain_vs_topic": -0.004015229033520029,
+   "gain_ci": [
+    -0.0065142820478582665,
+    -0.0016303325645400575
+   ],
+   "fast": {
+    "quality": 0.4568652377768481,
+    "latency_s": 7.972497828462944,
+    "share_4b": 0.015416238437821172
+   },
+   "balanced": {
+    "quality": 0.5589173160587974,
+    "latency_s": 14.867101225432823,
+    "share_4b": 0.44809866392600206
+   },
+   "accurate": {
+    "quality": 0.6550412281458939,
+    "latency_s": 27.10915196003505,
+    "share_4b": 0.9434737923946557
+   }
+  },
+  "remote -> topic + difficulty, heavy x1.25 (flag 10% of familiar)": {
+   "auc": 0.5702452496393873,
+   "gain_vs_topic": -0.006789021270947604,
+   "gain_ci": [
+    -0.009578842769811937,
+    -0.004080243978080301
+   ],
+   "fast": {
+    "quality": 0.4568652377768481,
+    "latency_s": 7.972497828462944,
+    "share_4b": 0.015416238437821172
+   },
+   "balanced": {
+    "quality": 0.560150615133823,
+    "latency_s": 15.184875947058,
+    "share_4b": 0.4674203494347379
+   },
+   "accurate": {
+    "quality": 0.6550412281458939,
+    "latency_s": 27.10915196003505,
+    "share_4b": 0.9434737923946557
+   }
+  },
+  "remote -> topic + difficulty, heavy x1.5 (flag 10% of familiar)": {
+   "auc": 0.5668283141911927,
+   "gain_vs_topic": -0.01020595671914215,
+   "gain_ci": [
+    -0.013326998742483104,
+    -0.007036166902257274
+   ],
+   "fast": {
+    "quality": 0.4568652377768481,
+    "latency_s": 7.972497828462944,
+    "share_4b": 0.015416238437821172
+   },
+   "balanced": {
+    "quality": 0.5683521257932772,
+    "latency_s": 16.399193443107425,
+    "share_4b": 0.5118191161356629
+   },
+   "accurate": {
+    "quality": 0.6550412281458939,
+    "latency_s": 27.10915196003505,
+    "share_4b": 0.9434737923946557
+   }
+  },
+  "remote -> topic + difficulty, heavy x2.0 (flag 10% of familiar)": {
+   "auc": 0.5641490349932635,
+   "gain_vs_topic": -0.012885235917071358,
+   "gain_ci": [
+    -0.016430313602961,
+    -0.009505463679617293
+   ],
+   "fast": {
+    "quality": 0.4568652377768481,
+    "latency_s": 7.972497828462944,
+    "share_4b": 0.015416238437821172
+   },
+   "balanced": {
+    "quality": 0.5824308855446717,
+    "latency_s": 18.3700566451013,
+    "share_4b": 0.5529290853031861
+   },
+   "accurate": {
+    "quality": 0.6550412281458939,
+    "latency_s": 27.10915196003505,
+    "share_4b": 0.9434737923946557
    }
   },
   "remote -> 4B (flag 20% of familiar)": {
@@ -263,15 +399,18 @@
    ],
    "fast": {
     "quality": 0.4633743162283726,
-    "latency_s": 10.246860822553227
+    "latency_s": 10.246860822553227,
+    "share_4b": 0.07297019527235354
    },
    "balanced": {
     "quality": 0.6147843899139327,
-    "latency_s": 22.816307282092573
+    "latency_s": 22.816307282092573,
+    "share_4b": 0.7009249743062693
    },
    "accurate": {
     "quality": 0.6558442509081471,
-    "latency_s": 27.289836148740044
+    "latency_s": 27.289836148740044,
+    "share_4b": 0.9716341212744091
    }
   },
   "remote -> topic routing (flag 20% of familiar)": {
@@ -283,15 +422,18 @@
    ],
    "fast": {
     "quality": 0.45572842384213813,
-    "latency_s": 7.6220270221103
+    "latency_s": 7.6220270221103,
+    "share_4b": 0.0051387461459403904
    },
    "balanced": {
     "quality": 0.547566723907929,
-    "latency_s": 13.76589143656687
+    "latency_s": 13.76589143656687,
+    "share_4b": 0.3097636176772867
    },
    "accurate": {
     "quality": 0.6522388407755333,
-    "latency_s": 26.97215912703745
+    "latency_s": 26.97215912703745,
+    "share_4b": 0.9297019527235355
    }
   },
   "remote -> topic + difficulty (flag 20% of familiar)": {
@@ -303,15 +445,133 @@
    ],
    "fast": {
     "quality": 0.45572842384213813,
-    "latency_s": 7.6220270221103
+    "latency_s": 7.6220270221103,
+    "share_4b": 0.0051387461459403904
    },
    "balanced": {
     "quality": 0.5408674530976613,
-    "latency_s": 13.39754851602935
+    "latency_s": 13.39754851602935,
+    "share_4b": 0.2892086330935252
    },
    "accurate": {
     "quality": 0.6522388407755333,
-    "latency_s": 26.968713249637247
+    "latency_s": 26.968713249637247,
+    "share_4b": 0.9292908530318602
+   }
+  },
+  "remote -> topic + difficulty, heavy x1.1 (flag 20% of familiar)": {
+   "auc": 0.5729844068606541,
+   "gain_vs_topic": -0.004049864049680774,
+   "gain_ci": [
+    -0.0066296779207687395,
+    -0.0016356153059178793
+   ],
+   "fast": {
+    "quality": 0.45572842384213813,
+    "latency_s": 7.6220270221103,
+    "share_4b": 0.0051387461459403904
+   },
+   "balanced": {
+    "quality": 0.5586680697471988,
+    "latency_s": 15.157829717021023,
+    "share_4b": 0.4748201438848921
+   },
+   "accurate": {
+    "quality": 0.6558442509081471,
+    "latency_s": 27.289836148740044,
+    "share_4b": 0.9716341212744091
+   }
+  },
+  "remote -> topic + difficulty, heavy x1.15 (flag 20% of familiar)": {
+   "auc": 0.5706434579801389,
+   "gain_vs_topic": -0.006390812930195944,
+   "gain_ci": [
+    -0.00925379656425016,
+    -0.0037736912184377918
+   ],
+   "fast": {
+    "quality": 0.45572842384213813,
+    "latency_s": 7.6220270221103,
+    "share_4b": 0.0051387461459403904
+   },
+   "balanced": {
+    "quality": 0.5621624171264383,
+    "latency_s": 15.441135621045213,
+    "share_4b": 0.4970195272353546
+   },
+   "accurate": {
+    "quality": 0.6558442509081471,
+    "latency_s": 27.289836148740044,
+    "share_4b": 0.9716341212744091
+   }
+  },
+  "remote -> topic + difficulty, heavy x1.25 (flag 20% of familiar)": {
+   "auc": 0.5664167543161002,
+   "gain_vs_topic": -0.01061751659423471,
+   "gain_ci": [
+    -0.01380329634947922,
+    -0.0075689985626651215
+   ],
+   "fast": {
+    "quality": 0.45572842384213813,
+    "latency_s": 7.6220270221103,
+    "share_4b": 0.0051387461459403904
+   },
+   "balanced": {
+    "quality": 0.5647209417353226,
+    "latency_s": 15.990163537017013,
+    "share_4b": 0.5321685508735868
+   },
+   "accurate": {
+    "quality": 0.6558442509081471,
+    "latency_s": 27.289836148740044,
+    "share_4b": 0.9716341212744091
+   }
+  },
+  "remote -> topic + difficulty, heavy x1.5 (flag 20% of familiar)": {
+   "auc": 0.5620398444707806,
+   "gain_vs_topic": -0.014994426439554287,
+   "gain_ci": [
+    -0.01865979431289063,
+    -0.011494655511140806
+   ],
+   "fast": {
+    "quality": 0.45572842384213813,
+    "latency_s": 7.6220270221103,
+    "share_4b": 0.0051387461459403904
+   },
+   "balanced": {
+    "quality": 0.5786378230125111,
+    "latency_s": 17.90490461939894,
+    "share_4b": 0.602672147995889
+   },
+   "accurate": {
+    "quality": 0.6558442509081471,
+    "latency_s": 27.289836148740044,
+    "share_4b": 0.9716341212744091
+   }
+  },
+  "remote -> topic + difficulty, heavy x2.0 (flag 20% of familiar)": {
+   "auc": 0.5594339069287961,
+   "gain_vs_topic": -0.017600363981538747,
+   "gain_ci": [
+    -0.021717270300503404,
+    -0.013822046112355874
+   ],
+   "fast": {
+    "quality": 0.45572842384213813,
+    "latency_s": 7.6220270221103,
+    "share_4b": 0.0051387461459403904
+   },
+   "balanced": {
+    "quality": 0.6035964052367394,
+    "latency_s": 21.400569171246058,
+    "share_4b": 0.6770811921891059
+   },
+   "accurate": {
+    "quality": 0.6558442509081471,
+    "latency_s": 27.289836148740044,
+    "share_4b": 0.9716341212744091
    }
   }
  },
@@ -386,6 +646,81 @@
     "latency_s": 25.575016427909823
    }
   },
+  "flag 10% of familiar -> topic + difficulty, heavy x1.1": {
+   "flagged": 0.14393939393939395,
+   "fast": {
+    "quality": 0.46052057216419495,
+    "latency_s": 6.496747270791831
+   },
+   "balanced": {
+    "quality": 0.5745027045839447,
+    "latency_s": 11.912418539134595
+   },
+   "accurate": {
+    "quality": 0.6572746874653188,
+    "latency_s": 25.575016427909823
+   }
+  },
+  "flag 10% of familiar -> topic + difficulty, heavy x1.15": {
+   "flagged": 0.14393939393939395,
+   "fast": {
+    "quality": 0.46052057216419495,
+    "latency_s": 6.496747270791831
+   },
+   "balanced": {
+    "quality": 0.5770279571091972,
+    "latency_s": 12.032851995965103
+   },
+   "accurate": {
+    "quality": 0.6572746874653188,
+    "latency_s": 25.575016427909823
+   }
+  },
+  "flag 10% of familiar -> topic + difficulty, heavy x1.25": {
+   "flagged": 0.14393939393939395,
+   "fast": {
+    "quality": 0.46052057216419495,
+    "latency_s": 6.496747270791831
+   },
+   "balanced": {
+    "quality": 0.5795532096344497,
+    "latency_s": 12.161201146831761
+   },
+   "accurate": {
+    "quality": 0.6572746874653188,
+    "latency_s": 25.575016427909823
+   }
+  },
+  "flag 10% of familiar -> topic + difficulty, heavy x1.5": {
+   "flagged": 0.14393939393939395,
+   "fast": {
+    "quality": 0.46052057216419495,
+    "latency_s": 6.496747270791831
+   },
+   "balanced": {
+    "quality": 0.5814471490283891,
+    "latency_s": 12.290497156909396
+   },
+   "accurate": {
+    "quality": 0.6572746874653188,
+    "latency_s": 25.575016427909823
+   }
+  },
+  "flag 10% of familiar -> topic + difficulty, heavy x2.0": {
+   "flagged": 0.14393939393939395,
+   "fast": {
+    "quality": 0.46052057216419495,
+    "latency_s": 6.496747270791831
+   },
+   "balanced": {
+    "quality": 0.5827097752910154,
+    "latency_s": 12.398831613265278
+   },
+   "accurate": {
+    "quality": 0.6572746874653188,
+    "latency_s": 25.575016427909823
+   }
+  },
   "flag 20% of familiar -> 4B": {
    "flagged": 0.26325757575757575,
    "fast": {
@@ -429,6 +764,81 @@
    "accurate": {
     "quality": 0.6578366255272569,
     "latency_s": 25.579718416595902
+   }
+  },
+  "flag 20% of familiar -> topic + difficulty, heavy x1.1": {
+   "flagged": 0.26325757575757575,
+   "fast": {
+    "quality": 0.45732816272178545,
+    "latency_s": 6.2863820934609596
+   },
+   "balanced": {
+    "quality": 0.5760091526813018,
+    "latency_s": 12.031753232326968
+   },
+   "accurate": {
+    "quality": 0.6578366255272569,
+    "latency_s": 25.590224702107673
+   }
+  },
+  "flag 20% of familiar -> topic + difficulty, heavy x1.15": {
+   "flagged": 0.26325757575757575,
+   "fast": {
+    "quality": 0.45732816272178545,
+    "latency_s": 6.2863820934609596
+   },
+   "balanced": {
+    "quality": 0.5823222839944331,
+    "latency_s": 12.3389630474114
+   },
+   "accurate": {
+    "quality": 0.6578366255272569,
+    "latency_s": 25.590224702107673
+   }
+  },
+  "flag 20% of familiar -> topic + difficulty, heavy x1.25": {
+   "flagged": 0.26325757575757575,
+   "fast": {
+    "quality": 0.45732816272178545,
+    "latency_s": 6.2863820934609596
+   },
+   "balanced": {
+    "quality": 0.5861101627823119,
+    "latency_s": 12.60762569926809
+   },
+   "accurate": {
+    "quality": 0.6578366255272569,
+    "latency_s": 25.590224702107673
+   }
+  },
+  "flag 20% of familiar -> topic + difficulty, heavy x1.5": {
+   "flagged": 0.26325757575757575,
+   "fast": {
+    "quality": 0.45732816272178545,
+    "latency_s": 6.2863820934609596
+   },
+   "balanced": {
+    "quality": 0.5900784167505659,
+    "latency_s": 13.156564260260987
+   },
+   "accurate": {
+    "quality": 0.6578366255272569,
+    "latency_s": 25.590224702107673
+   }
+  },
+  "flag 20% of familiar -> topic + difficulty, heavy x2.0": {
+   "flagged": 0.26325757575757575,
+   "fast": {
+    "quality": 0.45732816272178545,
+    "latency_s": 6.2863820934609596
+   },
+   "balanced": {
+    "quality": 0.5914787840600241,
+    "latency_s": 13.774041169870635
+   },
+   "accurate": {
+    "quality": 0.6578366255272569,
+    "latency_s": 25.590224702107673
    }
   }
  }

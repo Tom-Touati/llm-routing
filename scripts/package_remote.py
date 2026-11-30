@@ -34,6 +34,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--flag", type=float, default=0.10)
     ap.add_argument("--fallback", choices=["heavy", "topic", "topic_difficulty"], default="topic_difficulty")
+    ap.add_argument("--heavy-weight", type=float, default=2.0,
+                    help="topic fallbacks: the heavy model's predicted quality counts this many times")
     a_ = ap.parse_args()
     meta = json.loads((ART / "router.json").read_text())
     arms = meta["arm_ids"]
@@ -68,7 +70,7 @@ def main():
             pickle.dump(td, fh)
         print("difficulty slope per model:", dict(zip(arms, np.round(td.b_, 3))))
     meta["remote"] = {"detector": "local_knn5", "threshold": t, "k": 5, "flag_familiar": a_.flag,
-                      "heavy_arm": "qwen3-4b", "fallback": a_.fallback,
+                      "heavy_arm": "qwen3-4b", "fallback": a_.fallback, "heavy_weight": a_.heavy_weight,
                       "modes": ["balanced", "accurate", "deep"] if a_.fallback == "heavy" else ["fast", "balanced", "accurate", "deep"], "n_reference": int(len(train)),
                       "source": "scripts/package_remote.py; evidence reports/remote/results.md, detectors.md"}
     (ART / "router.json").write_text(json.dumps(meta, indent=2))

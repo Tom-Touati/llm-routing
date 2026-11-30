@@ -4,6 +4,7 @@ different quality, depth and latency."""
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -84,7 +85,8 @@ def load_pool(config_path: str | Path | None = None, profile_path: str | Path | 
     if arm_ids:  # extra (same-size comparison) arms only when asked for by id
         arms = [a for a in arms + [Arm(**x) for x in cfg.get("extra_arms", [])] if a.id in arm_ids]
     profiles = {mid: default_profile(spec.params_b) for mid, spec in models.items()}
-    ppath = Path(profile_path or repo_path("artifacts", "cpu_profile.json"))
+    # LLMR_CPU_PROFILE lets an evaluation pin the speed profile (results depend on the machine's relative speeds)
+    ppath = Path(profile_path or os.environ.get("LLMR_CPU_PROFILE") or repo_path("artifacts", "cpu_profile.json"))
     if ppath.exists():
         measured = json.loads(ppath.read_text())
         for mid, p in measured.get("models", {}).items():

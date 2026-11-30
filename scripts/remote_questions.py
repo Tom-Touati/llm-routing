@@ -49,6 +49,8 @@ OUT = ROOT / "reports" / "remote"
 K = 5
 FLAG_FAMILIAR = 0.10          # requirement: at most 10% of familiar questions sent to the heavy model
 LEVELS = [0.10, 0.20]
+HEAVY_WEIGHTS = [1.1, 1.15, 1.25, 1.5, 2.0]    # extra weight on Qwen3-4B's predicted quality for unfamiliar questions
+WEIGHT_LEVELS = [0.10, 0.20]                   # flag levels at which the weighted variants are evaluated (shipped: 0.10, x1.15)
 DETECTOR = "local_knn5"       # best of five detectors (reports/remote/detectors.md)
 
 
@@ -114,6 +116,11 @@ def main():
             pol[f"remote -> 4B (flag {int(p*100)}% of familiar)"] = (np.where(f, force, pc.q), lc, flags[p], "4B")
             pol[f"remote -> topic routing (flag {int(p*100)}% of familiar)"] = (np.where(f, pt.q, pc.q), np.where(f, lt, lc), flags[p], "topic")
             pol[f"remote -> topic + difficulty (flag {int(p*100)}% of familiar)"] = (np.where(f, qd, pc.q), np.where(f, lt, lc), flags[p], "topic")
+            if p in WEIGHT_LEVELS:
+                for w in HEAVY_WEIGHTS:
+                    qw = qd.copy()
+                    qw[:, k4] *= w      # the heavy model's predicted chance of being right counts w times
+                    pol[f"remote -> topic + difficulty, heavy x{w} (flag {int(p*100)}% of familiar)"] =(np.where(f, qw, pc.q), np.where(f, lt, lc), flags[p], "topic")
         for name, (q, l, flag, kind) in pol.items():
             ch = rows_choice.setdefault(name, {"sweep": [[] for _ in lam], **{m: [] for m in modes}})
             for j, lm in enumerate(lam):
@@ -155,7 +162,7 @@ def main():
         row = {"auc": a, "gain_vs_topic": a - auc(ps["topic"]), "gain_ci": [float(np.quantile(g, .025)), float(np.quantile(g, .975))]}
         for m in modes:
             c = np.concatenate(ch[m])
-            row[m] = {"quality": float(Q[i, c].mean()), "latency_s": float(L[i, c].mean())}
+            row[m] = {"quality": float(Q[i, c].mean()), "latency_s": float(L[i, c].mean()), "share_4b": float((c == k4).mean())}
         res["policies"][name] = row
     tot = sum(d["n"] for d in det.values())
     res["overall_detection"] = {f"{int(p*100)}%": {"remote_caught": sum(d[f"caught_{int(p*100)}"] * d["n"] for d in det.values()) / tot,
@@ -178,13 +185,16 @@ def main():
     fam_cost = {}
     for p in [0.0] + LEVELS:
         fl = sf > np.quantile(vs, 1 - p) if p > 0 else np.zeros(len(fr), bool)
-        for kind in (["4B", "topic routing", "topic + difficulty"] if p > 0 else ["-"]):
+        kinds = ["4B", "topic routing", "topic + difficulty"] + ([f"topic + difficulty, heavy x{w}" for w in HEAVY_WEIGHTS] if p in WEIGHT_LEVELS else [])
+        for kind in (kinds if p > 0 else ["-"]):
             row = {"flagged": float(fl.mean())}
             for m, cfg in modes.items():
                 mask = arm_mask(cfg, arms, deep_capable)
-                if kind in ("topic routing", "topic + difficulty"):
+                if kind.startswith("topic"):
                     f = fl[:, None]
-                    alt = ptp.q if kind == "topic routing" else qdf
+                    alt = ptp.q if kind == "topic routing" else qdf.copy()
+                    if "heavy x" in kind:
+                        alt[:, k4] *= float(kind.split("heavy x")[1])
                     c = np.asarray(decide(cfg, replace(pc, q=np.where(f, alt, pc.q)), np.where(f, ltp, lc), mask), int)
                 else:
                     c = np.asarray(decide(cfg, pc, lc, mask), int)
@@ -206,7 +216,7 @@ def main():
     md += ["", "## On questions from a never-seen dataset", "",
            "| policy | fast | balanced | accurate | AUC (all speeds), gain vs topic (95% CI) |", "|---|---|---|---|---|"]
     for name, r in res["policies"].items():
-        md.append(f"| {name} | " + " | ".join(f"{r[m]['quality']:.3f} · {r[m]['latency_s']:.1f} s" for m in modes)
+        md.append(f"| {name} | " + " | ".join(f"{r[m]['quality']:.3f} · {r[m]['latency_s']:.1f} s · 4B {r[m]['share_4b']:.0%}" for m in modes)
                   + f" | {r['auc']:.4f}, {r['gain_vs_topic']:+.4f} [{r['gain_ci'][0]:+.4f}, {r['gain_ci'][1]:+.4f}] |")
     md += ["", "AUC caveat: a speed budget below a policy's fastest point is credited with that point's quality, so "
            "always-4B's AUC is flattered; compare policies by mode.", "",

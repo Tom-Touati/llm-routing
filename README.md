@@ -111,8 +111,9 @@ question ─► embed (bge-small, ONNX, CPU) ─► cluster router: graded past 
 * **Unfamiliar questions.** A detector measures how far a question sits from its closest labelled
   training questions, relative to how tightly those sit together. This local-density ratio was
   the best of five detectors, with AUROC 0.77 on unseen datasets. Above a threshold set so that
-  a fifth of familiar questions are flagged, the clusters are not trusted: the question is
-  routed by the topic table, shifted by a general difficulty measure, and marked for labelling.
+  a tenth of familiar questions are flagged, the clusters are not trusted: the question is
+  routed by the topic table, shifted by a general difficulty measure, with Qwen3-4B's predicted
+  quality counted ×1.15 as a caution premium, and marked for labelling.
   `scripts/package_remote.py --fallback heavy` sends such questions to Qwen3-4B instead.
 * **Thresholds from an accepted error rate.** Every threshold is set from a stated error budget:
   fast mode's time budget, the hallucination warning, the small-model margin, and the
@@ -157,11 +158,19 @@ quality–latency curve traced by each router across operating points fixed befo
   |---|---|
   | new questions from known datasets (fresh test) | +0.0072 [+0.0029, +0.0113] |
   | a whole dataset (leave one out, 16 folds) | −0.0030 [−0.0054, −0.0008] |
-  | … with unfamiliar questions routed by topic + difficulty (shipped) | +0.0001 [−0.0018, +0.0019] |
-  | … with unfamiliar questions sent to Qwen3-4B (`--fallback heavy`) | +0.0136 [+0.0072, +0.0194] |
+  | … with unfamiliar questions routed by topic + difficulty | +0.0008 [−0.0014, +0.0029] |
+  | … the same with Qwen3-4B counted ×1.15 (shipped) | balanced: 0.559 at 14.9 s, against 0.554 at 14.4 s (router alone) and 0.541 at 13.8 s (topic routing) |
+  | … with unfamiliar questions sent to Qwen3-4B (`--fallback heavy`, 20% flagged) | +0.0136 [+0.0072, +0.0194] |
   | a whole use case (leave one out, first test) | −0.007 overall (−0.032 to +0.011) |
   | 7 public datasets never used (pre-registered) | runs after the label cutoff |
 
+  The shipped gate flags questions above the threshold that marks 10% of familiar questions. On
+  familiar questions it is neutral: 0.577 at 12.0 s, against 0.575 at 11.8 s without it. The
+  all-speeds AUC of the ×1.15 variant reads −0.004 because the weight also pushes the 4B at the
+  fast end of the curve; the per-mode numbers above are the fair comparison. All numbers use the
+  shipped CPU speed profile. On a machine where the small models are relatively slower, the
+  ranking shifts: with the research server's own profile the router alone is +0.0009 against
+  topic routing on unseen datasets ([reports/remote/results_boxC_profile.md](reports/remote/results_boxC_profile.md)).
   The learned gain is an in-distribution gain: the k-means clusters force a new kind of question
   into the nearest existing cluster. The unfamiliar-question gate removes the loss
   ([reports/remote/results.md](reports/remote/results.md), detectors in

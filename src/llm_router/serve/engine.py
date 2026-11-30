@@ -171,6 +171,11 @@ class RouterEngine:
             pred_d = self.basic.predict(x)
             if fallback == "topic_difficulty" and self.difficulty is not None:
                 pred_d = replace(pred_d, q=self.difficulty.adjust(x, pred_d.q))
+            hw = float(self.remote.get("heavy_weight", 1.0))
+            if hw != 1.0 and self.remote.get("heavy_arm") in self.arm_ids:
+                q = pred_d.q.copy()
+                q[:, self.arm_ids.index(self.remote["heavy_arm"])] *= hw   # the heavy model counts hw times
+                pred_d = replace(pred_d, q=q)
             lat = predicted_latency(self.pool, self.arm_ids, x.prompt_tokens, pred_d.tokens)
             choice = int(decide(cfg, pred_d, lat, mask)[0])
         elif is_remote and self.remote.get("heavy_arm") in self.arm_ids:
@@ -186,8 +191,10 @@ class RouterEngine:
             exp.extras["remoteness"] = remote_score
         if is_remote:
             exp.extras["remote"] = True
-            how = {"topic": "routed by topic instead of by similar questions",
-                   "topic_difficulty": "routed by topic and difficulty instead of by similar questions"}.get(
+            hw = float(self.remote.get("heavy_weight", 1.0))
+            extra = f", strongest model counted x{hw:g}" if hw != 1.0 else ""
+            how = {"topic": f"routed by topic instead of by similar questions{extra}",
+                   "topic_difficulty": f"routed by topic and difficulty instead of by similar questions{extra}"}.get(
                        fallback, "sent to the heavier model")
             exp.reason = (f"new kind of question (far from every labelled question: remoteness {remote_score:.2f} > "
                           f"{float(self.remote['threshold']):.2f}): {how}, {self.arm_ids[choice]}")
