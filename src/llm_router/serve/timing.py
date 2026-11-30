@@ -139,7 +139,14 @@ class MachineCalibration:
         offset = {a: float(self.ov_loc[k] - scale * self.ov_ref[k]) for k, a in enumerate(self.arms)}
         lam = self._knee(self.loc["predicted"], self.loc["real"])
         budget, share = self._fast_budget(promise, self.loc["predicted"], self.loc["real"])
-        abs_modes = {"balanced": {"lam": lam, "notes": "knee of this machine's calibration curve"},
+        b = self.modes["balanced"]
+        if b.time_curve == "log_ratio":       # the per-doubling part is scale-free; a seconds part moves to this machine's seconds
+            bal = {"notes": "per-doubling rule: scale-free, the same setting on this machine's speeds"}
+            if b.lam > 0:
+                bal.update(lam=b.lam / scale, beyond_s=b.beyond_s * scale)
+        else:
+            bal = {"lam": lam, "notes": "knee of this machine's calibration curve"}
+        abs_modes = {"balanced": bal,
                      "fast": {"budget_s": budget, "notes": f"product budget {promise:.2f}s on this machine's speeds"}}
         usage = {}
         for name in SPEED_MODES:

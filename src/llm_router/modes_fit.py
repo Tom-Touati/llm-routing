@@ -23,7 +23,9 @@ def _realised(choice, data: RouterData):
 
 
 def fit_modes(router: QualityRouter, val: RouterData, pool: Pool, fast_budget_s: float | None = None,
-              target_share: float = 0.9) -> dict[str, ModeConfig]:
+              target_share: float = 0.9, balanced: dict | None = None) -> dict[str, ModeConfig]:
+    """`balanced`: {"time_curve": "log_ratio", "per_doubling": k} sets balanced by a stated exchange rate (quality per
+    doubling of the wait) instead of the knee of the validation curve in seconds."""
     pred = router.predict(val)
     lat = predicted_latency(pool, val.arm_ids, val.prompt_tokens, pred.tokens)
     deep_cap = [pool.arm(a).deep_capable for a in val.arm_ids]
@@ -64,7 +66,14 @@ def fit_modes(router: QualityRouter, val: RouterData, pool: Pool, fast_budget_s:
     accurate = ModeConfig("accurate", "conservative", beta=best[0], lam=1e-4)
 
     deep = ModeConfig("deep", "depth", w_depth=0.5, lam=1e-4)
-    balanced = ModeConfig("balanced", "tradeoff", lam=lam_bal, notes="knee of validation curve")
+    if balanced and balanced.get("time_curve") == "log_ratio":
+        k, lam, beyond = float(balanced["per_doubling"]), float(balanced.get("lam", 0.0)), float(balanced.get("beyond_s", 0.0))
+        extra = f" + {lam:.2f} per second beyond {beyond:.0f}s" if lam > 0 else ""
+        balanced = ModeConfig("balanced", "tradeoff", time_curve="log_ratio", per_doubling=k, lam=lam, beyond_s=beyond,
+                              notes=f"stated rule: give up at most {k:.2f} quality per doubling of the wait{extra} "
+                                    f"(knee in seconds would be lam = {lam_bal:.4f})")
+    else:
+        balanced = ModeConfig("balanced", "tradeoff", lam=lam_bal, notes="knee of validation curve")
     return {"fast": fast, "balanced": balanced, "accurate": accurate, "deep": deep}, {"fast_budget_s": budget}
 
 

@@ -74,7 +74,11 @@ def test_relative_timing_keeps_choices_on_a_slower_machine(artifact, tmp_path):
         assert a.arm == b.arm
         assert abs(a.explanation.latency_s[a.arm] - 2 * b.explanation.latency_s[b.arm]) < 1e-6
     absolute = engine(timing="absolute")
-    assert absolute.modes["balanced"].lam == cal["absolute_modes"]["balanced"]["lam"]
+    bal = absolute.modes["balanced"]
+    if bal.time_curve == "log_ratio":          # scale-free: the same per-doubling setting on any machine
+        assert bal.per_doubling == relative.modes["balanced"].per_doubling and "lam" not in cal["absolute_modes"]["balanced"]
+    else:
+        assert bal.lam == cal["absolute_modes"]["balanced"]["lam"]
 
 
 def test_fixed_cost_per_call_is_shown_not_scaled(artifact, tmp_path, monkeypatch):
@@ -134,3 +138,52 @@ def test_short_prompt_rule_sends_short_prompts_to_the_configured_model(artifact)
     assert rule.matches("ok") and rule.matches("2+2 equals what here", prompt_tokens=5.0)
     assert rule.matches("please explain how transformers use attention", prompt_tokens=12.0) is None
     assert ShortPromptRule.load({"rules": {"short_prompt": {"enabled": False, "max_words": 2}}}) is None
+
+
+def test_per_doubling_balanced_ignores_machine_speed_and_explains_the_slowdown():
+    """q - k log2(t / t_fastest): multiplying every time by 3.5 changes no choice; the reason names the slowdown."""
+    from llm_router.policy import ModeConfig, Prediction, decide, explain
+    rng = np.random.default_rng(0)
+    q, lat = rng.uniform(0.2, 0.8, (500, 5)), rng.uniform(2, 60, (500, 5))
+    pred = Prediction(q=q, tokens=np.zeros_like(q))
+    cfg = ModeConfig("balanced", "tradeoff", time_curve="log_ratio", per_doubling=0.11)
+    a, b = decide(cfg, pred, lat), decide(cfg, pred, 3.5 * lat)
+    assert (np.asarray(a) == np.asarray(b)).all()
+    # the user's demo case: +0.10 quality, 5 points less risk counted in, 2.66x the wait -> not worth it at 0.11
+    row = Prediction(q=np.array([[0.37, 0.51, 0.61 + 0.05]]), tokens=np.zeros((1, 3)))
+    t = np.array([[3.8, 11.8, 31.4]])
+    c = int(decide(cfg, row, t)[0])
+    assert c != 2
+    reason = explain(cfg, ["s", "m", "l"], row, t, c).reason
+    assert "x the fastest" in reason or "x as long" in reason
+
+
+def test_router_json_modes_without_the_new_fields_still_load():
+    from llm_router.policy import ModeConfig, Prediction, utility
+    old = {"name": "balanced", "kind": "tradeoff", "lam": 0.0173, "budget_s": 5.0, "beta": 1.0, "w_depth": 0.5,
+           "allowed_arms": None, "notes": "knee of validation curve"}
+    cfg = ModeConfig(**old)
+    assert cfg.time_curve == "seconds"
+    pred = Prediction(q=np.array([[0.5, 0.6]]), tokens=np.zeros((1, 2)))
+    assert np.allclose(utility(cfg, pred, np.array([[2.0, 10.0]])), [[0.5 - 0.0346, 0.6 - 0.173]])
+
+
+def test_fit_modes_takes_a_stated_balanced_rule():
+    data, pool = make_synthetic(n=1200, seed=5)
+    tr, va, _ = split_indices(len(data), seed=2)
+    r = KNNRouter(k=16).fit(data.subset(tr))
+    modes, _ = fit_modes(r, data.subset(va), pool, balanced={"time_curve": "log_ratio", "per_doubling": 0.11})
+    assert modes["balanced"].time_curve == "log_ratio" and modes["balanced"].per_doubling == 0.11
+    assert "lam =" in modes["balanced"].notes
+    hyb, _ = fit_modes(r, data.subset(va), pool, balanced={"time_curve": "log_ratio", "per_doubling": 0.08, "lam": 0.02,
+                                                            "beyond_s": 15.0})
+    b = hyb["balanced"]
+    assert (b.per_doubling, b.lam, b.beyond_s) == (0.08, 0.02, 15.0) and "beyond 15s" in b.notes
+
+
+def test_hybrid_adds_a_seconds_cost_only_beyond_its_threshold():
+    from llm_router.policy import ModeConfig, Prediction, slowdown, utility
+    cfg = ModeConfig("balanced", "tradeoff", time_curve="log_ratio", per_doubling=0.08, lam=0.02, beyond_s=15.0)
+    q, lat = np.array([[0.4, 0.5, 0.6]]), np.array([[3.0, 12.0, 40.0]])
+    want = q - 0.08 * np.log2(slowdown(lat)) - 0.02 * np.array([[0.0, 0.0, 25.0]])
+    assert np.allclose(utility(cfg, Prediction(q=q, tokens=np.zeros_like(q)), lat), want)

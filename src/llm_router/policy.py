@@ -27,6 +27,10 @@ class ModeConfig:
     beta: float = 1.0
     w_depth: float = 0.5
     margin: float = 0.1            # economy: accept any model within this chance of being right of the best one
+    time_curve: str = "seconds"    # tradeoff: "seconds" (q - lam * seconds) or "log_ratio" (q - per_doubling *
+                                   # log2(seconds / fastest model's seconds): the same choices on any machine speed)
+    per_doubling: float = 0.0      # log_ratio: quality given up at most for each doubling of the wait
+    beyond_s: float = 0.0          # log_ratio: plus lam per second of the wait beyond this many seconds (lam = 0: none)
     allowed_arms: list[str] | None = None   # None = all non-deep arms (deep mode: all arms)
     notes: str = ""
 
@@ -58,9 +62,17 @@ def arm_mask(mode: ModeConfig, arm_ids: list[str], deep_capable: list[bool]) -> 
     return m if m.any() else np.ones(len(arm_ids), dtype=bool)
 
 
+def slowdown(lat: np.ndarray) -> np.ndarray:
+    """Each model's time over the fastest model's time for the same question (>= 1)."""
+    lat = np.maximum(np.asarray(lat, float), 1e-3)
+    return lat / lat.min(axis=-1, keepdims=True)
+
+
 def utility(mode: ModeConfig, pred: Prediction, lat: np.ndarray) -> np.ndarray:
     q = pred.q
     if mode.kind == "tradeoff":
+        if mode.time_curve == "log_ratio":
+            return q - mode.per_doubling * np.log2(slowdown(lat)) - mode.lam * np.maximum(0.0, lat - mode.beyond_s)
         return q - mode.lam * lat
     if mode.kind == "budget":
         u = q - mode.lam * lat
@@ -127,6 +139,23 @@ def explain(mode: ModeConfig, arm_ids: list[str], pred_row: Prediction, lat_row:
                   if float(lat_row[0, choice]) <= mode.budget_s + 1e-9 else "no model fits the budget, so the fastest one")
     elif chosen == best_q and chosen == fastest:
         reason = "highest predicted quality and also the fastest"
+    elif mode.kind == "tradeoff" and mode.time_curve == "log_ratio":
+        idx = [i for i, a in enumerate(arm_ids) if a in allowed]
+        sd = slowdown(np.asarray(lat_row, float)[0, idx])
+        x = {arm_ids[i]: float(v) for i, v in zip(idx, sd)}
+        k = mode.per_doubling
+        rate = f"{k:.2f} per doubling of the wait" + (f" + {mode.lam:.2f} per second beyond {mode.beyond_s * time_scale:.0f}s"
+                                                      if mode.lam > 0 else "")
+        if chosen == best_q:
+            reason = (f"highest predicted quality ({q[chosen]:.2f}) at {x[chosen]:.1f}x the fastest model's time; "
+                      f"worth it: {mode.name} gives up to {rate} in quality")
+        elif chosen == fastest:
+            reason = (f"fastest; the best model ({best_q}) is {q[best_q] - q[chosen]:+.2f} better but takes "
+                      f"{x[best_q]:.1f}x as long, more than {mode.name} pays ({rate})")
+        else:
+            reason = (f"{x[chosen]:.1f}x the fastest model's time for {q[chosen] - q[fastest]:+.2f} quality; the best "
+                      f"({best_q}) adds {q[best_q] - q[chosen]:+.2f} for {x[best_q] / x[chosen]:.1f}x more time, "
+                      f"under {mode.name}'s {rate}")
     elif chosen == best_q:
         reason = f"highest predicted quality ({q[chosen]:.2f}), worth the extra time in {mode.name} mode"
     elif chosen == fastest:

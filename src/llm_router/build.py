@@ -50,6 +50,8 @@ class Recipe:
     gate_modes: tuple = ("fast", "balanced", "accurate", "deep")
     inner_seed: int = 14
     val_share: float = 0.18
+    balanced: dict | None = None                  # None: knee in seconds (shipped); {"time_curve": "log_ratio",
+                                                  # "per_doubling": k[, "lam": l, "beyond_s": s]}: a stated rule
 
 
 def risk_model(router: QualityRouter) -> QualityRouter:
@@ -81,8 +83,10 @@ class ArtifactBuilder:
 
     def modes(self, ours: QualityRouter, basic: QualityRouter):
         ours_tr = ours.clone().fit(self.tr)
-        modes, info = fit_modes(ours_tr, self.va, self.pool, fast_budget_s=self.recipe.fast_promise_s)
-        bmodes, _ = fit_modes(basic.clone().fit(self.tr), self.va, self.pool, fast_budget_s=self.recipe.fast_promise_s)
+        modes, info = fit_modes(ours_tr, self.va, self.pool, fast_budget_s=self.recipe.fast_promise_s,
+                                balanced=self.recipe.balanced)
+        bmodes, _ = fit_modes(basic.clone().fit(self.tr), self.va, self.pool, fast_budget_s=self.recipe.fast_promise_s,
+                              balanced=self.recipe.balanced)
         return modes, bmodes, info, ours_tr
 
     def calibration(self, ours_tr: QualityRouter, out: Path) -> None:
