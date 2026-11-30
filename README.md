@@ -14,6 +14,23 @@ locally on CPU through llama.cpp. For every model it predicts **how good the ans
 Every answer shows the selected model, the predicted quality and latency of every model, a one-line
 reason, and (with `--vs-basic`) what plain topic routing would have chosen.
 
+**How balanced prices waiting.** The shipped rule charges a fixed amount of quality per second
+(q − λ·t, λ = 0.017 at the knee). It can instead charge per *doubling* of the wait against the fastest
+model, q − κ·log₂(t / t_fastest), which makes the same choices on any machine speed, optionally plus a
+per-second cost beyond a threshold (`build.Recipe.balanced`). On 4,479 validation questions
+(`reports/balanced_tradeoff/`, ** p < 0.01):
+
+| balanced setting | quality vs shipped | mean / p90 / geometric-mean s | Qwen3-4B / 0.6B share |
+|---|---|---|---|
+| shipped: λ = 0.017 per second | 0.566 | 10.4 / 18.5 / 7.9 | 18% / 18% |
+| κ = 0.11 per doubling | −0.038\*\* | 10.1 / 24.4 / 5.7 | 9% / 32% |
+| κ = 0.10 per doubling | +0.007 | 12.3 / 28.8 / 7.2 | 16% / 20% |
+| κ = 0.08 + 0.02 per second beyond 15 s | −0.007 | 10.0 / 17.7 / 7.4 | 16% / 22% |
+| κ = 0.10 + 0.01 per second beyond 15 s | −0.030\*\* | 9.0 / 18.1 / 6.1 | 5% / 28% |
+
+Each rule wins on its own yardstick: per doubling is about 0.02 better at equal geometric-mean time,
+per second about 0.035 better at equal mean time and with shorter long waits.
+
 Everything runs locally: no paid APIs, no cloud services, no keys. Larger models were used only
 offline, to grade the training data.
 
