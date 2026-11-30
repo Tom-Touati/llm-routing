@@ -1,8 +1,12 @@
 What is the capital of Canada?
 
-Write a Python function that returns the n-th Fibonacci number using memoization.
+Classify the intent of this customer message as one of: card_lost, refund_request, billing_question, account_access. Message: "I was charged twice for the same subscription this month, can you help?"
 
-Our team had 1,240 support tickets in March and 1,550 in April. By what percentage did the ticket volume grow, and if growth continues at the same rate, roughly how many tickets should we expect in May?
+Which gas do plants absorb from the air for photosynthesis? Answer with one of: oxygen, nitrogen, carbon dioxide, hydrogen.
+
+Extract the invoice number, the total amount and the due date from this text as JSON: "Invoice INV-20931 from Northwind Ltd. Amount due: $4,812.50. Please pay by 15 January 2027."
+
+Rewrite this email to sound more professional: "hey, the report is late again, need it by tomorrow or we're in trouble."
 
 Summarize this conversation in two sentences:
 Dana: Hi Mark, the vendor says the server migration slips to next Friday.
@@ -10,14 +14,22 @@ Mark: That clashes with the quarter-end freeze. Can they do Wednesday?
 Dana: I asked. Wednesday works if we approve overtime for their team.
 Mark: Fine, approve it, but cap it at 10 hours. Please tell finance.
 
-Classify the intent of this customer message as one of: card_lost, refund_request, billing_question, account_access. Message: "I was charged twice for the same subscription this month, can you help?"
+Answer the question using only the passage. Passage: "Employees may carry over up to five unused vacation days into the next calendar year. Carried-over days must be used by 31 March, after which they expire. Employees in their first year of service may not carry over any days." Question: An employee who joined two years ago has eight unused days at the end of December. How many can they still use on 15 April?
 
-Rewrite this email to sound more professional: "hey, the report is late again, need it by tomorrow or we're in trouble."
+You have these functions: [{"name": "get_weather", "description": "Current weather for a city", "parameters": {"type": "object", "properties": {"city": {"type": "string"}, "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]}}, "required": ["city"]}}, {"name": "book_meeting_room", "description": "Book a room", "parameters": {"type": "object", "properties": {"room": {"type": "string"}, "date": {"type": "string"}, "start": {"type": "string"}, "hours": {"type": "number"}}, "required": ["room", "date", "start"]}}]. Reply with the function call as JSON. Request: "Book the Orion room on 2027-02-03 from 14:00 for two hours."
 
-Explain the difference between a process and a thread, and when you would use each.
+Write a Python function that returns the n-th Fibonacci number using memoization.
+
+Given the tables CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, country TEXT); CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, amount REAL, created_at TEXT); write a SQL query that returns the three countries with the highest total order amount in 2026, with their totals, highest first.
+
+This Python code is meant to remove duplicates from a list while keeping the order, but it returns the wrong result. Explain the bug and fix it: def dedupe(xs): seen = set(); return [x for x in xs if x not in seen or seen.add(x)]
+
+Our team had 1,240 support tickets in March and 1,550 in April. By what percentage did the ticket volume grow, and if growth continues at the same rate, roughly how many tickets should we expect in May?
 
 A warehouse ships 3 kinds of boxes: small boxes weigh 2 kg, medium 5 kg and large 9 kg. A truck carries 14 small, 9 medium and 6 large boxes. What is the total weight, and how many more medium boxes could it take before reaching 200 kg?
 
-Extract the invoice number, the total amount and the due date from this text as JSON: "Invoice INV-20931 from Northwind Ltd. Amount due: $4,812.50. Please pay by 15 January 2027."
+Explain the difference between a process and a thread, and when you would use each.
 
 Prove that the square root of 2 is irrational.
+
+Draft a short, friendly Slack announcement in Hebrew telling the team that the office will be closed next Thursday for maintenance and that everyone should work from home.
