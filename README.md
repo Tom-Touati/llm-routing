@@ -133,6 +133,17 @@ question ─► embed (bge-small, ONNX, CPU) ─► cluster router: graded past 
   routed by the topic table, shifted by a general difficulty measure, with Qwen3-4B's predicted
   quality counted ×1.15 as a caution premium, and marked for labelling.
   Setting the gate's `fallback` to `heavy` in `src/llm_router/build.py` sends such questions to Qwen3-4B instead.
+* **High-stakes requests.** A judge-trained detector flags requests where a wrong, incomplete or late
+  answer could cause serious harm: emergencies and safety incidents, security breaches, legal or
+  regulatory exposure, decisions that change the company's future. A flagged request is answered as
+  in accurate mode whatever mode was asked for, with a warning to have a person check it. The
+  detector is a logistic regression on the router's own embedding plus hand features, trained on
+  2,320 requests a Qwen3-8B judge rated twice (rubric in both orders; 95.7% agreement on high vs not),
+  including 360 matched pairs of a high-stakes request and a routine look-alike on the same topic.
+  Held out: AUROC 0.93 (a keyword rule: 0.66, +0.275\*\*), recall 89% at a threshold set for 90% on
+  development data; it escalates 8% of ordinary traffic, about +2 s per request on average in balanced
+  mode. On high-stakes requests, escalating from fast mode buys +0.10\*\* answer quality for 6.5 s
+  ([reports/consequence/results.md](reports/consequence/results.md)).
 * **Thresholds from an accepted error rate.** Every threshold is set from a stated error budget:
   fast mode's time budget, the hallucination warning, the small-model margin, and the
   unfamiliar-question gate. Each is the least restrictive setting that meets the budget on
