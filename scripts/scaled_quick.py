@@ -2,9 +2,8 @@
 
   python scripts/scaled_quick.py   -> reports/balanced_tradeoff/scaled_quick.md
 
-score = q x (1 + X (s - mean s)), s = time score = clip(1 - log2(slowdown vs the fastest model) / 3, 0, 1)
-(1 = fastest, 0 = 8x slower or more), centred on the mean over the allowed models for that question. X = how far time
-can move a model's score, in percent of its accuracy score. Compared with the old per-second rule (q - 0.0173 s) on the
+score = q x (1 + X (2 s - 1)), s = time score = clip(1 - log2(slowdown vs the fastest model) / 3, 0, 1)
+(1 = fastest, 0 = 8x slower or more): the fastest model gets x (1 + X), a model 8x slower or more x (1 - X). Compared with the old per-second rule (q - 0.0173 s) on the
 same validation questions; no hallucination penalty in any row. Validation only: a quick screen, not a selection on
 held-out data.
 """
@@ -21,7 +20,7 @@ from llm_router.eval.stats import stratified_bootstrap_weights
 from llm_router.io_utils import repo_path
 from llm_router.policy import ModeConfig, Prediction, arm_mask, decide, predicted_latency, slowdown
 
-GRID = [0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1.0]
+GRID = [0.1, 0.15, 0.2, 0.225, 0.25, 0.275, 0.3, 0.35, 0.4, 0.5]
 
 
 def main():
@@ -38,20 +37,20 @@ def main():
     q = np.where(mask[None, :], pred.q, -np.inf)
     s = np.clip(1 - np.log2(slowdown(np.where(mask[None, :], lat_hat, np.inf))) / 3, 0, 1)
     s = np.where(mask[None, :], s, np.nan)
-    sbar = np.nanmean(s, axis=1, keepdims=True)
+    # fixed centre: factors run exactly from 1 - X (8x slower or more) to 1 + X (the fastest model)
     choices = {"old per-second rule (lam 0.0173)": np.asarray(decide(ModeConfig("b", "tradeoff", lam=0.0172824), pred, lat_hat, mask), int)}
     for X in GRID:
-        sc = np.where(mask[None, :], q * (1 + X * (np.nan_to_num(s) - sbar)), -np.inf) - 1e-9 * lat_hat
+        sc = np.where(mask[None, :], q * (1 + X * (2 * np.nan_to_num(s) - 1)), -np.inf) - 1e-9 * lat_hat
         choices[f"scaled X = {X:.0%}"] = np.argmax(sc, axis=1)
     W = stratified_bootstrap_weights(np.zeros(len(Q)), B=1000, seed=0)
     base = Q[rows, choices["old per-second rule (lam 0.0173)"]]
     short = {"qwen3-0.6b": "0.6B", "qwen3-1.7b": "1.7B", "qwen3-4b": "4B", "qwen2.5-coder-1.5b": "coder", "granite-4.2-3b": "granite"}
     L = ["# Scaling the accuracy score by time: quick validation check", "",
-         f"n = {len(Q):,} validation questions (shipped artifact's calib.npz). score = q x (1 + X (time score - mean)); "
-         "time score = 1 - log2(slowdown)/3, clipped to [0, 1]. Differences vs the old per-second rule, paired bootstrap; "
+         f"n = {len(Q):,} validation questions (shipped artifact's calib.npz). score = q x (1 + X (2 time score - 1)): fastest x (1 + X), "
+         "8x slower or more x (1 - X); time score = 1 - log2(slowdown)/3, clipped to [0, 1]. Differences vs the old per-second rule, paired bootstrap; "
          "* p < 0.05, ** p < 0.01. No hallucination penalty in any row. Validation only (quick screen).", "",
          "User's demo case (+0.10 quality for 11.8 s -> 31.4 s; 0.6B 0.37 @ 3.8 s, coder 0.45 @ 6.6 s, 1.7B 0.51, 4B 0.61, "
-         "granite 0.54 @ 38.4 s): the 4B stays ahead up to about X = 35%; from X = 40% the 1.7B or the coder wins.", "",
+         "granite 0.54 @ 38.4 s).", "",
          "| rule | quality | vs old | mean s | p90 s | " + " | ".join(short[a] for i, a in enumerate(arms) if mask[i]) + " |",
          "|---|---|---|---|---|" + "---|" * int(mask.sum())]
     res = {}

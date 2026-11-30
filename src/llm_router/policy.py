@@ -32,6 +32,9 @@ class ModeConfig:
     per_doubling: float = 0.0      # log_ratio: quality given up at most for each doubling of the wait
     beyond_s: float = 0.0          # log_ratio: plus lam per second of the wait beyond this many seconds (lam = 0: none)
     max_gap: float | None = None   # quality guard: never a model predicted more than this below the best allowed one
+    scale_x: float = 0.0           # time_curve "scaled": q x (1 + scale_x (2 time score - 1)), time score =
+                                   # 1 - log2(slowdown)/3 clipped to [0, 1]: the fastest model x (1 + scale_x), a model
+                                   # 8x slower or more x (1 - scale_x)
     allowed_arms: list[str] | None = None   # None = all non-deep arms (deep mode: all arms)
     notes: str = ""
 
@@ -74,6 +77,8 @@ def utility(mode: ModeConfig, pred: Prediction, lat: np.ndarray) -> np.ndarray:
     if mode.kind == "tradeoff":
         if mode.time_curve == "log_ratio":
             return q - mode.per_doubling * np.log2(slowdown(lat)) - mode.lam * np.maximum(0.0, lat - mode.beyond_s)
+        if mode.time_curve == "scaled":
+            return q * time_factor(mode, lat)
         return q - mode.lam * lat
     if mode.kind == "budget":
         u = q - mode.lam * lat
@@ -92,6 +97,13 @@ def utility(mode: ModeConfig, pred: Prediction, lat: np.ndarray) -> np.ndarray:
         good = q >= np.max(q, axis=1, keepdims=True) - mode.margin
         return np.where(good, -lat, -1e3 - lat)
     raise ValueError(mode.kind)
+
+
+def time_factor(mode: ModeConfig, lat: np.ndarray) -> np.ndarray:
+    """time_curve "scaled": the factor each model's accuracy score is multiplied by, from 1 + scale_x (the fastest
+    model) down to 1 - scale_x (8x slower or more)."""
+    s = np.clip(1 - np.log2(slowdown(lat)) / 3.0, 0.0, 1.0)
+    return 1 + mode.scale_x * (2 * s - 1)
 
 
 def within_gap(mode: ModeConfig, q: np.ndarray, mask: np.ndarray | None = None) -> np.ndarray:
@@ -151,6 +163,11 @@ def explain(mode: ModeConfig, arm_ids: list[str], pred_row: Prediction, lat_row:
                   if float(lat_row[0, choice]) <= mode.budget_s + 1e-9 else "no model fits the budget, so the fastest one")
     elif chosen == best_q and chosen == fastest:
         reason = "highest predicted quality and also the fastest"
+    elif mode.kind == "tradeoff" and mode.time_curve == "scaled":
+        fac = {a: float(v) for a, v in zip(arm_ids, time_factor(mode, np.asarray(lat_row, float))[0])}
+        reason = (f"highest time-scaled score: {q[chosen]:.2f} x {fac[chosen]:.2f} for speed = {q[chosen] * fac[chosen]:.2f}"
+                  + ("" if chosen == best_q else f" (best quality {best_q} {q[best_q]:.2f} x {fac[best_q]:.2f} = "
+                     f"{q[best_q] * fac[best_q]:.2f})") + f"; time moves scores by up to +-{mode.scale_x:.0%}")
     elif mode.kind == "tradeoff" and mode.time_curve == "log_ratio":
         idx = [i for i, a in enumerate(arm_ids) if a in allowed]
         sd = slowdown(np.asarray(lat_row, float)[0, idx])
