@@ -108,8 +108,17 @@ question ─► embed (bge-small, ONNX, CPU) ─► cluster router: graded past 
   analyst maths and tables, tool calling, drafting, general knowledge. All five models answered
   every question (the real quantised files the demo runs), graded by execution, exact or numeric
   match, the official IFEval checkers, or a validated 20B judge.
-* **Safe fallback.** When a question looks unlike anything in training, estimates shrink to the
-  topic averages: routing degrades to topic routing, never to a wild guess.
+* **Unfamiliar questions.** A detector measures how far a question sits from its closest labelled
+  training questions, relative to how tightly those sit together. This local-density ratio was
+  the best of five detectors, with AUROC 0.77 on unseen datasets. Above a threshold set so that
+  a fifth of familiar questions are flagged, the clusters are not trusted: the question is
+  routed by the topic table, shifted by a general difficulty measure, and marked for labelling.
+  `scripts/package_remote.py --fallback heavy` sends such questions to Qwen3-4B instead.
+* **Thresholds from an accepted error rate.** Every threshold is set from a stated error budget:
+  fast mode's time budget, the hallucination warning, the small-model margin, and the
+  unfamiliar-question gate. Each is the least restrictive setting that meets the budget on
+  validation data, then checked on held-out data
+  ([reports/thresholds/results.md](reports/thresholds/results.md)).
 
 ## Results
 
@@ -134,6 +143,31 @@ quality–latency curve traced by each router across operating points fixed befo
 
   Always using Qwen3-4B gives 0.657 at 25.5 s. Fast mode reaches 70% of its quality at a quarter
   of the latency; accurate mode matches it.
+* **The literature's metrics, same held-out questions** ([reports/standard/fresh.md](reports/standard/fresh.md)):
+
+  | router | AUC (ours) | APGR (RouteLLM) | CPT 80% | Gain@Best | time saved | Gap@Oracle | right when only one model can be |
+  |---|---|---|---|---|---|---|---|
+  | topic routing | 0.603 | 0.693 | 0.54 | +0.2% | 2.3% | 15.5% | 43% |
+  | **ours** | **0.610** | **0.727** | **0.48** | **+0.8%** | **14.0%** | **15.1%** | 40% |
+  | oracle | 0.778 | 1.238 | 0.03 | +20.4% | 79.2% | 0% | 100% |
+
+* **Generalisation: does it hold up on questions it has never seen?**
+
+  | held out from training | vs topic routing (AUC) |
+  |---|---|
+  | new questions from known datasets (fresh test) | +0.0072 [+0.0029, +0.0113] |
+  | a whole dataset (leave one out, 16 folds) | −0.0030 [−0.0054, −0.0008] |
+  | … with unfamiliar questions routed by topic + difficulty (shipped) | +0.0001 [−0.0018, +0.0019] |
+  | … with unfamiliar questions sent to Qwen3-4B (`--fallback heavy`) | +0.0136 [+0.0072, +0.0194] |
+  | a whole use case (leave one out, first test) | −0.007 overall (−0.032 to +0.011) |
+  | 7 public datasets never used (pre-registered) | runs after the label cutoff |
+
+  The learned gain is an in-distribution gain: the k-means clusters force a new kind of question
+  into the nearest existing cluster. The unfamiliar-question gate removes the loss
+  ([reports/remote/results.md](reports/remote/results.md), detectors in
+  [reports/remote/detectors.md](reports/remote/detectors.md), literature in
+  [docs/literature_ood.md](docs/literature_ood.md)). The difficulty measure itself adds nothing
+  measurable: it shifts every model's chances by about the same amount.
 * **Against RouteLLM** on its own setting (strong vs weak model, development cross-validation):
   RouteLLM's released BERT 0.49 APGR, retrained BERT 0.57, matrix factorisation 0.56, topic routing
   0.58, our finer-topic + neighbours router 0.60 ([reports/standard/routellm.md](reports/standard/routellm.md)).
