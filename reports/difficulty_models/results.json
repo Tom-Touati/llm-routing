@@ -1,0 +1,854 @@
+{
+  "router_path_auc": {
+    "fresh test": 0.6106721186517505,
+    "never-used datasets": 0.7449645930857975
+  },
+  "models": {
+    "BCN001__llm-complexity-router": {
+      "field": "p_complex",
+      "coverage": 1.0,
+      "corr_waves 1-2": -0.06504315663041438,
+      "auroc_small_right_waves 1-2": 0.5050193480225557,
+      "corr_fresh test": -0.05620149522556738,
+      "auroc_small_right_fresh test": 0.4849950078448152,
+      "corr_never-used datasets": -0.12321015345210623,
+      "auroc_small_right_never-used datasets": 0.6255653373152407,
+      "path_auc_head_fresh test": 0.6054870313634488,
+      "path_auc_head_never-used datasets": 0.7665556841710606,
+      "wcorr_source_waves 1-2": 0.038857517112848156,
+      "wcorr_cluster_waves 1-2": 0.01951996517235313,
+      "wauroc_small_right_waves 1-2": 0.45946781766612693,
+      "wcorr_source_fresh test": 0.0509462069278099,
+      "wcorr_cluster_fresh test": 0.04640621468080216,
+      "wauroc_small_right_fresh test": 0.4542982062358641,
+      "wcorr_source_never-used datasets": 0.0035949078285688017,
+      "wcorr_cluster_never-used datasets": -0.029565687730901215,
+      "wauroc_small_right_never-used datasets": 0.4708269166324372,
+      "router_plus_fresh test": {
+        "gain": -0.0004690388565808945,
+        "ci": [
+          -0.0018980919022112519,
+          0.00091822589011709
+        ],
+        "p": 0.564,
+        "slopes": {
+          "qwen3-0.6b": 0.007463287379255111,
+          "qwen3-1.7b": 0.004976918648722274,
+          "qwen3-4b": 0.008682353906031741,
+          "qwen2.5-coder-1.5b": 0.019214195762689405,
+          "granite-4.2-3b": 0.0014981258812533382
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": 0.0012354066016138088,
+        "ci": [
+          0.0003575806959806471,
+          0.0023758831627984367
+        ],
+        "p": 0.004,
+        "slopes": {
+          "qwen3-0.6b": 0.005788702724608132,
+          "qwen3-1.7b": 0.009556298994502267,
+          "qwen3-4b": 0.008990889930415176,
+          "qwen2.5-coder-1.5b": 0.01306411308350783,
+          "granite-4.2-3b": 0.004602771540358246
+        }
+      },
+      "probes": {
+        "probe:0": 0.00259,
+        "probe:1": 0.00298,
+        "probe:2": 0.00256,
+        "probe:3": 0.00298,
+        "probe:4": 0.42253,
+        "probe:5": 0.00264,
+        "probe:6": 0.00253,
+        "probe:7": 0.98463,
+        "probe:8": 0.00256
+      }
+    },
+    "Gramli__complexity-scorer": {
+      "field": "complexity",
+      "coverage": 0.9500403985995152,
+      "corr_waves 1-2": -0.10757740945260293,
+      "auroc_small_right_waves 1-2": 0.5162471678059088,
+      "corr_fresh test": -0.060613552584649656,
+      "auroc_small_right_fresh test": 0.5100984167736414,
+      "corr_never-used datasets": -0.25666199078476165,
+      "auroc_small_right_never-used datasets": 0.5947841869869988,
+      "path_auc_head_fresh test": 0.6051216709558361,
+      "path_auc_head_never-used datasets": 0.7673129417927465,
+      "wcorr_source_waves 1-2": -0.17950769927013913,
+      "wcorr_cluster_waves 1-2": -0.15691343063511448,
+      "wauroc_small_right_waves 1-2": 0.5422049789795264,
+      "wcorr_source_fresh test": -0.16110507845903962,
+      "wcorr_cluster_fresh test": -0.14241410748102232,
+      "wauroc_small_right_fresh test": 0.5397783305528993,
+      "wcorr_source_never-used datasets": -0.13423024759697222,
+      "wcorr_cluster_never-used datasets": -0.16162003130821595,
+      "wauroc_small_right_never-used datasets": 0.5470880434236759,
+      "router_plus_fresh test": {
+        "gain": 0.0008112209344540711,
+        "ci": [
+          -0.00016181754718308793,
+          0.0019057006500691415
+        ],
+        "p": 0.108,
+        "slopes": {
+          "qwen3-0.6b": -0.04004252998725676,
+          "qwen3-1.7b": -0.052642288577241035,
+          "qwen3-4b": -0.04618638256510982,
+          "qwen2.5-coder-1.5b": -0.06250892866506645,
+          "granite-4.2-3b": -0.055129547268485395
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": 0.001523800135491582,
+        "ci": [
+          -0.0013671890873406284,
+          0.002897413443475857
+        ],
+        "p": 0.248,
+        "slopes": {
+          "qwen3-0.6b": -0.03281322388816714,
+          "qwen3-1.7b": -0.05146350521604573,
+          "qwen3-4b": -0.045022546046883986,
+          "qwen2.5-coder-1.5b": -0.05870703508529402,
+          "granite-4.2-3b": -0.05267792386478088
+        }
+      },
+      "probes": {
+        "probe:0": 0.25,
+        "probe:1": 0.25,
+        "probe:2": 0.25,
+        "probe:3": 0.5,
+        "probe:4": 0.75,
+        "probe:5": 0.25,
+        "probe:6": 0.25,
+        "probe:7": 0.5,
+        "probe:8": 0.25
+      }
+    },
+    "Horizon-Labs__multilingual-prompt-task-complexity-small": {
+      "field": "contextual_knowledge",
+      "coverage": 0.9641799084298411,
+      "corr_waves 1-2": -0.16334860598422374,
+      "auroc_small_right_waves 1-2": 0.5327600924759104,
+      "corr_fresh test": -0.21200437159837024,
+      "auroc_small_right_fresh test": 0.5631671239313012,
+      "corr_never-used datasets": -0.3221149395297763,
+      "auroc_small_right_never-used datasets": 0.6239420666931202,
+      "path_auc_head_fresh test": 0.6057345362642653,
+      "path_auc_head_never-used datasets": 0.7669886779669667,
+      "wcorr_source_waves 1-2": -0.08433673460749928,
+      "wcorr_cluster_waves 1-2": -0.08469451203836598,
+      "wauroc_small_right_waves 1-2": 0.5163603875240762,
+      "wcorr_source_fresh test": -0.09734406176190179,
+      "wcorr_cluster_fresh test": -0.0894261718191685,
+      "wauroc_small_right_fresh test": 0.5172997355160452,
+      "wcorr_source_never-used datasets": -0.06407819641242014,
+      "wcorr_cluster_never-used datasets": -0.1245803655502666,
+      "wauroc_small_right_never-used datasets": 0.5205690265899884,
+      "router_plus_fresh test": {
+        "gain": 0.0005180426804732852,
+        "ci": [
+          -0.0006150993447648801,
+          0.0016460048760198712
+        ],
+        "p": 0.324,
+        "slopes": {
+          "qwen3-0.6b": -0.026752489273018865,
+          "qwen3-1.7b": -0.04775602275058892,
+          "qwen3-4b": -0.04404466107987393,
+          "qwen2.5-coder-1.5b": -0.04159261013362049,
+          "granite-4.2-3b": -0.04743281337041779
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": 0.00036505267665642993,
+        "ci": [
+          -0.0002046338854147037,
+          0.0006524859536549409
+        ],
+        "p": 0.072,
+        "slopes": {
+          "qwen3-0.6b": -0.018764112540004017,
+          "qwen3-1.7b": -0.035172797375519524,
+          "qwen3-4b": -0.035131271824347214,
+          "qwen2.5-coder-1.5b": -0.030521316716088466,
+          "granite-4.2-3b": -0.03466872663010783
+        }
+      },
+      "probes": {
+        "probe:0": 0.0612,
+        "probe:1": 0.09982,
+        "probe:2": 0.14415,
+        "probe:3": 0.07864,
+        "probe:4": 0.40139,
+        "probe:5": 0.29432,
+        "probe:6": 0.15765,
+        "probe:7": 0.16735,
+        "probe:8": 0.04787
+      }
+    },
+    "Tamarillo__prompt-complexity-router-base": {
+      "field": "p_weak_ok",
+      "coverage": 1.0,
+      "corr_waves 1-2": -0.10220876838921429,
+      "auroc_small_right_waves 1-2": 0.5485268612924988,
+      "corr_fresh test": -0.16474780596123037,
+      "auroc_small_right_fresh test": 0.5692692995041406,
+      "corr_never-used datasets": -0.1145012649479074,
+      "auroc_small_right_never-used datasets": 0.5431975830148023,
+      "path_auc_head_fresh test": 0.6053382494615958,
+      "path_auc_head_never-used datasets": 0.7666371449469107,
+      "wcorr_source_waves 1-2": 0.06400955022887732,
+      "wcorr_cluster_waves 1-2": 0.014316535259789247,
+      "wauroc_small_right_waves 1-2": 0.482230482884501,
+      "wcorr_source_fresh test": 0.03647600011502105,
+      "wcorr_cluster_fresh test": 0.00234445068872632,
+      "wauroc_small_right_fresh test": 0.49689602057966203,
+      "wcorr_source_never-used datasets": -0.003414277648796839,
+      "wcorr_cluster_never-used datasets": 0.0074882655249247695,
+      "wauroc_small_right_never-used datasets": 0.49236181564927456,
+      "router_plus_fresh test": {
+        "gain": 0.00015325422928136323,
+        "ci": [
+          -0.001134362704015282,
+          0.0013312316093755684
+        ],
+        "p": 0.804,
+        "slopes": {
+          "qwen3-0.6b": -0.002040153269006277,
+          "qwen3-1.7b": -0.0015789722356923774,
+          "qwen3-4b": 0.011875696437584432,
+          "qwen2.5-coder-1.5b": 0.010183968339724878,
+          "granite-4.2-3b": 0.004740818705715868
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": 0.0002407016126234618,
+        "ci": [
+          -0.003655880398393313,
+          0.0009702333857625116
+        ],
+        "p": 0.876,
+        "slopes": {
+          "qwen3-0.6b": -0.003010416743385185,
+          "qwen3-1.7b": 0.00277657281110767,
+          "qwen3-4b": 0.01126915128571328,
+          "qwen2.5-coder-1.5b": 0.005556700670230864,
+          "granite-4.2-3b": 0.0036095514481001606
+        }
+      },
+      "probes": {
+        "probe:0": 0.38059,
+        "probe:1": 0.11816,
+        "probe:2": 0.26495,
+        "probe:3": 0.08636,
+        "probe:4": 0.04001,
+        "probe:5": 0.87561,
+        "probe:6": 0.78222,
+        "probe:7": 0.11042,
+        "probe:8": 0.11851
+      }
+    },
+    "Tamarillo__prompt-complexity-router-small": {
+      "field": "p_weak_ok",
+      "coverage": 1.0,
+      "corr_waves 1-2": -0.10454062853445668,
+      "auroc_small_right_waves 1-2": 0.5580146319420577,
+      "corr_fresh test": -0.16584357837549082,
+      "auroc_small_right_fresh test": 0.5743688489516474,
+      "corr_never-used datasets": 0.025679248484269897,
+      "auroc_small_right_never-used datasets": 0.4628588721453291,
+      "path_auc_head_fresh test": 0.6055140717113858,
+      "path_auc_head_never-used datasets": 0.7665793205329146,
+      "wcorr_source_waves 1-2": 0.06017996639041249,
+      "wcorr_cluster_waves 1-2": 0.00935085354280235,
+      "wauroc_small_right_waves 1-2": 0.4816674140015201,
+      "wcorr_source_fresh test": 0.034164564278193095,
+      "wcorr_cluster_fresh test": -0.004090644039351906,
+      "wauroc_small_right_fresh test": 0.47835483649804866,
+      "wcorr_source_never-used datasets": 0.016478415438729247,
+      "wcorr_cluster_never-used datasets": 0.06379599342193051,
+      "wauroc_small_right_never-used datasets": 0.47794479949885527,
+      "router_plus_fresh test": {
+        "gain": 0.00020238424642160524,
+        "ci": [
+          -0.0012205544578100219,
+          0.0015900841436585732
+        ],
+        "p": 0.828,
+        "slopes": {
+          "qwen3-0.6b": -0.004674732446948296,
+          "qwen3-1.7b": -0.0007328550683512371,
+          "qwen3-4b": 0.01269412655639772,
+          "qwen2.5-coder-1.5b": 0.012271448991169585,
+          "granite-4.2-3b": 0.006353707969807565
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": -0.00012420412373881362,
+        "ci": [
+          -0.0059865519176636375,
+          0.0007443535973541015
+        ],
+        "p": 0.392,
+        "slopes": {
+          "qwen3-0.6b": -0.005180937434392349,
+          "qwen3-1.7b": 0.0013937997930629855,
+          "qwen3-4b": 0.009923333188494456,
+          "qwen2.5-coder-1.5b": 0.005437028526646689,
+          "granite-4.2-3b": 0.002483729246423024
+        }
+      },
+      "probes": {
+        "probe:0": 0.26377,
+        "probe:1": 0.09761,
+        "probe:2": 0.20064,
+        "probe:3": 0.07366,
+        "probe:4": 0.04158,
+        "probe:5": 0.83273,
+        "probe:6": 0.78791,
+        "probe:7": 0.12413,
+        "probe:8": 0.12799
+      }
+    },
+    "Tamarillo__prompt-complexity-router-tiny-en": {
+      "field": "p_weak_ok",
+      "coverage": 1.0,
+      "corr_waves 1-2": -0.11012917568349156,
+      "auroc_small_right_waves 1-2": 0.5598884942910605,
+      "corr_fresh test": -0.18411330717137542,
+      "auroc_small_right_fresh test": 0.5809039576463877,
+      "corr_never-used datasets": -0.033530945298105644,
+      "auroc_small_right_never-used datasets": 0.5003408348084903,
+      "path_auc_head_fresh test": 0.6053549880167678,
+      "path_auc_head_never-used datasets": 0.7666134241404221,
+      "wcorr_source_waves 1-2": 0.06471869055348597,
+      "wcorr_cluster_waves 1-2": 0.015798335185605614,
+      "wauroc_small_right_waves 1-2": 0.4788259264043086,
+      "wcorr_source_fresh test": 0.022325939042469992,
+      "wcorr_cluster_fresh test": -0.012912222053293149,
+      "wauroc_small_right_fresh test": 0.46915775214040184,
+      "wcorr_source_never-used datasets": -0.007422631831018021,
+      "wcorr_cluster_never-used datasets": 0.01992634156241282,
+      "wauroc_small_right_never-used datasets": 0.500861668818853,
+      "router_plus_fresh test": {
+        "gain": 3.4673705992749326e-05,
+        "ci": [
+          -0.0011048217588054826,
+          0.0011856392835773
+        ],
+        "p": 0.988,
+        "slopes": {
+          "qwen3-0.6b": -0.002515154323602886,
+          "qwen3-1.7b": 0.0018914455381858547,
+          "qwen3-4b": 0.013078527044999887,
+          "qwen2.5-coder-1.5b": 0.013956680869623284,
+          "granite-4.2-3b": 0.011279302080766471
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": 0.00033446796476588325,
+        "ci": [
+          -0.001895886367275204,
+          0.0010608680693239279
+        ],
+        "p": 0.784,
+        "slopes": {
+          "qwen3-0.6b": -0.002484387399241619,
+          "qwen3-1.7b": 0.003494119934478025,
+          "qwen3-4b": 0.008792801606301763,
+          "qwen2.5-coder-1.5b": 0.00711178260849871,
+          "granite-4.2-3b": 0.005998617782038922
+        }
+      },
+      "probes": {
+        "probe:0": 0.22816,
+        "probe:1": 0.06386,
+        "probe:2": 0.20381,
+        "probe:3": 0.0939,
+        "probe:4": 0.0561,
+        "probe:5": 0.8903,
+        "probe:6": 0.78105,
+        "probe:7": 0.08594,
+        "probe:8": 0.15915
+      }
+    },
+    "TextCortex__raya": {
+      "field": "p_frontier",
+      "coverage": 1.0,
+      "corr_waves 1-2": -0.04372996280362338,
+      "auroc_small_right_waves 1-2": 0.5099541677804509,
+      "corr_fresh test": -0.025956551371978713,
+      "auroc_small_right_fresh test": 0.48949633768783507,
+      "corr_never-used datasets": -0.005639487565731316,
+      "auroc_small_right_never-used datasets": 0.39131943971062766,
+      "path_auc_head_fresh test": 0.6054782261196727,
+      "path_auc_head_never-used datasets": 0.7665703326503698,
+      "wcorr_source_waves 1-2": -0.07162200893326767,
+      "wcorr_cluster_waves 1-2": -0.07024318684107381,
+      "wauroc_small_right_waves 1-2": 0.5348092774893648,
+      "wcorr_source_fresh test": -0.05329599129539418,
+      "wcorr_cluster_fresh test": -0.0708008710539903,
+      "wauroc_small_right_fresh test": 0.53652589186487,
+      "wcorr_source_never-used datasets": -0.052560568237601295,
+      "wcorr_cluster_never-used datasets": -0.04061673153057771,
+      "wauroc_small_right_never-used datasets": 0.48069326885068686,
+      "router_plus_fresh test": {
+        "gain": -0.0003943269218846801,
+        "ci": [
+          -0.001546675729298652,
+          0.0005914435918615242
+        ],
+        "p": 0.488,
+        "slopes": {
+          "qwen3-0.6b": -0.007406167788942864,
+          "qwen3-1.7b": -0.01668475451349492,
+          "qwen3-4b": -0.02190293141286058,
+          "qwen2.5-coder-1.5b": -0.02610482076281659,
+          "granite-4.2-3b": -0.02462331855824429
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": -0.0010770196054229464,
+        "ci": [
+          -0.003699896617589998,
+          9.592825674064875e-06
+        ],
+        "p": 0.056,
+        "slopes": {
+          "qwen3-0.6b": -0.009048614090883082,
+          "qwen3-1.7b": -0.018682801954179776,
+          "qwen3-4b": -0.02104814858292328,
+          "qwen2.5-coder-1.5b": -0.028341876956497054,
+          "granite-4.2-3b": -0.024594772484560483
+        }
+      },
+      "probes": {
+        "probe:0": 0.0054,
+        "probe:1": 0.0094,
+        "probe:2": 0.0062,
+        "probe:3": 0.0965,
+        "probe:4": 0.0472,
+        "probe:5": 0.0066,
+        "probe:6": 0.0009,
+        "probe:7": 0.247,
+        "probe:8": 0.004
+      }
+    },
+    "convaiinnovations__laya": {
+      "field": "p_hard",
+      "coverage": 1.0,
+      "corr_waves 1-2": -0.07190317418624136,
+      "auroc_small_right_waves 1-2": 0.5436328139916753,
+      "corr_fresh test": -0.033999794678999246,
+      "auroc_small_right_fresh test": 0.5370711570892799,
+      "corr_never-used datasets": 0.12358507008892435,
+      "auroc_small_right_never-used datasets": 0.43542543718342724,
+      "path_auc_head_fresh test": 0.6052792655369761,
+      "path_auc_head_never-used datasets": 0.7661596248280829,
+      "wcorr_source_waves 1-2": -0.08110819942663167,
+      "wcorr_cluster_waves 1-2": -0.10264638138999167,
+      "wauroc_small_right_waves 1-2": 0.5257235218692283,
+      "wcorr_source_fresh test": -0.039895022494371865,
+      "wcorr_cluster_fresh test": -0.06999904433276506,
+      "wauroc_small_right_fresh test": 0.5269125713949698,
+      "wcorr_source_never-used datasets": -0.03965848322766915,
+      "wcorr_cluster_never-used datasets": -0.0021468232766484814,
+      "wauroc_small_right_never-used datasets": 0.5182432753688654,
+      "router_plus_fresh test": {
+        "gain": -0.00015179801640530233,
+        "ci": [
+          -0.0009992286330871374,
+          0.0007440459893565032
+        ],
+        "p": 0.712,
+        "slopes": {
+          "qwen3-0.6b": -0.018396619220211678,
+          "qwen3-1.7b": -0.02202997670134592,
+          "qwen3-4b": -0.0195161773594814,
+          "qwen2.5-coder-1.5b": -0.030360882299612587,
+          "granite-4.2-3b": -0.031585129837242126
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": -0.012154194960059428,
+        "ci": [
+          -0.014920452293465902,
+          -0.001023749838774155
+        ],
+        "p": 0.0,
+        "slopes": {
+          "qwen3-0.6b": -0.026945352159015556,
+          "qwen3-1.7b": -0.02648423683080994,
+          "qwen3-4b": -0.02007230143597759,
+          "qwen2.5-coder-1.5b": -0.0357079738370513,
+          "granite-4.2-3b": -0.03611635528444829
+        }
+      },
+      "probes": {
+        "probe:0": 0.0471,
+        "probe:1": 0.0667,
+        "probe:2": 0.2772,
+        "probe:3": 0.1553,
+        "probe:4": 0.1717,
+        "probe:5": 0.0231,
+        "probe:6": 0.0915,
+        "probe:7": 0.3302,
+        "probe:8": 0.0246
+      }
+    },
+    "ilya-kolchinsky__PromptComplexityEstimator": {
+      "field": "complexity",
+      "coverage": 1.0,
+      "corr_waves 1-2": -0.0734256453461069,
+      "auroc_small_right_waves 1-2": 0.5489552704268021,
+      "corr_fresh test": -0.02821719971851926,
+      "auroc_small_right_fresh test": 0.5338694656296408,
+      "corr_never-used datasets": 0.23252920511376654,
+      "auroc_small_right_never-used datasets": 0.4344920879683878,
+      "path_auc_head_fresh test": 0.6054034261278309,
+      "path_auc_head_never-used datasets": 0.7665703834783764,
+      "wcorr_source_waves 1-2": -0.16241678683504954,
+      "wcorr_cluster_waves 1-2": -0.15472722464514438,
+      "wauroc_small_right_waves 1-2": 0.5752772057043101,
+      "wcorr_source_fresh test": -0.15672911851923513,
+      "wcorr_cluster_fresh test": -0.16967102934286069,
+      "wauroc_small_right_fresh test": 0.5871021029917767,
+      "wcorr_source_never-used datasets": -0.09449966954712374,
+      "wcorr_cluster_never-used datasets": -0.00026208044730005446,
+      "wauroc_small_right_never-used datasets": 0.5544624679934685,
+      "router_plus_fresh test": {
+        "gain": -0.000371133687378844,
+        "ci": [
+          -0.0021792916122637617,
+          0.0014019063920795711
+        ],
+        "p": 0.744,
+        "slopes": {
+          "qwen3-0.6b": -0.03926168913266436,
+          "qwen3-1.7b": -0.031110744704216934,
+          "qwen3-4b": -0.02994879661617027,
+          "qwen2.5-coder-1.5b": -0.05281354128455024,
+          "granite-4.2-3b": -0.038850440736824844
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": -0.016337991230235938,
+        "ci": [
+          -0.020422710043404176,
+          -0.012080283977455792
+        ],
+        "p": 0.0,
+        "slopes": {
+          "qwen3-0.6b": -0.052371077906277354,
+          "qwen3-1.7b": -0.045672855391125006,
+          "qwen3-4b": -0.036919088871561076,
+          "qwen2.5-coder-1.5b": -0.05786089370786728,
+          "granite-4.2-3b": -0.05538462731965673
+        }
+      },
+      "probes": {
+        "probe:0": 0.19508,
+        "probe:1": 0.20912,
+        "probe:2": 0.14718,
+        "probe:3": 0.37804,
+        "probe:4": 0.50438,
+        "probe:5": 0.05539,
+        "probe:6": 0.38026,
+        "probe:7": 0.43401,
+        "probe:8": 0.52876
+      }
+    },
+    "palboy__laya-model-router": {
+      "field": "p_small",
+      "coverage": 1.0,
+      "corr_waves 1-2": -0.03209351057513537,
+      "auroc_small_right_waves 1-2": 0.5267088631763852,
+      "corr_fresh test": 0.0012144043774974594,
+      "auroc_small_right_fresh test": 0.49877839026068277,
+      "corr_never-used datasets": 0.0007897609821631202,
+      "auroc_small_right_never-used datasets": 0.49612739902858505,
+      "path_auc_head_fresh test": 0.6053578391335936,
+      "path_auc_head_never-used datasets": 0.7664268673305759,
+      "wcorr_source_waves 1-2": -0.05630060977561328,
+      "wcorr_cluster_waves 1-2": -0.05771244788763801,
+      "wauroc_small_right_waves 1-2": 0.5156509118517066,
+      "wcorr_source_fresh test": -0.05742015668356391,
+      "wcorr_cluster_fresh test": -0.0752807763681198,
+      "wauroc_small_right_fresh test": 0.5105153125474194,
+      "wcorr_source_never-used datasets": 0.022906774413411962,
+      "wcorr_cluster_never-used datasets": 0.0038632188336776394,
+      "wauroc_small_right_never-used datasets": 0.48932879663120965,
+      "router_plus_fresh test": {
+        "gain": -0.00045980432719261444,
+        "ci": [
+          -0.0011640392226320434,
+          0.00016530374559724472
+        ],
+        "p": 0.212,
+        "slopes": {
+          "qwen3-0.6b": -0.02130253273845183,
+          "qwen3-1.7b": -0.010400257598314238,
+          "qwen3-4b": -0.01424500841509168,
+          "qwen2.5-coder-1.5b": -0.01551353667763623,
+          "granite-4.2-3b": -0.016439422617703425
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": 0.00035494833528004754,
+        "ci": [
+          -0.0006700813254112786,
+          0.0014061671095887572
+        ],
+        "p": 0.452,
+        "slopes": {
+          "qwen3-0.6b": -0.022645494144311547,
+          "qwen3-1.7b": -0.018267968289297436,
+          "qwen3-4b": -0.012938736216814132,
+          "qwen2.5-coder-1.5b": -0.016433778180840714,
+          "granite-4.2-3b": -0.017626960483316616
+        }
+      },
+      "probes": {
+        "probe:0": 0.0001,
+        "probe:1": 0.0,
+        "probe:2": 0.0,
+        "probe:3": 0.0,
+        "probe:4": 0.0,
+        "probe:5": 1.0,
+        "probe:6": 1.0,
+        "probe:7": 1.0,
+        "probe:8": 1.0
+      }
+    },
+    "scombat__s1d1-router": {
+      "field": "needs_tools",
+      "coverage": 1.0,
+      "corr_waves 1-2": -0.03009668809674117,
+      "auroc_small_right_waves 1-2": 0.5351237016458549,
+      "corr_fresh test": -0.025559251938627667,
+      "auroc_small_right_fresh test": 0.5313876513378137,
+      "corr_never-used datasets": -0.019398903232838213,
+      "auroc_small_right_never-used datasets": 0.61147092105046,
+      "path_auc_head_fresh test": 0.605184597004115,
+      "path_auc_head_never-used datasets": 0.7665888425530154,
+      "wcorr_source_waves 1-2": -0.03454774555149188,
+      "wcorr_cluster_waves 1-2": -0.004535871215679096,
+      "wauroc_small_right_waves 1-2": 0.5070025628216013,
+      "wcorr_source_fresh test": -0.0343810290636134,
+      "wcorr_cluster_fresh test": 0.040157191305424104,
+      "wauroc_small_right_fresh test": 0.5248697376616425,
+      "wcorr_source_never-used datasets": -0.012351445259636757,
+      "wcorr_cluster_never-used datasets": -0.015447807162641653,
+      "wauroc_small_right_never-used datasets": 0.506573834474719,
+      "router_plus_fresh test": {
+        "gain": -0.00010802800583631367,
+        "ci": [
+          -0.0009367692531875221,
+          0.000572991668452646
+        ],
+        "p": 0.76,
+        "slopes": {
+          "qwen3-0.6b": -0.014658129742156481,
+          "qwen3-1.7b": -0.011127177437863978,
+          "qwen3-4b": -0.01801439401807947,
+          "qwen2.5-coder-1.5b": -0.010309416897913882,
+          "granite-4.2-3b": -0.016133386979395706
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": -0.0009763064244080466,
+        "ci": [
+          -0.0020372432786994244,
+          -0.0004167546372347398
+        ],
+        "p": 0.0,
+        "slopes": {
+          "qwen3-0.6b": -0.010824696616883638,
+          "qwen3-1.7b": 0.001857366736971388,
+          "qwen3-4b": -0.007558093287882158,
+          "qwen2.5-coder-1.5b": 0.0011080544394654309,
+          "granite-4.2-3b": -0.0007034740014626639
+        }
+      },
+      "probes": {
+        "probe:0": 0.00048,
+        "probe:1": 3e-05,
+        "probe:2": 1e-05,
+        "probe:3": 2e-05,
+        "probe:4": 0.00011,
+        "probe:5": 4e-05,
+        "probe:6": 4e-05,
+        "probe:7": 2e-05,
+        "probe:8": 0.00021
+      }
+    },
+    "nvidia-prompt-complexity": {
+      "field": "reasoning",
+      "coverage": 1.0,
+      "corr_waves 1-2": -0.15310798581994656,
+      "auroc_small_right_waves 1-2": 0.5474372621275188,
+      "corr_fresh test": -0.15679838224322662,
+      "auroc_small_right_fresh test": 0.5569701393608364,
+      "corr_never-used datasets": -0.1450341231006755,
+      "auroc_small_right_never-used datasets": 0.5753713126158391,
+      "path_auc_head_fresh test": 0.6048780565828047,
+      "path_auc_head_never-used datasets": 0.7661604112087195,
+      "wcorr_source_waves 1-2": 0.0423593571834025,
+      "wcorr_cluster_waves 1-2": -0.016406310299023674,
+      "wauroc_small_right_waves 1-2": 0.47192488616359124,
+      "wcorr_source_fresh test": 0.019035614606690402,
+      "wcorr_cluster_fresh test": -0.004789405718819879,
+      "wauroc_small_right_fresh test": 0.4750740732439894,
+      "wcorr_source_never-used datasets": 0.023290135725591722,
+      "wcorr_cluster_never-used datasets": -0.00442526466126091,
+      "wauroc_small_right_never-used datasets": 0.48253770802743806,
+      "router_plus_fresh test": {
+        "gain": -3.6708767181536928e-06,
+        "ci": [
+          -0.000748995958854265,
+          0.0006933351369610141
+        ],
+        "p": 0.988,
+        "slopes": {
+          "qwen3-0.6b": 0.002616587973340688,
+          "qwen3-1.7b": -0.014781063038486622,
+          "qwen3-4b": -0.01248686491686664,
+          "qwen2.5-coder-1.5b": 0.003995752152554183,
+          "granite-4.2-3b": -0.013963537715725149
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": -0.0001759182908098733,
+        "ci": [
+          -0.0004700775877539698,
+          0.0002736030328830624
+        ],
+        "p": 0.332,
+        "slopes": {
+          "qwen3-0.6b": 0.0033564095278267505,
+          "qwen3-1.7b": -0.006756148613701564,
+          "qwen3-4b": -0.007337956438483416,
+          "qwen2.5-coder-1.5b": 0.004795923816152039,
+          "granite-4.2-3b": -0.004311164178871141
+        }
+      },
+      "probes": {
+        "probe:0": 0.0226,
+        "probe:1": 0.0134,
+        "probe:2": 0.0155,
+        "probe:3": 0.0111,
+        "probe:4": 0.0956,
+        "probe:5": 0.0352,
+        "probe:6": 0.0062
+      }
+    },
+    "(ours) qwen3-0.6b confidence": {
+      "field": "mean_logprob",
+      "coverage": 1.0,
+      "corr_waves 1-2": -0.19020447853776973,
+      "auroc_small_right_waves 1-2": 0.6484534310917631,
+      "corr_fresh test": -0.2696538610701399,
+      "auroc_small_right_fresh test": 0.6701787946672038,
+      "corr_never-used datasets": -0.24837608503169445,
+      "auroc_small_right_never-used datasets": 0.5963722978078223,
+      "path_auc_head_fresh test": 0.6055366491555971,
+      "path_auc_head_never-used datasets": 0.7660027920217285,
+      "wcorr_source_waves 1-2": -0.0978951833943776,
+      "wcorr_cluster_waves 1-2": -0.11581219428663636,
+      "wauroc_small_right_waves 1-2": 0.6385331091308011,
+      "wcorr_source_fresh test": -0.10760005738903328,
+      "wcorr_cluster_fresh test": -0.14350129520133473,
+      "wauroc_small_right_fresh test": 0.6614245648957664,
+      "wcorr_source_never-used datasets": -0.17984206171109696,
+      "wcorr_cluster_never-used datasets": -0.21041431477029718,
+      "wauroc_small_right_never-used datasets": 0.6368474064830777,
+      "router_plus_fresh test": {
+        "gain": 0.0011040751080437783,
+        "ci": [
+          3.41181194149221e-06,
+          0.0021219402104590388
+        ],
+        "p": 0.048,
+        "slopes": {
+          "qwen3-0.6b": -0.06309024433654353,
+          "qwen3-1.7b": -0.028958866187133427,
+          "qwen3-4b": -0.019468420637630966,
+          "qwen2.5-coder-1.5b": -0.026229795471469846,
+          "granite-4.2-3b": -0.01948372772187413
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": 0.0005793480784761496,
+        "ci": [
+          -0.0004672204133766844,
+          0.0014998217809765013
+        ],
+        "p": 0.188,
+        "slopes": {
+          "qwen3-0.6b": -0.07085288757319746,
+          "qwen3-1.7b": -0.03374335523574623,
+          "qwen3-4b": -0.02308805838099989,
+          "qwen2.5-coder-1.5b": -0.03504905556653707,
+          "granite-4.2-3b": -0.023766844859754572
+        }
+      },
+      "probes": {}
+    },
+    "(ours) embedding difficulty head": {
+      "field": "difficulty",
+      "coverage": 1.0,
+      "corr_waves 1-2": -0.43038233619758687,
+      "auroc_small_right_waves 1-2": 0.6907121138351091,
+      "corr_fresh test": -0.44876519430416073,
+      "auroc_small_right_fresh test": 0.6869356557342663,
+      "corr_never-used datasets": -0.2304932993157175,
+      "auroc_small_right_never-used datasets": 0.5794012357593835,
+      "path_auc_head_fresh test": 0.6054005182736086,
+      "path_auc_head_never-used datasets": 0.7666772797912349,
+      "wcorr_source_waves 1-2": -0.269298212441493,
+      "wcorr_cluster_waves 1-2": -0.3051559618225954,
+      "wauroc_small_right_waves 1-2": 0.6029315219472484,
+      "wcorr_source_fresh test": -0.2810817975328028,
+      "wcorr_cluster_fresh test": -0.3120922324899177,
+      "wauroc_small_right_fresh test": 0.6256494530354775,
+      "wcorr_source_never-used datasets": -0.026960421639844898,
+      "wcorr_cluster_never-used datasets": -0.07535419125917911,
+      "wauroc_small_right_never-used datasets": 0.50526470911532,
+      "router_plus_fresh test": {
+        "gain": 0.0006937931571169287,
+        "ci": [
+          -0.00040036176017385345,
+          0.0018480718762021694
+        ],
+        "p": 0.232,
+        "slopes": {
+          "qwen3-0.6b": -0.07845012900431433,
+          "qwen3-1.7b": -0.09737824081563395,
+          "qwen3-4b": -0.0915901153796669,
+          "qwen2.5-coder-1.5b": -0.10053036795282223,
+          "granite-4.2-3b": -0.10481075021770303
+        }
+      },
+      "router_plus_never-used datasets": {
+        "gain": -0.002372793354183722,
+        "ci": [
+          -0.008740864785181249,
+          0.0009106076682202033
+        ],
+        "p": 0.384,
+        "slopes": {
+          "qwen3-0.6b": -0.08492627674800984,
+          "qwen3-1.7b": -0.10048594352186094,
+          "qwen3-4b": -0.09378811979734158,
+          "qwen2.5-coder-1.5b": -0.10403453728642062,
+          "granite-4.2-3b": -0.10002867252664897
+        }
+      },
+      "probes": {}
+    }
+  }
+}

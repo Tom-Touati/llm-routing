@@ -13,6 +13,7 @@ Reference rows: our own embedding difficulty head and Qwen3-0.6B's mean log-prob
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import replace
 
 import numpy as np
@@ -31,7 +32,8 @@ OUT = repo_path("reports", "difficulty_models")
 
 
 def load_scores() -> dict[str, dict[str, dict]]:
-    files = sorted(repo_path("data", "external", "difficulty").glob("*.jsonl"))
+    skip = {x for x in os.environ.get("LLMR_DIFF_EXCLUDE", "").split(",") if x}   # stems evaluated elsewhere
+    files = [f for f in sorted(repo_path("data", "external", "difficulty").glob("*.jsonl")) if f.stem not in skip]
     out = {f.stem: {r["id"]: r for r in read_jsonl(f)} for f in files}
     nv = repo_path("data", "external", "nv_complexity.jsonl")
     if nv.exists():
@@ -53,6 +55,27 @@ def matrix(scores: dict, ids, keys) -> np.ndarray:
 def share_solved(d, tau):
     Q = np.asarray(d.Q, float)
     return np.nanmean(np.where(np.isfinite(Q), Q >= np.asarray(tau)[:, None] - 1e-9, np.nan), axis=1)
+
+
+def demean(x, groups):
+    """x minus its group's mean (within-topic variation only)."""
+    x = np.asarray(x, float)
+    out = x.copy()
+    for g in np.unique(groups):
+        m = groups == g
+        out[m] = x[m] - np.nanmean(x[m])
+    return out
+
+
+def within_auroc(y, score, groups):
+    """AUROC inside each group, averaged with group sizes as weights (groups with one class only are skipped)."""
+    num = den = 0.0
+    for g in np.unique(groups):
+        m = groups == g
+        if len(set(y[m])) == 2:
+            num += m.sum() * roc_auc_score(y[m], score[m])
+            den += m.sum()
+    return float(num / den) if den else float("nan")
 
 
 def corr(x, y):
@@ -91,6 +114,28 @@ def main():
 
     res = {"router_path_auc": {k: v[3] for k, v in base_auc.items()}, "models": {}}
     all_scores = load_scores()
+    # reference rows, scored the same way: Qwen3-0.6B's own confidence (needs its answer first) and our embedding head
+    ref_conf, ref_head = {}, {}
+    head12 = DifficultyHead().fit(full12, tau(full12))
+    for d in (full12, test, ood):
+        if d.conf is not None:
+            for i, v in zip(d.ids, d.conf[:, s_idx]):
+                if np.isfinite(v):
+                    ref_conf[str(i)] = {"id": str(i), "mean_logprob": float(v)}
+        for i, v in zip(d.ids, head12.difficulty(d)):
+            ref_head[str(i)] = {"id": str(i), "difficulty": float(v)}
+    all_scores["(ours) qwen3-0.6b confidence"] = ref_conf
+    all_scores["(ours) embedding difficulty head"] = ref_head
+    cluster_of = {k: routers[k].km_ for k in routers}
+    oof = {}
+    for k, trn in (("fresh test", train), ("never-used datasets", full12)):
+        half = np.arange(len(trn)) % 2
+        q = np.zeros_like(np.asarray(trn.Q, float))
+        for f in (0, 1):
+            a_, b_ = np.flatnonzero(half != f), np.flatnonzero(half == f)
+            q[b_] = proto.clone().fit(trn.subset(a_)).predict(trn.subset(b_)).q
+        oof[k] = q
+    from llm_router.eval.stats import stratified_bootstrap_weights
     for name, scores in all_scores.items():
         keys = fields(scores)
         if not keys:
@@ -113,6 +158,41 @@ def main():
             head = DifficultyHead().fit(replace(trn, emb=np.hstack([trn.emb, Ftr]).astype(np.float32)), tau(trn))
             pr = head.proba(replace(d, emb=np.hstack([d.emb, Fte]).astype(np.float32)))
             row[f"path_auc_head_{k}"] = float(C.path_area(*C.path_curve(C.sweep_tradeoff("h", pr, L_, d.Q, d.L))[:2], lo, hi))
+        # within topic: the same, after removing each dataset's (and each router cluster's) average
+        for k, d in sets.items():
+            x = sign * matrix(scores, d.ids, [best])[:, 0]
+            src = np.asarray(d.source)
+            clu = cluster_of["never-used datasets" if k == "waves 1-2" else k].predict(d.emb)
+            row[f"wcorr_source_{k}"] = corr(demean(x, src), demean(solved[k], src))
+            row[f"wcorr_cluster_{k}"] = corr(demean(x, clu), demean(solved[k], clu))
+            row[f"wauroc_small_right_{k}"] = within_auroc(small_right[k], -x, src)
+        # routing: the router's cluster estimate plus a per-model shift for how much harder this question is than its
+        # cluster's average; shifts fitted on cross-fitted training predictions; scored against the router alone
+        for k, trn in (("fresh test", train), ("never-used datasets", full12)):
+            d = sets[k]
+            lo, hi, L_, auc_r = base_auc[k]
+            km = cluster_of[k]
+            ctr, cte = km.predict(trn.emb), km.predict(d.emb)
+            xtr = sign * matrix(scores, trn.ids, [best])[:, 0]
+            xte = sign * matrix(scores, d.ids, [best])[:, 0]
+            means = {c: np.nanmean(xtr[ctr == c]) for c in np.unique(ctr)}
+            gmean = float(np.nanmean(xtr))
+            wtr = xtr - np.array([means.get(c, gmean) for c in ctr])
+            wte = xte - np.array([means.get(c, gmean) for c in cte])
+            sd = float(np.nanstd(wtr)) or 1.0
+            wtr, wte = wtr / sd, wte / sd
+            R = np.asarray(trn.Q, float) - oof[k]
+            b = np.array([np.nansum(wtr * R[:, a]) / max(1e-9, np.sum(wtr[np.isfinite(R[:, a])] ** 2)) for a in range(R.shape[1])])
+            qr = routers[k].predict(d).q
+            qa = qr + wte[:, None] * b[None, :]
+            ps_r = C.sweep_tradeoff("r", qr, L_, d.Q, d.L)
+            ps_a = C.sweep_tradeoff("a", qa, L_, d.Q, d.L)
+            W = stratified_bootstrap_weights(np.asarray(d.source if k != "fresh test" else d.use_case), B=500, seed=0)
+            dd = np.array([C.path_area(*C.path_curve(ps_a, w)[:2], lo, hi) - C.path_area(*C.path_curve(ps_r, w)[:2], lo, hi) for w in W])
+            gain = float(C.path_area(*C.path_curve(ps_a)[:2], lo, hi) - auc_r)
+            row[f"router_plus_{k}"] = {"gain": gain, "ci": [float(np.quantile(dd, .025)), float(np.quantile(dd, .975))],
+                                       "p": float(min(1.0, 2 * min((dd <= 0).mean(), (dd >= 0).mean()))),
+                                       "slopes": {a: float(v) for a, v in zip(d.arm_ids, b)}}
         row["probes"] = {pid: scores.get(pid, {}).get(best) for pid in sorted(k for k in scores if k.startswith("probe:"))}
         res["models"][name] = row
         print(name, json.dumps({k: v for k, v in row.items() if k != "probes"}), flush=True)
@@ -131,6 +211,19 @@ def main():
     for name, r in order:
         L.append(f"| {name} | {r['field']} | {r['corr_waves 1-2']:+.2f} | {r['corr_fresh test']:+.2f} | {r['corr_never-used datasets']:+.2f} | "
                  f"{r['auroc_small_right_fresh test']:.3f} | {r['path_auc_head_fresh test']:.4f} | {r['path_auc_head_never-used datasets']:.4f} |")
+    star = lambda p: "**" if p < 0.01 else "*" if p < 0.05 else ""
+    L += ["", "## Within topic (what the router does not already know)", "",
+          "Within-dataset and within-cluster correlation (each topic's average removed from both sides), within-dataset "
+          "AUROC for when Qwen3-0.6B is right, and the router plus this model's within-cluster difficulty (path AUC gain vs "
+          "the router alone, paired bootstrap; * p < 0.05, ** p < 0.01).", "",
+          "| model | wcorr dataset (fresh) | wcorr cluster (fresh) | wcorr cluster (never-used) | within AUROC 0.6B (fresh) | router + difficulty, fresh | router + difficulty, never-used |",
+          "|---|---|---|---|---|---|---|"]
+    for name, r in sorted(res["models"].items(), key=lambda kv: np.nan_to_num(kv[1]["wcorr_cluster_fresh test"])):
+        f, o = r["router_plus_fresh test"], r["router_plus_never-used datasets"]
+        L.append(f"| {name} | {r['wcorr_source_fresh test']:+.2f} | {r['wcorr_cluster_fresh test']:+.2f} | "
+                 f"{r['wcorr_cluster_never-used datasets']:+.2f} | {r['wauroc_small_right_fresh test']:.3f} | "
+                 f"{f['gain']:+.4f}{star(f['p'])} [{f['ci'][0]:+.4f}, {f['ci'][1]:+.4f}] | "
+                 f"{o['gain']:+.4f}{star(o['p'])} [{o['ci'][0]:+.4f}, {o['ci'][1]:+.4f}] |")
     probes = sorted({p for _, r in order for p in r["probes"]})
     L += ["", "Probe values (each model's own field and scale):", "", "| model | " + " | ".join(probes) + " |", "|---|" + "---|" * len(probes)]
     for name, r in order:
