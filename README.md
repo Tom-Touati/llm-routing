@@ -1,8 +1,30 @@
 # LLM Router: local, zero-cost routing between small open models
 
-The router sends each question to the most suitable of five small Hugging Face models, all running
-locally on CPU through llama.cpp. For every model it predicts **how good the answer will be** and
-**how long it will take on this machine**, then picks according to a **routing mode**:
+A router that sends each question to the most suitable of five small open models, all running locally on a
+laptop CPU. No paid APIs, no cloud services, no keys.
+
+## At a glance
+
+- **What it does.** For every question it predicts, for each model, the chance of a right answer, the seconds it
+  will take and the risk of a made-up answer. A routing mode then picks the model, and the decision is shown.
+- **Headline result.** On 5,731 never-seen questions the pre-registered router beats trained topic routing by
+  **+0.0085 path AUC [+0.0053, +0.0117]**, and the gain grows with training data. The shipped router beats it by
+  +0.0049 [+0.0026, +0.0071].
+- **What the gates add.** Small talk goes to the smallest model (as good as the largest, 4.5 s sooner). Very simple
+  requests go to a small model. High-stakes requests go to the most accurate one, with a warning.
+- **What did not work.** Cascades, an LLM as router, outside difficulty models, a short-prompt rule and four other
+  ways to price waiting. Each is kept, with its numbers.
+- **Where to look.**
+
+  | to | read |
+  |---|---|
+  | run the demo | [Quick start](#quick-start-demo-laptop) |
+  | see the evidence | [Results](#results) |
+  | see the slides | [docs/slides.pdf](docs/slides.pdf) |
+  | see the production plan | [docs/production_design.md](docs/production_design.md) |
+  | check a claim | [reports/](reports/), one folder per experiment |
+
+## Routing modes
 
 | mode | what it optimises |
 |---|---|
@@ -28,8 +50,7 @@ as good and as fast (\*\* p < 0.01):
 
 The floor and the per-doubling price stay in the code, switched off (`max_gap`, `time_curve`).
 
-Everything runs locally: no paid APIs, no cloud services, no keys. Larger models were used only
-offline, to grade the training data.
+Larger models were used only offline, to grade the training data.
 
 ## Quick start (demo laptop)
 
