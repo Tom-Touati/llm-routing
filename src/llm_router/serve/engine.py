@@ -89,6 +89,14 @@ class RouterEngine:
                 choice = self.arm_ids.index(system.no_task.arm)
                 notes.append(f"no task detected (P = {p_none:.0%}); judged on 491 such messages, Qwen3-0.6B replies as "
                              f"well as Qwen3-4B, 4.5 s sooner")
+        rule = system.short_rule
+        rule_hit = None
+        if (rule is not None and not small_talk and mode == requested and mode in rule.applies_to
+                and rule.arm in self.arm_ids):
+            rule_hit = rule.matches(text, float(approx_tokens(text)))
+            if rule_hit:
+                choice = self.arm_ids.index(rule.arm)
+                notes.append(f"short prompt, {rule_hit}: sent to {rule.arm}")
         u = np.where(np.asarray(mask, bool), utility(cfg, decision, s.latency)[0] - 1e-9 * s.latency[0], -np.inf)
         ranking = [self.arm_ids[choice]] + [self.arm_ids[k] for k in np.argsort(-u) if np.isfinite(u[k]) and k != choice]
 
@@ -97,6 +105,8 @@ class RouterEngine:
                       time_offset=self.timing.offset_row(self.arm_ids))
         if small_talk:
             exp.reason = "a message with no task in it: the fastest model replies as well as the largest"
+        elif rule_hit:
+            exp.reason = "short-prompt rule"
         if s.difficulty10 is not None:
             exp.extras["difficulty"] = float(s.difficulty10[0])
             notes.append(f"difficulty {s.difficulty10[0]:.1f}/10 (0 = the easiest questions seen, 10 = the hardest)")

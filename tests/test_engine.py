@@ -114,3 +114,23 @@ def test_difficulty_head_orders_questions_by_how_many_models_solve_them():
     assert np.corrcoef(d, solved)[0, 1] < -0.3
     p = head.proba(data)
     assert p.shape == data.Q.shape and np.all((p >= 0) & (p <= 1))
+
+
+def test_short_prompt_rule_sends_short_prompts_to_the_configured_model(artifact):
+    """router.json "rules.short_prompt": at most N words go to the named model in the listed modes, with the reason shown."""
+    from llm_router.system import ShortPromptRule
+    out, pool, engine = artifact
+    cheap = pool.arm_ids[0]
+    meta = json.loads((out / "router.json").read_text())
+    meta["rules"] = {"short_prompt": {"max_words": 2, "max_tokens": None, "arm": cheap, "applies_to": ["fast", "balanced"]}}
+    (out / "router.json").write_text(json.dumps(meta))
+    eng = engine()
+    short = eng.route("hi there", "balanced")
+    assert short.arm == cheap and short.explanation.reason == "short-prompt rule"
+    assert any("short prompt" in n for n in short.notes)
+    assert eng.route("write a python function to parse a csv file", "balanced").explanation.reason != "short-prompt rule"
+    assert eng.route("hi there", "accurate").explanation.reason != "short-prompt rule"
+    rule = ShortPromptRule({"max_words": 2, "max_tokens": 6})
+    assert rule.matches("ok") and rule.matches("2+2 equals what here", prompt_tokens=5.0)
+    assert rule.matches("please explain how transformers use attention", prompt_tokens=12.0) is None
+    assert ShortPromptRule.load({"rules": {"short_prompt": {"enabled": False, "max_words": 2}}}) is None

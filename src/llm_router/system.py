@@ -112,6 +112,29 @@ class StakesGate:
         return self.mode if p >= self.detector.threshold and mode in self.applies_to else mode
 
 
+class ShortPromptRule:
+    """A plain rule: a prompt of at most `max_words` words or `max_tokens` tokens goes to a cheap model (default
+    qwen3-0.6b) in the listed modes. Set in router.json "rules"; thresholds and evidence: scripts/short_prompt_rule.py."""
+
+    def __init__(self, cfg: dict):
+        self.max_words, self.max_tokens = cfg.get("max_words"), cfg.get("max_tokens")
+        self.arm = cfg.get("arm", "qwen3-0.6b")
+        self.applies_to = set(cfg.get("applies_to", ["fast", "balanced"]))
+
+    @classmethod
+    def load(cls, meta: dict) -> "ShortPromptRule | None":
+        cfg = (meta.get("rules") or {}).get("short_prompt")
+        return cls(cfg) if cfg and cfg.get("enabled", True) else None
+
+    def matches(self, text: str, prompt_tokens: float | None = None) -> str | None:
+        words = len(text.split())
+        if self.max_words is not None and words <= self.max_words:
+            return f"{words} word{'s' if words != 1 else ''} (rule: at most {self.max_words})"
+        if self.max_tokens is not None and prompt_tokens is not None and prompt_tokens <= self.max_tokens:
+            return f"about {prompt_tokens:.0f} tokens (rule: at most {self.max_tokens})"
+        return None
+
+
 class NoTaskGate:
     """Messages that ask for nothing (greetings, thanks, small talk, "i love toast"): every model replies about equally
     well, so the fastest one answers, whatever the mode except deep. Built by scripts/no_task.py; evidence
@@ -160,6 +183,7 @@ class RoutingSystem:
     stakes: StakesGate | None = None
     difficulty_head: object | None = None     # routers.irt.DifficultyHead: P(right) per model for economy mode
     no_task: NoTaskGate | None = None
+    short_rule: ShortPromptRule | None = None
 
     @classmethod
     def load(cls, art: str | Path, pool: Pool) -> "RoutingSystem":
@@ -171,7 +195,8 @@ class RoutingSystem:
             with open(art / "difficulty_head.pkl", "rb") as fh:
                 head = pickle.load(fh)
         return cls(QualityRouter.load(art / "router.pkl"), pool, basic, HallucinationRisk.load(art, meta),
-                   NoveltyGate.load(art, meta), StakesGate.load(art), head, NoTaskGate.load(art))
+                   NoveltyGate.load(art, meta), StakesGate.load(art), head, NoTaskGate.load(art),
+                   ShortPromptRule.load(meta))
 
     def latency(self, x: RouterData, tokens: np.ndarray) -> np.ndarray:
         return predicted_latency(self.pool, x.arm_ids, x.prompt_tokens, tokens)
