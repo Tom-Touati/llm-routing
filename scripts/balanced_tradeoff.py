@@ -1,6 +1,6 @@
 """Balanced mode's exchange rate: seconds (shipped: q - lam * seconds) vs normalised time (q - k * log2(slowdown)).
 
-  python scripts/balanced_tradeoff.py [--heldout]   -> reports/balanced_tradeoff/results{,_heldout}.{json,md}
+  python scripts/balanced_tradeoff.py [--heldout] [--fresh]   -> reports/balanced_tradeoff/results{,_heldout,_fresh}.{json,md}
 
 Validation (default): the artifact's validation predictions (artifacts/router/calib.npz: the router trained on the inner
 training split, predicting the inner validation split; no test data). --heldout adds the seven never-used datasets,
@@ -131,8 +131,9 @@ def validation(art, meta) -> tuple[dict, list[str]]:
     return res, L + table(res, arms, mask)
 
 
-def heldout(art, meta) -> tuple[dict, list[str]]:
-    """The seven never-used datasets: the shipped router family trained on every labelled question (waves 1-3)."""
+def heldout(art, meta, which: str = "never-used") -> tuple[dict, list[str]]:
+    """never-used: the seven never-used datasets, the shipped router family trained on every labelled question
+    (waves 1-3). fresh: the fresh test, the router trained on its training split (wave 1 + second-wave train)."""
     from llm_router.build import EMBEDDER
     from llm_router.corpus import ARMS, Corpus
     from llm_router.routers.base import QualityRouter
@@ -140,8 +141,11 @@ def heldout(art, meta) -> tuple[dict, list[str]]:
     proto = QualityRouter.load(art / "router.pkl")
     proto = type(proto)(n_clusters=proto.n_clusters, smoothing=proto.smoothing)
     emb = (EMBEDDER["name"], EMBEDDER["backend"])
-    bench = Corpus.load(pool, ARMS, emb).all()
-    ood = Corpus.reserve_ood(pool, ARMS, emb)
+    corpus = Corpus.load(pool, ARMS, emb)
+    if which == "fresh":
+        bench, ood = corpus.holdout("fresh")
+    else:
+        bench, ood = corpus.all(), Corpus.reserve_ood(pool, ARMS, emb)
     ood = ood.subset(np.flatnonzero((ood.emb @ bench.emb.T).max(1) < 0.95))
     pred = proto.fit(bench).predict(ood)
     arms = list(ood.arm_ids)
@@ -150,12 +154,19 @@ def heldout(art, meta) -> tuple[dict, list[str]]:
     lat_real = predicted_latency(pool, arms, ood.prompt_tokens, np.where(np.isfinite(T), T, pred.tokens))
     mask = arm_mask(ModeConfig("x", "tradeoff"), arms, [pool.arm(a).deep_capable for a in arms])
     Q = np.nan_to_num(np.asarray(ood.Q, float))
+    strata = np.asarray(ood.use_case if which == "fresh" else ood.source)
     res = {"n": int(len(ood)), "stated_k": stated_k(), "stated": STATED,
-           "settings": evaluate(meta, pred, lat_hat, lat_real, Q, arms, mask, np.asarray(ood.source))}
-    L = ["# Balanced mode on the never-used datasets (held out)", "",
-         f"{res['n']:,} questions from the seven never-used datasets (near-duplicates of labelled questions removed); the "
-         "shipped router family trained on every labelled question (waves 1-3). Same candidates and measures as "
-         "results.md; bootstrap stratified by dataset (* p < 0.05, ** p < 0.01). Without the hallucination penalty.", ""]
+           "settings": evaluate(meta, pred, lat_hat, lat_real, Q, arms, mask, strata)}
+    if which == "fresh":
+        L = ["# Balanced mode on the fresh test (held out)", "",
+             f"{res['n']:,} fresh-test questions (near-duplicates of training questions removed); the shipped router family "
+             "trained on the fresh test's training split. Same candidates and measures as results.md; bootstrap "
+             "stratified by use case (* p < 0.05, ** p < 0.01). Without the hallucination penalty.", ""]
+    else:
+        L = ["# Balanced mode on the never-used datasets (held out)", "",
+             f"{res['n']:,} questions from the seven never-used datasets (near-duplicates of labelled questions removed); the "
+             "shipped router family trained on every labelled question (waves 1-3). Same candidates and measures as "
+             "results.md; bootstrap stratified by dataset (* p < 0.05, ** p < 0.01). Without the hallucination penalty.", ""]
     return res, L + table(res, arms, mask)
 
 
@@ -163,7 +174,8 @@ def main():
     art = Path(os.environ.get("LLMR_ARTIFACT_DIR", repo_path("artifacts", "router")))
     meta = json.loads((art / "router.json").read_text())
     OUT.mkdir(parents=True, exist_ok=True)
-    parts = [("results", validation)] + ([("results_heldout", heldout)] if "--heldout" in sys.argv else [])
+    parts = ([("results", validation)] + ([("results_heldout", heldout)] if "--heldout" in sys.argv else [])
+             + ([("results_fresh", lambda a, m: heldout(a, m, "fresh"))] if "--fresh" in sys.argv else []))
     for stem, fn in parts:
         res, L = fn(art, meta)
         (OUT / f"{stem}.json").write_text(json.dumps(res, indent=2))

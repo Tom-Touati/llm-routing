@@ -7,14 +7,14 @@ place (modes.balanced, basic_modes.balanced, mode_usage_validation.balanced from
 hallucination warning threshold was not recomputed.
 
 **How it was chosen:** after looking at validation (results.md): 10 per-doubling, 8 per-second and 4 hybrid settings were
-tried, and the hybrid rows were added after the first table. So the validation numbers flatter it; the held-out check
-below is the honest one.
+tried, and the hybrid rows were added after the first table. So the validation numbers flatter it; the two held-out checks
+below are the honest ones: level in distribution, a small loss on never-used datasets.
 
-| | validation (n = 4,479) | never-used datasets, held out (n = 3,335) |
-|---|---|---|
-| quality vs the old rule | −0.007 (n.s.) | **−0.011\*\* [−0.017, −0.006]** |
-| mean / p90 / geometric-mean seconds | 10.0 / 17.7 / 7.4 (old 10.4 / 18.5 / 7.9) | 9.9 / 17.6 / 6.6 (old 10.3 / 17.6 / 7.2) |
-| Qwen3-4B / Qwen3-0.6B share | 16% / 22% (old 18% / 18%) | 24% / 1% (old 28% / 0%) |
+| | validation (n = 4,479) | fresh test, held out (n = 1,584) | never-used datasets, held out (n = 3,335) |
+|---|---|---|---|
+| quality vs the old rule | −0.007 (n.s.) | −0.004 (n.s.) [−0.016, +0.007] | **−0.011\*\* [−0.017, −0.006]** |
+| mean / p90 / geometric-mean seconds | 10.0 / 17.7 / 7.4 (old 10.4 / 18.5 / 7.9) | 10.6 / 20.6 / 7.4 (old 10.7 / 21.0 / 8.0) | 9.9 / 17.6 / 6.6 (old 10.3 / 17.6 / 7.2) |
+| Qwen3-4B / Qwen3-0.6B share | 16% / 22% (old 18% / 18%) | 23% / 20% (old 24% / 16%) | 24% / 1% (old 28% / 0%) |
 
 Demo messages (T4 demo checkout, balanced): "how to python code a list" → coder (was 4B); "explain how transformers
 use attention" → 1.7B (was 4B); "prove that sqrt 2 is irrational" → 0.6B (was 1.7B); "how much is 2+2" and "write a
