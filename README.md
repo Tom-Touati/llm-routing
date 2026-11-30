@@ -142,7 +142,8 @@ question ─► embed (bge-small, ONNX, CPU) ─► cluster router: graded past 
   including 360 matched pairs of a high-stakes request and a routine look-alike on the same topic.
   Held out: AUROC 0.93 (a keyword rule: 0.66, +0.275\*\*). The threshold comes from a stated cost:
   at most 3% of ordinary requests escalated (on development data). At that threshold it catches 73%
-  of high-consequence requests (91% of the synthetic ones), escalates 2.9% of ordinary traffic and
+  of high-consequence requests (83–100% per risk area on the synthetic ones, but only 36% of the 28 real
+  benchmark questions the judge rated high: real stakes are subtler), escalates 2.9% of ordinary traffic and
   adds 0.8 s per request on average in balanced mode; on high-stakes requests, escalating from fast
   mode buys +0.10\*\* answer quality for 6.4 s. Requiring 90% recall instead escalates 8–10% of
   ordinary traffic ([reports/consequence/results.md](reports/consequence/results.md); the 90%-recall

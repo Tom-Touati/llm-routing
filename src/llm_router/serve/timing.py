@@ -39,8 +39,12 @@ class Timing:
     kind: str                      # "relative" or "absolute"
     pool: Pool                     # speed profile the decisions use
     modes: dict[str, ModeConfig]   # mode settings the decisions use
-    scale: float = 1.0             # decision seconds x scale = this machine's seconds
+    scale: float = 1.0             # decision seconds x scale + offset[model] = this machine's seconds
     calibrated: bool = False       # False: no `llm-router bench` on this machine yet
+    offset: dict | None = None     # per-model fixed cost per call here, minus the reference's (scaled)
+
+    def offset_row(self, arm_ids: list[str]) -> np.ndarray:
+        return np.array([(self.offset or {}).get(a, 0.0) for a in arm_ids])
 
     @classmethod
     def load(cls, art_dir: Path, arm_ids: list[str], modes: dict[str, ModeConfig], kind: str = "relative") -> "Timing":
@@ -51,7 +55,7 @@ class Timing:
         if cal is None:
             return cls(kind, load_pool(arm_ids=arm_ids), modes)
         if kind == "relative":
-            return cls(kind, load_pool(arm_ids=arm_ids), modes, float(cal["speed_factor"]), True)
+            return cls(kind, load_pool(arm_ids=arm_ids), modes, float(cal["speed_factor"]), True, cal.get("offset_s"))
         local = dict(modes)
         for name, fields in cal["absolute_modes"].items():
             local[name] = replace(modes[name], **fields)
@@ -89,6 +93,8 @@ class MachineCalibration:
         self.mask = arm_mask(ModeConfig("x", "tradeoff"), self.arms, [ref.arm(a).deep_capable for a in self.arms])
         self.ref = self._latencies(ref)
         self.loc = self._latencies(loc)
+        self.ov_ref = np.array([ref.profile_for_arm(a).overhead_s for a in self.arms])
+        self.ov_loc = np.array([loc.profile_for_arm(a).overhead_s for a in self.arms])
 
     def _latencies(self, pool: Pool) -> dict[str, np.ndarray]:
         return {"predicted": predicted_latency(pool, self.arms, self.pt, self.pred.tokens),
@@ -125,8 +131,12 @@ class MachineCalibration:
         promise = float(self.meta.get("mode_fit", {}).get("fast_budget_s") or self.modes["fast"].budget_s)
         i = np.arange(len(self.Q))
         bal_ref = self._choose(self.modes["balanced"], self.ref["predicted"])
-        # one factor: this machine's seconds over the reference's, on the answers balanced mode actually gives
-        scale = float(self.loc["real"][i, bal_ref].mean() / self.ref["real"][i, bal_ref].mean())
+        # one factor for reading and writing speed (this machine's over the reference's, on the answers balanced mode
+        # actually gives), plus each model's own fixed cost per call as measured here
+        var_loc = self.loc["real"][i, bal_ref] - self.ov_loc[bal_ref]
+        var_ref = self.ref["real"][i, bal_ref] - self.ov_ref[bal_ref]
+        scale = float(var_loc.mean() / var_ref.mean())
+        offset = {a: float(self.ov_loc[k] - scale * self.ov_ref[k]) for k, a in enumerate(self.arms)}
         lam = self._knee(self.loc["predicted"], self.loc["real"])
         budget, share = self._fast_budget(promise, self.loc["predicted"], self.loc["real"])
         abs_modes = {"balanced": {"lam": lam, "notes": "knee of this machine's calibration curve"},
@@ -137,7 +147,7 @@ class MachineCalibration:
             usage[name] = {"evaluation": self._usage(self._choose(ref_cfg, self.ref["predicted"])),
                            "absolute": self._usage(self._choose(abs_cfg, self.loc["predicted"]))}
         fast_ref = self._choose(self.modes["fast"], self.ref["predicted"])
-        out = {"profile": str(self.local_profile), "n_calibration": int(len(self.Q)), "speed_factor": scale,
+        out = {"profile": str(self.local_profile), "n_calibration": int(len(self.Q)), "speed_factor": scale, "offset_s": offset,
                "absolute_modes": abs_modes, "usage": usage, "fast_promise_s": promise,
                "fast_share_relative": float((self.ref["real"][i, fast_ref] <= promise).mean()),
                "fast_share_absolute": share}

@@ -15,6 +15,8 @@ import subprocess
 import time
 from pathlib import Path
 
+import numpy as np
+
 
 from llm_router.arms import load_pool
 
@@ -37,12 +39,22 @@ def bench_llama_cpp(path: str, threads: int, n_prompt: int, n_gen: int) -> dict:
     t0 = time.time()
     llm.create_completion(prompt, max_tokens=1)
     prefill_s = time.time() - t0
+    prefill_tps = len(toks) / prefill_s
+    # fixed cost per call: time to the first token of a short prompt, minus its share of reading time
+    short = "Summarise these meeting notes in two sentences for the team."
+    ttft = []
+    for _ in range(3):
+        llm.reset()
+        t0 = time.time()
+        llm.create_completion(short, max_tokens=1)
+        ttft.append(time.time() - t0)
+    overhead_s = max(0.0, float(np.median(ttft)) - len(llm.tokenize(short.encode())) / prefill_tps)
     llm.reset()
     t0 = time.time()
     out = llm.create_completion("Write a long story about a lighthouse keeper.", max_tokens=n_gen, temperature=0.0)
     gen_s = time.time() - t0
     n_out = out["usage"]["completion_tokens"]
-    return {"prefill_tps": len(toks) / prefill_s, "decode_tps": n_out / gen_s, "load_s": load_s}
+    return {"prefill_tps": prefill_tps, "decode_tps": n_out / gen_s, "load_s": load_s, "overhead_s": overhead_s}
 
 
 def bench_server(bin_path: str, path: str, threads: int, n_prompt: int, n_gen: int, port: int = 8188) -> dict:
@@ -108,7 +120,7 @@ def main():
             continue
         r = bench_server(a.server_bin, path, a.threads, a.n_prompt, a.n_gen) if a.server_bin else \
             bench_llama_cpp(path, a.threads, a.n_prompt, a.n_gen)
-        r["overhead_s"] = 0.05
+        r.setdefault("overhead_s", 0.05)
         if mid in a.calibrate:
             old = res["models"].get(mid, {})
             res.setdefault("calibration", {})[mid] = {"now": {k: round(v, 3) for k, v in r.items()}, "profile": old}
@@ -116,7 +128,8 @@ def main():
             continue
         res["models"][mid] = {k: round(v, 3) for k, v in r.items()}
         res["models"][mid]["measured"] = f"{platform.node()} {time.strftime('%Y-%m-%d')} threads={a.threads}"
-        print(f"{mid:22s} prefill {r['prefill_tps']:7.1f} tok/s  decode {r['decode_tps']:6.1f} tok/s  load {r['load_s']:.1f}s")
+        print(f"{mid:22s} prefill {r['prefill_tps']:7.1f} tok/s  decode {r['decode_tps']:6.1f} tok/s  "
+              f"per-call {r['overhead_s']:.2f}s  load {r['load_s']:.1f}s")
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, indent=2))
     print(f"wrote {a.out}")

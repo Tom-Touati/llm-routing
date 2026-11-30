@@ -97,10 +97,13 @@ class RouteExplanation:
 
 
 def explain(mode: ModeConfig, arm_ids: list[str], pred_row: Prediction, lat_row: np.ndarray, choice: int,
-            mask: np.ndarray | None = None, time_scale: float = 1.0) -> RouteExplanation:
-    """time_scale converts the decision's seconds into the seconds shown (serve/timing.py, relative timing)."""
+            mask: np.ndarray | None = None, time_scale: float = 1.0,
+            time_offset: np.ndarray | None = None) -> RouteExplanation:
+    """time_scale and time_offset (per arm) convert the decision's seconds into the seconds shown on this machine
+    (serve/timing.py, relative timing): shown = decision seconds x scale + offset."""
     q = {a: float(pred_row.q[0, i]) for i, a in enumerate(arm_ids)}
-    lat = {a: float(lat_row[0, i]) * time_scale for i, a in enumerate(arm_ids)}
+    off = np.zeros(len(arm_ids)) if time_offset is None else np.asarray(time_offset, float)
+    lat = {a: float(lat_row[0, i]) * time_scale + float(off[i]) for i, a in enumerate(arm_ids)}
     depth = None if pred_row.depth is None else {a: float(pred_row.depth[0, i]) for i, a in enumerate(arm_ids)}
     chosen = arm_ids[choice]
     allowed = [a for i, a in enumerate(arm_ids) if mask is None or mask[i]]
@@ -109,7 +112,7 @@ def explain(mode: ModeConfig, arm_ids: list[str], pred_row: Prediction, lat_row:
     if mode.kind == "budget":
         budget = mode.budget_s * time_scale
         reason = (f"best predicted quality within the {budget:.1f}s planning budget"
-                  if lat[chosen] <= budget + 1e-9 else "no model fits the budget, so the fastest one")
+                  if float(lat_row[0, choice]) <= mode.budget_s + 1e-9 else "no model fits the budget, so the fastest one")
     elif chosen == best_q and chosen == fastest:
         reason = "highest predicted quality and also the fastest"
     elif chosen == best_q:

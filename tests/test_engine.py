@@ -74,3 +74,20 @@ def test_relative_timing_keeps_choices_on_a_slower_machine(artifact, tmp_path):
         assert abs(a.explanation.latency_s[a.arm] - 2 * b.explanation.latency_s[b.arm]) < 1e-6
     absolute = engine(timing="absolute")
     assert absolute.modes["balanced"].lam == cal["absolute_modes"]["balanced"]["lam"]
+
+
+def test_fixed_cost_per_call_is_shown_not_scaled(artifact, tmp_path, monkeypatch):
+    """A machine as fast as the reference but with 1 s more fixed cost per call: choices unchanged, shown +1 s."""
+    out, pool, engine = artifact
+    costly = replace(pool, profiles={m: replace(p, overhead_s=p.overhead_s + 1.0) for m, p in pool.profiles.items()})
+    fake = lambda arm_ids=None, profile_path=None, config_path=None: costly if profile_path else pool
+    monkeypatch.setattr(E, "load_pool", fake)
+    monkeypatch.setattr(T, "load_pool", fake)
+    reference = engine()
+    cal = T.MachineCalibration(out, local_profile=tmp_path / "local.json").fit()
+    assert abs(cal["speed_factor"] - 1.0) < 1e-6
+    shown = engine(timing="relative")
+    for mode in ("fast", "balanced"):
+        a, b = shown.route("summarise this meeting", mode), reference.route("summarise this meeting", mode)
+        assert a.arm == b.arm
+        assert abs(a.explanation.latency_s[a.arm] - (b.explanation.latency_s[b.arm] + 1.0)) < 1e-6
