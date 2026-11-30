@@ -1,0 +1,90 @@
+{
+ "A_small_model_margin": {
+  "<= 15%": {
+   "margin": 0.06,
+   "val_rate": 0.1278538812785388,
+   "test_rate": 0.11047979797979798,
+   "met_on_test": true,
+   "test_quality": 0.6019648257960659,
+   "test_latency_s": 14.414196820307808,
+   "no_margin_test": {
+    "rate": 0.15845959595959597
+   }
+  },
+  "<= 12%": {
+   "margin": 0.15,
+   "val_rate": 0.10159817351598173,
+   "test_rate": 0.06755050505050506,
+   "met_on_test": true,
+   "test_quality": 0.6241660042472443,
+   "test_latency_s": 17.064630775145748,
+   "no_margin_test": {
+    "rate": 0.15845959595959597
+   }
+  },
+  "<= 10%": {
+   "margin": 0.25,
+   "val_rate": 0.07876712328767123,
+   "test_rate": 0.04671717171717172,
+   "met_on_test": true,
+   "test_quality": 0.631333662977403,
+   "test_latency_s": 19.393875612668428,
+   "no_margin_test": {
+    "rate": 0.15845959595959597
+   }
+  },
+  "<= 8%": {
+   "margin": 0.3,
+   "val_rate": 0.05251141552511415,
+   "test_rate": 0.03409090909090909,
+   "met_on_test": true,
+   "test_quality": 0.634654820986061,
+   "test_latency_s": 20.693810833716448,
+   "no_margin_test": {
+    "rate": 0.15845959595959597
+   }
+  }
+ },
+ "B_hallucination_warning": {
+  "<= 15%": {
+   "threshold": 0.2003740288245333,
+   "val_warned": 0.0502283105022831,
+   "val_rate_unwarned": 0.12323232323232323,
+   "test_warned": 0.08080808080808081,
+   "test_rate_unwarned": 0.14087759815242495,
+   "met_on_test": true,
+   "test_rate_no_warning": 0.19057377049180327,
+   "test_accuracy_unwarned": 0.5996249661590899
+  },
+  "<= 12%": {
+   "threshold": 0.16938235504398938,
+   "val_warned": 0.1404109589041096,
+   "val_rate_unwarned": 0.09782608695652174,
+   "test_warned": 0.1875,
+   "test_rate_unwarned": 0.0973111395646607,
+   "met_on_test": true,
+   "test_rate_no_warning": 0.19057377049180327,
+   "test_accuracy_unwarned": 0.6071126268279992
+  },
+  "<= 10%": {
+   "threshold": 0.14215034948607275,
+   "val_warned": 0.2705479452054795,
+   "val_rate_unwarned": 0.0773067331670823,
+   "test_warned": 0.4147727272727273,
+   "test_rate_unwarned": 0.06578947368421052,
+   "met_on_test": true,
+   "test_rate_no_warning": 0.19057377049180327,
+   "test_accuracy_unwarned": 0.6036571234237731
+  },
+  "<= 8%": {
+   "threshold": 0.11695649572095342,
+   "val_warned": 0.4006849315068493,
+   "val_rate_unwarned": 0.05228758169934641,
+   "test_warned": 0.5397727272727273,
+   "test_rate_unwarned": 0.04430379746835443,
+   "met_on_test": true,
+   "test_rate_no_warning": 0.19057377049180327,
+   "test_accuracy_unwarned": 0.6116854936109863
+  }
+ }
+}

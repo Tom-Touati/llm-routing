@@ -1,0 +1,49 @@
+# Remote questions: recognise new kinds of request and send them to the heavier model
+
+Leave one dataset out (16 folds, 4865 questions from the held-out datasets). Detector: local_knn5 (best of five, reports/remote/detectors.md). Threshold from the requirement: at most p of familiar questions flagged, set on validation. Two fallbacks for flagged questions: Qwen3-4B (balanced and accurate mode; fast mode keeps its latency promise and routes as usual), or topic routing (every mode). See the docstring of scripts/remote_questions.py.
+
+- flag 10% of familiar: 38% of unseen-dataset questions caught; 11% of familiar held-out questions flagged
+- flag 20% of familiar: 60% of unseen-dataset questions caught; 21% of familiar held-out questions flagged
+
+## On questions from a never-seen dataset
+
+| policy | fast | balanced | accurate | AUC (all speeds), gain vs topic (95% CI) |
+|---|---|---|---|---|
+| cluster | 0.463 · 10.2 s | 0.554 · 14.4 s | 0.654 · 27.0 s | 0.5740, -0.0030 [-0.0054, -0.0008] |
+| topic | 0.462 · 7.4 s | 0.541 · 13.8 s | 0.652 · 27.0 s | 0.5770, +0.0000 [+0.0000, +0.0000] |
+| always 4B | 0.656 · 27.4 s | 0.656 · 27.4 s | 0.656 · 27.4 s | 0.6562, +0.0792 [+0.0730, +0.0860] |
+| remote -> 4B (flag 10% of familiar) | 0.463 · 10.2 s | 0.589 · 19.2 s | 0.655 · 27.1 s | 0.5741, -0.0029 [-0.0076, +0.0017] |
+| remote -> topic routing (flag 10% of familiar) | 0.457 · 8.0 s | 0.549 · 13.9 s | 0.654 · 27.0 s | 0.5783, +0.0013 [-0.0009, +0.0033] |
+| remote -> 4B (flag 20% of familiar) | 0.463 · 10.2 s | 0.615 · 22.8 s | 0.656 · 27.3 s | 0.5906, +0.0136 [+0.0072, +0.0194] |
+| remote -> topic routing (flag 20% of familiar) | 0.456 · 7.6 s | 0.548 · 13.8 s | 0.652 · 27.0 s | 0.5775, +0.0005 [-0.0013, +0.0022] |
+
+AUC caveat: a speed budget below a policy's fastest point is credited with that point's quality, so always-4B's AUC is flattered; compare policies by mode.
+
+## Cost on familiar questions (1,584 fresh-test questions)
+
+| setting | flagged | fast | balanced | accurate |
+|---|---|---|---|---|
+| no detection | 0% | 0.466 · 7.0 s | 0.575 · 11.8 s | 0.657 · 25.6 s |
+| flag 10% of familiar -> 4B | 14% | 0.466 · 7.0 s | 0.583 · 12.6 s | 0.657 · 25.6 s |
+| flag 10% of familiar -> topic routing | 14% | 0.461 · 6.5 s | 0.570 · 11.6 s | 0.657 · 25.6 s |
+| flag 20% of familiar -> 4B | 26% | 0.466 · 7.0 s | 0.591 · 14.1 s | 0.658 · 25.6 s |
+| flag 20% of familiar -> topic routing | 26% | 0.457 · 6.3 s | 0.568 · 11.6 s | 0.658 · 25.6 s |
+
+Per held-out dataset (caught at 10% / 20%):
+
+- arc_challenge: 61% / 76% (n=225)
+- banking77: 0% / 5% (n=364)
+- bfcl_v3_ast: 29% / 51% (n=419)
+- finqa: 50% / 76% (n=214)
+- gretel_text_to_sql: 20% / 67% (n=396)
+- gsm8k: 42% / 76% (n=360)
+- hotpotqa_distractor: 28% / 74% (n=309)
+- ifeval: 72% / 90% (n=305)
+- liquid_structured_extraction: 73% / 95% (n=141)
+- mbpp: 4% / 11% (n=281)
+- mmlu: 71% / 85% (n=441)
+- squad_v1: 4% / 24% (n=158)
+- squad_v2: 1% / 7% (n=310)
+- triviaqa_nocontext: 85% / 96% (n=312)
+- wikitablequestions: 65% / 95% (n=308)
+- xlam_function_calling: 20% / 44% (n=322)

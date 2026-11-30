@@ -82,6 +82,12 @@ class RouterEngine:
             self.halluc = QualityRouter.load(self.dir / "halluc.pkl")
             self.checkable = QualityRouter.load(self.dir / "checkable.pkl")
         self.halluc_penalty = meta.get("halluc_penalty", {})
+        # Remote questions (scripts/package_remote.py): far from every labelled training question -> heavy model.
+        self.remote = meta.get("remote")
+        self.novelty_emb = None
+        if self.remote and (self.dir / "novelty.npz").exists():
+            nz = np.load(self.dir / "novelty.npz")
+            self.novelty_emb, self.novelty_own = nz["emb"].astype(np.float32), nz["own"].astype(np.float32)
         self.params_b = [self.full_pool.models[self.full_pool.arm(a).model].params_b for a in self.arm_ids]
 
     @property
@@ -142,10 +148,40 @@ class RouterEngine:
         mu = float(self.halluc_penalty.get(mode, 0.0))
         pred_d = replace(pred, q=pred.q - mu * risk) if (risk is not None and mu > 0) else pred
         choice = int(decide(cfg, pred_d, lat, mask)[0])
+        remote_sim = remote_score = None
+        if self.novelty_emb is not None:
+            sims = self.novelty_emb @ x.emb[0].astype(np.float32)
+            k = int(self.remote.get("k", 5))
+            top = np.argsort(sims)[-k:]
+            remote_sim = float(sims[top].mean())
+            # local_knn5: distance to the k closest labelled questions, relative to their own neighbour distance
+            remote_score = (1 - remote_sim) / max(1e-6, 1 - float(self.novelty_own[top].mean()))
+        fallback = (self.remote or {}).get("fallback", "heavy")      # "heavy" model or "topic" routing
+        is_remote = (remote_score is not None and remote_score > float(self.remote["threshold"])
+                     and mode in self.remote.get("modes", []))
+        if is_remote and fallback == "topic" and self.basic is not None:
+            # unfamiliar question: trust the coarse topic table, not clusters that never saw this kind of request
+            pred_d = self.basic.predict(x)
+            lat = predicted_latency(self.pool, self.arm_ids, x.prompt_tokens, pred_d.tokens)
+            choice = int(decide(cfg, pred_d, lat, mask)[0])
+        elif is_remote and self.remote.get("heavy_arm") in self.arm_ids:
+            choice = self.arm_ids.index(self.remote["heavy_arm"])
+        else:
+            is_remote = False
         u = np.where(np.asarray(mask, bool), utility(cfg, pred_d, lat)[0] - 1e-9 * lat[0], -np.inf)
         ranking = [self.arm_ids[k] for k in np.argsort(-u) if np.isfinite(u[k])]
         route_ms = (time.perf_counter() - t0) * 1000
         exp = explain(cfg, self.arm_ids, pred, lat, choice, mask)
+        if remote_sim is not None:
+            exp.extras["similarity_to_labelled"] = remote_sim
+            exp.extras["remoteness"] = remote_score
+        if is_remote:
+            exp.extras["remote"] = True
+            how = ("routed by topic instead of by similar questions" if fallback == "topic"
+                   else "sent to the heavier model")
+            exp.reason = (f"new kind of question (far from every labelled question: remoteness {remote_score:.2f} > "
+                          f"{float(self.remote['threshold']):.2f}): {how}, {self.arm_ids[choice]}")
+            ranking = [self.arm_ids[choice]] + [a for a in ranking if a != self.arm_ids[choice]]
         if risk is not None:
             exp.extras["halluc_risk"] = {a: float(risk[0, i]) for i, a in enumerate(self.arm_ids)}
             warn = self.meta.get("halluc_warn")

@@ -85,6 +85,8 @@ def show_route(rq, engine, idx: int | None = None):
     if rq.shots:
         sims = ", ".join(f"{s['sim']:.2f}" for s in rq.shots)
         line += f"\n[dim]adding {len(rq.shots)} similar solved example(s) to the prompt (similarity {sims})[/dim]"
+    if ex.get("remote"):
+        line += "\n[magenta]unfamiliar kind of question: logged for labelling[/magenta]"
     if "halluc_warning" in ex:
         line += (f"\n[yellow]high hallucination risk for this question ({ex['halluc_warning']:.0%}): "
                  f"verify the answer against a source[/yellow]")
@@ -185,7 +187,9 @@ def handle(engine, text: str, args, idx=None) -> list[dict]:
         rec = {"question": text, "mode": rq.mode, "arm": rq.arm, "reason": rq.explanation.reason,
                "pred_quality": rq.explanation.q, "pred_latency_s": rq.explanation.latency_s, "basic_arm": rq.basic_arm,
                "halluc_risk": (rq.explanation.extras or {}).get("halluc_risk"),
-               "halluc_warning": "halluc_warning" in (rq.explanation.extras or {})}
+               "halluc_warning": "halluc_warning" in (rq.explanation.extras or {}),
+               "remote": bool((rq.explanation.extras or {}).get("remote")),
+               "similarity_to_labelled": (rq.explanation.extras or {}).get("similarity_to_labelled")}
         if not args.route_only:
             if args.compare_modes:
                 console.print(f"[bold]{rq.mode}[/bold] →", end=" ")

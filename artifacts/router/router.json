@@ -118,5 +118,20 @@
     },
     "source": "scripts/package_halluc.py; label: scripts/hallucination.py"
   },
-  "halluc_warn": 0.18146372698970045
+  "halluc_warn": 0.18146372698970045,
+  "remote": {
+    "detector": "local_knn5",
+    "threshold": 1.5713959730569282,
+    "k": 5,
+    "flag_familiar": 0.2,
+    "heavy_arm": "qwen3-4b",
+    "fallback": "heavy",
+    "modes": [
+      "balanced",
+      "accurate",
+      "deep"
+    ],
+    "n_reference": 5405,
+    "source": "scripts/package_remote.py; evidence reports/remote/results.md, detectors.md"
+  }
 }
