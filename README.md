@@ -444,10 +444,35 @@ from the Windows terminal after Enter, is fixed: the CLI strips it.)
   but at a quality loss of at most 0.01 it moves only 2% more questions to the 0.6B, so it is not wired in. Asking the
   0.6B "can you answer this?" does not work (it says yes to almost everything: AUROC 0.53 and 0.37), and neither does
   similarity to an "easy prompt" anchor (0.42–0.56).
-* **Real conversations** ([reports/conversations/](reports/conversations/)): 590 real first messages from OpenAssistant
-  and WildChat, answered by all five models and judge-graded (partial: 334 fully graded). Qwen3-4B scores 0.872 and
-  Granite 0.875, against 0.625 (0.6B), 0.708 (1.7B) and 0.606 (coder). Balanced sends 54% of these messages to the 4B
-  (0.805 at 19.1 s); always using the 4B is +0.068\*\* for 4 s more. On real messages the 4B's share is mostly earned.
+* **Real conversations** ([reports/conversations/results.md](reports/conversations/results.md)): 590 real first
+  messages from OpenAssistant and WildChat, answered by all five models and graded by a Qwen3-8B judge.
+
+  | | quality | seconds |
+  |---|---|---|
+  | Qwen3-0.6B | 0.610 | 5.6 |
+  | Qwen2.5-Coder 1.5B | 0.596 | 15.6 |
+  | Qwen3-1.7B | 0.677 | 20.0 |
+  | Qwen3-4B | 0.859 | 26.1 |
+  | Granite 3B | 0.854 | 34.6 |
+  | **balanced (shipped)** | **0.798** | **21.1** |
+  | fast (shipped) | 0.687 | 17.4 |
+
+  On real messages the 4B's share is earned: balanced sends 58% of them to it, and always using the 4B is
+  +0.061\*\* for 5 s more. Granite, from another model family, scores the same as the 4B, so this is not the
+  judge favouring its own family. Pushing more traffic to the small models costs quality quickly.
+* **Which model answers, per mode** ([reports/mode_mix/results.md](reports/mode_mix/results.md)), with every gate on:
+
+  | messages | mode | 0.6B | 1.7B | 4B | coder | Granite |
+  |---|---|---|---|---|---|---|
+  | real conversations (590) | fast | 15% | 60% | 7% | 17% | 1% |
+  | | balanced | 9% | 17% | 61% | 13% | 0% |
+  | benchmark, 25 per dataset (500) | fast | 39% | 32% | 15% | 12% | 2% |
+  | | balanced | 15% | 40% | 24% | 8% | 14% |
+  | small talk (118) | balanced | 86% | 3% | 11% | 0% | 0% |
+  | very simple requests (307) | balanced | 2% | 9% | 29% | 60% | 0% |
+  | medium requests (195) | balanced | 0% | 29% | 68% | 4% | 0% |
+
+  Accurate mode sends 93–100% of tasks to the 4B; deep mode splits them between the 4B and Granite.
 * **Calibrating the quality–time trade-off:** a survey of how routers and user studies set it,
   [docs/tradeoff_calibration.md](docs/tradeoff_calibration.md).
 
