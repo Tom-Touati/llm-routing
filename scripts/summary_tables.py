@@ -38,7 +38,9 @@ def main():
                         ("ood_test", "Seven public datasets never used (pre-registered, reports/prereg_ood.md)")):
         r = load(what, "results.json")
         if r is None:
-            L += [f"## {title}", "", "not run yet", ""]
+            reason = ("not run: the third-wave labels were lost with the reclaimed GPU box before this test finished"
+                      if what == "scale_test" else "not run yet")
+            L += [f"## {title}", "", reason, ""]
             continue
         L += [f"## {title}", "", f"train {r['n_train']:,} questions, test {r['n_test']:,}; decision: **{r['decision']}**", "",
               "| router | path AUC | vs topic routing | vs no routing |", "|---|---|---|---|"]
@@ -53,14 +55,17 @@ def main():
                 g = v.get("fine_resid_knn", {})
                 L.append(f"| {k} | {v['n_train']:,} | {gain(g['gain'], g['ci']) if g else ''} |")
         L.append("")
-    a = load("ablations", "results.json")
-    if a:
-        L += ["## Shipped system, ablations and baselines (fresh test 3; reports/ablations/results.md)", "",
+    for folder, title in (("ablations", "the second-wave fresh test"), ("ablations_ood", "the seven never-used datasets")):
+        a = load(folder, "results.json")
+        if not a:
+            continue
+        L += [f"## Shipped system, ablations and baselines on {title} (reports/{folder}/results.md)", "",
               "| group | variant | path AUC | vs shipped |", "|---|---|---|---|"]
         for r in a["rows"]:
             d = "" if r["group"] == "shipped" else (f"{r['d_auc']:+.4f}{stars(r['d_auc_p'])} "
                                                     f"[{r['d_auc_ci'][0]:+.4f}, {r['d_auc_ci'][1]:+.4f}]")
             L.append(f"| {r['group']} | {'**' + r['name'] + '**' if r['group'] == 'shipped' else r['name']} | {r['auc']:.4f} | {d} |")
+        L.append("")
     out = repo_path("reports", "summary.md")
     out.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
