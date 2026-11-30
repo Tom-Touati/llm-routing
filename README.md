@@ -94,15 +94,17 @@ without a reference (empty, cut off, not one of the listed options, unknown func
 invalid JSON, SQL against the given schema, Python syntax, not found in the given passage), and a
 failed check retries once with the next-best model (`--no-check` turns this off).
 
-Routing of typical demo messages in balanced mode with the shipped artifact (T4 demo checkout, after the
-simple-request gate and the new price of waiting):
+Routing of typical demo messages with the shipped artifact (T4 demo checkout: per-second balanced, simple-request
+gate at its stricter 0.985 threshold):
 
-| message | model | why |
-|---|---|---|
-| "yo", "i love toast" | qwen3-0.6b | no-task gate |
-| "how much is 2+2", "capital of Canada?", "SQL for the 5 most recent orders", "python list", "toaster oven", "taverna" | qwen2.5-coder-1.5b | simple-request gate |
-| "explain how transformers use attention" | qwen2.5-coder-1.5b | simple-request gate (a medium request taken for simple) |
-| "prove that sqrt 2 is irrational" | qwen3-0.6b | balanced rule: the 4B is predicted +0.25 better but many times slower |
+| message | balanced | fast | why |
+|---|---|---|---|
+| "yo", "i love toast" | qwen3-0.6b | qwen3-0.6b | no-task gate |
+| "how much is 2+2" | qwen3-1.7b | qwen3-1.7b | the mode's own choice |
+| "what's the capital of Canada?" | qwen3-4b | qwen3-4b | the mode's own choice (facts need the larger model) |
+| "SQL for the 5 most recent orders", "how to python code a list", "taverna", "toaster oven" | qwen2.5-coder-1.5b | qwen2.5-coder-1.5b | simple-request gate |
+| "prove that sqrt 2 is irrational" | qwen3-1.7b | qwen3-0.6b | the mode's own choice |
+| "explain how transformers use attention" | qwen3-4b | qwen3-1.7b | the mode's own choice |
 
 Rehearsal transcripts with the shipped artifact: [reports/demo/](reports/demo/); an earlier one with
 the first-wave artifact: [reports/demo/wave1_artifact/](reports/demo/wave1_artifact/).
@@ -404,12 +406,14 @@ questioned: before the simple-request gate it went to Qwen3-4B because the route
 not flagged as unfamiliar), and the 4B made up an answer ("Taverna is a data integration platform…") that the answer
 checks passed; it now goes to the coder model, and the risk of a made-up answer remains. Next: a "short unknown
 term → ask what is meant" path. (2) The simple-request gate flags short out-of-distribution inputs at P ≈ 100%
-("taverna", "toaster oven") and some medium explanations ("explain how transformers use attention"), so the demo
-now sends most short messages to qwen2.5-coder-1.5b. The detector was checked on benchmark questions (0.4% false
+("taverna", "toaster oven"), so the demo sends them to qwen2.5-coder-1.5b even at the stricter 0.985 threshold (which
+no longer takes "explain how transformers use attention" or "capital of Canada?" for simple). The detector was checked on benchmark questions (0.4% false
 alarms) and matched medium requests (0/17), not on real chat traffic; the realistic-conversations round, still
-running, is that check. (3) The per-doubling price of waiting can be too time-averse when the
-0.6B's answer is very short: the √2 proof goes to the 0.6B at a predicted −0.25; overall the new rule costs
-−0.011\*\* on the held-out never-used datasets ([reports/balanced_tradeoff/decision.md](reports/balanced_tradeoff/decision.md)). (The demo's first-letter glitch, a stray ESC
+running, is that check. (3) A quality guard on the simple-request gate (never a model predicted more than 0.10 below the best) would keep
+"taverna" and "toaster oven" on balanced's choice, but "capital of Canada?" still went to Qwen3-4B under it; the guard
+is in the code, off (`simple.json` "max_gap"). The per-doubling price of waiting was withdrawn: it cost −0.011\*\* on the
+never-used datasets and lost the leave-one-dataset-out re-selection
+([reports/balanced_tradeoff/decision.md](reports/balanced_tradeoff/decision.md)). (The demo's first-letter glitch, a stray ESC
 from the Windows terminal after Enter, is fixed: the CLI strips it.)
 
 **Still running when this was packaged (no results claimed):** a probe on Qwen3-0.6B's internal states
