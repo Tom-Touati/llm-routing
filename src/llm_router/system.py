@@ -189,7 +189,10 @@ class SimpleRequestGate:
         if not cfg.get("wired", True):
             return None
         pol = cfg.get("policy", {})
-        return cls(SimpleRequestDetector.load(art / "simple.pkl"), SimpleRequestPolicy(pol), pol)
+        det = SimpleRequestDetector.load(art / "simple.pkl")
+        if cfg.get("deployed_threshold") is not None:      # a stricter threshold than the trained one (simple.json)
+            det.threshold = float(cfg["deployed_threshold"])
+        return cls(det, SimpleRequestPolicy(pol), pol)
 
     def probability(self, x: RouterData) -> np.ndarray:
         return self.detector.score(x.emb, list(x.texts))

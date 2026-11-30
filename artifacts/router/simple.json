@@ -3969,5 +3969,7 @@
     "write a python function that adds two numbers": 0.9929848313331604,
     "What is the capital of Canada?": 0.9968895316123962
   },
-  "round": "main round (209 very simple, 124 medium requests); top-up with 3 more themes pending"
+  "round": "main round (209 very simple, 124 medium requests); top-up with 3 more themes pending",
+  "deployed_threshold": 0.9852983951568604,
+  "deployed_threshold_note": "raised from the trained 0.917 to keep held-out recall at 60% (0% of matched medium requests, 0.1% of benchmark questions flagged); chosen over a quality guard on the gate, under which 'what's the capital of Canada?' still went to Qwen3-4B (reports/balanced_tradeoff/decision.md)"
 }

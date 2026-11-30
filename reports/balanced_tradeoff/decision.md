@@ -1,5 +1,7 @@
 # Balanced mode: the shipped setting
 
+**Current (final):** the per-second rule with the hallucination penalty, re-selected by leaving one dataset out (see the last section). The hybrid described next shipped briefly and was withdrawn.
+
 **Shipped (the user's choice):** q − 0.08·log2(t / t_fastest) − 0.02·max(0, t − 15 s), t in reference-CPU seconds:
 give up at most 0.08 quality per doubling of the wait against the fastest model, plus 0.02 per second of wait beyond
 15 s. It replaces the knee in seconds (q − 0.0173·t). `build.Recipe.balanced`; `artifacts/router/router.json` edited in
@@ -26,7 +28,7 @@ below does not touch them); small talk goes to the 0.6B (no-task gate).
 - The price is on total time; the research (docs/tradeoff_calibration.md) suggests pricing the *perceived* wait
   (load, prefill, thinking, and generation slower than reading speed) and starting the absolute term at 20 s. Neither
   is built.
-- The realistic-conversations round (real first-turn messages, judge-graded) is the deciding check; not in yet.
+- The realistic-conversations round (real first-turn messages, judge-graded) has not been folded in.
 - Without the hallucination penalty in these tables (not stored with the predictions).
 
 ## Exploratory checks added after shipping
@@ -83,3 +85,31 @@ for every variant).
 one-sided 95% lower bound of the difference is above -0.005, pick the fastest by mean seconds. Confirm the pick once on
 the never-used datasets and the fresh test: ship it only if neither shows a significant loss against (d); otherwise
 ship (c).
+
+## Result of the re-selection (shipped)
+
+Round 1 (pre-declared, without the hallucination penalty; lodo.md) and round 2 (the same rule, with the penalty and two
+variants from the decision-algorithm research; lodo2.md), leave one of 20 benchmark datasets out at a time, 24,879
+questions; difference against (d), the per-second rule with the penalty:
+
+| variant (round 2) | quality vs (d) | mean / p90 s | Qwen3-4B / 0.6B |
+|---|---|---|---|
+| (a) hybrid + guard | +0.083\*\* | 24.0 / 50.8 | 69% / 0% |
+| (b) as (a), unfamiliar by (c) | +0.086\*\* | 24.0 / 50.8 | 72% / 0% |
+| (c) per-second + guard | +0.087\*\* | 24.0 / 50.8 | 70% / 0% |
+| **(d) per-second 0.0173, hallucination penalty 1** | 0.552 | 12.6 / 23.2 | 40% / 22% |
+| (e) per-second, no penalty | −0.014\*\* | 11.5 / 20.7 | 34% / 23% |
+| (f) 0.0186 per second, no penalty | −0.019\*\* | 11.1 / 20.1 | 32% / 24% |
+
+Rule: the fastest variant not significantly below (d) with a one-sided bound above −0.005. (e) and (f) fail it; the
+guarded variants pass but take twice as long; **(d) is picked and shipped** (router.json balanced back to the knee in
+seconds; build.Recipe.balanced = None). Confirmations against (d): never-used datasets (e) +0.001, (f) −0.001,
+guard +0.026\*\* at 17.7 vs 12.9 s; fresh test (e) −0.008\*, (f) −0.018\*\*, guard +0.063\*\* at 21 vs 11 s. Round 1
+agrees (the guard +0.06 to +0.07\*\* at about 20 vs 11.5 s; pick (d)).
+
+The guard: in balanced it turns the mode into "accurate"; it stays in the code, off. On the simple-request gate it was
+tested as the user asked: under (d) "what's the capital of Canada?" still went to Qwen3-4B (balanced's own choice), so
+per the rule agreed with the main session the gate ships without it and with a stricter detector threshold (0.985
+instead of 0.917: held-out recall 75% → 60%, matched medium requests 3.3% → 0%, benchmark questions 0.35% → 0.1%). Under
+that threshold "taverna", "toaster oven" and the SQL query are still flagged and go to the coder model; with the guard
+instead they would stay on balanced's choice. Either is a simple.json change ("max_gap": 0.10 / "deployed_threshold").
