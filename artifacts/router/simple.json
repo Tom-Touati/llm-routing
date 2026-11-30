@@ -11,16 +11,7 @@
   "judge": "qwen3-8b",
   "policy": {
     "rule": "if P(very simple) >= threshold: the use case is the nearest centroid (cosine) of the development very simple requests; answer with the cheapest model whose judged quality on very simple requests of that use case is within 0.05 of the best model's (default_arm without a use case), in every mode listed in applies_to",
-    "by_use_case": {
-      "developer": "qwen3-1.7b",
-      "knowledge_qa_context": "qwen3-0.6b",
-      "summarization": "qwen2.5-coder-1.5b",
-      "triage_extraction": "qwen2.5-coder-1.5b",
-      "analyst": "qwen3-0.6b",
-      "tool_calling": "qwen2.5-coder-1.5b",
-      "drafting_rewriting": "qwen3-4b",
-      "general_knowledge": "qwen3-4b"
-    },
+    "by_use_case": {},
     "default_arm": "qwen2.5-coder-1.5b",
     "applies_to": [
       "fast",
@@ -3256,7 +3247,18 @@
           "granite-4.2-3b": 8.96
         }
       }
-    }
+    },
+    "by_use_case_measured": {
+      "developer": "qwen3-1.7b",
+      "knowledge_qa_context": "qwen3-0.6b",
+      "summarization": "qwen2.5-coder-1.5b",
+      "triage_extraction": "qwen2.5-coder-1.5b",
+      "analyst": "qwen3-0.6b",
+      "tool_calling": "qwen2.5-coder-1.5b",
+      "drafting_rewriting": "qwen3-4b",
+      "general_knowledge": "qwen3-4b"
+    },
+    "note": "per-use-case choice switched off: the engine infers the use case from the nearest development centroid, right only 48% of the time on held-out requests, which sent '12*7' and 'capital of Canada' to the general-knowledge/drafting rule (qwen3-4b). Every flagged request now goes to default_arm, the cheapest model within 0.05 of the best on all very simple development requests."
   },
   "gate": "wire the detector in only if, on the held-out test split: (1) at most 1% of ordinary benchmark questions are flagged; (2) the rate on matched medium requests is not above 2% beyond chance (95% CI lower bound <= 2%, n being small); (3) the O(n) longest-palindrome probe is not flagged; (4) it catches at least half of the very simple requests; (5) the policy's judged quality on held-out very simple requests is at most 0.05 below today's balanced mode",
   "gate_checks": {
