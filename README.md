@@ -49,8 +49,15 @@ llm-router run questions.txt --route-only --compare-modes         # decisions on
 * Memory, measured on the sample file: `--max-resident 2` (models load on demand, 1–2 s each)
   peaks at **7.5 GB** and took the same total time as `--preload`, which keeps all five models
   loaded and peaks at **14.6 GB**. Use `--max-resident 2` unless the laptop has 24 GB or more.
-* `llm-router bench` writes `artifacts/cpu_profile.json`, which the latency predictions use. The
-  shipped profile was measured on a 3-thread server CPU, so a laptop is usually faster.
+* **Calibrate on the machine that runs the demo.** `llm-router bench` measures each model's speed
+  here, writes `artifacts/cpu_profile.json` (used for every latency prediction), then refits the two
+  speed-dependent mode settings on a calibration set shipped in the artifact (`calib.npz`: 1,979
+  labelled questions the router was not trained on): the balanced quality-per-second rate at the
+  knee of this machine's quality-latency curve, and the fast-mode planning budget that keeps "90% of
+  answers within 11.8 s". The quality predictions do not change; only time does. It prints the
+  before and after, and how many answers fit the fast promise here (on a slow machine that can be
+  below 90%; the promise is in seconds, so it is reported, not hidden). `--no-recalibrate` measures
+  speed only. Without `bench`, the shipped settings (fitted on a 3-thread server CPU) are used.
 * The prebuilt `llama-cpp-python` CPU wheel needs AVX2. On an older CPU, build it from source
   (`pip install llama-cpp-python --no-binary :all:`), or run llama.cpp's `llama-server` per model
   and pass `--backend server --server-urls urls.json` (`{"model-id": "http://127.0.0.1:8081"}`).

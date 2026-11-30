@@ -239,6 +239,8 @@ def main(argv=None):
     b = sub.add_parser("bench")
     b.add_argument("--threads", type=int, default=None)
     b.add_argument("--server-bin")
+    b.add_argument("--artifact-dir")
+    b.add_argument("--no-recalibrate", action="store_true", help="measure speeds only; keep the shipped mode settings")
     args = ap.parse_args(argv)
 
     if args.cmd == "bench":
@@ -250,7 +252,21 @@ def main(argv=None):
             cmd += ["--threads", str(args.threads)]
         if args.server_bin:
             cmd += ["--server-bin", args.server_bin]
-        sys.exit(subprocess.call(cmd))
+        rc = subprocess.call(cmd)
+        if rc == 0 and not args.no_recalibrate:
+            from .recalibrate import recalibrate
+
+            art = Path(args.artifact_dir) if args.artifact_dir else root / "artifacts" / "router"
+            r = recalibrate(art)
+            if "skipped" in r:
+                console.print(f"[dim]modes not recalibrated: {r['skipped']}[/dim]")
+            else:
+                b, a = r["before"], r["after"]
+                console.print(f"modes recalibrated for this machine ({r['n_calibration']} calibration questions): "
+                              f"balanced {b['balanced_lam']:.4f} -> {a['balanced_lam']:.4f} quality per second; "
+                              f"fast plans for {b['fast_budget_s']:.1f} -> {a['fast_budget_s']:.1f} s "
+                              f"({r['fast_within_budget']:.0%} within the 11.8 s promise)")
+        sys.exit(rc)
 
     engine = build_engine(args)
     if args.mode not in engine.mode_names:
