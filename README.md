@@ -94,6 +94,16 @@ without a reference (empty, cut off, not one of the listed options, unknown func
 invalid JSON, SQL against the given schema, Python syntax, not found in the given passage), and a
 failed check retries once with the next-best model (`--no-check` turns this off).
 
+Routing of typical demo messages in balanced mode with the shipped artifact (T4 demo checkout, after the
+simple-request gate and the new price of waiting):
+
+| message | model | why |
+|---|---|---|
+| "yo", "i love toast" | qwen3-0.6b | no-task gate |
+| "how much is 2+2", "capital of Canada?", "SQL for the 5 most recent orders", "python list", "toaster oven", "taverna" | qwen2.5-coder-1.5b | simple-request gate |
+| "explain how transformers use attention" | qwen2.5-coder-1.5b | simple-request gate (a medium request taken for simple) |
+| "prove that sqrt 2 is irrational" | qwen3-0.6b | balanced rule: the 4B is predicted +0.25 better but many times slower |
+
 Rehearsal transcripts with the shipped artifact: [reports/demo/](reports/demo/); an earlier one with
 the first-wave artifact: [reports/demo/wave1_artifact/](reports/demo/wave1_artifact/).
 
@@ -389,10 +399,14 @@ its disk: the fresh-test-3 ablations above ran on them, and the pre-registered s
   [reports/speculative/](reports/speculative/)): its confidence tells right from wrong with AUROC 0.68, but at
   matched speed it only equals the router on the fresh test and loses on unseen datasets.
 
-**Known gap from the last demo run:** a bare unfamiliar term such as "taverna" still goes to Qwen3-4B through the
-unfamiliar-question fallback (Qwen3-4B counted ×1.15) under every balanced setting tested, and the 4B made up an
-answer ("Taverna is a data integration platform…") that the answer checks passed. Next: measure the fallback weight
-(×1.0 / ×1.05) and add a "short unknown term → ask what is meant" path. (The demo's first-letter glitch, a stray ESC
+**Known gaps from the last demo runs:** (1) a bare unknown term such as "taverna" is answered rather than
+questioned: before the simple-request gate it went to Qwen3-4B through the unfamiliar fallback (×1.15) and the 4B made
+up an answer ("Taverna is a data integration platform…") that the answer checks passed; it now goes to the coder
+model, and the risk of a made-up answer remains. Next: a "short unknown term → ask what is meant" path and the
+fallback weight (×1.0 / ×1.05). (2) The simple-request gate takes some medium explanations for very simple
+("explain how transformers use attention"). (3) The per-doubling price of waiting can be too time-averse when the
+0.6B's answer is very short: the √2 proof goes to the 0.6B at a predicted −0.25; overall the new rule costs
+−0.011\*\* on the held-out never-used datasets ([reports/balanced_tradeoff/decision.md](reports/balanced_tradeoff/decision.md)). (The demo's first-letter glitch, a stray ESC
 from the Windows terminal after Enter, is fixed: the CLI strips it.)
 
 **Still running when this was packaged (no results claimed):** a probe on Qwen3-0.6B's internal states
