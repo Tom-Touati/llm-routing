@@ -71,8 +71,9 @@ with the GPU hidden, following the README word for word: [reports/demo/](../repo
 * The shipped artifact is trained on all 24,879 labelled questions; its held-out estimate is the same
   recipe trained without fresh test 3 (reports/ablations_fresh3/). The pre-registered scale test was still
   running at packaging. The ridge length model (+0.0021**) passed its adoption rule but is not shipped yet.
-* Balanced mode's price of waiting (κ 0.08 per doubling + 0.02/s past 15 s) was chosen on validation;
-  confirmation on held-out data and real conversation openers was still running.
+* Balanced mode's price of waiting (κ 0.08 per doubling + 0.02/s past 15 s, the user's choice) was chosen
+  on validation; on the held-out never-used datasets it is −0.011** in quality against the old per-second rule,
+  slightly faster (reports/balanced_tradeoff/decision.md). Real conversation openers were still running.
 * Small talk and very simple requests are recognised by detectors trained on judge-written messages;
   real traffic is more varied, so their thresholds should be rechecked on logged requests.
 * Latency predictions are the weakest part: real times run 1.5–3x the prediction on short prompts
