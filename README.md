@@ -389,6 +389,12 @@ its disk: the fresh-test-3 ablations above ran on them, and the pre-registered s
   [reports/speculative/](reports/speculative/)): its confidence tells right from wrong with AUROC 0.68, but at
   matched speed it only equals the router on the fresh test and loses on unseen datasets.
 
+**Known gap from the last demo run:** a bare unfamiliar term such as "taverna" still goes to Qwen3-4B through the
+unfamiliar-question fallback (Qwen3-4B counted ×1.15) under every balanced setting tested, and the 4B made up an
+answer ("Taverna is a data integration platform…") that the answer checks passed. Next: measure the fallback weight
+(×1.0 / ×1.05) and add a "short unknown term → ask what is meant" path. (The demo's first-letter glitch, a stray ESC
+from the Windows terminal after Enter, is fixed: the CLI strips it.)
+
 **Still running when this was packaged (no results claimed):** a probe on Qwen3-0.6B's internal states
 and its own yes/no "can I answer this?" probability, as signals for questions the smallest model
 handles; a round of real first-turn conversation messages (OpenAssistant) answered by all five models
