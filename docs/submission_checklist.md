@@ -57,20 +57,24 @@ with the GPU hidden, following the README word for word: [reports/demo/](../repo
 |---|---|
 | Code: router and supporting files | `src/llm_router/`, `artifacts/router/`, `scripts/`, `configs/`; 31 unit tests pass (`pytest`) |
 | README: local setup and run steps | [README.md](../README.md) |
-| Slides | "Local LLM Router" deck (8 slides + 3 appendix slides: ablations and high-stakes requests) |
+| Slides | "Local LLM Router" deck (8 slides + 4 appendix slides: ablations, high-stakes requests, when the smallest model is enough) |
 | Demo: live local execution | `llm-router run samples/sample_inputs.txt` and `llm-router chat --max-resident 2`; rehearsal transcripts in [reports/demo/](../reports/demo/) |
 
 ## Known limits, stated up front
 
-* The gain over topic routing is real but small: +0.0072 AUC (p < 0.01) for the cluster router on
-  1,584 fresh questions; the full shipped recipe on the same questions is +0.0048 (p = 0.06), with the
-  same balanced-mode quality 1.6 s faster per answer (p < 0.01). The first, smaller test was not
-  significant (+0.002).
+* The gain over topic routing is real but small: on fresh test 3 (5,731 never-seen questions, trained
+  on 16,168) the shipped recipe is +0.0038 AUC (p < 0.01) [+0.0012, +0.0064]; earlier, +0.0072 (p < 0.01)
+  for the cluster router alone and +0.0048 (p = 0.06) for the full recipe on the 1,584-question second-wave
+  fresh test; the first, smallest test was not significant (+0.002).
 * Out of distribution it loses: on seven never-used datasets the router alone is −0.027 against topic
   routing (pre-registered), and the shipped system with its unfamiliar-question gate −0.014.
-* The shipped artifact is trained on all 24,879 labelled questions; its own pre-registered held-out
-  test (fresh test 3) was lost with a reclaimed GPU box, so its held-out estimate is the same recipe
-  trained without the test sets (reports/ablations/).
+* The shipped artifact is trained on all 24,879 labelled questions; its held-out estimate is the same
+  recipe trained without fresh test 3 (reports/ablations_fresh3/). The pre-registered scale test was still
+  running at packaging. The ridge length model (+0.0021**) passed its adoption rule but is not shipped yet.
+* Balanced mode's price of waiting (κ 0.08 per doubling + 0.02/s past 15 s) was chosen on validation;
+  confirmation on held-out data and real conversation openers was still running.
+* Small talk and very simple requests are recognised by detectors trained on judge-written messages;
+  real traffic is more varied, so their thresholds should be rechecked on logged requests.
 * Latency predictions are the weakest part: real times run 1.5–3x the prediction on short prompts
   (a fixed per-call cost the speed profile does not have). Choices are unaffected.
 * The routing data covers eight internal-tool use cases in English; questions far from them fall

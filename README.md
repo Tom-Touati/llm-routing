@@ -167,6 +167,28 @@ question ─► embed (bge-small, ONNX, CPU) ─► cluster router: graded past 
   version: [results_recall90.md](reports/consequence/results_recall90.md)). In the sample file it
   escalates the data-leak request, and also the invoice extraction and the room-booking tool call
   (money amounts and actions with side effects score high): false alarms that cost time, not quality.
+* **Messages with no task in them** ("i love toast", "yo", "thanks!"). The router's training data holds
+  only tasks, so small talk sat far from every labelled question and was routed with caution, often to
+  Qwen3-4B. A Qwen3-8B judge wrote 491 such messages and 363 look-alike real tasks; all five models
+  replied and the judge graded the replies (rubric in both orders). Qwen3-0.6B replies as well as
+  Qwen3-4B (+0.008, p = 0.62) and 4.5 s sooner. A detector on the router's embedding, with its threshold
+  set from a stated budget (at most 1% of benchmark questions and 2% of look-alike tasks taken for small
+  talk), catches 99.0% of held-out no-task messages with 3.2% false alarms on look-alikes and 0.1% on
+  3,000 benchmark questions. Flagged messages go to Qwen3-0.6B in every mode but deep
+  ([reports/no_task/results.md](reports/no_task/results.md)).
+* **Very simple requests** ("create a list of 1 to 5 in python", "what is 12*7?", "capital of Canada?").
+  The benchmark grades code by hidden unit tests, where small models often fail, so balanced mode sent
+  69% of such requests to Qwen3-4B and none to the 0.6B. A judge-written round of 209 very simple and 124
+  matched medium requests, all five models answering and the judge grading against a short reference,
+  shows the 0.6B level with today's fast choice (−0.011, n.s.) and 0.061\*\* below balanced's, at 1.8 s
+  instead of 8.2 s; it is as good or better on arithmetic and questions over a given text, and clearly
+  behind on simple code (−0.23\*\* vs the 4B) and tool calls (−0.16\*\*). A detector (held out: catches
+  71% of very simple requests, takes 0.4% of benchmark questions and none of the medium requests for
+  simple; the O(n) palindrome task is not flagged) sends flagged requests in fast and balanced mode to
+  the cheapest model within 0.05 of the best on that kind of request (0.6B for arithmetic and questions
+  over a text, Qwen2.5-Coder by default, 1.7B for code): +0.030 quality (n.s.) and 3.6\*\* s faster than
+  balanced on held-out requests. It passed all five checks stated before the test split was opened
+  ([reports/simple_requests/results.md](reports/simple_requests/results.md)).
 * **Thresholds from an accepted error rate.** Every threshold is set from a stated error budget:
   fast mode's time budget, the hallucination warning, the small-model margin, and the
   unfamiliar-question gate. Each is the least restrictive setting that meets the budget on
@@ -182,7 +204,26 @@ Significance: \* p < 0.05, \*\* p < 0.01 (paired bootstrap over questions, two-s
 
 ### The shipped recipe, its ablations and the baselines
 
-[reports/ablations/results.md](reports/ablations/results.md): the recipe of `src/llm_router/build.py`, trained
+**Headline: fresh test 3** ([reports/ablations_fresh3/results.md](reports/ablations_fresh3/results.md)): the
+shipped recipe trained on 16,168 questions and scored on 5,731 never seen (path AUC 0.6201):
+
+| | system | vs shipped |
+|---|---|---|
+| **ours** | **shipped recipe** | |
+| baseline | topic routing | **−0.0038\*\*** [−0.0064, −0.0012] |
+| baseline | no routing (best single model per budget) | −0.0054\*\* |
+| ablation | topic table instead of clusters | −0.0036\*\* |
+| ablation | unfamiliar questions sent straight to Qwen3-4B | −0.0045\*\* |
+| ablation | router trained on wave 1 only / waves 1–2 | −0.0019\* / −0.0009 (n.s.) |
+| ablation | unfamiliar gate flagging 20% instead of 10% | −0.0003 (n.s., not adopted) |
+| ablation | ridge answer-length model instead of kNN | **+0.0021\*\*** [+0.0012, +0.0031] |
+
+This is the strongest evidence that the router beats topic routing (the earlier second-wave fresh test,
+below, gave +0.0048 with p = 0.06). The ridge length model passes the pre-stated adoption rule; its candidate
+artifact is built (`runs/artifact_candidate`) but not shipped today: it is the next step. The pre-registered
+scale test is still running.
+
+History, the second-wave fresh test. [reports/ablations/results.md](reports/ablations/results.md): the recipe of `src/llm_router/build.py`, trained
 without the fresh test (5,405 questions), scored on its 1,584 held-out questions. Each ablation changes one part:
 
 | | system | path AUC | vs shipped |
@@ -204,9 +245,9 @@ difficulty measure change little across all speeds; they matter for the cases th
 penalty lowers hallucinations; the gate removes the loss on unseen datasets, below). In balanced
 mode the shipped recipe matches topic routing's quality (0.542 vs 0.548, not significant) while
 answering 1.6 s faster per question (\*\*). The shipped artifact applies this recipe to all 24,879
-labelled questions. Its own held-out test (fresh test 3, pre-registered in
-[reports/prereg_scale.md](reports/prereg_scale.md)) could not run: the GPU box holding the third-wave
-labels was reclaimed mid-test and the raw labels were lost with it.
+labelled questions. The third-wave raw labels, lost when a GPU box was reclaimed, were recovered from
+its disk: the fresh-test-3 ablations above ran on them, and the pre-registered scale test
+([reports/prereg_scale.md](reports/prereg_scale.md)) was still running when this was packaged.
 
 ### Pre-registered tests
 
@@ -332,6 +373,28 @@ labels was reclaimed mid-test and the raw labels were lost with it.
   variant lose clearly (−0.035 to −0.17). It names Qwen3-4B 71% of the time and almost never the 0.6B.
 * **Embedding spaces tuned to model success, LLM-written question cards, a larger embedder:**
   none significantly better than the plain embedding.
+* **A short-prompt rule** (at most N words or tokens → Qwen3-0.6B;
+  [reports/short_prompt_rule/results.md](reports/short_prompt_rule/results.md)). Short is not easy: on
+  every labelled question the 0.6B is 0.11–0.17 below balanced's choice at every threshold from 1 to 12
+  words and 4 to 40 tokens (\*\* from 5 words), and on short trivia −0.25\*\*, since recalling facts needs a
+  larger model. No threshold met the requirement stated before looking, so the rule ships switched off
+  (one `rules.short_prompt` entry in `router.json` turns it on).
+* **Difficulty models from Hugging Face** (12 scorers: NVIDIA prompt complexity, Tamarillo ×3, Laya ×2,
+  Raya, Gramli 8B, BCN001, ilya-kolchinsky, scombat, Horizon-Labs;
+  [reports/difficulty_models/results.md](reports/difficulty_models/results.md)). None tells within a
+  topic when the 0.6B is enough (within-dataset AUROC 0.45–0.59, against 0.63 for our embedding
+  difficulty head and 0.66 for the 0.6B's own confidence after answering), and none adds to the router
+  on the fresh test; on unseen datasets two of them hurt (−0.016\*\*, −0.012\*\*).
+* **Answering with Qwen3-0.6B first and keeping its answer when it is confident** (speculative cascade;
+  [reports/speculative/](reports/speculative/)): its confidence tells right from wrong with AUROC 0.68, but at
+  matched speed it only equals the router on the fresh test and loses on unseen datasets.
+
+**Still running when this was packaged (no results claimed):** a probe on Qwen3-0.6B's internal states
+and its own yes/no "can I answer this?" probability, as signals for questions the smallest model
+handles; a round of real first-turn conversation messages (OpenAssistant) answered by all five models
+and judge-graded, to recheck the balanced setting on realistic traffic; and a write-up of the decision
+algorithm (how quality, waiting, hallucination risk and stakes should combine). The calibration survey
+is done: [docs/tradeoff_calibration.md](docs/tradeoff_calibration.md).
 
 Full gap analysis against the routing literature: [docs/gap_analysis.md](docs/gap_analysis.md).
 
