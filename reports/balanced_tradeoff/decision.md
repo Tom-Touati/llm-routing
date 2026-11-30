@@ -45,8 +45,9 @@ with the simple-request gate switched off so that only the fallback is measured:
 | explain how transformers use attention | no | qwen3-1.7b | qwen3-1.7b | qwen3-1.7b |
 | prove that sqrt 2 is irrational | no | qwen3-0.6b | qwen3-0.6b | qwen3-0.6b |
 
-Only the unfamiliar message moves. On the never-used datasets the ×1.15 decision rests on reports/remote (balanced 0.559
-at 14.9 s vs 0.554 at 14.4 s for the router alone); not re-measured under the new balanced rule.
+Only the unfamiliar message moves. Re-measured under the new balanced rule on the never-used datasets (3,364 questions,
+44% flagged unfamiliar; fallback_weight.md): ×1.0 is −0.006\*\* [−0.010, −0.002] for 0.7 s less, ×1.05 −0.001 (n.s.);
+×1.15 stays.
 
 **Interaction to check:** with the simple-request gate (wired in by another agent at 08:42 on the T4 demo checkout) on,
 every demo message above except the proof went to qwen2.5-coder-1.5b, including "taverna" (P(very simple) = 100%;
