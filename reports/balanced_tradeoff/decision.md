@@ -52,3 +52,34 @@ Only the unfamiliar message moves. Re-measured under the new balanced rule on th
 **Interaction to check:** with the simple-request gate (wired in by another agent at 08:42 on the T4 demo checkout) on,
 every demo message above except the proof went to qwen2.5-coder-1.5b, including "taverna" (P(very simple) = 100%;
 the policy's own note: coder 0.51 vs 4B 0.65 on such requests) and "explain how transformers use attention".
+
+## Quality guard and the unseen-dataset loss: pre-declaration (written and committed before running)
+
+The user's decision: add a guard, and find a setting that does not lose on unseen datasets. The never-used datasets
+have now been looked at three times, so they cannot select anything; selection is by leave-one-dataset-out over the
+waves 1-3 benchmark datasets, and the never-used datasets and the fresh test only confirm.
+
+**Guard** (`ModeConfig.max_gap`, balanced: 0.10): never choose a model whose predicted quality is more than 0.10 below
+the best allowed model's. It also binds the simple-request gate's override (the gate only overrides if its model passes
+the guard; otherwise balanced's own choice stands). The no-task gate is exempt (its evidence is its own judged round; the
+router's predicted quality for small talk is not meaningful). Fast mode is not guarded (it would conflict with its
+time budget).
+
+**Variants** (balanced; everything else as shipped):
+
+- (a) the shipped hybrid (0.08 per doubling + 0.02 per reference second beyond 15 s) + guard;
+- (b) as (a), but questions flagged unfamiliar by the novelty detector are decided by (c);
+- (c) the old per-second rule (0.0173 per second) + guard;
+- (d) the old per-second rule as it was (reference).
+
+**Measurement:** leave one dataset out over the waves 1-3 benchmark datasets: train the shipped router family
+(k = 64, s = 20) on the other datasets, route the held-out dataset; novelty flags from a local-density detector
+(k = 5) fitted on the training datasets with the shipped rule (10% of familiar validation questions flagged).
+Realised quality and reference-CPU seconds; paired differences against (d) pooled over all held-out datasets;
+bootstrap stratified by dataset. Without the hallucination penalty and the unfamiliar-question fallback (the same
+for every variant).
+
+**Rule:** among the variants whose pooled quality is not significantly below (d) (two-sided p >= 0.05) and whose
+one-sided 95% lower bound of the difference is above -0.005, pick the fastest by mean seconds. Confirm the pick once on
+the never-used datasets and the fresh test: ship it only if neither shows a significant loss against (d); otherwise
+ship (c).
