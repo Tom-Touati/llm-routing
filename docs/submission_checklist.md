@@ -31,7 +31,7 @@ with the GPU hidden, following the README word for word: [reports/demo/](../repo
 | Router works with the separate sample-input file | done | `llm-router run samples/sample_inputs.txt --vs-basic`: 16 questions over all eight use cases; with the full-data artifact balanced mode picks Qwen3-4B 8, Qwen3-1.7B 5, Qwen2.5-Coder 3 (fast mode: four models), routing 35–160 ms on a busy 2-core box ([reports/demo/sample_run.txt](../reports/demo/sample_run.txt), [sample_transcript.jsonl](../reports/demo/sample_transcript.jsonl)). Any file of questions works (`.txt`, `.jsonl`, `.json`, `.csv`) |
 | 3 additional questions given in the interview | ready | `llm-router chat --max-resident 2` (interactive) or `llm-router ask "..."`; rehearsed with three unseen questions and the interactive mode ([unseen_1.txt](../reports/demo/wave1_artifact/unseen_1.txt), [unseen_2.txt](../reports/demo/wave1_artifact/unseen_2.txt), [unseen_3.txt](../reports/demo/wave1_artifact/unseen_3.txt), [chat.txt](../reports/demo/wave1_artifact/chat.txt), [ask.txt](../reports/demo/ask.txt)) |
 | Selected model and generated output for every question | done | same transcripts: model, reason, then the full streamed answer |
-| Runs live on the presenter's machine | to do on the day | run `llm-router bench` once on the laptop (measures its CPU speed), then the sample file. Validated on a CPU-only machine; the laptop itself is not available to this check |
+| Runs live on the presenter's machine | to do on the day | run `llm-router bench` once on the laptop (measures its CPU speed; with the default relative timing the choices are the evaluation's on any laptop, only the seconds shown change), then the sample file. Validated on CPU-only machines; the laptop itself is not available to this check |
 
 ## Presentation (15 minutes, 5–8 slides)
 
@@ -57,15 +57,21 @@ with the GPU hidden, following the README word for word: [reports/demo/](../repo
 |---|---|
 | Code: router and supporting files | `src/llm_router/`, `artifacts/router/`, `scripts/`, `configs/`; 31 unit tests pass (`pytest`) |
 | README: local setup and run steps | [README.md](../README.md) |
-| Slides | "Local LLM Router" deck (8 slides) |
+| Slides | "Local LLM Router" deck (8 slides + 3 appendix slides: ablations and high-stakes requests) |
 | Demo: live local execution | `llm-router run samples/sample_inputs.txt` and `llm-router chat --max-resident 2`; rehearsal transcripts in [reports/demo/](../reports/demo/) |
 
 ## Known limits, stated up front
 
-* The headline gain over topic routing is real but small: +0.0072 AUC on 1,584 fresh questions
-  (CI +0.0029 to +0.0113). The first, smaller test was not significant (+0.002).
-* Latency predictions are the weakest part: in the rehearsal, real answer times ran 1.2–2.6x the
-  prediction on most questions (labelling jobs shared that CPU). Run `llm-router bench` on the demo
-  laptop with nothing else running. Model load time is reported separately.
+* The gain over topic routing is real but small: +0.0072 AUC (p < 0.01) for the cluster router on
+  1,584 fresh questions; the full shipped recipe on the same questions is +0.0048 (p = 0.06), with the
+  same balanced-mode quality 1.6 s faster per answer (p < 0.01). The first, smaller test was not
+  significant (+0.002).
+* Out of distribution it loses: on seven never-used datasets the router alone is −0.027 against topic
+  routing (pre-registered), and the shipped system with its unfamiliar-question gate −0.014.
+* The shipped artifact is trained on all 24,879 labelled questions; its own pre-registered held-out
+  test (fresh test 3) was lost with a reclaimed GPU box, so its held-out estimate is the same recipe
+  trained without the test sets (reports/ablations/).
+* Latency predictions are the weakest part: real times run 1.5–3x the prediction on short prompts
+  (a fixed per-call cost the speed profile does not have). Choices are unaffected.
 * The routing data covers eight internal-tool use cases in English; questions far from them fall
   back to topic routing.
