@@ -112,6 +112,30 @@ class StakesGate:
         return self.mode if p >= self.detector.threshold and mode in self.applies_to else mode
 
 
+class NoTaskGate:
+    """Messages that ask for nothing (greetings, thanks, small talk, "i love toast"): every model replies about equally
+    well, so the fastest one answers, whatever the mode except deep. Built by scripts/no_task.py; evidence
+    reports/no_task/results.md."""
+
+    def __init__(self, detector, cfg: dict):
+        self.detector, self.arm = detector, cfg.get("arm", "qwen3-0.6b")
+        self.applies_to = set(cfg.get("applies_to", ["fast", "economy", "balanced", "accurate"]))
+
+    @classmethod
+    def load(cls, art: Path) -> "NoTaskGate | None":
+        if not ((art / "no_task.pkl").exists() and (art / "no_task.json").exists()):
+            return None
+        from .routers.no_task import NoTaskDetector
+
+        return cls(NoTaskDetector.load(art / "no_task.pkl"), json.loads((art / "no_task.json").read_text()).get("policy", {}))
+
+    def probability(self, x: RouterData) -> np.ndarray:
+        return self.detector.score(x.emb, list(x.texts))
+
+    def flags(self, p: float, mode: str) -> bool:
+        return p >= self.detector.threshold and mode in self.applies_to
+
+
 @dataclass
 class Scored:
     """What a mode decides on, per question (rows) and model (columns)."""
@@ -135,6 +159,7 @@ class RoutingSystem:
     gate: NoveltyGate | None = None
     stakes: StakesGate | None = None
     difficulty_head: object | None = None     # routers.irt.DifficultyHead: P(right) per model for economy mode
+    no_task: NoTaskGate | None = None
 
     @classmethod
     def load(cls, art: str | Path, pool: Pool) -> "RoutingSystem":
@@ -146,7 +171,7 @@ class RoutingSystem:
             with open(art / "difficulty_head.pkl", "rb") as fh:
                 head = pickle.load(fh)
         return cls(QualityRouter.load(art / "router.pkl"), pool, basic, HallucinationRisk.load(art, meta),
-                   NoveltyGate.load(art, meta), StakesGate.load(art), head)
+                   NoveltyGate.load(art, meta), StakesGate.load(art), head, NoTaskGate.load(art))
 
     def latency(self, x: RouterData, tokens: np.ndarray) -> np.ndarray:
         return predicted_latency(self.pool, x.arm_ids, x.prompt_tokens, tokens)

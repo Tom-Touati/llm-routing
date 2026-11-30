@@ -81,18 +81,28 @@ class RouterEngine:
         s = system.score(x, mode)
         decision = replace(s.pred, q=s.q)
         choice = int(s.forced[0]) if s.forced is not None and s.forced[0] >= 0 else int(decide(cfg, decision, s.latency, mask)[0])
+        small_talk = False
+        if system.no_task is not None and mode == requested and system.no_task.arm in self.arm_ids:
+            p_none = float(system.no_task.probability(x)[0])
+            if system.no_task.flags(p_none, mode):
+                small_talk = True
+                choice = self.arm_ids.index(system.no_task.arm)
+                notes.append(f"no task detected (P = {p_none:.0%}); judged on 491 such messages, Qwen3-0.6B replies as "
+                             f"well as Qwen3-4B, 4.5 s sooner")
         u = np.where(np.asarray(mask, bool), utility(cfg, decision, s.latency)[0] - 1e-9 * s.latency[0], -np.inf)
         ranking = [self.arm_ids[choice]] + [self.arm_ids[k] for k in np.argsort(-u) if np.isfinite(u[k]) and k != choice]
 
         shown = replace(s.pred, q=s.q) if s.difficulty10 is not None else s.pred
         exp = explain(cfg, self.arm_ids, shown, s.latency, choice, mask, time_scale=self.timing.scale,
                       time_offset=self.timing.offset_row(self.arm_ids))
+        if small_talk:
+            exp.reason = "a message with no task in it: the fastest model replies as well as the largest"
         if s.difficulty10 is not None:
             exp.extras["difficulty"] = float(s.difficulty10[0])
             notes.append(f"difficulty {s.difficulty10[0]:.1f}/10 (0 = the easiest questions seen, 10 = the hardest)")
         if s.similarity is not None:
             exp.extras.update(similarity_to_labelled=float(s.similarity[0]), remoteness=float(s.remoteness[0]))
-        if s.unfamiliar[0]:
+        if s.unfamiliar[0] and not small_talk:
             exp.extras["remote"] = True
             notes.append(f"unfamiliar kind of question (remoteness {s.remoteness[0]:.2f} > {system.gate.threshold:.2f}): "
                          f"{system.gate.describe()}; logged for labelling")
