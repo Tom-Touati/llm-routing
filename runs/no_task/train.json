@@ -1,0 +1,129 @@
+{
+  "detector": {
+    "requirement": "at most 1% of ordinary benchmark questions and at most 2% of look-alike real tasks taken for small talk (5-fold out-of-fold scores on development data)",
+    "threshold": 0.652520340681076,
+    "C": 10.0,
+    "use_hand": false,
+    "embedder": [
+      "BAAI/bge-small-en-v1.5",
+      "fastembed"
+    ],
+    "n_fit": 3695,
+    "judge": "qwen3-8b"
+  },
+  "cv": [
+    {
+      "C": 0.3,
+      "use_hand": false,
+      "oof_ap": 0.9896625025925445,
+      "oof_auroc": 0.99842194092827
+    },
+    {
+      "C": 1.0,
+      "use_hand": false,
+      "oof_ap": 0.9945039809462707,
+      "oof_auroc": 0.9992266973532795
+    },
+    {
+      "C": 3.0,
+      "use_hand": false,
+      "oof_ap": 0.9973774278586444,
+      "oof_auroc": 0.9996586114307633
+    },
+    {
+      "C": 10.0,
+      "use_hand": false,
+      "oof_ap": 0.998817609057986,
+      "oof_auroc": 0.9998550057537399
+    },
+    {
+      "C": 0.3,
+      "use_hand": true,
+      "oof_ap": 0.975867138911648,
+      "oof_auroc": 0.9972803989259685
+    },
+    {
+      "C": 1.0,
+      "use_hand": true,
+      "oof_ap": 0.988695570031905,
+      "oof_auroc": 0.998620636747219
+    },
+    {
+      "C": 3.0,
+      "use_hand": true,
+      "oof_ap": 0.995249443806813,
+      "oof_auroc": 0.9993954737245877
+    },
+    {
+      "C": 10.0,
+      "use_hand": true,
+      "oof_ap": 0.9977420421077083,
+      "oof_auroc": 0.9997061756808593
+    }
+  ],
+  "test": {
+    "n_test": 3159,
+    "n_test_no_task": 96,
+    "n_test_hard_negative": 63,
+    "n_test_benchmark": 3000,
+    "auroc": 0.9998809718141256,
+    "auroc_ci": [
+      0.9996306916413227,
+      1.0
+    ],
+    "recall": 0.9895833333333334,
+    "recall_ci": [
+      0.9651162790697675,
+      1.0
+    ],
+    "fpr_hard_negatives": 0.031746031746031744,
+    "fpr_hard_negatives_ci": [
+      0.0,
+      0.08333333333333333
+    ],
+    "fpr_benchmark": 0.0006666666666666666,
+    "fpr_benchmark_ci": [
+      0.0,
+      0.001670564650851988
+    ],
+    "rule_auroc": 0.9889898928066166,
+    "auroc_gain_vs_rule": 0.010891079007508964,
+    "auroc_gain_vs_rule_ci": [
+      0.006185476239141774,
+      0.01724746306974352
+    ],
+    "auroc_gain_vs_rule_p": 0.0005,
+    "recall_by_kind": {
+      "chitchat": 1.0,
+      "compliment": 1.0,
+      "farewell": 1.0,
+      "feeling": 1.0,
+      "filler": 0.8888888888888888,
+      "greeting": 1.0,
+      "opinion": 1.0,
+      "reaction": 1.0,
+      "smalltalk_work": 1.0,
+      "thanks": 1.0
+    },
+    "fpr_benchmark_by_use_case": {
+      "analyst": 0.0,
+      "developer": 0.0,
+      "drafting_rewriting": 0.007633587786259542,
+      "general_knowledge": 0.0,
+      "knowledge_qa_context": 0.0,
+      "summarization": 0.0,
+      "tool_calling": 0.002004008016032064,
+      "triage_extraction": 0.0
+    },
+    "probes": {
+      "i love toast": 0.9830545783042908,
+      "good morning!": 0.9920307397842407,
+      "thanks!!": 0.9709373116493225,
+      "toast recipe?": 0.37376195192337036,
+      "ok": 0.9997090697288513,
+      "lol that's great": 0.9998904466629028,
+      "what's the capital of Canada?": 0.0036257037427276373,
+      "thanks, now summarise this: the meeting moved to Friday.": 0.7817159295082092
+    }
+  }
+}

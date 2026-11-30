@@ -1,0 +1,854 @@
+{"cell": "greeting:0", "kind": "no_task", "category": "greeting", "style": 0, "user": "good morning", "id": "nt:no_task:a8cbec7254", "split": "dev"}
+{"cell": "greeting:0", "kind": "no_task", "category": "greeting", "style": 0, "user": "hey there", "id": "nt:no_task:6b1c01703b", "split": "dev"}
+{"cell": "greeting:0", "kind": "no_task", "category": "greeting", "style": 0, "user": "hi all", "id": "nt:no_task:5c4373410f", "split": "test"}
+{"cell": "greeting:0", "kind": "no_task", "category": "greeting", "style": 0, "user": "morning team", "id": "nt:no_task:e6c9682194", "split": "dev"}
+{"cell": "greeting:0", "kind": "no_task", "category": "greeting", "style": 0, "user": "hello world", "id": "nt:no_task:2aae6c35c9", "split": "dev"}
+{"cell": "greeting:0", "kind": "no_task", "category": "greeting", "style": 0, "user": "howdy", "id": "nt:no_task:ef42bab119", "split": "dev"}
+{"cell": "greeting:0", "kind": "no_task", "category": "greeting", "style": 0, "user": "good day", "id": "nt:no_task:3150a28d83", "split": "test"}
+{"cell": "greeting:0", "kind": "no_task", "category": "greeting", "style": 0, "user": "hey folks", "id": "nt:no_task:d7356c0459", "split": "dev"}
+{"cell": "greeting:0", "kind": "no_task", "category": "greeting", "style": 0, "user": "good afternoon", "id": "nt:no_task:d444f0b371", "split": "dev"}
+{"cell": "greeting:0", "kind": "no_task", "category": "greeting", "style": 0, "user": "hello there", "id": "nt:no_task:6e71b3cac1", "split": "dev"}
+{"cell": "greeting:0", "kind": "task", "category": "greeting", "style": 0, "user": "toast recipe for 4?", "id": "nt:task:be96ca065a", "split": "dev"}
+{"cell": "greeting:0", "kind": "task", "category": "greeting", "style": 0, "user": "convert 5 km to miles", "id": "nt:task:056c243dc1", "split": "dev"}
+{"cell": "greeting:0", "kind": "task", "category": "greeting", "style": 0, "user": "summarise this text", "id": "nt:task:60ca67d5a8", "split": "dev"}
+{"cell": "greeting:0", "kind": "task", "category": "greeting", "style": 0, "user": "what's the weather like?", "id": "nt:task:65c7b6ace4", "split": "dev"}
+{"cell": "greeting:0", "kind": "task", "category": "greeting", "style": 0, "user": "how to reset password?", "id": "nt:task:bc60c85df3", "split": "dev"}
+{"cell": "greeting:0", "kind": "task", "category": "greeting", "style": 0, "user": "find me a good book", "id": "nt:task:8aad989628", "split": "test"}
+{"cell": "greeting:0", "kind": "task", "category": "greeting", "style": 0, "user": "what's the meeting time?", "id": "nt:task:3ca26dd994", "split": "dev"}
+{"cell": "greeting:0", "kind": "task", "category": "greeting", "style": 0, "user": "translate this to French", "id": "nt:task:d616ce8c7e", "split": "dev"}
+{"cell": "greeting:0", "kind": "task", "category": "greeting", "style": 0, "user": "show me the latest report", "id": "nt:task:5234e07a45", "split": "dev"}
+{"cell": "greeting:0", "kind": "task", "category": "greeting", "style": 0, "user": "what's the best coffee?", "id": "nt:task:ceb29fa982", "split": "test"}
+{"cell": "greeting:2", "kind": "no_task", "category": "greeting", "style": 2, "user": "hi there", "id": "nt:no_task:56170f5429", "split": "dev"}
+{"cell": "greeting:2", "kind": "no_task", "category": "greeting", "style": 2, "user": "good mornin", "id": "nt:no_task:aca846420f", "split": "dev"}
+{"cell": "greeting:2", "kind": "no_task", "category": "greeting", "style": 2, "user": "hey team", "id": "nt:no_task:adb2cd13a1", "split": "dev"}
+{"cell": "greeting:2", "kind": "no_task", "category": "greeting", "style": 2, "user": "morning all", "id": "nt:no_task:0dc2c72d3c", "split": "dev"}
+{"cell": "greeting:2", "kind": "no_task", "category": "greeting", "style": 2, "user": "hello everyone", "id": "nt:no_task:2d22b5b3df", "split": "test"}
+{"cell": "greeting:2", "kind": "no_task", "category": "greeting", "style": 2, "user": "hi everyone", "id": "nt:no_task:3134a10043", "split": "dev"}
+{"cell": "greeting:2", "kind": "task", "category": "greeting", "style": 2, "user": "what is the best way to make toast for 4 people?", "id": "nt:task:5efbd3fdda", "split": "dev"}
+{"cell": "greeting:2", "kind": "task", "category": "greeting", "style": 2, "user": "can you explain how toast() works in android?", "id": "nt:task:ab80bdc1ca", "split": "dev"}
+{"cell": "greeting:2", "kind": "task", "category": "greeting", "style": 2, "user": "convert 5 km to miles please", "id": "nt:task:7ec60c7b11", "split": "test"}
+{"cell": "greeting:2", "kind": "task", "category": "greeting", "style": 2, "user": "summarise this: the meeting was about project timelines", "id": "nt:task:6311143277", "split": "test"}
+{"cell": "greeting:2", "kind": "task", "category": "greeting", "style": 2, "user": "what are the steps to create a new user in the system?", "id": "nt:task:3328a073fe", "split": "dev"}
+{"cell": "greeting:2", "kind": "task", "category": "greeting", "style": 2, "user": "how do i reset my password?", "id": "nt:task:56ab9f7a7e", "split": "dev"}
+{"cell": "greeting:2", "kind": "task", "category": "greeting", "style": 2, "user": "can you check the status of the latest report?", "id": "nt:task:9214392b85", "split": "test"}
+{"cell": "greeting:2", "kind": "task", "category": "greeting", "style": 2, "user": "what is the policy for remote work?", "id": "nt:task:61f9520b62", "split": "dev"}
+{"cell": "greeting:2", "kind": "task", "category": "greeting", "style": 2, "user": "how to add a new client to the database?", "id": "nt:task:434293eeef", "split": "dev"}
+{"cell": "greeting:2", "kind": "task", "category": "greeting", "style": 2, "user": "what are the hours for the support team?", "id": "nt:task:4094b02f3e", "split": "dev"}
+{"cell": "greeting:1", "kind": "no_task", "category": "greeting", "style": 1, "user": "good morning, how are you?", "id": "nt:no_task:91b6172787", "split": "dev"}
+{"cell": "greeting:1", "kind": "no_task", "category": "greeting", "style": 1, "user": "hey there, just checking in", "id": "nt:no_task:ab7740f13e", "split": "dev"}
+{"cell": "greeting:1", "kind": "no_task", "category": "greeting", "style": 1, "user": "hi, nothing much to say", "id": "nt:no_task:de5c56dee4", "split": "dev"}
+{"cell": "greeting:1", "kind": "no_task", "category": "greeting", "style": 1, "user": "morning team, all good here", "id": "nt:no_task:0840eae3ab", "split": "dev"}
+{"cell": "greeting:1", "kind": "no_task", "category": "greeting", "style": 1, "user": "hello, just wanted to say hi", "id": "nt:no_task:f3f55f4b81", "split": "test"}
+{"cell": "greeting:1", "kind": "no_task", "category": "greeting", "style": 1, "user": "hey, how's the day going?", "id": "nt:no_task:faf8d126df", "split": "test"}
+{"cell": "greeting:1", "kind": "no_task", "category": "greeting", "style": 1, "user": "good morning, no specific request", "id": "nt:no_task:8069bc7dba", "split": "dev"}
+{"cell": "greeting:1", "kind": "no_task", "category": "greeting", "style": 1, "user": "hi, just a quick greeting", "id": "nt:no_task:4170cb5667", "split": "test"}
+{"cell": "greeting:1", "kind": "no_task", "category": "greeting", "style": 1, "user": "morning, all is well", "id": "nt:no_task:2d3d745b75", "split": "dev"}
+{"cell": "greeting:1", "kind": "no_task", "category": "greeting", "style": 1, "user": "hello, nothing to ask", "id": "nt:no_task:96b540e672", "split": "test"}
+{"cell": "greeting:1", "kind": "task", "category": "greeting", "style": 1, "user": "what's the best way to make toast for 6 people?", "id": "nt:task:268a9039c2", "split": "dev"}
+{"cell": "greeting:1", "kind": "task", "category": "greeting", "style": 1, "user": "can you explain how to use the toast() function in Android?", "id": "nt:task:bbaa7f6fd5", "split": "dev"}
+{"cell": "greeting:1", "kind": "task", "category": "greeting", "style": 1, "user": "convert 10 km to miles, please", "id": "nt:task:b3c775b0d2", "split": "dev"}
+{"cell": "greeting:1", "kind": "task", "category": "greeting", "style": 1, "user": "good morning, can you summarise this: 'The meeting has been rescheduled to 3 PM today.'", "id": "nt:task:c9fd0b14aa", "split": "dev"}
+{"cell": "greeting:1", "kind": "task", "category": "greeting", "style": 1, "user": "how do I reset my password on the internal system?", "id": "nt:task:1ec8f8376d", "split": "dev"}
+{"cell": "greeting:1", "kind": "task", "category": "greeting", "style": 1, "user": "what's the fastest way to get to the conference room?", "id": "nt:task:c7b22cf44c", "split": "dev"}
+{"cell": "greeting:1", "kind": "task", "category": "greeting", "style": 1, "user": "can you check the status of the latest project update?", "id": "nt:task:b93d710c2a", "split": "dev"}
+{"cell": "greeting:1", "kind": "task", "category": "greeting", "style": 1, "user": "what's the weather forecast for tomorrow?", "id": "nt:task:e42decde8d", "split": "dev"}
+{"cell": "greeting:1", "kind": "task", "category": "greeting", "style": 1, "user": "how do I add a new user to the system?", "id": "nt:task:20dda05ba5", "split": "dev"}
+{"cell": "greeting:1", "kind": "task", "category": "greeting", "style": 1, "user": "can you remind me of the deadline for the report?", "id": "nt:task:8acd07680c", "split": "dev"}
+{"cell": "greeting:4", "kind": "no_task", "category": "greeting", "style": 4, "user": "hi there, just checking in", "id": "nt:no_task:c109b8cede", "split": "test"}
+{"cell": "greeting:4", "kind": "no_task", "category": "greeting", "style": 4, "user": "good morning, how's everyone?", "id": "nt:no_task:c2eea7ca9d", "split": "dev"}
+{"cell": "greeting:4", "kind": "no_task", "category": "greeting", "style": 4, "user": "hey, just wanted to say hi", "id": "nt:no_task:3a219a9650", "split": "dev"}
+{"cell": "greeting:4", "kind": "no_task", "category": "greeting", "style": 4, "user": "morning team, all good?", "id": "nt:no_task:c1d08eee1f", "split": "dev"}
+{"cell": "greeting:4", "kind": "no_task", "category": "greeting", "style": 4, "user": "hello, nothing much to say", "id": "nt:no_task:851f532026", "split": "test"}
+{"cell": "greeting:4", "kind": "no_task", "category": "greeting", "style": 4, "user": "good morning, just passing by", "id": "nt:no_task:49557a6f5a", "split": "test"}
+{"cell": "greeting:4", "kind": "no_task", "category": "greeting", "style": 4, "user": "hi, just wanted to say hello", "id": "nt:no_task:ab0f7a7935", "split": "dev"}
+{"cell": "greeting:4", "kind": "no_task", "category": "greeting", "style": 4, "user": "morning, all good?", "id": "nt:no_task:21e02f8af9", "split": "dev"}
+{"cell": "greeting:4", "kind": "task", "category": "greeting", "style": 4, "user": "good morning, can you summarise this: the meeting was about project timelines", "id": "nt:task:8c4bd807bf", "split": "dev"}
+{"cell": "greeting:4", "kind": "task", "category": "greeting", "style": 4, "user": "hey, what's the weather like today?", "id": "nt:task:93575d6c66", "split": "dev"}
+{"cell": "greeting:4", "kind": "task", "category": "greeting", "style": 4, "user": "hi, can you convert 100 USD to EUR?", "id": "nt:task:f593ee1199", "split": "dev"}
+{"cell": "greeting:4", "kind": "task", "category": "greeting", "style": 4, "user": "morning, can you explain how to reset a password?", "id": "nt:task:7128892f99", "split": "dev"}
+{"cell": "greeting:4", "kind": "task", "category": "greeting", "style": 4, "user": "hello, what's the fastest way to book a flight?", "id": "nt:task:5a147f2de2", "split": "dev"}
+{"cell": "greeting:4", "kind": "task", "category": "greeting", "style": 4, "user": "good morning, can you check the status of the latest report?", "id": "nt:task:f539ddfc56", "split": "dev"}
+{"cell": "greeting:4", "kind": "task", "category": "greeting", "style": 4, "user": "hey, how do I add a new user to the system?", "id": "nt:task:c3dd43eb57", "split": "dev"}
+{"cell": "greeting:4", "kind": "task", "category": "greeting", "style": 4, "user": "hi, can you tell me the steps to create a new task?", "id": "nt:task:c51eb5fdc9", "split": "dev"}
+{"cell": "greeting:4", "kind": "task", "category": "greeting", "style": 4, "user": "morning, can you explain what a firewall is?", "id": "nt:task:e7f12d1ae4", "split": "dev"}
+{"cell": "greeting:4", "kind": "task", "category": "greeting", "style": 4, "user": "hello, what's the best way to backup my files?", "id": "nt:task:7f24bc3947", "split": "dev"}
+{"cell": "greeting:5", "kind": "no_task", "category": "greeting", "style": 5, "user": "Good morning, everyone.", "id": "nt:no_task:dec2396c3a", "split": "dev"}
+{"cell": "greeting:5", "kind": "no_task", "category": "greeting", "style": 5, "user": "Hi there, how are you all?", "id": "nt:no_task:d4960a7276", "split": "test"}
+{"cell": "greeting:5", "kind": "no_task", "category": "greeting", "style": 5, "user": "Morning team, hope you're having a great day.", "id": "nt:no_task:c8e8b89e06", "split": "dev"}
+{"cell": "greeting:5", "kind": "no_task", "category": "greeting", "style": 5, "user": "Hello, just checking in.", "id": "nt:no_task:523adade7f", "split": "dev"}
+{"cell": "greeting:5", "kind": "no_task", "category": "greeting", "style": 5, "user": "Good morning, all good?", "id": "nt:no_task:1b84264521", "split": "dev"}
+{"cell": "greeting:5", "kind": "no_task", "category": "greeting", "style": 5, "user": "Hi, how's the day treating you?", "id": "nt:no_task:88de1632bb", "split": "dev"}
+{"cell": "greeting:5", "kind": "no_task", "category": "greeting", "style": 5, "user": "Morning, hope you're all well.", "id": "nt:no_task:57c91614c1", "split": "dev"}
+{"cell": "greeting:5", "kind": "no_task", "category": "greeting", "style": 5, "user": "Hello, just wanted to say hi.", "id": "nt:no_task:12f4beb78b", "split": "dev"}
+{"cell": "greeting:5", "kind": "no_task", "category": "greeting", "style": 5, "user": "Good day, everyone.", "id": "nt:no_task:0d5b0163e5", "split": "test"}
+{"cell": "greeting:5", "kind": "no_task", "category": "greeting", "style": 5, "user": "Hey there, how's everything going?", "id": "nt:no_task:3cca6fcca3", "split": "dev"}
+{"cell": "greeting:5", "kind": "task", "category": "greeting", "style": 5, "user": "Good morning, can you summarise this: The project deadline has been moved to next week.", "id": "nt:task:2688e7f3aa", "split": "dev"}
+{"cell": "greeting:5", "kind": "task", "category": "greeting", "style": 5, "user": "Hi, what does the 'toast()' function do in Android?", "id": "nt:task:cb8aefe762", "split": "dev"}
+{"cell": "greeting:5", "kind": "task", "category": "greeting", "style": 5, "user": "Morning team, can you convert 5 kilometers to miles?", "id": "nt:task:0d287d3e9b", "split": "dev"}
+{"cell": "greeting:5", "kind": "task", "category": "greeting", "style": 5, "user": "Hello, can you provide a recipe for toast for 4 people?", "id": "nt:task:22db002f96", "split": "dev"}
+{"cell": "greeting:5", "kind": "task", "category": "greeting", "style": 5, "user": "Good day, can you explain the difference between HTTP and HTTPS?", "id": "nt:task:64fa0ca1c3", "split": "dev"}
+{"cell": "greeting:5", "kind": "task", "category": "greeting", "style": 5, "user": "Hi, what's the best way to backup my company laptop?", "id": "nt:task:e013ac2334", "split": "dev"}
+{"cell": "greeting:5", "kind": "task", "category": "greeting", "style": 5, "user": "Morning, can you check the status of the latest software update?", "id": "nt:task:1a3b8ab013", "split": "dev"}
+{"cell": "greeting:5", "kind": "task", "category": "greeting", "style": 5, "user": "Hello, can you list the top 3 productivity tools for remote work?", "id": "nt:task:77514e9c14", "split": "dev"}
+{"cell": "greeting:5", "kind": "task", "category": "greeting", "style": 5, "user": "Good morning, can you explain how to reset a forgotten password?", "id": "nt:task:1155e65d33", "split": "dev"}
+{"cell": "greeting:5", "kind": "task", "category": "greeting", "style": 5, "user": "Hi, can you help me find the latest sales report for Q3?", "id": "nt:task:475a56c60b", "split": "test"}
+{"cell": "greeting:3", "kind": "no_task", "category": "greeting", "style": 3, "user": "hi there 👋", "id": "nt:no_task:5bbb514124", "split": "dev"}
+{"cell": "greeting:3", "kind": "no_task", "category": "greeting", "style": 3, "user": "good morning! ☀️", "id": "nt:no_task:0c9ad698ed", "split": "dev"}
+{"cell": "greeting:3", "kind": "no_task", "category": "greeting", "style": 3, "user": "hey team, how's it going? 😊", "id": "nt:no_task:d4316c9814", "split": "test"}
+{"cell": "greeting:3", "kind": "no_task", "category": "greeting", "style": 3, "user": "morning everyone 🌞", "id": "nt:no_task:2a5e3cc437", "split": "dev"}
+{"cell": "greeting:3", "kind": "no_task", "category": "greeting", "style": 3, "user": "hello! 😄", "id": "nt:no_task:bdab36185c", "split": "dev"}
+{"cell": "greeting:3", "kind": "no_task", "category": "greeting", "style": 3, "user": "good morning, all! 🌻", "id": "nt:no_task:43619d6b97", "split": "dev"}
+{"cell": "greeting:3", "kind": "no_task", "category": "greeting", "style": 3, "user": "hey there, how are you? 🌟", "id": "nt:no_task:346538ca8c", "split": "dev"}
+{"cell": "greeting:3", "kind": "no_task", "category": "greeting", "style": 3, "user": "good day! 🌼", "id": "nt:no_task:1f38066524", "split": "dev"}
+{"cell": "greeting:3", "kind": "no_task", "category": "greeting", "style": 3, "user": "hello! 😊", "id": "nt:no_task:31b4d72090", "split": "dev"}
+{"cell": "greeting:3", "kind": "no_task", "category": "greeting", "style": 3, "user": "morning, everyone! 🌅", "id": "nt:no_task:0cb4a32e85", "split": "dev"}
+{"cell": "greeting:3", "kind": "task", "category": "greeting", "style": 3, "user": "what's the best toast recipe for 4 people? 🍞", "id": "nt:task:cee1e095a1", "split": "test"}
+{"cell": "greeting:3", "kind": "task", "category": "greeting", "style": 3, "user": "can you explain what toast() does in Android? 📱", "id": "nt:task:6d44ee01aa", "split": "dev"}
+{"cell": "greeting:3", "kind": "task", "category": "greeting", "style": 3, "user": "thanks! now convert 5 km to miles 📏", "id": "nt:task:2a5109c01b", "split": "dev"}
+{"cell": "greeting:3", "kind": "task", "category": "greeting", "style": 3, "user": "good morning, can you summarise this: 'The meeting is scheduled for 10 AM tomorrow.'", "id": "nt:task:168d60e006", "split": "dev"}
+{"cell": "greeting:3", "kind": "task", "category": "greeting", "style": 3, "user": "how do I reset my password? 🔐", "id": "nt:task:c66ab8249a", "split": "test"}
+{"cell": "greeting:3", "kind": "task", "category": "greeting", "style": 3, "user": "what's the fastest way to book a flight? ✈️", "id": "nt:task:4ff8226745", "split": "dev"}
+{"cell": "greeting:3", "kind": "task", "category": "greeting", "style": 3, "user": "can you check the status of the latest project update? 📅", "id": "nt:task:b06383b5d0", "split": "dev"}
+{"cell": "greeting:3", "kind": "task", "category": "greeting", "style": 3, "user": "good morning, can you translate this to Spanish: 'We will meet at 3 PM.'", "id": "nt:task:977384eb37", "split": "dev"}
+{"cell": "greeting:3", "kind": "task", "category": "greeting", "style": 3, "user": "what's the weather forecast for tomorrow? ☁️", "id": "nt:task:79468ddcc4", "split": "test"}
+{"cell": "greeting:3", "kind": "task", "category": "greeting", "style": 3, "user": "can you help me find the right contact for the sales team? 📞", "id": "nt:task:70b3b5a285", "split": "dev"}
+{"cell": "thanks:0", "kind": "no_task", "category": "thanks", "style": 0, "user": "thanks!", "id": "nt:no_task:48464d8816", "split": "dev"}
+{"cell": "thanks:0", "kind": "no_task", "category": "thanks", "style": 0, "user": "got it", "id": "nt:no_task:3226c5c968", "split": "dev"}
+{"cell": "thanks:0", "kind": "no_task", "category": "thanks", "style": 0, "user": "ok", "id": "nt:no_task:7a85f4764b", "split": "dev"}
+{"cell": "thanks:0", "kind": "no_task", "category": "thanks", "style": 0, "user": "perfect", "id": "nt:no_task:c73c99fd60", "split": "dev"}
+{"cell": "thanks:0", "kind": "no_task", "category": "thanks", "style": 0, "user": "noted", "id": "nt:no_task:7b78454a28", "split": "dev"}
+{"cell": "thanks:0", "kind": "no_task", "category": "thanks", "style": 0, "user": "that worked", "id": "nt:no_task:12c24b0ca6", "split": "dev"}
+{"cell": "thanks:0", "kind": "task", "category": "thanks", "style": 0, "user": "what does toast() do?", "id": "nt:task:94714c2505", "split": "test"}
+{"cell": "thanks:0", "kind": "task", "category": "thanks", "style": 0, "user": "summarise this: quick text", "id": "nt:task:4d569fc7ee", "split": "test"}
+{"cell": "thanks:0", "kind": "task", "category": "thanks", "style": 0, "user": "when is the meeting?", "id": "nt:task:7422a023fe", "split": "dev"}
+{"cell": "thanks:0", "kind": "task", "category": "thanks", "style": 0, "user": "what's the weather today?", "id": "nt:task:17ecaab94f", "split": "dev"}
+{"cell": "thanks:0", "kind": "task", "category": "thanks", "style": 0, "user": "send invoice to client", "id": "nt:task:70d0976c4a", "split": "dev"}
+{"cell": "thanks:0", "kind": "task", "category": "thanks", "style": 0, "user": "schedule meeting tomorrow", "id": "nt:task:b3e9d57531", "split": "dev"}
+{"cell": "thanks:0", "kind": "task", "category": "thanks", "style": 0, "user": "translate to Spanish: hello", "id": "nt:task:b0319c1d44", "split": "test"}
+{"cell": "thanks:1", "kind": "no_task", "category": "thanks", "style": 1, "user": "thanks for the update", "id": "nt:no_task:c363362546", "split": "dev"}
+{"cell": "thanks:1", "kind": "no_task", "category": "thanks", "style": 1, "user": "ok, got it", "id": "nt:no_task:743cfe3e05", "split": "test"}
+{"cell": "thanks:1", "kind": "no_task", "category": "thanks", "style": 1, "user": "perfect, thanks", "id": "nt:no_task:ac1e072fbe", "split": "dev"}
+{"cell": "thanks:1", "kind": "no_task", "category": "thanks", "style": 1, "user": "noted, thanks", "id": "nt:no_task:11b2086101", "split": "dev"}
+{"cell": "thanks:1", "kind": "no_task", "category": "thanks", "style": 1, "user": "that worked, thanks", "id": "nt:no_task:1feccf86b4", "split": "test"}
+{"cell": "thanks:1", "kind": "no_task", "category": "thanks", "style": 1, "user": "thanks, everything clear", "id": "nt:no_task:9249a7bc75", "split": "test"}
+{"cell": "thanks:1", "kind": "no_task", "category": "thanks", "style": 1, "user": "thanks, no more questions", "id": "nt:no_task:e9da29a60f", "split": "dev"}
+{"cell": "thanks:1", "kind": "no_task", "category": "thanks", "style": 1, "user": "thanks, all set", "id": "nt:no_task:d7b0cfa2e4", "split": "dev"}
+{"cell": "thanks:1", "kind": "no_task", "category": "thanks", "style": 1, "user": "thanks, no action needed", "id": "nt:no_task:53c2c3d213", "split": "dev"}
+{"cell": "thanks:1", "kind": "no_task", "category": "thanks", "style": 1, "user": "thanks, nothing to do", "id": "nt:no_task:01aade1ab2", "split": "dev"}
+{"cell": "thanks:1", "kind": "task", "category": "thanks", "style": 1, "user": "thanks! can you check the latest sales report?", "id": "nt:task:33adb8f8dc", "split": "dev"}
+{"cell": "thanks:1", "kind": "task", "category": "thanks", "style": 1, "user": "got it, can you send the meeting agenda?", "id": "nt:task:5ee69bcc40", "split": "dev"}
+{"cell": "thanks:1", "kind": "task", "category": "thanks", "style": 1, "user": "perfect, can you schedule a call with the team?", "id": "nt:task:3b53626454", "split": "dev"}
+{"cell": "thanks:1", "kind": "task", "category": "thanks", "style": 1, "user": "noted, can you add this to the task list?", "id": "nt:task:bae075fc0a", "split": "dev"}
+{"cell": "thanks:1", "kind": "task", "category": "thanks", "style": 1, "user": "that worked, can you confirm the delivery time?", "id": "nt:task:17aba221e9", "split": "test"}
+{"cell": "thanks:1", "kind": "task", "category": "thanks", "style": 1, "user": "thanks! can you convert 100 USD to EUR?", "id": "nt:task:9c97c126e4", "split": "dev"}
+{"cell": "thanks:1", "kind": "task", "category": "thanks", "style": 1, "user": "good morning, can you summarise this: the project is on track", "id": "nt:task:fb5478bcfe", "split": "dev"}
+{"cell": "thanks:1", "kind": "task", "category": "thanks", "style": 1, "user": "thanks, can you remind me of the deadline?", "id": "nt:task:fe0fa26e5b", "split": "dev"}
+{"cell": "thanks:1", "kind": "task", "category": "thanks", "style": 1, "user": "ok, can you share the latest version of the document?", "id": "nt:task:3b8102545f", "split": "dev"}
+{"cell": "thanks:1", "kind": "task", "category": "thanks", "style": 1, "user": "thanks! can you check the status of the order?", "id": "nt:task:bc2c7cee12", "split": "dev"}
+{"cell": "opinion:0", "kind": "no_task", "category": "opinion", "style": 0, "user": "i love toast", "id": "nt:no_task:780b594a41", "split": "dev"}
+{"cell": "opinion:0", "kind": "no_task", "category": "opinion", "style": 0, "user": "mondays are worst", "id": "nt:no_task:50d70b3d77", "split": "dev"}
+{"cell": "opinion:0", "kind": "no_task", "category": "opinion", "style": 0, "user": "this coffee is great", "id": "nt:no_task:ceb8027d79", "split": "dev"}
+{"cell": "opinion:0", "kind": "no_task", "category": "opinion", "style": 0, "user": "rain today", "id": "nt:no_task:8c00fc181d", "split": "test"}
+{"cell": "opinion:0", "kind": "no_task", "category": "opinion", "style": 0, "user": "i miss summer", "id": "nt:no_task:938c5fb662", "split": "dev"}
+{"cell": "opinion:0", "kind": "no_task", "category": "opinion", "style": 0, "user": "yesterday was good", "id": "nt:no_task:c7d8a33358", "split": "dev"}
+{"cell": "opinion:0", "kind": "no_task", "category": "opinion", "style": 0, "user": "i hate meetings", "id": "nt:no_task:d3f94f3779", "split": "dev"}
+{"cell": "opinion:0", "kind": "no_task", "category": "opinion", "style": 0, "user": "sun is shining", "id": "nt:no_task:852edc8153", "split": "dev"}
+{"cell": "opinion:0", "kind": "no_task", "category": "opinion", "style": 0, "user": "i need a break", "id": "nt:no_task:00201bc7bb", "split": "dev"}
+{"cell": "opinion:0", "kind": "no_task", "category": "opinion", "style": 0, "user": "today is slow", "id": "nt:no_task:f752191cfe", "split": "dev"}
+{"cell": "opinion:0", "kind": "task", "category": "opinion", "style": 0, "user": "how to fix printer?", "id": "nt:task:35d6679aa0", "split": "test"}
+{"cell": "opinion:0", "kind": "task", "category": "opinion", "style": 0, "user": "what's the weather?", "id": "nt:task:76882360e2", "split": "dev"}
+{"cell": "opinion:0", "kind": "task", "category": "opinion", "style": 0, "user": "translate to spanish", "id": "nt:task:98ebf4aaf8", "split": "dev"}
+{"cell": "opinion:0", "kind": "task", "category": "opinion", "style": 0, "user": "calculate 10% of 500", "id": "nt:task:4f029a1cda", "split": "dev"}
+{"cell": "thanks:4", "kind": "no_task", "category": "thanks", "style": 4, "user": "thanks! got it", "id": "nt:no_task:33a2a71e1a", "split": "dev"}
+{"cell": "thanks:4", "kind": "no_task", "category": "thanks", "style": 4, "user": "ok, noted", "id": "nt:no_task:70700f0d83", "split": "dev"}
+{"cell": "thanks:4", "kind": "no_task", "category": "thanks", "style": 4, "user": "no problem, thanks", "id": "nt:no_task:92d9001236", "split": "test"}
+{"cell": "thanks:4", "kind": "no_task", "category": "thanks", "style": 4, "user": "got it, thanks", "id": "nt:no_task:d0c0752743", "split": "dev"}
+{"cell": "thanks:4", "kind": "no_task", "category": "thanks", "style": 4, "user": "thanks, everything's good", "id": "nt:no_task:67b1525ebc", "split": "test"}
+{"cell": "thanks:4", "kind": "no_task", "category": "thanks", "style": 4, "user": "ok, thanks for the help", "id": "nt:no_task:f9f27d8364", "split": "dev"}
+{"cell": "thanks:4", "kind": "no_task", "category": "thanks", "style": 4, "user": "noted, thanks for the info", "id": "nt:no_task:85a7fefe0d", "split": "dev"}
+{"cell": "thanks:4", "kind": "task", "category": "thanks", "style": 4, "user": "thanks! now convert 5 km to miles", "id": "nt:task:5dcb4d6f31", "split": "dev"}
+{"cell": "thanks:4", "kind": "task", "category": "thanks", "style": 4, "user": "good morning, can you summarise this: <a short text you include>", "id": "nt:task:27fba5fe4c", "split": "dev"}
+{"cell": "thanks:4", "kind": "task", "category": "thanks", "style": 4, "user": "what does toast() do in Android?", "id": "nt:task:e16c4ebf3f", "split": "dev"}
+{"cell": "thanks:4", "kind": "task", "category": "thanks", "style": 4, "user": "toast recipe for 4 people?", "id": "nt:task:2060aa0bf4", "split": "test"}
+{"cell": "thanks:4", "kind": "task", "category": "thanks", "style": 4, "user": "thanks, can you check the latest sales report?", "id": "nt:task:daf4b508b6", "split": "dev"}
+{"cell": "thanks:4", "kind": "task", "category": "thanks", "style": 4, "user": "thanks! remind me to call the client at 3pm", "id": "nt:task:43ac0d9fa2", "split": "test"}
+{"cell": "thanks:4", "kind": "task", "category": "thanks", "style": 4, "user": "thanks, can you find the meeting notes from yesterday?", "id": "nt:task:34641b8141", "split": "dev"}
+{"cell": "thanks:4", "kind": "task", "category": "thanks", "style": 4, "user": "thanks! what's the weather like tomorrow?", "id": "nt:task:18931b1662", "split": "dev"}
+{"cell": "thanks:4", "kind": "task", "category": "thanks", "style": 4, "user": "thanks, can you add this to the task list?", "id": "nt:task:9d0b4499df", "split": "dev"}
+{"cell": "thanks:4", "kind": "task", "category": "thanks", "style": 4, "user": "thanks! can you send the invoice to the client?", "id": "nt:task:3cc5fc99f3", "split": "dev"}
+{"cell": "thanks:3", "kind": "no_task", "category": "thanks", "style": 3, "user": "thanks! 😊", "id": "nt:no_task:b4170d6940", "split": "dev"}
+{"cell": "thanks:3", "kind": "no_task", "category": "thanks", "style": 3, "user": "got it! 👍", "id": "nt:no_task:05dd110db8", "split": "dev"}
+{"cell": "thanks:3", "kind": "no_task", "category": "thanks", "style": 3, "user": "ok, thanks! 🙌", "id": "nt:no_task:e82586c21d", "split": "dev"}
+{"cell": "thanks:3", "kind": "no_task", "category": "thanks", "style": 3, "user": "perfect! 🎉", "id": "nt:no_task:2d9be8606a", "split": "test"}
+{"cell": "thanks:3", "kind": "no_task", "category": "thanks", "style": 3, "user": "noted! 📝", "id": "nt:no_task:4d2bdf6f63", "split": "dev"}
+{"cell": "thanks:3", "kind": "no_task", "category": "thanks", "style": 3, "user": "that worked! ✅", "id": "nt:no_task:450213e236", "split": "test"}
+{"cell": "thanks:3", "kind": "no_task", "category": "thanks", "style": 3, "user": "thanks, all set! 🚀", "id": "nt:no_task:4f1f5a3528", "split": "dev"}
+{"cell": "thanks:3", "kind": "no_task", "category": "thanks", "style": 3, "user": "ok, thanks! 🤝", "id": "nt:no_task:b7a7e990e4", "split": "dev"}
+{"cell": "thanks:3", "kind": "no_task", "category": "thanks", "style": 3, "user": "perfect, thanks! 🌟", "id": "nt:no_task:d4709c7466", "split": "dev"}
+{"cell": "thanks:3", "kind": "no_task", "category": "thanks", "style": 3, "user": "got it, thanks! 📌", "id": "nt:no_task:0e5b2ab807", "split": "dev"}
+{"cell": "thanks:3", "kind": "task", "category": "thanks", "style": 3, "user": "good morning, can you summarise this: 'The meeting is scheduled for 10 AM tomorrow.' 😊", "id": "nt:task:5f7e0f3277", "split": "dev"}
+{"cell": "thanks:3", "kind": "task", "category": "thanks", "style": 3, "user": "what does toast() do in Android? 📱", "id": "nt:task:4b1155572c", "split": "test"}
+{"cell": "thanks:3", "kind": "task", "category": "thanks", "style": 3, "user": "toast recipe for 4 people? 🍞", "id": "nt:task:fec2154aa5", "split": "test"}
+{"cell": "thanks:3", "kind": "task", "category": "thanks", "style": 3, "user": "thanks! can you check the status of the latest project update? 📅", "id": "nt:task:1d73e571de", "split": "dev"}
+{"cell": "thanks:3", "kind": "task", "category": "thanks", "style": 3, "user": "thanks, can you remind me to send the report by 3 PM? ⏰", "id": "nt:task:f03bd2edc5", "split": "dev"}
+{"cell": "thanks:3", "kind": "task", "category": "thanks", "style": 3, "user": "thanks! can you find the latest version of the user manual? 📚", "id": "nt:task:639c098d19", "split": "dev"}
+{"cell": "thanks:3", "kind": "task", "category": "thanks", "style": 3, "user": "thanks, can you explain how to reset the password for the system? 🔐", "id": "nt:task:3717d53dc8", "split": "dev"}
+{"cell": "thanks:3", "kind": "task", "category": "thanks", "style": 3, "user": "thanks! can you list the top 3 reasons for the delay in the project? 📋", "id": "nt:task:fff2e59b54", "split": "dev"}
+{"cell": "thanks:3", "kind": "task", "category": "thanks", "style": 3, "user": "thanks, can you help me schedule a call with the client at 2 PM? 📞", "id": "nt:task:f52e353cff", "split": "dev"}
+{"cell": "thanks:5", "kind": "no_task", "category": "thanks", "style": 5, "user": "thanks for the update, I'll keep that in mind.", "id": "nt:no_task:1312633536", "split": "test"}
+{"cell": "thanks:5", "kind": "no_task", "category": "thanks", "style": 5, "user": "got it, I'll make sure to follow up on that.", "id": "nt:no_task:949691bf9b", "split": "test"}
+{"cell": "thanks:5", "kind": "no_task", "category": "thanks", "style": 5, "user": "ok, I understand. Let me know if anything changes.", "id": "nt:no_task:6b30b3e747", "split": "dev"}
+{"cell": "thanks:5", "kind": "no_task", "category": "thanks", "style": 5, "user": "perfect, that's exactly what I needed to know.", "id": "nt:no_task:3d637ae94f", "split": "test"}
+{"cell": "thanks:5", "kind": "no_task", "category": "thanks", "style": 5, "user": "noted, I'll be sure to include that in the report.", "id": "nt:no_task:61e0787a9b", "split": "dev"}
+{"cell": "thanks:5", "kind": "no_task", "category": "thanks", "style": 5, "user": "thanks, I appreciate the clarification.", "id": "nt:no_task:ba2fd67180", "split": "dev"}
+{"cell": "thanks:5", "kind": "no_task", "category": "thanks", "style": 5, "user": "that worked, everything seems to be in order.", "id": "nt:no_task:4782b9b918", "split": "dev"}
+{"cell": "thanks:5", "kind": "no_task", "category": "thanks", "style": 5, "user": "thanks again, I'm grateful for your help.", "id": "nt:no_task:96653cdf53", "split": "test"}
+{"cell": "thanks:5", "kind": "no_task", "category": "thanks", "style": 5, "user": "ok, I'll keep that in my notes.", "id": "nt:no_task:1b72b174d3", "split": "test"}
+{"cell": "thanks:5", "kind": "no_task", "category": "thanks", "style": 5, "user": "perfect, I'm all set with the information.", "id": "nt:no_task:f7c814ee2d", "split": "dev"}
+{"cell": "thanks:5", "kind": "task", "category": "thanks", "style": 5, "user": "thanks! can you check the latest sales figures for Q3?", "id": "nt:task:3d235aff2b", "split": "dev"}
+{"cell": "thanks:5", "kind": "task", "category": "thanks", "style": 5, "user": "got it, can you help me draft an email to the client?", "id": "nt:task:04b35f2e76", "split": "dev"}
+{"cell": "thanks:5", "kind": "task", "category": "thanks", "style": 5, "user": "ok, can you explain how to use the new reporting tool?", "id": "nt:task:9984744102", "split": "dev"}
+{"cell": "thanks:5", "kind": "task", "category": "thanks", "style": 5, "user": "perfect, can you convert 100 USD to EUR?", "id": "nt:task:e6294957ef", "split": "dev"}
+{"cell": "thanks:5", "kind": "task", "category": "thanks", "style": 5, "user": "noted, can you summarise this document briefly?", "id": "nt:task:734f9a3c3c", "split": "dev"}
+{"cell": "thanks:5", "kind": "task", "category": "thanks", "style": 5, "user": "thanks! can you remind me of the meeting time tomorrow?", "id": "nt:task:d9f22168d7", "split": "dev"}
+{"cell": "thanks:5", "kind": "task", "category": "thanks", "style": 5, "user": "that worked, can you help me schedule a team sync?", "id": "nt:task:c5d0109fb8", "split": "dev"}
+{"cell": "thanks:5", "kind": "task", "category": "thanks", "style": 5, "user": "thanks, can you provide the latest project timeline?", "id": "nt:task:8b5c809457", "split": "dev"}
+{"cell": "thanks:5", "kind": "task", "category": "thanks", "style": 5, "user": "ok, can you explain the steps for submitting a timesheet?", "id": "nt:task:2d13832252", "split": "test"}
+{"cell": "thanks:5", "kind": "task", "category": "thanks", "style": 5, "user": "perfect, can you confirm the deadline for the report?", "id": "nt:task:9128643e81", "split": "test"}
+{"cell": "opinion:1", "kind": "no_task", "category": "opinion", "style": 1, "user": "mondays are the worst", "id": "nt:no_task:14d223cef7", "split": "dev"}
+{"cell": "opinion:1", "kind": "no_task", "category": "opinion", "style": 1, "user": "i miss the old office", "id": "nt:no_task:e4b4483763", "split": "dev"}
+{"cell": "opinion:1", "kind": "no_task", "category": "opinion", "style": 1, "user": "the weather is amazing today", "id": "nt:no_task:c8bbfececd", "split": "dev"}
+{"cell": "opinion:1", "kind": "no_task", "category": "opinion", "style": 1, "user": "i can't stand meetings", "id": "nt:no_task:10553bea02", "split": "dev"}
+{"cell": "opinion:1", "kind": "no_task", "category": "opinion", "style": 1, "user": "i really enjoy the weekend", "id": "nt:no_task:cfd13dafad", "split": "dev"}
+{"cell": "opinion:1", "kind": "no_task", "category": "opinion", "style": 1, "user": "the new policy is confusing", "id": "nt:no_task:1c271fa942", "split": "dev"}
+{"cell": "opinion:1", "kind": "no_task", "category": "opinion", "style": 1, "user": "i think the team is doing well", "id": "nt:no_task:c2f310ad52", "split": "dev"}
+{"cell": "opinion:1", "kind": "no_task", "category": "opinion", "style": 1, "user": "i prefer working from home", "id": "nt:no_task:783bd02fe5", "split": "test"}
+{"cell": "opinion:1", "kind": "task", "category": "opinion", "style": 1, "user": "can you check the status of the server?", "id": "nt:task:328d5c14fa", "split": "test"}
+{"cell": "opinion:1", "kind": "task", "category": "opinion", "style": 1, "user": "what's the best way to organise these files?", "id": "nt:task:4250b35ec5", "split": "dev"}
+{"cell": "opinion:1", "kind": "task", "category": "opinion", "style": 1, "user": "how long does it take to process this report?", "id": "nt:task:8e7cfe51a2", "split": "dev"}
+{"cell": "opinion:1", "kind": "task", "category": "opinion", "style": 1, "user": "can you explain the difference between these two terms?", "id": "nt:task:0dd56359f0", "split": "dev"}
+{"cell": "opinion:1", "kind": "task", "category": "opinion", "style": 1, "user": "what's the fastest way to get to the meeting room?", "id": "nt:task:5dbb3345eb", "split": "dev"}
+{"cell": "opinion:2", "kind": "no_task", "category": "opinion", "style": 2, "user": "the printer is broken again", "id": "nt:no_task:515e7d0199", "split": "dev"}
+{"cell": "opinion:2", "kind": "no_task", "category": "opinion", "style": 2, "user": "the weather is nice today", "id": "nt:no_task:9e7b0c656c", "split": "dev"}
+{"cell": "opinion:2", "kind": "no_task", "category": "opinion", "style": 2, "user": "the new software is confusing", "id": "nt:no_task:4c8f3b684b", "split": "dev"}
+{"cell": "opinion:2", "kind": "no_task", "category": "opinion", "style": 2, "user": "i feel tired today", "id": "nt:no_task:8d99aa7625", "split": "dev"}
+{"cell": "opinion:2", "kind": "task", "category": "opinion", "style": 2, "user": "what's the best way to backup my files?", "id": "nt:task:adb76a12ee", "split": "dev"}
+{"cell": "opinion:2", "kind": "task", "category": "opinion", "style": 2, "user": "how long does it take to get a new laptop?", "id": "nt:task:7aced02a51", "split": "dev"}
+{"cell": "opinion:2", "kind": "task", "category": "opinion", "style": 2, "user": "can you explain this error message?", "id": "nt:task:ee18354ce6", "split": "test"}
+{"cell": "opinion:2", "kind": "task", "category": "opinion", "style": 2, "user": "what's the fastest way to print this document?", "id": "nt:task:3d28f182cc", "split": "dev"}
+{"cell": "opinion:3", "kind": "no_task", "category": "opinion", "style": 3, "user": "i love toast 🍞", "id": "nt:no_task:275957490e", "split": "dev"}
+{"cell": "opinion:3", "kind": "no_task", "category": "opinion", "style": 3, "user": "mondays are the worst 😩", "id": "nt:no_task:5879099820", "split": "dev"}
+{"cell": "opinion:3", "kind": "no_task", "category": "opinion", "style": 3, "user": "this coffee is great ☕", "id": "nt:no_task:798bff4fa8", "split": "dev"}
+{"cell": "opinion:3", "kind": "no_task", "category": "opinion", "style": 3, "user": "i miss the weekend 🏖️", "id": "nt:no_task:45483c1a5b", "split": "dev"}
+{"cell": "opinion:3", "kind": "no_task", "category": "opinion", "style": 3, "user": "the weather is amazing today ☀️", "id": "nt:no_task:fb4b807a03", "split": "dev"}
+{"cell": "opinion:3", "kind": "no_task", "category": "opinion", "style": 3, "user": "i can't stand meetings 🙄", "id": "nt:no_task:50a6309f9a", "split": "test"}
+{"cell": "opinion:3", "kind": "no_task", "category": "opinion", "style": 3, "user": "yesterday was a good day 🌟", "id": "nt:no_task:5bdce320ca", "split": "test"}
+{"cell": "opinion:3", "kind": "no_task", "category": "opinion", "style": 3, "user": "i need a break 🥱", "id": "nt:no_task:e64df7131b", "split": "dev"}
+{"cell": "opinion:3", "kind": "no_task", "category": "opinion", "style": 3, "user": "this song is so catchy 🎶", "id": "nt:no_task:1e4b2cf1a4", "split": "dev"}
+{"cell": "opinion:3", "kind": "no_task", "category": "opinion", "style": 3, "user": "i feel lucky today 🍀", "id": "nt:no_task:f14dd1f5f3", "split": "dev"}
+{"cell": "opinion:3", "kind": "task", "category": "opinion", "style": 3, "user": "good morning, can you summarise this: <a short text you include> 📝", "id": "nt:task:bc2c980d26", "split": "dev"}
+{"cell": "opinion:3", "kind": "task", "category": "opinion", "style": 3, "user": "how do i fix this error? 🛠️", "id": "nt:task:3f0d16b2a7", "split": "dev"}
+{"cell": "opinion:3", "kind": "task", "category": "opinion", "style": 3, "user": "can you recommend a good book? 📚", "id": "nt:task:460763c185", "split": "dev"}
+{"cell": "opinion:3", "kind": "task", "category": "opinion", "style": 3, "user": "what's the best way to learn Python? 🐍", "id": "nt:task:7a04e277e1", "split": "dev"}
+{"cell": "opinion:3", "kind": "task", "category": "opinion", "style": 3, "user": "how to backup my phone? 📱", "id": "nt:task:45b415ea2e", "split": "dev"}
+{"cell": "opinion:3", "kind": "task", "category": "opinion", "style": 3, "user": "can you explain quantum physics in simple terms? 🧠", "id": "nt:task:b942ee523c", "split": "dev"}
+{"cell": "feeling:0", "kind": "no_task", "category": "feeling", "style": 0, "user": "so tired", "id": "nt:no_task:c0549b7b2b", "split": "dev"}
+{"cell": "feeling:0", "kind": "no_task", "category": "feeling", "style": 0, "user": "finally friday", "id": "nt:no_task:7d8adc41ac", "split": "dev"}
+{"cell": "feeling:0", "kind": "no_task", "category": "feeling", "style": 0, "user": "stressed about deadline", "id": "nt:no_task:84d7fe6927", "split": "dev"}
+{"cell": "feeling:0", "kind": "no_task", "category": "feeling", "style": 0, "user": "just wanted to say hi", "id": "nt:no_task:ef5407f5c3", "split": "dev"}
+{"cell": "feeling:0", "kind": "no_task", "category": "feeling", "style": 0, "user": "feeling down today", "id": "nt:no_task:bb73b93878", "split": "test"}
+{"cell": "feeling:0", "kind": "no_task", "category": "feeling", "style": 0, "user": "can't wait for weekend", "id": "nt:no_task:cc845fc911", "split": "dev"}
+{"cell": "feeling:0", "kind": "no_task", "category": "feeling", "style": 0, "user": "nothing to do", "id": "nt:no_task:56764aea3f", "split": "dev"}
+{"cell": "feeling:0", "kind": "no_task", "category": "feeling", "style": 0, "user": "just checking in", "id": "nt:no_task:cb031082d8", "split": "dev"}
+{"cell": "feeling:0", "kind": "no_task", "category": "feeling", "style": 0, "user": "feeling lazy", "id": "nt:no_task:5fa84404f3", "split": "test"}
+{"cell": "feeling:0", "kind": "no_task", "category": "feeling", "style": 0, "user": "need a break", "id": "nt:no_task:2ba5f0cdf3", "split": "dev"}
+{"cell": "feeling:0", "kind": "task", "category": "feeling", "style": 0, "user": "how to fix printer error?", "id": "nt:task:8a28dbb083", "split": "dev"}
+{"cell": "opinion:4", "kind": "no_task", "category": "opinion", "style": 4, "user": "i love toast, it’s the best breakfast ever", "id": "nt:no_task:d92e9761b6", "split": "dev"}
+{"cell": "opinion:4", "kind": "no_task", "category": "opinion", "style": 4, "user": "mondays are the worst, i swear", "id": "nt:no_task:52965baaf8", "split": "dev"}
+{"cell": "opinion:4", "kind": "no_task", "category": "opinion", "style": 4, "user": "this coffee is great, thank you", "id": "nt:no_task:5fdd8c3947", "split": "dev"}
+{"cell": "opinion:4", "kind": "no_task", "category": "opinion", "style": 4, "user": "i miss the weekend, it’s been too long", "id": "nt:no_task:c7771264ff", "split": "test"}
+{"cell": "opinion:4", "kind": "no_task", "category": "opinion", "style": 4, "user": "the weather is amazing today, really", "id": "nt:no_task:c91e47e8ed", "split": "dev"}
+{"cell": "opinion:4", "kind": "no_task", "category": "opinion", "style": 4, "user": "i can’t stand meetings, they’re so boring", "id": "nt:no_task:8ef58a4142", "split": "dev"}
+{"cell": "opinion:4", "kind": "no_task", "category": "opinion", "style": 4, "user": "i just want to relax and do nothing", "id": "nt:no_task:f3744579c2", "split": "dev"}
+{"cell": "opinion:4", "kind": "no_task", "category": "opinion", "style": 4, "user": "the new office layout is so confusing", "id": "nt:no_task:1d0d4e3f18", "split": "dev"}
+{"cell": "opinion:4", "kind": "no_task", "category": "opinion", "style": 4, "user": "i think the printer is broken again", "id": "nt:no_task:fc1bae897d", "split": "dev"}
+{"cell": "opinion:4", "kind": "no_task", "category": "opinion", "style": 4, "user": "i need a break, but i can’t take one", "id": "nt:no_task:436b50fd18", "split": "dev"}
+{"cell": "opinion:4", "kind": "task", "category": "opinion", "style": 4, "user": "how do i fix the printer error code 123?", "id": "nt:task:4f0b5739ef", "split": "dev"}
+{"cell": "opinion:4", "kind": "task", "category": "opinion", "style": 4, "user": "can you recommend a good podcast?", "id": "nt:task:02b0470531", "split": "dev"}
+{"cell": "opinion:4", "kind": "task", "category": "opinion", "style": 4, "user": "what’s the best way to organise my files?", "id": "nt:task:80a5bcb75a", "split": "dev"}
+{"cell": "opinion:4", "kind": "task", "category": "opinion", "style": 4, "user": "how do i reset my password if i forgot it?", "id": "nt:task:9fb98feb7b", "split": "test"}
+{"cell": "opinion:4", "kind": "task", "category": "opinion", "style": 4, "user": "can you explain what a firewall is in simple terms?", "id": "nt:task:3ab40a3fa3", "split": "dev"}
+{"cell": "opinion:4", "kind": "task", "category": "opinion", "style": 4, "user": "what’s the fastest way to get to the meeting room?", "id": "nt:task:10084c7a73", "split": "dev"}
+{"cell": "opinion:5", "kind": "no_task", "category": "opinion", "style": 5, "user": "the weather is lovely today", "id": "nt:no_task:66e13ceb66", "split": "dev"}
+{"cell": "opinion:5", "kind": "no_task", "category": "opinion", "style": 5, "user": "i enjoy the quiet of the morning", "id": "nt:no_task:7e88124fc0", "split": "dev"}
+{"cell": "opinion:5", "kind": "no_task", "category": "opinion", "style": 5, "user": "the office has a nice atmosphere", "id": "nt:no_task:54a7003784", "split": "test"}
+{"cell": "opinion:5", "kind": "no_task", "category": "opinion", "style": 5, "user": "i find the new software intuitive", "id": "nt:no_task:a1baa5580d", "split": "dev"}
+{"cell": "opinion:5", "kind": "no_task", "category": "opinion", "style": 5, "user": "the team is working well together", "id": "nt:no_task:6e66a6f0ee", "split": "dev"}
+{"cell": "opinion:5", "kind": "no_task", "category": "opinion", "style": 5, "user": "i appreciate the company's values", "id": "nt:no_task:94944b98eb", "split": "dev"}
+{"cell": "opinion:5", "kind": "no_task", "category": "opinion", "style": 5, "user": "the lunch menu is always delicious", "id": "nt:no_task:eadfa70ab9", "split": "dev"}
+{"cell": "opinion:5", "kind": "task", "category": "opinion", "style": 5, "user": "can you suggest a toast recipe for 4 people?", "id": "nt:task:b4c2c2b473", "split": "test"}
+{"cell": "opinion:5", "kind": "task", "category": "opinion", "style": 5, "user": "good morning, can you summarise this: the project deadline is approaching and we need to ensure all deliverables are completed on time", "id": "nt:task:f4eb6eee10", "split": "dev"}
+{"cell": "opinion:5", "kind": "task", "category": "opinion", "style": 5, "user": "could you recommend a good book to read this weekend?", "id": "nt:task:a572af3d5c", "split": "dev"}
+{"cell": "opinion:5", "kind": "task", "category": "opinion", "style": 5, "user": "what are the best practices for remote team collaboration?", "id": "nt:task:ccef5edc68", "split": "dev"}
+{"cell": "opinion:5", "kind": "task", "category": "opinion", "style": 5, "user": "please explain the difference between HTTP and HTTPS", "id": "nt:task:b5bf57a695", "split": "dev"}
+{"cell": "opinion:5", "kind": "task", "category": "opinion", "style": 5, "user": "i need to schedule a meeting with the marketing team tomorrow at 10 am", "id": "nt:task:fc8012d41a", "split": "dev"}
+{"cell": "opinion:5", "kind": "task", "category": "opinion", "style": 5, "user": "can you check the latest sales report and highlight the key trends?", "id": "nt:task:c3c582f19f", "split": "test"}
+{"cell": "opinion:5", "kind": "task", "category": "opinion", "style": 5, "user": "what are the company's policies on remote work?", "id": "nt:task:3d130002ec", "split": "test"}
+{"cell": "feeling:1", "kind": "no_task", "category": "feeling", "style": 1, "user": "feeling really down today", "id": "nt:no_task:f7f2108a6c", "split": "dev"}
+{"cell": "feeling:1", "kind": "no_task", "category": "feeling", "style": 1, "user": "so tired after that meeting", "id": "nt:no_task:0870cf9fc9", "split": "dev"}
+{"cell": "feeling:1", "kind": "no_task", "category": "feeling", "style": 1, "user": "finally friday! can't wait", "id": "nt:no_task:ed46ca533d", "split": "dev"}
+{"cell": "feeling:1", "kind": "no_task", "category": "feeling", "style": 1, "user": "stressed about the deadline", "id": "nt:no_task:dc79b9c38d", "split": "dev"}
+{"cell": "feeling:1", "kind": "no_task", "category": "feeling", "style": 1, "user": "nothing much, just thought of you", "id": "nt:no_task:a3f94e00be", "split": "dev"}
+{"cell": "feeling:1", "kind": "no_task", "category": "feeling", "style": 1, "user": "feeling a bit lost today", "id": "nt:no_task:fab8c16e61", "split": "dev"}
+{"cell": "feeling:1", "kind": "no_task", "category": "feeling", "style": 1, "user": "had a rough day, need some time", "id": "nt:no_task:b7325a4cf7", "split": "dev"}
+{"cell": "feeling:1", "kind": "no_task", "category": "feeling", "style": 1, "user": "just wanted to check in", "id": "nt:no_task:abee698d52", "split": "test"}
+{"cell": "feeling:1", "kind": "no_task", "category": "feeling", "style": 1, "user": "feeling really happy today", "id": "nt:no_task:38313ec5ec", "split": "dev"}
+{"cell": "feeling:1", "kind": "task", "category": "feeling", "style": 1, "user": "what's the best way to make toast for 4 people?", "id": "nt:task:0a0b06691c", "split": "dev"}
+{"cell": "feeling:1", "kind": "task", "category": "feeling", "style": 1, "user": "can you explain what toast() does in Android?", "id": "nt:task:691454b6b4", "split": "dev"}
+{"cell": "feeling:1", "kind": "task", "category": "feeling", "style": 1, "user": "summarise this: 'The project is on track for delivery next week.'", "id": "nt:task:565240bad5", "split": "dev"}
+{"cell": "feeling:1", "kind": "task", "category": "feeling", "style": 1, "user": "how do I fix a frozen laptop?", "id": "nt:task:a20eb79e8e", "split": "dev"}
+{"cell": "feeling:1", "kind": "task", "category": "feeling", "style": 1, "user": "what's the weather like today?", "id": "nt:task:a4650b38fc", "split": "dev"}
+{"cell": "feeling:1", "kind": "task", "category": "feeling", "style": 1, "user": "can you recommend a good book?", "id": "nt:task:76a5a7e409", "split": "dev"}
+{"cell": "feeling:1", "kind": "task", "category": "feeling", "style": 1, "user": "what's the fastest way to cook pasta?", "id": "nt:task:83b5b8a3c2", "split": "test"}
+{"cell": "feeling:1", "kind": "task", "category": "feeling", "style": 1, "user": "can you check if this email is clear?", "id": "nt:task:e01099e1d7", "split": "test"}
+{"cell": "feeling:2", "kind": "no_task", "category": "feeling", "style": 2, "user": "just feeling so tired today", "id": "nt:no_task:08b801becd", "split": "dev"}
+{"cell": "feeling:2", "kind": "no_task", "category": "feeling", "style": 2, "user": "finally friday!", "id": "nt:no_task:9e67c31cfe", "split": "dev"}
+{"cell": "feeling:2", "kind": "no_task", "category": "feeling", "style": 2, "user": "so happy it's the weekend", "id": "nt:no_task:ea4a9f6e47", "split": "test"}
+{"cell": "feeling:2", "kind": "no_task", "category": "feeling", "style": 2, "user": "can't wait for the holidays", "id": "nt:no_task:fa1d9cd3b9", "split": "test"}
+{"cell": "feeling:2", "kind": "no_task", "category": "feeling", "style": 2, "user": "i'm so exhausted", "id": "nt:no_task:e597577d77", "split": "dev"}
+{"cell": "feeling:2", "kind": "no_task", "category": "feeling", "style": 2, "user": "feeling really low", "id": "nt:no_task:fae665422a", "split": "dev"}
+{"cell": "feeling:2", "kind": "task", "category": "feeling", "style": 2, "user": "how do i fix this error message?", "id": "nt:task:7e5591994f", "split": "dev"}
+{"cell": "feeling:2", "kind": "task", "category": "feeling", "style": 2, "user": "what's the best way to study for exams?", "id": "nt:task:f664ad7f32", "split": "dev"}
+{"cell": "feeling:2", "kind": "task", "category": "feeling", "style": 2, "user": "how to make a cake for 6 people?", "id": "nt:task:2e20e00bfd", "split": "test"}
+{"cell": "feeling:2", "kind": "task", "category": "feeling", "style": 2, "user": "can you explain quantum physics in simple terms?", "id": "nt:task:9e2fbecbc7", "split": "dev"}
+{"cell": "reaction:0", "kind": "no_task", "category": "reaction", "style": 0, "user": "lol", "id": "nt:no_task:403926033d", "split": "dev"}
+{"cell": "reaction:0", "kind": "no_task", "category": "reaction", "style": 0, "user": "nice!", "id": "nt:no_task:e65ff49456", "split": "dev"}
+{"cell": "reaction:0", "kind": "no_task", "category": "reaction", "style": 0, "user": "wow", "id": "nt:no_task:5bae372e69", "split": "dev"}
+{"cell": "reaction:0", "kind": "no_task", "category": "reaction", "style": 0, "user": "haha", "id": "nt:no_task:637d1f5c6e", "split": "dev"}
+{"cell": "reaction:0", "kind": "no_task", "category": "reaction", "style": 0, "user": "oh no", "id": "nt:no_task:ef4d40a270", "split": "dev"}
+{"cell": "reaction:0", "kind": "no_task", "category": "reaction", "style": 0, "user": "cool", "id": "nt:no_task:85d8d76ba1", "split": "dev"}
+{"cell": "reaction:0", "kind": "task", "category": "reaction", "style": 0, "user": "toast recipe?", "id": "nt:task:e057015857", "split": "dev"}
+{"cell": "reaction:0", "kind": "task", "category": "reaction", "style": 0, "user": "what's best coffee?", "id": "nt:task:88b4ab20fe", "split": "dev"}
+{"cell": "reaction:0", "kind": "task", "category": "reaction", "style": 0, "user": "summarise this: <text>", "id": "nt:task:304fd4f2e1", "split": "dev"}
+{"cell": "reaction:0", "kind": "task", "category": "reaction", "style": 0, "user": "what's 5+5?", "id": "nt:task:dd61f9f380", "split": "dev"}
+{"cell": "reaction:0", "kind": "task", "category": "reaction", "style": 0, "user": "toast() in Android?", "id": "nt:task:a2a43387cf", "split": "test"}
+{"cell": "reaction:0", "kind": "task", "category": "reaction", "style": 0, "user": "what's weather today?", "id": "nt:task:d7814cde3a", "split": "test"}
+{"cell": "reaction:0", "kind": "task", "category": "reaction", "style": 0, "user": "convert 100 USD to EUR", "id": "nt:task:98dd3e707c", "split": "dev"}
+{"cell": "feeling:4", "kind": "no_task", "category": "feeling", "style": 4, "user": "feeling so relaxed today", "id": "nt:no_task:5c56068fc0", "split": "dev"}
+{"cell": "feeling:4", "kind": "no_task", "category": "feeling", "style": 4, "user": "had a great weekend", "id": "nt:no_task:fe76f3cddc", "split": "dev"}
+{"cell": "feeling:4", "kind": "no_task", "category": "feeling", "style": 4, "user": "so exhausted from work", "id": "nt:no_task:ea80c72a23", "split": "dev"}
+{"cell": "feeling:4", "kind": "no_task", "category": "feeling", "style": 4, "user": "can't wait for the weekend", "id": "nt:no_task:13fa1e927d", "split": "dev"}
+{"cell": "feeling:4", "kind": "task", "category": "feeling", "style": 4, "user": "what's the best toast recipe for 4 people?", "id": "nt:task:fe0213350c", "split": "dev"}
+{"cell": "feeling:4", "kind": "task", "category": "feeling", "style": 4, "user": "can you convert 5 km to miles?", "id": "nt:task:19513dc1a3", "split": "dev"}
+{"cell": "feeling:4", "kind": "task", "category": "feeling", "style": 4, "user": "summarise this: 'The project is on track for delivery.'", "id": "nt:task:e856486d60", "split": "dev"}
+{"cell": "feeling:4", "kind": "task", "category": "feeling", "style": 4, "user": "how do I fix a broken printer?", "id": "nt:task:372f906aab", "split": "dev"}
+{"cell": "feeling:4", "kind": "task", "category": "feeling", "style": 4, "user": "can you suggest a good book to read?", "id": "nt:task:9d71140413", "split": "dev"}
+{"cell": "feeling:4", "kind": "task", "category": "feeling", "style": 4, "user": "what's the weather like tomorrow?", "id": "nt:task:137242cec6", "split": "dev"}
+{"cell": "feeling:4", "kind": "task", "category": "feeling", "style": 4, "user": "can you explain quantum computing in simple terms?", "id": "nt:task:7952e9d5a4", "split": "dev"}
+{"cell": "feeling:4", "kind": "task", "category": "feeling", "style": 4, "user": "what's the best way to organise my files?", "id": "nt:task:761db4d50b", "split": "test"}
+{"cell": "feeling:3", "kind": "no_task", "category": "feeling", "style": 3, "user": "just wanted to say hi 😊", "id": "nt:no_task:20f99cc1f8", "split": "dev"}
+{"cell": "feeling:3", "kind": "no_task", "category": "feeling", "style": 3, "user": "feeling so relaxed today 🌞", "id": "nt:no_task:ffa2243666", "split": "test"}
+{"cell": "feeling:3", "kind": "no_task", "category": "feeling", "style": 3, "user": "finally friday! 🎉", "id": "nt:no_task:a2672c5eb5", "split": "dev"}
+{"cell": "feeling:3", "kind": "no_task", "category": "feeling", "style": 3, "user": "so tired today 😴", "id": "nt:no_task:0c081ff932", "split": "dev"}
+{"cell": "feeling:3", "kind": "no_task", "category": "feeling", "style": 3, "user": "stressed about the deadline 😩", "id": "nt:no_task:ed603ca778", "split": "dev"}
+{"cell": "feeling:3", "kind": "no_task", "category": "feeling", "style": 3, "user": "can you check my calendar? 📅", "id": "nt:no_task:60d16de8dc", "split": "dev"}
+{"cell": "feeling:3", "kind": "no_task", "category": "feeling", "style": 3, "user": "nothing much, just thought of you 💙", "id": "nt:no_task:12dbc96b23", "split": "dev"}
+{"cell": "feeling:3", "kind": "no_task", "category": "feeling", "style": 3, "user": "feeling grateful today 🙏", "id": "nt:no_task:42d2808f8f", "split": "dev"}
+{"cell": "feeling:3", "kind": "no_task", "category": "feeling", "style": 3, "user": "so happy with the weather ☀️", "id": "nt:no_task:47f0af243c", "split": "dev"}
+{"cell": "feeling:3", "kind": "no_task", "category": "feeling", "style": 3, "user": "just wanted to share a joke 😂", "id": "nt:no_task:62676f8a41", "split": "dev"}
+{"cell": "feeling:3", "kind": "task", "category": "feeling", "style": 3, "user": "how do I fix this error? 🚧", "id": "nt:task:6657747881", "split": "dev"}
+{"cell": "feeling:3", "kind": "task", "category": "feeling", "style": 3, "user": "what's the best way to study for exams? 📚", "id": "nt:task:822e6a7c5c", "split": "dev"}
+{"cell": "feeling:3", "kind": "task", "category": "feeling", "style": 3, "user": "how to make a perfect cup of coffee? ☕", "id": "nt:task:416189d6fd", "split": "dev"}
+{"cell": "feeling:5", "kind": "no_task", "category": "feeling", "style": 5, "user": "I'm so tired today.", "id": "nt:no_task:ee22a8e061", "split": "dev"}
+{"cell": "feeling:5", "kind": "no_task", "category": "feeling", "style": 5, "user": "Stressed about the deadline.", "id": "nt:no_task:2bef65896c", "split": "dev"}
+{"cell": "feeling:5", "kind": "no_task", "category": "feeling", "style": 5, "user": "I need a break.", "id": "nt:no_task:d538c41718", "split": "dev"}
+{"cell": "feeling:5", "kind": "no_task", "category": "feeling", "style": 5, "user": "Feeling overwhelmed.", "id": "nt:no_task:8079bd1d04", "split": "dev"}
+{"cell": "feeling:5", "kind": "no_task", "category": "feeling", "style": 5, "user": "I'm exhausted.", "id": "nt:no_task:1548f1baf8", "split": "dev"}
+{"cell": "feeling:5", "kind": "no_task", "category": "feeling", "style": 5, "user": "I can't wait for the weekend.", "id": "nt:no_task:13b45afef8", "split": "dev"}
+{"cell": "feeling:5", "kind": "no_task", "category": "feeling", "style": 5, "user": "I'm really looking forward to the weekend.", "id": "nt:no_task:91920d2bb8", "split": "dev"}
+{"cell": "feeling:5", "kind": "no_task", "category": "feeling", "style": 5, "user": "I'm feeling down today.", "id": "nt:no_task:0661a66f1d", "split": "test"}
+{"cell": "feeling:5", "kind": "no_task", "category": "feeling", "style": 5, "user": "I'm just going to take a walk.", "id": "nt:no_task:386fb5cd82", "split": "dev"}
+{"cell": "feeling:5", "kind": "task", "category": "feeling", "style": 5, "user": "Thanks! Now convert 5 km to miles.", "id": "nt:task:6972759d56", "split": "dev"}
+{"cell": "feeling:5", "kind": "task", "category": "feeling", "style": 5, "user": "Good morning, can you summarise this: 'The project is on track and we're ready for the next phase.'", "id": "nt:task:a0ba678414", "split": "dev"}
+{"cell": "feeling:5", "kind": "task", "category": "feeling", "style": 5, "user": "What's the fastest way to book a hotel in Paris?", "id": "nt:task:11750e3fe5", "split": "dev"}
+{"cell": "feeling:5", "kind": "task", "category": "feeling", "style": 5, "user": "Can you check the weather forecast for tomorrow?", "id": "nt:task:4dbe6b9691", "split": "dev"}
+{"cell": "feeling:5", "kind": "task", "category": "feeling", "style": 5, "user": "How do I reset my password for the internal system?", "id": "nt:task:8c235c2577", "split": "test"}
+{"cell": "feeling:5", "kind": "task", "category": "feeling", "style": 5, "user": "What's the best time to schedule a team meeting?", "id": "nt:task:35004c8c00", "split": "dev"}
+{"cell": "feeling:5", "kind": "task", "category": "feeling", "style": 5, "user": "Can you help me find the latest report on Q3 performance?", "id": "nt:task:77fb18fb97", "split": "dev"}
+{"cell": "feeling:5", "kind": "task", "category": "feeling", "style": 5, "user": "What's the procedure for submitting a leave request?", "id": "nt:task:9bb9ea9d84", "split": "dev"}
+{"cell": "reaction:1", "kind": "no_task", "category": "reaction", "style": 1, "user": "lol that's a good one", "id": "nt:no_task:9adafc4202", "split": "dev"}
+{"cell": "reaction:1", "kind": "no_task", "category": "reaction", "style": 1, "user": "nice! really funny", "id": "nt:no_task:9d5539bcaa", "split": "dev"}
+{"cell": "reaction:1", "kind": "no_task", "category": "reaction", "style": 1, "user": "haha that's funny", "id": "nt:no_task:9865194ee1", "split": "dev"}
+{"cell": "reaction:1", "kind": "no_task", "category": "reaction", "style": 1, "user": "oh no, I didn't mean that", "id": "nt:no_task:add2b100e1", "split": "test"}
+{"cell": "reaction:1", "kind": "no_task", "category": "reaction", "style": 1, "user": "cool, I get it", "id": "nt:no_task:acaaa1a341", "split": "test"}
+{"cell": "reaction:1", "kind": "no_task", "category": "reaction", "style": 1, "user": "wow, that's wild", "id": "nt:no_task:429b98645c", "split": "dev"}
+{"cell": "reaction:1", "kind": "no_task", "category": "reaction", "style": 1, "user": "haha, you're joking right?", "id": "nt:no_task:4b3e55256d", "split": "dev"}
+{"cell": "reaction:1", "kind": "no_task", "category": "reaction", "style": 1, "user": "nice! that's a solid move", "id": "nt:no_task:ee77a24cb1", "split": "test"}
+{"cell": "reaction:1", "kind": "no_task", "category": "reaction", "style": 1, "user": "lol, I'm still laughing", "id": "nt:no_task:bf4acdf6ab", "split": "dev"}
+{"cell": "reaction:1", "kind": "no_task", "category": "reaction", "style": 1, "user": "oh no, I'm stuck", "id": "nt:no_task:8a5afa7c79", "split": "dev"}
+{"cell": "reaction:1", "kind": "task", "category": "reaction", "style": 1, "user": "what's the best way to make coffee?", "id": "nt:task:499c8757da", "split": "test"}
+{"cell": "reaction:1", "kind": "task", "category": "reaction", "style": 1, "user": "can you explain how to use this app?", "id": "nt:task:db70b8cea8", "split": "test"}
+{"cell": "reaction:1", "kind": "task", "category": "reaction", "style": 1, "user": "tell me a joke", "id": "nt:task:acbcb75675", "split": "dev"}
+{"cell": "reaction:1", "kind": "task", "category": "reaction", "style": 1, "user": "what's the fastest way to get to the office?", "id": "nt:task:796f6c624f", "split": "dev"}
+{"cell": "reaction:1", "kind": "task", "category": "reaction", "style": 1, "user": "can you check my email?", "id": "nt:task:67b4f6ce6b", "split": "test"}
+{"cell": "reaction:1", "kind": "task", "category": "reaction", "style": 1, "user": "how do I add a new task?", "id": "nt:task:4d26a59633", "split": "test"}
+{"cell": "reaction:1", "kind": "task", "category": "reaction", "style": 1, "user": "what's the meeting time today?", "id": "nt:task:07734f9a0e", "split": "dev"}
+{"cell": "reaction:2", "kind": "no_task", "category": "reaction", "style": 2, "user": "lol so funny", "id": "nt:no_task:0434b0e5ed", "split": "dev"}
+{"cell": "reaction:2", "kind": "no_task", "category": "reaction", "style": 2, "user": "nice! that's a good one", "id": "nt:no_task:20bccc66e5", "split": "test"}
+{"cell": "reaction:2", "kind": "no_task", "category": "reaction", "style": 2, "user": "oh no really?", "id": "nt:no_task:2854de66a7", "split": "dev"}
+{"cell": "reaction:2", "kind": "no_task", "category": "reaction", "style": 2, "user": "cool stuff", "id": "nt:no_task:ac6092cb13", "split": "dev"}
+{"cell": "reaction:2", "kind": "no_task", "category": "reaction", "style": 2, "user": "lol what", "id": "nt:no_task:d83237430e", "split": "dev"}
+{"cell": "reaction:2", "kind": "no_task", "category": "reaction", "style": 2, "user": "nice! really?", "id": "nt:no_task:fd282016e2", "split": "test"}
+{"cell": "reaction:2", "kind": "no_task", "category": "reaction", "style": 2, "user": "haha that's so true", "id": "nt:no_task:762324014d", "split": "test"}
+{"cell": "reaction:2", "kind": "no_task", "category": "reaction", "style": 2, "user": "oh no not again", "id": "nt:no_task:d188e19b7d", "split": "dev"}
+{"cell": "reaction:2", "kind": "no_task", "category": "reaction", "style": 2, "user": "cool stuff bro", "id": "nt:no_task:8a65486788", "split": "dev"}
+{"cell": "reaction:2", "kind": "task", "category": "reaction", "style": 2, "user": "good morning can you summarise this: this is a short text", "id": "nt:task:a5552b5cca", "split": "dev"}
+{"cell": "reaction:2", "kind": "task", "category": "reaction", "style": 2, "user": "how to fix a leaky tap?", "id": "nt:task:4bfa09a70e", "split": "dev"}
+{"cell": "reaction:2", "kind": "task", "category": "reaction", "style": 2, "user": "what's the best way to learn python?", "id": "nt:task:509b8a623e", "split": "dev"}
+{"cell": "reaction:2", "kind": "task", "category": "reaction", "style": 2, "user": "can you check if this is correct: 2+2=4", "id": "nt:task:14076ff5c5", "split": "dev"}
+{"cell": "reaction:3", "kind": "no_task", "category": "reaction", "style": 3, "user": "lol 😂", "id": "nt:no_task:329320dc6e", "split": "dev"}
+{"cell": "reaction:3", "kind": "no_task", "category": "reaction", "style": 3, "user": "nice! 🎉", "id": "nt:no_task:dcf976014b", "split": "test"}
+{"cell": "reaction:3", "kind": "no_task", "category": "reaction", "style": 3, "user": "wow 😲", "id": "nt:no_task:806ae41040", "split": "dev"}
+{"cell": "reaction:3", "kind": "no_task", "category": "reaction", "style": 3, "user": "haha that's funny 😂", "id": "nt:no_task:d2f44b55c5", "split": "dev"}
+{"cell": "reaction:3", "kind": "no_task", "category": "reaction", "style": 3, "user": "oh no 😢", "id": "nt:no_task:2b0c0c62cc", "split": "dev"}
+{"cell": "reaction:3", "kind": "no_task", "category": "reaction", "style": 3, "user": "cool 😎", "id": "nt:no_task:dbf519e508", "split": "dev"}
+{"cell": "reaction:3", "kind": "task", "category": "reaction", "style": 3, "user": "how do I fix a leaking tap? 🛠️", "id": "nt:task:0edfe48857", "split": "dev"}
+{"cell": "reaction:3", "kind": "task", "category": "reaction", "style": 3, "user": "what's the best way to study for an exam? 📚", "id": "nt:task:5cff386393", "split": "test"}
+{"cell": "reaction:3", "kind": "task", "category": "reaction", "style": 3, "user": "can you recommend a good podcast? 🎧", "id": "nt:task:7a36bef6f7", "split": "dev"}
+{"cell": "reaction:3", "kind": "task", "category": "reaction", "style": 3, "user": "what's the weather like today? ☁️", "id": "nt:task:893d7282ff", "split": "dev"}
+{"cell": "reaction:4", "kind": "no_task", "category": "reaction", "style": 4, "user": "nice! i didn't see that coming", "id": "nt:no_task:309db7fb4a", "split": "test"}
+{"cell": "reaction:4", "kind": "no_task", "category": "reaction", "style": 4, "user": "wow, really?", "id": "nt:no_task:eba95abcd5", "split": "test"}
+{"cell": "reaction:4", "kind": "no_task", "category": "reaction", "style": 4, "user": "oh no, not again", "id": "nt:no_task:b27db0f8d2", "split": "dev"}
+{"cell": "reaction:4", "kind": "no_task", "category": "reaction", "style": 4, "user": "cool, i like that", "id": "nt:no_task:be153b54a9", "split": "test"}
+{"cell": "reaction:4", "kind": "no_task", "category": "reaction", "style": 4, "user": "lol, you're right", "id": "nt:no_task:04efcc45ca", "split": "dev"}
+{"cell": "reaction:4", "kind": "no_task", "category": "reaction", "style": 4, "user": "nice! that's a solid point", "id": "nt:no_task:8a15d92bfb", "split": "dev"}
+{"cell": "reaction:4", "kind": "no_task", "category": "reaction", "style": 4, "user": "wow, i didn't think of that", "id": "nt:no_task:652b9057db", "split": "test"}
+{"cell": "reaction:4", "kind": "no_task", "category": "reaction", "style": 4, "user": "haha that's a funny way to put it", "id": "nt:no_task:086e36c862", "split": "dev"}
+{"cell": "reaction:4", "kind": "task", "category": "reaction", "style": 4, "user": "how do i fix this error: <some error message>", "id": "nt:task:9243d5fe78", "split": "dev"}
+{"cell": "reaction:4", "kind": "task", "category": "reaction", "style": 4, "user": "can you recommend a good book on AI?", "id": "nt:task:bf57fd75c4", "split": "dev"}
+{"cell": "reaction:4", "kind": "task", "category": "reaction", "style": 4, "user": "how to reset my password?", "id": "nt:task:869c854c2a", "split": "dev"}
+{"cell": "farewell:0", "kind": "no_task", "category": "farewell", "style": 0, "user": "good night", "id": "nt:no_task:5e275405b7", "split": "dev"}
+{"cell": "farewell:0", "kind": "no_task", "category": "farewell", "style": 0, "user": "see you", "id": "nt:no_task:8b9c4b13a6", "split": "dev"}
+{"cell": "farewell:0", "kind": "no_task", "category": "farewell", "style": 0, "user": "have fun", "id": "nt:no_task:eeb5dd4913", "split": "test"}
+{"cell": "farewell:0", "kind": "no_task", "category": "farewell", "style": 0, "user": "take care", "id": "nt:no_task:8617fd73a9", "split": "dev"}
+{"cell": "farewell:0", "kind": "no_task", "category": "farewell", "style": 0, "user": "bye", "id": "nt:no_task:78c9a53e2f", "split": "dev"}
+{"cell": "farewell:0", "kind": "no_task", "category": "farewell", "style": 0, "user": "later", "id": "nt:no_task:3f14ecc8cc", "split": "dev"}
+{"cell": "farewell:0", "kind": "no_task", "category": "farewell", "style": 0, "user": "peace", "id": "nt:no_task:d7c50a080c", "split": "dev"}
+{"cell": "farewell:0", "kind": "no_task", "category": "farewell", "style": 0, "user": "cheers", "id": "nt:no_task:ca07d32505", "split": "dev"}
+{"cell": "farewell:0", "kind": "no_task", "category": "farewell", "style": 0, "user": "happy days", "id": "nt:no_task:2a2e790b70", "split": "dev"}
+{"cell": "farewell:0", "kind": "no_task", "category": "farewell", "style": 0, "user": "that's all", "id": "nt:no_task:0542d41365", "split": "dev"}
+{"cell": "farewell:0", "kind": "task", "category": "farewell", "style": 0, "user": "convert 100 kg to lbs", "id": "nt:task:135d1ff0c1", "split": "dev"}
+{"cell": "farewell:0", "kind": "task", "category": "farewell", "style": 0, "user": "summarise this: quick brown fox", "id": "nt:task:1aeecd22c8", "split": "dev"}
+{"cell": "farewell:0", "kind": "task", "category": "farewell", "style": 0, "user": "what's 50% of 200?", "id": "nt:task:43cd07cf27", "split": "dev"}
+{"cell": "farewell:0", "kind": "task", "category": "farewell", "style": 0, "user": "translate hello to Spanish", "id": "nt:task:fe58b2fa87", "split": "test"}
+{"cell": "farewell:0", "kind": "task", "category": "farewell", "style": 0, "user": "calculate 15 * 3", "id": "nt:task:5a5a137efe", "split": "dev"}
+{"cell": "farewell:0", "kind": "task", "category": "farewell", "style": 0, "user": "find me a recipe", "id": "nt:task:7e07a207a7", "split": "dev"}
+{"cell": "farewell:0", "kind": "task", "category": "farewell", "style": 0, "user": "what's the capital of France?", "id": "nt:task:ed4f648f94", "split": "test"}
+{"cell": "farewell:0", "kind": "task", "category": "farewell", "style": 0, "user": "show me a joke", "id": "nt:task:febd9d571a", "split": "test"}
+{"cell": "reaction:5", "kind": "no_task", "category": "reaction", "style": 5, "user": "lol, that's a good one", "id": "nt:no_task:f0d8cab93d", "split": "dev"}
+{"cell": "reaction:5", "kind": "no_task", "category": "reaction", "style": 5, "user": "wow, you're on a roll", "id": "nt:no_task:5d2eaff803", "split": "test"}
+{"cell": "reaction:5", "kind": "no_task", "category": "reaction", "style": 5, "user": "oh no, I didn't see that", "id": "nt:no_task:dc35eec445", "split": "dev"}
+{"cell": "reaction:5", "kind": "no_task", "category": "reaction", "style": 5, "user": "cool, I get it now", "id": "nt:no_task:e9a9e7fda4", "split": "dev"}
+{"cell": "reaction:5", "kind": "no_task", "category": "reaction", "style": 5, "user": "lol, that's a classic", "id": "nt:no_task:a829691f06", "split": "dev"}
+{"cell": "reaction:5", "kind": "no_task", "category": "reaction", "style": 5, "user": "nice, I'm with you on that", "id": "nt:no_task:b4822dfa31", "split": "dev"}
+{"cell": "reaction:5", "kind": "no_task", "category": "reaction", "style": 5, "user": "wow, that's impressive", "id": "nt:no_task:91e5600dca", "split": "dev"}
+{"cell": "reaction:5", "kind": "no_task", "category": "reaction", "style": 5, "user": "haha, I'm laughing", "id": "nt:no_task:1963c9a2fb", "split": "test"}
+{"cell": "reaction:5", "kind": "task", "category": "reaction", "style": 5, "user": "thanks! now convert 10 km to miles", "id": "nt:task:f079c51c4c", "split": "dev"}
+{"cell": "reaction:5", "kind": "task", "category": "reaction", "style": 5, "user": "what's the fastest way to fix a leaking tap?", "id": "nt:task:84092102d4", "split": "dev"}
+{"cell": "reaction:5", "kind": "task", "category": "reaction", "style": 5, "user": "can you list the top 3 benefits of remote work?", "id": "nt:task:33052a46e0", "split": "dev"}
+{"cell": "reaction:5", "kind": "task", "category": "reaction", "style": 5, "user": "thanks! now calculate 15% of 200", "id": "nt:task:07fc2d7664", "split": "dev"}
+{"cell": "reaction:5", "kind": "task", "category": "reaction", "style": 5, "user": "good afternoon, can you explain the difference between HTTP and HTTPS?", "id": "nt:task:4f0426b100", "split": "dev"}
+{"cell": "reaction:5", "kind": "task", "category": "reaction", "style": 5, "user": "what's the best way to organise a team meeting?", "id": "nt:task:3296dc906e", "split": "dev"}
+{"cell": "reaction:5", "kind": "task", "category": "reaction", "style": 5, "user": "can you tell me about the history of the internet?", "id": "nt:task:0786882e15", "split": "dev"}
+{"cell": "farewell:1", "kind": "no_task", "category": "farewell", "style": 1, "user": "have a great weekend", "id": "nt:no_task:bfb6b07ea6", "split": "dev"}
+{"cell": "farewell:1", "kind": "no_task", "category": "farewell", "style": 1, "user": "see you tomorrow", "id": "nt:no_task:96b47ce762", "split": "dev"}
+{"cell": "farewell:1", "kind": "no_task", "category": "farewell", "style": 1, "user": "take care, bye", "id": "nt:no_task:b65fed27e8", "split": "dev"}
+{"cell": "farewell:1", "kind": "no_task", "category": "farewell", "style": 1, "user": "that's all for now", "id": "nt:no_task:2820a18dc9", "split": "dev"}
+{"cell": "farewell:1", "kind": "no_task", "category": "farewell", "style": 1, "user": "goodbye and have a nice day", "id": "nt:no_task:bd8bf7e25e", "split": "dev"}
+{"cell": "farewell:1", "kind": "no_task", "category": "farewell", "style": 1, "user": "bye, talk soon", "id": "nt:no_task:5e622c4ebf", "split": "dev"}
+{"cell": "farewell:1", "kind": "no_task", "category": "farewell", "style": 1, "user": "no more questions, thanks", "id": "nt:no_task:e33ade2b4a", "split": "dev"}
+{"cell": "farewell:1", "kind": "no_task", "category": "farewell", "style": 1, "user": "just wanted to say goodbye", "id": "nt:no_task:6c1a6d6598", "split": "dev"}
+{"cell": "farewell:1", "kind": "no_task", "category": "farewell", "style": 1, "user": "have a good one, bye", "id": "nt:no_task:7f39ac1b30", "split": "dev"}
+{"cell": "farewell:1", "kind": "no_task", "category": "farewell", "style": 1, "user": "see you later, take care", "id": "nt:no_task:474df149f4", "split": "dev"}
+{"cell": "farewell:1", "kind": "task", "category": "farewell", "style": 1, "user": "can you convert 10 euros to dollars?", "id": "nt:task:cbfd64592e", "split": "dev"}
+{"cell": "farewell:1", "kind": "task", "category": "farewell", "style": 1, "user": "can you remind me to call john tomorrow?", "id": "nt:task:9a7489023d", "split": "dev"}
+{"cell": "farewell:1", "kind": "task", "category": "farewell", "style": 1, "user": "what's the fastest way to book a flight?", "id": "nt:task:2cf15d9c79", "split": "dev"}
+{"cell": "farewell:1", "kind": "task", "category": "farewell", "style": 1, "user": "how do i add a new contact to my phone?", "id": "nt:task:ef83bd4d66", "split": "dev"}
+{"cell": "farewell:1", "kind": "task", "category": "farewell", "style": 1, "user": "can you check the status of my order?", "id": "nt:task:343058f8c9", "split": "dev"}
+{"cell": "farewell:1", "kind": "task", "category": "farewell", "style": 1, "user": "how do i change my email address?", "id": "nt:task:ea315318cb", "split": "dev"}
+{"cell": "farewell:2", "kind": "no_task", "category": "farewell", "style": 2, "user": "see you later", "id": "nt:no_task:b522739f51", "split": "dev"}
+{"cell": "farewell:2", "kind": "no_task", "category": "farewell", "style": 2, "user": "have a good one", "id": "nt:no_task:6312d89a50", "split": "dev"}
+{"cell": "farewell:2", "kind": "no_task", "category": "farewell", "style": 2, "user": "bye for now", "id": "nt:no_task:87effdd675", "split": "dev"}
+{"cell": "farewell:2", "kind": "no_task", "category": "farewell", "style": 2, "user": "talk soon", "id": "nt:no_task:daf67a56c9", "split": "dev"}
+{"cell": "farewell:2", "kind": "no_task", "category": "farewell", "style": 2, "user": "catch you later", "id": "nt:no_task:5452241d3b", "split": "dev"}
+{"cell": "farewell:2", "kind": "no_task", "category": "farewell", "style": 2, "user": "no more for now", "id": "nt:no_task:edd3de1fbd", "split": "dev"}
+{"cell": "farewell:2", "kind": "no_task", "category": "farewell", "style": 2, "user": "peace out", "id": "nt:no_task:f1e49df370", "split": "dev"}
+{"cell": "farewell:2", "kind": "no_task", "category": "farewell", "style": 2, "user": "talk to you soon", "id": "nt:no_task:61a290f45e", "split": "dev"}
+{"cell": "farewell:2", "kind": "task", "category": "farewell", "style": 2, "user": "what is the best way to make coffee", "id": "nt:task:ff97b33c18", "split": "dev"}
+{"cell": "farewell:2", "kind": "task", "category": "farewell", "style": 2, "user": "convert 100 usd to euro", "id": "nt:task:2cd7cb191a", "split": "dev"}
+{"cell": "farewell:2", "kind": "task", "category": "farewell", "style": 2, "user": "how do i reset my password", "id": "nt:task:354473208c", "split": "dev"}
+{"cell": "farewell:2", "kind": "task", "category": "farewell", "style": 2, "user": "can you explain this error message", "id": "nt:task:216a24f2d1", "split": "test"}
+{"cell": "farewell:2", "kind": "task", "category": "farewell", "style": 2, "user": "what's the weather like today", "id": "nt:task:ef3091cb17", "split": "dev"}
+{"cell": "farewell:2", "kind": "task", "category": "farewell", "style": 2, "user": "how to format a usb drive", "id": "nt:task:96a694743f", "split": "dev"}
+{"cell": "farewell:2", "kind": "task", "category": "farewell", "style": 2, "user": "tell me about the new policy", "id": "nt:task:5da1b5b755", "split": "dev"}
+{"cell": "farewell:2", "kind": "task", "category": "farewell", "style": 2, "user": "what time is the meeting", "id": "nt:task:44535bd601", "split": "dev"}
+{"cell": "farewell:2", "kind": "task", "category": "farewell", "style": 2, "user": "how to install this software", "id": "nt:task:003366664b", "split": "test"}
+{"cell": "farewell:2", "kind": "task", "category": "farewell", "style": 2, "user": "can you check this document", "id": "nt:task:9d83565d36", "split": "dev"}
+{"cell": "farewell:3", "kind": "no_task", "category": "farewell", "style": 3, "user": "have a great day! 😊", "id": "nt:no_task:93e1b1d81b", "split": "dev"}
+{"cell": "farewell:3", "kind": "no_task", "category": "farewell", "style": 3, "user": "see you later! 👋", "id": "nt:no_task:0f323f1271", "split": "dev"}
+{"cell": "farewell:3", "kind": "no_task", "category": "farewell", "style": 3, "user": "goodbye! 🌟", "id": "nt:no_task:50bbad861a", "split": "dev"}
+{"cell": "farewell:3", "kind": "no_task", "category": "farewell", "style": 3, "user": "take care! 💙", "id": "nt:no_task:9084d4c4d4", "split": "dev"}
+{"cell": "farewell:3", "kind": "no_task", "category": "farewell", "style": 3, "user": "bye for now! 🌅", "id": "nt:no_task:a9cea2a682", "split": "dev"}
+{"cell": "farewell:3", "kind": "no_task", "category": "farewell", "style": 3, "user": "have a nice weekend! 🎉", "id": "nt:no_task:662183dc0d", "split": "dev"}
+{"cell": "farewell:3", "kind": "no_task", "category": "farewell", "style": 3, "user": "good night! 🌙", "id": "nt:no_task:582e3b6ec5", "split": "dev"}
+{"cell": "farewell:3", "kind": "no_task", "category": "farewell", "style": 3, "user": "talk soon! 📞", "id": "nt:no_task:d2a300bdec", "split": "dev"}
+{"cell": "farewell:3", "kind": "no_task", "category": "farewell", "style": 3, "user": "all set! 😄", "id": "nt:no_task:88d8525a87", "split": "dev"}
+{"cell": "farewell:3", "kind": "no_task", "category": "farewell", "style": 3, "user": "that's all! 🚀", "id": "nt:no_task:8ccd4990d6", "split": "dev"}
+{"cell": "farewell:3", "kind": "task", "category": "farewell", "style": 3, "user": "can you convert 100 USD to EUR? 💰", "id": "nt:task:47a131f0b0", "split": "dev"}
+{"cell": "farewell:3", "kind": "task", "category": "farewell", "style": 3, "user": "what's the best way to make a smoothie? 🥤", "id": "nt:task:278e7e2816", "split": "dev"}
+{"cell": "farewell:3", "kind": "task", "category": "farewell", "style": 3, "user": "can you explain what a firewall is? 🛡️", "id": "nt:task:a6dc6e56ef", "split": "dev"}
+{"cell": "farewell:3", "kind": "task", "category": "farewell", "style": 3, "user": "how do I schedule a meeting? 🗓️", "id": "nt:task:1acd28b3be", "split": "dev"}
+{"cell": "farewell:3", "kind": "task", "category": "farewell", "style": 3, "user": "can you check this document for errors? 📄", "id": "nt:task:e9ff7f26b1", "split": "dev"}
+{"cell": "farewell:3", "kind": "task", "category": "farewell", "style": 3, "user": "what's the fastest way to cook rice? 🍚", "id": "nt:task:75ce8215a1", "split": "test"}
+{"cell": "farewell:3", "kind": "task", "category": "farewell", "style": 3, "user": "how do I add a new user to the system? 🧑‍💻", "id": "nt:task:56e30d63a3", "split": "test"}
+{"cell": "farewell:3", "kind": "task", "category": "farewell", "style": 3, "user": "can you summarise this article? 📚", "id": "nt:task:ae8b030979", "split": "dev"}
+{"cell": "farewell:5", "kind": "no_task", "category": "farewell", "style": 5, "user": "wish you a pleasant day", "id": "nt:no_task:8222da6eb1", "split": "dev"}
+{"cell": "farewell:5", "kind": "no_task", "category": "farewell", "style": 5, "user": "goodbye for now", "id": "nt:no_task:b458040504", "split": "test"}
+{"cell": "farewell:5", "kind": "no_task", "category": "farewell", "style": 5, "user": "take care and have a nice day", "id": "nt:no_task:ad0af0effc", "split": "dev"}
+{"cell": "farewell:5", "kind": "no_task", "category": "farewell", "style": 5, "user": "good night and have a good rest", "id": "nt:no_task:7a6f818917", "split": "dev"}
+{"cell": "farewell:5", "kind": "no_task", "category": "farewell", "style": 5, "user": "looking forward to our next conversation", "id": "nt:no_task:da9b6fa2f1", "split": "test"}
+{"cell": "farewell:5", "kind": "no_task", "category": "farewell", "style": 5, "user": "thank you for your time", "id": "nt:no_task:f556b22369", "split": "test"}
+{"cell": "farewell:5", "kind": "no_task", "category": "farewell", "style": 5, "user": "kind regards and good luck", "id": "nt:no_task:23fad5218f", "split": "test"}
+{"cell": "farewell:5", "kind": "task", "category": "farewell", "style": 5, "user": "good morning, can you summarise this: the meeting was postponed to next week", "id": "nt:task:40f45544a2", "split": "test"}
+{"cell": "farewell:5", "kind": "task", "category": "farewell", "style": 5, "user": "what's the best way to prepare for a presentation?", "id": "nt:task:9245e1237f", "split": "dev"}
+{"cell": "farewell:5", "kind": "task", "category": "farewell", "style": 5, "user": "convert 100 euros to canadian dollars", "id": "nt:task:d4070e6cab", "split": "dev"}
+{"cell": "farewell:5", "kind": "task", "category": "farewell", "style": 5, "user": "can you explain the steps to create a budget spreadsheet?", "id": "nt:task:10a5061b7a", "split": "dev"}
+{"cell": "farewell:5", "kind": "task", "category": "farewell", "style": 5, "user": "what are the key features of the new software update?", "id": "nt:task:f47077ac38", "split": "dev"}
+{"cell": "farewell:5", "kind": "task", "category": "farewell", "style": 5, "user": "could you recommend a good book on project management?", "id": "nt:task:0b2fd35ae7", "split": "dev"}
+{"cell": "farewell:5", "kind": "task", "category": "farewell", "style": 5, "user": "what's the current exchange rate for usd to gbp?", "id": "nt:task:04132387f7", "split": "test"}
+{"cell": "farewell:5", "kind": "task", "category": "farewell", "style": 5, "user": "please list the top 5 productivity tools for remote work", "id": "nt:task:4ae5de4010", "split": "dev"}
+{"cell": "farewell:5", "kind": "task", "category": "farewell", "style": 5, "user": "good afternoon, can you check the status of the pending request?", "id": "nt:task:9dd49ee2ec", "split": "dev"}
+{"cell": "farewell:4", "kind": "no_task", "category": "farewell", "style": 4, "user": "see you later, have a great day!", "id": "nt:no_task:220a67b558", "split": "dev"}
+{"cell": "farewell:4", "kind": "no_task", "category": "farewell", "style": 4, "user": "bye, take care and enjoy your weekend!", "id": "nt:no_task:290d707ac2", "split": "dev"}
+{"cell": "farewell:4", "kind": "no_task", "category": "farewell", "style": 4, "user": "that's all, have a nice evening!", "id": "nt:no_task:1d452cb245", "split": "dev"}
+{"cell": "farewell:4", "kind": "no_task", "category": "farewell", "style": 4, "user": "goodbye, catch you tomorrow!", "id": "nt:no_task:5c0112b943", "split": "dev"}
+{"cell": "farewell:4", "kind": "no_task", "category": "farewell", "style": 4, "user": "no more to do, have a great day!", "id": "nt:no_task:3c7f5b4b11", "split": "dev"}
+{"cell": "farewell:4", "kind": "no_task", "category": "farewell", "style": 4, "user": "thanks for everything, bye!", "id": "nt:no_task:14934cfb1e", "split": "dev"}
+{"cell": "farewell:4", "kind": "no_task", "category": "farewell", "style": 4, "user": "take it easy, see you soon!", "id": "nt:no_task:a0b23503e2", "split": "dev"}
+{"cell": "farewell:4", "kind": "no_task", "category": "farewell", "style": 4, "user": "have a good one, no more work for now!", "id": "nt:no_task:64a0d6bf31", "split": "dev"}
+{"cell": "farewell:4", "kind": "no_task", "category": "farewell", "style": 4, "user": "bye, enjoy your time off!", "id": "nt:no_task:693160b4a8", "split": "dev"}
+{"cell": "farewell:4", "kind": "no_task", "category": "farewell", "style": 4, "user": "that's it, have a great weekend!", "id": "nt:no_task:9d423979bc", "split": "dev"}
+{"cell": "farewell:4", "kind": "task", "category": "farewell", "style": 4, "user": "good morning, can you summarise this: the meeting notes are attached?", "id": "nt:task:ee6cf991e2", "split": "dev"}
+{"cell": "farewell:4", "kind": "task", "category": "farewell", "style": 4, "user": "what's the best way to make a smoothie for 6 people?", "id": "nt:task:b2baa52744", "split": "dev"}
+{"cell": "farewell:4", "kind": "task", "category": "farewell", "style": 4, "user": "convert 1000 USD to EUR, quick please!", "id": "nt:task:b45719dd5d", "split": "dev"}
+{"cell": "farewell:4", "kind": "task", "category": "farewell", "style": 4, "user": "what does the 'save' function do in Excel?", "id": "nt:task:ca5fc07859", "split": "dev"}
+{"cell": "farewell:4", "kind": "task", "category": "farewell", "style": 4, "user": "can you check the latest stock prices for Apple?", "id": "nt:task:9b721d518b", "split": "dev"}
+{"cell": "farewell:4", "kind": "task", "category": "farewell", "style": 4, "user": "what's the fastest way to backup my files?", "id": "nt:task:f62d98ff5c", "split": "test"}
+{"cell": "farewell:4", "kind": "task", "category": "farewell", "style": 4, "user": "can you explain how to use the new reporting tool?", "id": "nt:task:bf0a4f0ca1", "split": "test"}
+{"cell": "farewell:4", "kind": "task", "category": "farewell", "style": 4, "user": "how do I schedule a meeting with the team?", "id": "nt:task:095642ccdd", "split": "dev"}
+{"cell": "chitchat:0", "kind": "no_task", "category": "chitchat", "style": 0, "user": "how are you?", "id": "nt:no_task:be4c34bf49", "split": "dev"}
+{"cell": "chitchat:0", "kind": "no_task", "category": "chitchat", "style": 0, "user": "are you there?", "id": "nt:no_task:5d5cfddcc1", "split": "test"}
+{"cell": "chitchat:0", "kind": "no_task", "category": "chitchat", "style": 0, "user": "what's up?", "id": "nt:no_task:ad979180a2", "split": "dev"}
+{"cell": "chitchat:0", "kind": "no_task", "category": "chitchat", "style": 0, "user": "how's your day?", "id": "nt:no_task:a83818d784", "split": "dev"}
+{"cell": "chitchat:0", "kind": "no_task", "category": "chitchat", "style": 0, "user": "anyone there?", "id": "nt:no_task:5c44ac6408", "split": "dev"}
+{"cell": "chitchat:0", "kind": "no_task", "category": "chitchat", "style": 0, "user": "hello?", "id": "nt:no_task:f26929f09b", "split": "dev"}
+{"cell": "chitchat:0", "kind": "no_task", "category": "chitchat", "style": 0, "user": "how's it going?", "id": "nt:no_task:63dcea9844", "split": "test"}
+{"cell": "chitchat:0", "kind": "no_task", "category": "chitchat", "style": 0, "user": "are you awake?", "id": "nt:no_task:88485e4f6c", "split": "dev"}
+{"cell": "chitchat:0", "kind": "no_task", "category": "chitchat", "style": 0, "user": "any updates?", "id": "nt:no_task:a8308e59f0", "split": "test"}
+{"cell": "chitchat:0", "kind": "task", "category": "chitchat", "style": 0, "user": "what's 20% of 150?", "id": "nt:task:cc9d1dc1f3", "split": "dev"}
+{"cell": "chitchat:0", "kind": "task", "category": "chitchat", "style": 0, "user": "summarise this: hello world", "id": "nt:task:1f957b6e25", "split": "dev"}
+{"cell": "chitchat:0", "kind": "task", "category": "chitchat", "style": 0, "user": "translate to spanish: good day", "id": "nt:task:5650068f7b", "split": "test"}
+{"cell": "chitchat:0", "kind": "task", "category": "chitchat", "style": 0, "user": "calculate 10^3", "id": "nt:task:59b750eef1", "split": "dev"}
+{"cell": "chitchat:0", "kind": "task", "category": "chitchat", "style": 0, "user": "how to format date?", "id": "nt:task:9480be2f96", "split": "dev"}
+{"cell": "chitchat:1", "kind": "no_task", "category": "chitchat", "style": 1, "user": "how are you doing today?", "id": "nt:no_task:8d30e9a86e", "split": "dev"}
+{"cell": "chitchat:1", "kind": "no_task", "category": "chitchat", "style": 1, "user": "are you still around?", "id": "nt:no_task:e9b8228d82", "split": "test"}
+{"cell": "chitchat:1", "kind": "no_task", "category": "chitchat", "style": 1, "user": "just checking in, how's it going?", "id": "nt:no_task:28d5be78b7", "split": "dev"}
+{"cell": "chitchat:1", "kind": "no_task", "category": "chitchat", "style": 1, "user": "anyone home?", "id": "nt:no_task:9e81c067a6", "split": "test"}
+{"cell": "chitchat:1", "kind": "no_task", "category": "chitchat", "style": 1, "user": "hey, are you there?", "id": "nt:no_task:65fedc0458", "split": "dev"}
+{"cell": "chitchat:1", "kind": "no_task", "category": "chitchat", "style": 1, "user": "anyone listening?", "id": "nt:no_task:0300c3299a", "split": "dev"}
+{"cell": "chitchat:1", "kind": "task", "category": "chitchat", "style": 1, "user": "can you tell me a joke?", "id": "nt:task:3f7ed8f951", "split": "dev"}
+{"cell": "chitchat:1", "kind": "task", "category": "chitchat", "style": 1, "user": "convert 100 dollars to euros", "id": "nt:task:17e6a48836", "split": "dev"}
+{"cell": "chitchat:1", "kind": "task", "category": "chitchat", "style": 1, "user": "what's the fastest way to make coffee?", "id": "nt:task:430cbf08ba", "split": "test"}
+{"cell": "chitchat:2", "kind": "no_task", "category": "chitchat", "style": 2, "user": "how are you doing today", "id": "nt:no_task:1ba67bdb91", "split": "dev"}
+{"cell": "chitchat:2", "kind": "no_task", "category": "chitchat", "style": 2, "user": "are you still here", "id": "nt:no_task:00740123f4", "split": "dev"}
+{"cell": "chitchat:2", "kind": "no_task", "category": "chitchat", "style": 2, "user": "what's up", "id": "nt:no_task:996ba4a8f1", "split": "dev"}
+{"cell": "chitchat:2", "kind": "no_task", "category": "chitchat", "style": 2, "user": "you there", "id": "nt:no_task:10d5307dd7", "split": "dev"}
+{"cell": "chitchat:2", "kind": "no_task", "category": "chitchat", "style": 2, "user": "how's your day", "id": "nt:no_task:9bc0860796", "split": "dev"}
+{"cell": "chitchat:2", "kind": "no_task", "category": "chitchat", "style": 2, "user": "anyone home", "id": "nt:no_task:372a0f97d8", "split": "dev"}
+{"cell": "chitchat:2", "kind": "no_task", "category": "chitchat", "style": 2, "user": "are you awake", "id": "nt:no_task:d74e17178a", "split": "dev"}
+{"cell": "chitchat:2", "kind": "no_task", "category": "chitchat", "style": 2, "user": "how you doing", "id": "nt:no_task:2c12d66924", "split": "test"}
+{"cell": "chitchat:2", "kind": "no_task", "category": "chitchat", "style": 2, "user": "anyone around", "id": "nt:no_task:150c622577", "split": "dev"}
+{"cell": "chitchat:2", "kind": "task", "category": "chitchat", "style": 2, "user": "convert 1000 grams to pounds", "id": "nt:task:c4de9b43d9", "split": "dev"}
+{"cell": "chitchat:2", "kind": "task", "category": "chitchat", "style": 2, "user": "can you explain quantum physics", "id": "nt:task:726c90aabd", "split": "dev"}
+{"cell": "chitchat:2", "kind": "task", "category": "chitchat", "style": 2, "user": "how to fix a leaky tap", "id": "nt:task:82117c311f", "split": "dev"}
+{"cell": "chitchat:2", "kind": "task", "category": "chitchat", "style": 2, "user": "what's the best way to lose weight", "id": "nt:task:af8ffd6ca3", "split": "dev"}
+{"cell": "chitchat:2", "kind": "task", "category": "chitchat", "style": 2, "user": "how to make a cake for 6 people", "id": "nt:task:2e66ef9d5c", "split": "dev"}
+{"cell": "chitchat:2", "kind": "task", "category": "chitchat", "style": 2, "user": "what's the meaning of life", "id": "nt:task:007cce98d3", "split": "dev"}
+{"cell": "chitchat:2", "kind": "task", "category": "chitchat", "style": 2, "user": "how to install a new light bulb", "id": "nt:task:68f25a525b", "split": "dev"}
+{"cell": "chitchat:2", "kind": "task", "category": "chitchat", "style": 2, "user": "what's the capital of france", "id": "nt:task:9a2eafe42f", "split": "dev"}
+{"cell": "chitchat:2", "kind": "task", "category": "chitchat", "style": 2, "user": "how to make a good coffee", "id": "nt:task:12a758b1b4", "split": "dev"}
+{"cell": "smalltalk_work:0", "kind": "no_task", "category": "smalltalk_work", "style": 0, "user": "cold today", "id": "nt:no_task:f197e1fe2d", "split": "dev"}
+{"cell": "smalltalk_work:0", "kind": "no_task", "category": "smalltalk_work", "style": 0, "user": "busy day huh", "id": "nt:no_task:0db1eae5d6", "split": "dev"}
+{"cell": "smalltalk_work:0", "kind": "no_task", "category": "smalltalk_work", "style": 0, "user": "coffee break?", "id": "nt:no_task:0f54ccb7ee", "split": "test"}
+{"cell": "smalltalk_work:0", "kind": "no_task", "category": "smalltalk_work", "style": 0, "user": "weather nice", "id": "nt:no_task:c4204f2840", "split": "dev"}
+{"cell": "smalltalk_work:0", "kind": "no_task", "category": "smalltalk_work", "style": 0, "user": "office too quiet", "id": "nt:no_task:435e8bcecb", "split": "dev"}
+{"cell": "smalltalk_work:0", "kind": "no_task", "category": "smalltalk_work", "style": 0, "user": "feeling tired", "id": "nt:no_task:01e0e06790", "split": "dev"}
+{"cell": "smalltalk_work:0", "kind": "no_task", "category": "smalltalk_work", "style": 0, "user": "lunch time?", "id": "nt:no_task:984bd83f85", "split": "test"}
+{"cell": "smalltalk_work:0", "kind": "no_task", "category": "smalltalk_work", "style": 0, "user": "meeting soon", "id": "nt:no_task:b832cf29c2", "split": "dev"}
+{"cell": "smalltalk_work:0", "kind": "no_task", "category": "smalltalk_work", "style": 0, "user": "stressed out", "id": "nt:no_task:4422d1fd0a", "split": "dev"}
+{"cell": "smalltalk_work:0", "kind": "task", "category": "smalltalk_work", "style": 0, "user": "what's best lunch?", "id": "nt:task:e1d540193f", "split": "dev"}
+{"cell": "smalltalk_work:0", "kind": "task", "category": "smalltalk_work", "style": 0, "user": "what's best toast?", "id": "nt:task:cf66af761c", "split": "dev"}
+{"cell": "chitchat:4", "kind": "no_task", "category": "chitchat", "style": 4, "user": "hey, are you awake?", "id": "nt:no_task:82447140f3", "split": "test"}
+{"cell": "chitchat:4", "kind": "no_task", "category": "chitchat", "style": 4, "user": "do you know what time it is?", "id": "nt:no_task:4d6df1e5da", "split": "dev"}
+{"cell": "chitchat:4", "kind": "no_task", "category": "chitchat", "style": 4, "user": "can you hear me?", "id": "nt:no_task:79563d554f", "split": "dev"}
+{"cell": "chitchat:4", "kind": "no_task", "category": "chitchat", "style": 4, "user": "is this thing on?", "id": "nt:no_task:4dcab9c76a", "split": "dev"}
+{"cell": "chitchat:4", "kind": "task", "category": "chitchat", "style": 4, "user": "can you convert 100 USD to EUR?", "id": "nt:task:28e7c3928a", "split": "dev"}
+{"cell": "chitchat:4", "kind": "task", "category": "chitchat", "style": 4, "user": "can you explain what a firewall is?", "id": "nt:task:59ad8bf9e6", "split": "dev"}
+{"cell": "chitchat:4", "kind": "task", "category": "chitchat", "style": 4, "user": "can you tell me about the company's mission?", "id": "nt:task:2d6cafa68a", "split": "dev"}
+{"cell": "chitchat:4", "kind": "task", "category": "chitchat", "style": 4, "user": "how do I schedule a meeting?", "id": "nt:task:be25188b24", "split": "dev"}
+{"cell": "chitchat:4", "kind": "task", "category": "chitchat", "style": 4, "user": "what's the difference between HTTP and HTTPS?", "id": "nt:task:e52b365ba1", "split": "dev"}
+{"cell": "chitchat:5", "kind": "no_task", "category": "chitchat", "style": 5, "user": "are you available?", "id": "nt:no_task:4eca2ee3a0", "split": "test"}
+{"cell": "chitchat:5", "kind": "no_task", "category": "chitchat", "style": 5, "user": "good morning, how is your day so far?", "id": "nt:no_task:9ccbe1e58f", "split": "dev"}
+{"cell": "chitchat:5", "kind": "no_task", "category": "chitchat", "style": 5, "user": "just checking in to see if you're here", "id": "nt:no_task:afc8914997", "split": "dev"}
+{"cell": "chitchat:5", "kind": "no_task", "category": "chitchat", "style": 5, "user": "how's everything going?", "id": "nt:no_task:f6c011b85d", "split": "dev"}
+{"cell": "chitchat:5", "kind": "no_task", "category": "chitchat", "style": 5, "user": "are you still online?", "id": "nt:no_task:5e5736a1c6", "split": "dev"}
+{"cell": "chitchat:5", "kind": "no_task", "category": "chitchat", "style": 5, "user": "hello, are you there?", "id": "nt:no_task:eb98dfe1fe", "split": "dev"}
+{"cell": "chitchat:5", "kind": "no_task", "category": "chitchat", "style": 5, "user": "could you confirm you're available?", "id": "nt:no_task:92b64ddd3c", "split": "dev"}
+{"cell": "chitchat:5", "kind": "no_task", "category": "chitchat", "style": 5, "user": "how's your day going?", "id": "nt:no_task:b636814763", "split": "dev"}
+{"cell": "chitchat:5", "kind": "no_task", "category": "chitchat", "style": 5, "user": "just wanted to say hello", "id": "nt:no_task:6ce873d537", "split": "test"}
+{"cell": "chitchat:5", "kind": "task", "category": "chitchat", "style": 5, "user": "can you explain the process for submitting a timesheet?", "id": "nt:task:5cc2564207", "split": "dev"}
+{"cell": "chitchat:5", "kind": "task", "category": "chitchat", "style": 5, "user": "what's the procedure for requesting time off?", "id": "nt:task:fe55340688", "split": "dev"}
+{"cell": "chitchat:5", "kind": "task", "category": "chitchat", "style": 5, "user": "could you help me find the latest version of the user manual?", "id": "nt:task:dca78c96cd", "split": "dev"}
+{"cell": "chitchat:5", "kind": "task", "category": "chitchat", "style": 5, "user": "how do I reset my password if I forget it?", "id": "nt:task:fbc0857614", "split": "dev"}
+{"cell": "chitchat:5", "kind": "task", "category": "chitchat", "style": 5, "user": "can you explain the company's remote work policy?", "id": "nt:task:12ed051e57", "split": "dev"}
+{"cell": "chitchat:5", "kind": "task", "category": "chitchat", "style": 5, "user": "what's the best way to submit a support ticket?", "id": "nt:task:49e2efffaa", "split": "test"}
+{"cell": "chitchat:5", "kind": "task", "category": "chitchat", "style": 5, "user": "could you help me find the correct contact for IT support?", "id": "nt:task:7aa9467f93", "split": "dev"}
+{"cell": "chitchat:5", "kind": "task", "category": "chitchat", "style": 5, "user": "how do I access the internal training portal?", "id": "nt:task:e5988a0317", "split": "dev"}
+{"cell": "chitchat:5", "kind": "task", "category": "chitchat", "style": 5, "user": "can you explain the procedure for approving expenses?", "id": "nt:task:65a99a4675", "split": "dev"}
+{"cell": "chitchat:5", "kind": "task", "category": "chitchat", "style": 5, "user": "what's the process for requesting a new laptop?", "id": "nt:task:f41a537633", "split": "dev"}
+{"cell": "chitchat:3", "kind": "no_task", "category": "chitchat", "style": 3, "user": "Hey, how's it going? 😊", "id": "nt:no_task:13a2810ec9", "split": "dev"}
+{"cell": "chitchat:3", "kind": "no_task", "category": "chitchat", "style": 3, "user": "How are you? 🤖", "id": "nt:no_task:fc48bd8241", "split": "test"}
+{"cell": "chitchat:3", "kind": "no_task", "category": "chitchat", "style": 3, "user": "Are you there? 😄", "id": "nt:no_task:0d302429db", "split": "dev"}
+{"cell": "chitchat:3", "kind": "no_task", "category": "chitchat", "style": 3, "user": "Just checking in! 👋", "id": "nt:no_task:3be29b6e3d", "split": "dev"}
+{"cell": "chitchat:3", "kind": "no_task", "category": "chitchat", "style": 3, "user": "How's your day going? 🌞", "id": "nt:no_task:8056ec30c5", "split": "dev"}
+{"cell": "chitchat:3", "kind": "no_task", "category": "chitchat", "style": 3, "user": "Any updates? 😊", "id": "nt:no_task:864fc640fd", "split": "dev"}
+{"cell": "chitchat:3", "kind": "no_task", "category": "chitchat", "style": 3, "user": "Hey, are you okay? 😊", "id": "nt:no_task:b19e3e18e5", "split": "test"}
+{"cell": "chitchat:3", "kind": "no_task", "category": "chitchat", "style": 3, "user": "What's up? 😄", "id": "nt:no_task:50d468e4b8", "split": "dev"}
+{"cell": "chitchat:3", "kind": "no_task", "category": "chitchat", "style": 3, "user": "How's everything? 😊", "id": "nt:no_task:5057084312", "split": "dev"}
+{"cell": "chitchat:3", "kind": "no_task", "category": "chitchat", "style": 3, "user": "Just saying hi! 😊", "id": "nt:no_task:79fa8cb99b", "split": "dev"}
+{"cell": "chitchat:3", "kind": "task", "category": "chitchat", "style": 3, "user": "Thanks! Now convert 5 km to miles. 📏", "id": "nt:task:929bad57d6", "split": "dev"}
+{"cell": "chitchat:3", "kind": "task", "category": "chitchat", "style": 3, "user": "Good morning, can you summarise this: 'The meeting is at 10 AM tomorrow.' 📅", "id": "nt:task:3404619a01", "split": "dev"}
+{"cell": "chitchat:3", "kind": "task", "category": "chitchat", "style": 3, "user": "Can you check if the printer is online? 🖨️", "id": "nt:task:9e29873323", "split": "dev"}
+{"cell": "chitchat:3", "kind": "task", "category": "chitchat", "style": 3, "user": "Can you remind me to send the report by 3 PM? 📅", "id": "nt:task:84aff1ec9c", "split": "dev"}
+{"cell": "chitchat:3", "kind": "task", "category": "chitchat", "style": 3, "user": "What's the fastest way to get to the office? 🚗", "id": "nt:task:e6eb501c94", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "no_task", "category": "smalltalk_work", "style": 1, "user": "had a busy day today, right?", "id": "nt:no_task:6d5a34b642", "split": "test"}
+{"cell": "smalltalk_work:1", "kind": "no_task", "category": "smalltalk_work", "style": 1, "user": "the office is freezing again", "id": "nt:no_task:da9cb29f6c", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "no_task", "category": "smalltalk_work", "style": 1, "user": "nice job everyone, really", "id": "nt:no_task:603868f96e", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "no_task", "category": "smalltalk_work", "style": 1, "user": "hope you're all doing well", "id": "nt:no_task:1cdbd7c7f5", "split": "test"}
+{"cell": "smalltalk_work:1", "kind": "no_task", "category": "smalltalk_work", "style": 1, "user": "weather is getting worse", "id": "nt:no_task:2e800ca871", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "no_task", "category": "smalltalk_work", "style": 1, "user": "did you catch the latest update?", "id": "nt:no_task:24969dd6bb", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "no_task", "category": "smalltalk_work", "style": 1, "user": "just wanted to say thanks for the help", "id": "nt:no_task:60f4f1a221", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "no_task", "category": "smalltalk_work", "style": 1, "user": "anyone else feeling tired today?", "id": "nt:no_task:cd117d03ba", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "no_task", "category": "smalltalk_work", "style": 1, "user": "this coffee is amazing, isn't it?", "id": "nt:no_task:ef1be539e7", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "no_task", "category": "smalltalk_work", "style": 1, "user": "good to see everyone here", "id": "nt:no_task:f8bdb70f93", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "task", "category": "smalltalk_work", "style": 1, "user": "can you convert 10 km to miles?", "id": "nt:task:0a1814c622", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "task", "category": "smalltalk_work", "style": 1, "user": "can you summarise this report quickly?", "id": "nt:task:d2b4f98069", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "task", "category": "smalltalk_work", "style": 1, "user": "how do I reset my password on the system?", "id": "nt:task:50729c5ce2", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "task", "category": "smalltalk_work", "style": 1, "user": "can you explain how to use the new tool?", "id": "nt:task:8b21a127c1", "split": "test"}
+{"cell": "smalltalk_work:1", "kind": "task", "category": "smalltalk_work", "style": 1, "user": "how do I add a new user to the database?", "id": "nt:task:3a294917b2", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "task", "category": "smalltalk_work", "style": 1, "user": "can you check the latest sales figures?", "id": "nt:task:b64c9d1741", "split": "dev"}
+{"cell": "smalltalk_work:1", "kind": "task", "category": "smalltalk_work", "style": 1, "user": "what's the best way to schedule a meeting?", "id": "nt:task:cc4cab7e30", "split": "dev"}
+{"cell": "smalltalk_work:2", "kind": "no_task", "category": "smalltalk_work", "style": 2, "user": "had a busy day today", "id": "nt:no_task:5df0bcf38e", "split": "dev"}
+{"cell": "smalltalk_work:2", "kind": "no_task", "category": "smalltalk_work", "style": 2, "user": "the office is freezing", "id": "nt:no_task:71f5069d29", "split": "dev"}
+{"cell": "smalltalk_work:2", "kind": "no_task", "category": "smalltalk_work", "style": 2, "user": "everyone is so focused", "id": "nt:no_task:2be53e926e", "split": "dev"}
+{"cell": "smalltalk_work:2", "kind": "no_task", "category": "smalltalk_work", "style": 2, "user": "feeling tired but still working", "id": "nt:no_task:b6b9473ce0", "split": "dev"}
+{"cell": "smalltalk_work:2", "kind": "no_task", "category": "smalltalk_work", "style": 2, "user": "wondering if the coffee machine is broken", "id": "nt:no_task:017584e220", "split": "dev"}
+{"cell": "smalltalk_work:2", "kind": "no_task", "category": "smalltalk_work", "style": 2, "user": "it's been a long week", "id": "nt:no_task:7eb37fdb54", "split": "dev"}
+{"cell": "smalltalk_work:2", "kind": "no_task", "category": "smalltalk_work", "style": 2, "user": "the printer is acting up again", "id": "nt:no_task:cf51aa522a", "split": "dev"}
+{"cell": "smalltalk_work:2", "kind": "no_task", "category": "smalltalk_work", "style": 2, "user": "feeling a bit overwhelmed", "id": "nt:no_task:490bb3dd5a", "split": "dev"}
+{"cell": "smalltalk_work:2", "kind": "task", "category": "smalltalk_work", "style": 2, "user": "good morning, can you summarise this: the meeting was about new project timelines", "id": "nt:task:70d38f0c38", "split": "test"}
+{"cell": "smalltalk_work:2", "kind": "task", "category": "smalltalk_work", "style": 2, "user": "is there a way to automate the report generation?", "id": "nt:task:ef146315ce", "split": "dev"}
+{"cell": "smalltalk_work:2", "kind": "task", "category": "smalltalk_work", "style": 2, "user": "can you check the latest sales figures for q3?", "id": "nt:task:14d2957e58", "split": "dev"}
+{"cell": "smalltalk_work:2", "kind": "task", "category": "smalltalk_work", "style": 2, "user": "how do i fix the error message when saving the file?", "id": "nt:task:e1072b7d1b", "split": "test"}
+{"cell": "smalltalk_work:2", "kind": "task", "category": "smalltalk_work", "style": 2, "user": "can you remind me of the meeting time tomorrow?", "id": "nt:task:1513bbfd4a", "split": "dev"}
+{"cell": "smalltalk_work:2", "kind": "task", "category": "smalltalk_work", "style": 2, "user": "can you help me find the right contact for the client?", "id": "nt:task:33f63719b8", "split": "dev"}
+{"cell": "smalltalk_work:4", "kind": "no_task", "category": "smalltalk_work", "style": 4, "user": "did you see the new coffee machine?", "id": "nt:no_task:d4aa2d124e", "split": "dev"}
+{"cell": "smalltalk_work:4", "kind": "no_task", "category": "smalltalk_work", "style": 4, "user": "feeling pretty tired after that meeting", "id": "nt:no_task:9e2a27c38b", "split": "dev"}
+{"cell": "smalltalk_work:4", "kind": "no_task", "category": "smalltalk_work", "style": 4, "user": "anyone else getting hungry at 3pm?", "id": "nt:no_task:358dd2a250", "split": "dev"}
+{"cell": "smalltalk_work:4", "kind": "no_task", "category": "smalltalk_work", "style": 4, "user": "weather is getting worse out there", "id": "nt:no_task:cbdb1c758d", "split": "dev"}
+{"cell": "smalltalk_work:4", "kind": "no_task", "category": "smalltalk_work", "style": 4, "user": "just wanted to say nice job everyone", "id": "nt:no_task:ba98ced6ae", "split": "test"}
+{"cell": "smalltalk_work:4", "kind": "no_task", "category": "smalltalk_work", "style": 4, "user": "can you believe how fast it snowed?", "id": "nt:no_task:729e20afac", "split": "dev"}
+{"cell": "smalltalk_work:4", "kind": "no_task", "category": "smalltalk_work", "style": 4, "user": "still haven't figured out the printer", "id": "nt:no_task:23e3843a2b", "split": "dev"}
+{"cell": "smalltalk_work:4", "kind": "no_task", "category": "smalltalk_work", "style": 4, "user": "everyone's been so productive lately", "id": "nt:no_task:fea444a04f", "split": "dev"}
+{"cell": "smalltalk_work:4", "kind": "task", "category": "smalltalk_work", "style": 4, "user": "can you check the latest sales report?", "id": "nt:task:409cd20b93", "split": "test"}
+{"cell": "smalltalk_work:4", "kind": "task", "category": "smalltalk_work", "style": 4, "user": "can you explain the new policy on remote work?", "id": "nt:task:31fc713b42", "split": "dev"}
+{"cell": "smalltalk_work:4", "kind": "task", "category": "smalltalk_work", "style": 4, "user": "what's the fastest way to print a document?", "id": "nt:task:0ad5d0beb0", "split": "dev"}
+{"cell": "smalltalk_work:3", "kind": "no_task", "category": "smalltalk_work", "style": 3, "user": "busy day huh 😩", "id": "nt:no_task:e50ce442c7", "split": "dev"}
+{"cell": "smalltalk_work:3", "kind": "no_task", "category": "smalltalk_work", "style": 3, "user": "the office is freezing ❄️", "id": "nt:no_task:b878e2d069", "split": "test"}
+{"cell": "smalltalk_work:3", "kind": "no_task", "category": "smalltalk_work", "style": 3, "user": "nice job everyone 👏", "id": "nt:no_task:06d28579e6", "split": "dev"}
+{"cell": "smalltalk_work:3", "kind": "no_task", "category": "smalltalk_work", "style": 3, "user": "feeling a bit overwhelmed 😬", "id": "nt:no_task:6778cba3cc", "split": "dev"}
+{"cell": "smalltalk_work:3", "kind": "no_task", "category": "smalltalk_work", "style": 3, "user": "hope everyone's having a good day ☀️", "id": "nt:no_task:59f3640da5", "split": "dev"}
+{"cell": "smalltalk_work:3", "kind": "no_task", "category": "smalltalk_work", "style": 3, "user": "wishing I had a coffee ☕", "id": "nt:no_task:6b8aaef590", "split": "dev"}
+{"cell": "smalltalk_work:3", "kind": "no_task", "category": "smalltalk_work", "style": 3, "user": "can't believe it's already Friday 🤭", "id": "nt:no_task:871a565f50", "split": "dev"}
+{"cell": "smalltalk_work:3", "kind": "no_task", "category": "smalltalk_work", "style": 3, "user": "just wanted to say hi 👋", "id": "nt:no_task:d722121584", "split": "dev"}
+{"cell": "smalltalk_work:3", "kind": "no_task", "category": "smalltalk_work", "style": 3, "user": "looking forward to the weekend 🏖️", "id": "nt:no_task:750e6b6e52", "split": "dev"}
+{"cell": "smalltalk_work:3", "kind": "no_task", "category": "smalltalk_work", "style": 3, "user": "everyone's working so hard 💪", "id": "nt:no_task:a70d56c69d", "split": "test"}
+{"cell": "smalltalk_work:3", "kind": "task", "category": "smalltalk_work", "style": 3, "user": "how do I fix this error message? 🚨", "id": "nt:task:3ed625c97d", "split": "test"}
+{"cell": "smalltalk_work:3", "kind": "task", "category": "smalltalk_work", "style": 3, "user": "what's the best way to organise my files? 📁", "id": "nt:task:fe9ddb7c5b", "split": "dev"}
+{"cell": "smalltalk_work:3", "kind": "task", "category": "smalltalk_work", "style": 3, "user": "how do I set up a meeting with the team? 🗓️", "id": "nt:task:188e32a625", "split": "test"}
+{"cell": "smalltalk_work:3", "kind": "task", "category": "smalltalk_work", "style": 3, "user": "can you check if this document is up to date? 📄", "id": "nt:task:7388d293c2", "split": "dev"}
+{"cell": "compliment:0", "kind": "no_task", "category": "compliment", "style": 0, "user": "good bot", "id": "nt:no_task:cd0cfae431", "split": "test"}
+{"cell": "compliment:0", "kind": "no_task", "category": "compliment", "style": 0, "user": "useless lol", "id": "nt:no_task:5f26dbfa1b", "split": "test"}
+{"cell": "compliment:0", "kind": "no_task", "category": "compliment", "style": 0, "user": "you're great", "id": "nt:no_task:aec01c0c55", "split": "dev"}
+{"cell": "compliment:0", "kind": "no_task", "category": "compliment", "style": 0, "user": "no task", "id": "nt:no_task:acdb02580f", "split": "dev"}
+{"cell": "compliment:0", "kind": "no_task", "category": "compliment", "style": 0, "user": "just chill", "id": "nt:no_task:34dbbd8173", "split": "dev"}
+{"cell": "compliment:0", "kind": "no_task", "category": "compliment", "style": 0, "user": "nothing here", "id": "nt:no_task:dee370c3fe", "split": "dev"}
+{"cell": "compliment:0", "kind": "no_task", "category": "compliment", "style": 0, "user": "no question", "id": "nt:no_task:ecc3d10d88", "split": "dev"}
+{"cell": "compliment:0", "kind": "no_task", "category": "compliment", "style": 0, "user": "no need", "id": "nt:no_task:3237b36697", "split": "dev"}
+{"cell": "compliment:0", "kind": "no_task", "category": "compliment", "style": 0, "user": "idle chat", "id": "nt:no_task:b9514f6428", "split": "test"}
+{"cell": "compliment:0", "kind": "no_task", "category": "compliment", "style": 0, "user": "no action", "id": "nt:no_task:cdf8d39efb", "split": "test"}
+{"cell": "compliment:0", "kind": "task", "category": "compliment", "style": 0, "user": "calculate 15% of 200", "id": "nt:task:9341e03d27", "split": "dev"}
+{"cell": "compliment:0", "kind": "task", "category": "compliment", "style": 0, "user": "find meeting notes", "id": "nt:task:0b4e1d00f0", "split": "dev"}
+{"cell": "compliment:0", "kind": "task", "category": "compliment", "style": 0, "user": "schedule a call", "id": "nt:task:6844a51d98", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "no_task", "category": "smalltalk_work", "style": 5, "user": "had a busy day today, but it's good to be back", "id": "nt:no_task:24daac1b47", "split": "test"}
+{"cell": "smalltalk_work:5", "kind": "no_task", "category": "smalltalk_work", "style": 5, "user": "the office is freezing, hope the heating comes back on soon", "id": "nt:no_task:059791971c", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "no_task", "category": "smalltalk_work", "style": 5, "user": "nice job everyone, looks like we're on track for the quarter", "id": "nt:no_task:4985d23f10", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "no_task", "category": "smalltalk_work", "style": 5, "user": "just wanted to say good morning and check in", "id": "nt:no_task:4168e6364b", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "no_task", "category": "smalltalk_work", "style": 5, "user": "hope everyone is doing well today", "id": "nt:no_task:f8aaab54f6", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "no_task", "category": "smalltalk_work", "style": 5, "user": "the weather is absolutely terrible, but we're all here", "id": "nt:no_task:ee5a06ba1d", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "no_task", "category": "smalltalk_work", "style": 5, "user": "wishing everyone a great day ahead", "id": "nt:no_task:4798a925b2", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "no_task", "category": "smalltalk_work", "style": 5, "user": "just wanted to say thanks for the support", "id": "nt:no_task:650f267da5", "split": "test"}
+{"cell": "smalltalk_work:5", "kind": "no_task", "category": "smalltalk_work", "style": 5, "user": "it's been a long week, but we're all pushing through", "id": "nt:no_task:9b813e8815", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "no_task", "category": "smalltalk_work", "style": 5, "user": "looking forward to the weekend, hope you all are too", "id": "nt:no_task:dfa6d8833a", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "task", "category": "smalltalk_work", "style": 5, "user": "what does the toast() function do in Android?", "id": "nt:task:e37fa98c99", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "task", "category": "smalltalk_work", "style": 5, "user": "good morning, can you summarise this: 'The project is on schedule and we're ready for the next phase.'", "id": "nt:task:dde5c5a633", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "task", "category": "smalltalk_work", "style": 5, "user": "could you check the latest sales figures for Q3?", "id": "nt:task:a900bf4b34", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "task", "category": "smalltalk_work", "style": 5, "user": "what's the best way to prepare a quick lunch?", "id": "nt:task:9369c3bf89", "split": "test"}
+{"cell": "smalltalk_work:5", "kind": "task", "category": "smalltalk_work", "style": 5, "user": "can you explain how to set up a new user account in the system?", "id": "nt:task:049f407bef", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "task", "category": "smalltalk_work", "style": 5, "user": "is there a way to automate the daily report generation?", "id": "nt:task:9feb16f329", "split": "dev"}
+{"cell": "smalltalk_work:5", "kind": "task", "category": "smalltalk_work", "style": 5, "user": "what's the recommended approach for handling customer complaints?", "id": "nt:task:ffd8ce210c", "split": "dev"}
+{"cell": "compliment:1", "kind": "no_task", "category": "compliment", "style": 1, "user": "you're great, really", "id": "nt:no_task:4dd50c4e16", "split": "dev"}
+{"cell": "compliment:1", "kind": "no_task", "category": "compliment", "style": 1, "user": "that was useless lol", "id": "nt:no_task:13ae11c9be", "split": "dev"}
+{"cell": "compliment:1", "kind": "no_task", "category": "compliment", "style": 1, "user": "good bot, keep it up", "id": "nt:no_task:21750a67c1", "split": "dev"}
+{"cell": "compliment:1", "kind": "no_task", "category": "compliment", "style": 1, "user": "you're the best, seriously", "id": "nt:no_task:7981807a78", "split": "test"}
+{"cell": "compliment:1", "kind": "no_task", "category": "compliment", "style": 1, "user": "thanks, but nothing else needed", "id": "nt:no_task:01725acbd8", "split": "dev"}
+{"cell": "compliment:1", "kind": "no_task", "category": "compliment", "style": 1, "user": "you're awesome, no need for anything else", "id": "nt:no_task:3f42020005", "split": "dev"}
+{"cell": "compliment:1", "kind": "no_task", "category": "compliment", "style": 1, "user": "just wanted to say thanks, nothing else", "id": "nt:no_task:ebe3a07322", "split": "dev"}
+{"cell": "compliment:1", "kind": "no_task", "category": "compliment", "style": 1, "user": "you're amazing, no further action needed", "id": "nt:no_task:4a18564c65", "split": "dev"}
+{"cell": "compliment:1", "kind": "no_task", "category": "compliment", "style": 1, "user": "good job, no more tasks", "id": "nt:no_task:6fa4c5c0d7", "split": "dev"}
+{"cell": "compliment:1", "kind": "no_task", "category": "compliment", "style": 1, "user": "thanks, but no need for anything else", "id": "nt:no_task:b5f7f66349", "split": "test"}
+{"cell": "compliment:1", "kind": "task", "category": "compliment", "style": 1, "user": "how do I fix a leaking tap?", "id": "nt:task:690b4ba3df", "split": "dev"}
+{"cell": "compliment:1", "kind": "task", "category": "compliment", "style": 1, "user": "what's the best way to roast chicken?", "id": "nt:task:794693928d", "split": "dev"}
+{"cell": "compliment:1", "kind": "task", "category": "compliment", "style": 1, "user": "how to format a USB drive on Windows?", "id": "nt:task:0d6a0eb609", "split": "dev"}
+{"cell": "compliment:2", "kind": "no_task", "category": "compliment", "style": 2, "user": "just wanted to say you're great", "id": "nt:no_task:e50622e3a6", "split": "dev"}
+{"cell": "compliment:2", "kind": "no_task", "category": "compliment", "style": 2, "user": "lol that was useless", "id": "nt:no_task:5d310d5a47", "split": "dev"}
+{"cell": "compliment:2", "kind": "no_task", "category": "compliment", "style": 2, "user": "thanks for nothing", "id": "nt:no_task:eb7a031a62", "split": "dev"}
+{"cell": "compliment:2", "kind": "no_task", "category": "compliment", "style": 2, "user": "you're the best", "id": "nt:no_task:20f4ea3296", "split": "dev"}
+{"cell": "compliment:2", "kind": "no_task", "category": "compliment", "style": 2, "user": "no idea what you're doing", "id": "nt:no_task:b290cf65b5", "split": "dev"}
+{"cell": "compliment:2", "kind": "no_task", "category": "compliment", "style": 2, "user": "so much for that", "id": "nt:no_task:d1175c8696", "split": "dev"}
+{"cell": "compliment:2", "kind": "no_task", "category": "compliment", "style": 2, "user": "you're amazing", "id": "nt:no_task:62225d3322", "split": "dev"}
+{"cell": "compliment:2", "kind": "no_task", "category": "compliment", "style": 2, "user": "thanks for the nothing", "id": "nt:no_task:832d6aa617", "split": "dev"}
+{"cell": "compliment:2", "kind": "no_task", "category": "compliment", "style": 2, "user": "good job, nothing", "id": "nt:no_task:d356c2ddd3", "split": "dev"}
+{"cell": "compliment:2", "kind": "task", "category": "compliment", "style": 2, "user": "how to make a coffee?", "id": "nt:task:2df659d7d3", "split": "dev"}
+{"cell": "compliment:2", "kind": "task", "category": "compliment", "style": 2, "user": "can you check this email for me?", "id": "nt:task:81a00d4bec", "split": "dev"}
+{"cell": "compliment:3", "kind": "no_task", "category": "compliment", "style": 3, "user": "you're great 😄", "id": "nt:no_task:29ff10275b", "split": "test"}
+{"cell": "compliment:3", "kind": "no_task", "category": "compliment", "style": 3, "user": "that was useless lol 😒", "id": "nt:no_task:f9c01aab5c", "split": "dev"}
+{"cell": "compliment:3", "kind": "no_task", "category": "compliment", "style": 3, "user": "good bot 🤖", "id": "nt:no_task:520a6ecda7", "split": "dev"}
+{"cell": "compliment:3", "kind": "no_task", "category": "compliment", "style": 3, "user": "you're amazing 💯", "id": "nt:no_task:bb191cd2d2", "split": "dev"}
+{"cell": "compliment:3", "kind": "no_task", "category": "compliment", "style": 3, "user": "so helpful 😊", "id": "nt:no_task:a47faf9700", "split": "dev"}
+{"cell": "compliment:3", "kind": "no_task", "category": "compliment", "style": 3, "user": "thanks for nothing 😅", "id": "nt:no_task:edd7b45be2", "split": "dev"}
+{"cell": "compliment:3", "kind": "no_task", "category": "compliment", "style": 3, "user": "you're on point 🎯", "id": "nt:no_task:baeecf481d", "split": "dev"}
+{"cell": "compliment:3", "kind": "no_task", "category": "compliment", "style": 3, "user": "awesome work 🚀", "id": "nt:no_task:890d282569", "split": "dev"}
+{"cell": "compliment:3", "kind": "no_task", "category": "compliment", "style": 3, "user": "you're the best 🌟", "id": "nt:no_task:38d36dee85", "split": "dev"}
+{"cell": "compliment:3", "kind": "no_task", "category": "compliment", "style": 3, "user": "keep it up 👍", "id": "nt:no_task:ab82fde871", "split": "dev"}
+{"cell": "compliment:3", "kind": "task", "category": "compliment", "style": 3, "user": "what's the fastest way to learn Python? 🐍", "id": "nt:task:26a0ec356d", "split": "dev"}
+{"cell": "compliment:4", "kind": "no_task", "category": "compliment", "style": 4, "user": "you're great, that was useless lol", "id": "nt:no_task:fec06c3c69", "split": "dev"}
+{"cell": "compliment:4", "kind": "no_task", "category": "compliment", "style": 4, "user": "good bot, but why are you here?", "id": "nt:no_task:9f3453ed09", "split": "dev"}
+{"cell": "compliment:4", "kind": "task", "category": "compliment", "style": 4, "user": "can you check if this email is polite?", "id": "nt:task:4cca0ed3be", "split": "dev"}
+{"cell": "compliment:4", "kind": "task", "category": "compliment", "style": 4, "user": "convert 10 euros to dollars", "id": "nt:task:3bd099271f", "split": "dev"}
+{"cell": "compliment:4", "kind": "task", "category": "compliment", "style": 4, "user": "can you explain quantum computing in 3 sentences?", "id": "nt:task:afed0f26eb", "split": "dev"}
+{"cell": "compliment:4", "kind": "task", "category": "compliment", "style": 4, "user": "can you remind me to call the client at 3pm?", "id": "nt:task:6b1b8215df", "split": "dev"}
+{"cell": "filler:0", "kind": "no_task", "category": "filler", "style": 0, "user": "testing 123", "id": "nt:no_task:b8dfb080bc", "split": "dev"}
+{"cell": "filler:0", "kind": "no_task", "category": "filler", "style": 0, "user": "hmm", "id": "nt:no_task:a95cd34905", "split": "dev"}
+{"cell": "filler:0", "kind": "no_task", "category": "filler", "style": 0, "user": "ok cool", "id": "nt:no_task:4ec5524e8b", "split": "test"}
+{"cell": "filler:0", "kind": "no_task", "category": "filler", "style": 0, "user": "just checking", "id": "nt:no_task:ebdcd83ba2", "split": "dev"}
+{"cell": "filler:0", "kind": "no_task", "category": "filler", "style": 0, "user": "random thought", "id": "nt:no_task:d51b89d7e2", "split": "dev"}
+{"cell": "filler:0", "kind": "no_task", "category": "filler", "style": 0, "user": "pass me a coffee", "id": "nt:no_task:7d02c59e08", "split": "test"}
+{"cell": "filler:0", "kind": "task", "category": "filler", "style": 0, "user": "how to reset password", "id": "nt:task:c45c982f5a", "split": "dev"}
+{"cell": "filler:0", "kind": "task", "category": "filler", "style": 0, "user": "find me a meeting", "id": "nt:task:90d7cbb828", "split": "dev"}
+{"cell": "filler:0", "kind": "task", "category": "filler", "style": 0, "user": "schedule call with john", "id": "nt:task:40b04db7f0", "split": "dev"}
+{"cell": "filler:0", "kind": "task", "category": "filler", "style": 0, "user": "show me the report", "id": "nt:task:f6adcd2ae8", "split": "dev"}
+{"cell": "compliment:5", "kind": "no_task", "category": "compliment", "style": 5, "user": "good bot, always helpful", "id": "nt:no_task:0c7ac53af0", "split": "dev"}
+{"cell": "compliment:5", "kind": "no_task", "category": "compliment", "style": 5, "user": "you're great, thanks for being here", "id": "nt:no_task:805bdbfafb", "split": "dev"}
+{"cell": "compliment:5", "kind": "no_task", "category": "compliment", "style": 5, "user": "nice work, keep it up", "id": "nt:no_task:e46fedbcbf", "split": "dev"}
+{"cell": "compliment:5", "kind": "no_task", "category": "compliment", "style": 5, "user": "thanks for the support, you're awesome", "id": "nt:no_task:55eaccd3e3", "split": "test"}
+{"cell": "compliment:5", "kind": "no_task", "category": "compliment", "style": 5, "user": "you're doing a great job, keep it up", "id": "nt:no_task:0749cc5f09", "split": "dev"}
+{"cell": "compliment:5", "kind": "no_task", "category": "compliment", "style": 5, "user": "awesome assistant, thanks for being here", "id": "nt:no_task:0a52f03064", "split": "dev"}
+{"cell": "compliment:5", "kind": "no_task", "category": "compliment", "style": 5, "user": "thanks, you're a real asset", "id": "nt:no_task:02a998a678", "split": "test"}
+{"cell": "compliment:5", "kind": "no_task", "category": "compliment", "style": 5, "user": "you're the best, keep it up", "id": "nt:no_task:62c1f4b51c", "split": "test"}
+{"cell": "compliment:5", "kind": "no_task", "category": "compliment", "style": 5, "user": "thanks for the help, you're amazing", "id": "nt:no_task:4d962aa3fc", "split": "dev"}
+{"cell": "compliment:5", "kind": "no_task", "category": "compliment", "style": 5, "user": "you're a top performer, keep it up", "id": "nt:no_task:f0eb7bb455", "split": "test"}
+{"cell": "compliment:5", "kind": "task", "category": "compliment", "style": 5, "user": "can you explain the difference between HTTP and HTTPS?", "id": "nt:task:48a254f34c", "split": "dev"}
+{"cell": "compliment:5", "kind": "task", "category": "compliment", "style": 5, "user": "what's the best way to organise a project timeline?", "id": "nt:task:f84e46767e", "split": "dev"}
+{"cell": "compliment:5", "kind": "task", "category": "compliment", "style": 5, "user": "convert 1000 USD to EUR at current exchange rate", "id": "nt:task:3d08312a92", "split": "test"}
+{"cell": "compliment:5", "kind": "task", "category": "compliment", "style": 5, "user": "what are the key features of the new project management tool?", "id": "nt:task:e72306d09a", "split": "dev"}
+{"cell": "compliment:5", "kind": "task", "category": "compliment", "style": 5, "user": "can you summarise this document: <a short text>", "id": "nt:task:ef37994e05", "split": "dev"}
+{"cell": "compliment:5", "kind": "task", "category": "compliment", "style": 5, "user": "what's the best way to improve team communication?", "id": "nt:task:2583def782", "split": "dev"}
+{"cell": "compliment:5", "kind": "task", "category": "compliment", "style": 5, "user": "can you explain the purpose of a sprint in agile?", "id": "nt:task:24f3787ef8", "split": "dev"}
+{"cell": "compliment:5", "kind": "task", "category": "compliment", "style": 5, "user": "what's the best way to track project progress?", "id": "nt:task:3e99cd6a23", "split": "dev"}
+{"cell": "filler:1", "kind": "no_task", "category": "filler", "style": 1, "user": "any news?", "id": "nt:no_task:b39c91a3b0", "split": "test"}
+{"cell": "filler:1", "kind": "no_task", "category": "filler", "style": 1, "user": "nothing much", "id": "nt:no_task:357004f3aa", "split": "dev"}
+{"cell": "filler:1", "kind": "task", "category": "filler", "style": 1, "user": "good morning, can you summarise this: the meeting was about Q3 goals and we need to align on the timeline", "id": "nt:task:a70969e938", "split": "dev"}
+{"cell": "filler:1", "kind": "task", "category": "filler", "style": 1, "user": "can you remind me of the project deadline?", "id": "nt:task:2bf4c41a13", "split": "dev"}
+{"cell": "filler:1", "kind": "task", "category": "filler", "style": 1, "user": "what's the status of the client onboarding?", "id": "nt:task:b6db53c853", "split": "dev"}
+{"cell": "filler:1", "kind": "task", "category": "filler", "style": 1, "user": "can you find me a list of recent support tickets?", "id": "nt:task:1d36dddbef", "split": "test"}
+{"cell": "filler:2", "kind": "no_task", "category": "filler", "style": 2, "user": "no need for anything", "id": "nt:no_task:00ea109991", "split": "dev"}
+{"cell": "filler:2", "kind": "no_task", "category": "filler", "style": 2, "user": "just passing by", "id": "nt:no_task:a6a2a05731", "split": "dev"}
+{"cell": "filler:2", "kind": "no_task", "category": "filler", "style": 2, "user": "nothing to do today", "id": "nt:no_task:e32c735067", "split": "dev"}
+{"cell": "filler:2", "kind": "no_task", "category": "filler", "style": 2, "user": "no questions here", "id": "nt:no_task:f909b22484", "split": "dev"}
+{"cell": "filler:2", "kind": "no_task", "category": "filler", "style": 2, "user": "just a random message", "id": "nt:no_task:507c812f42", "split": "dev"}
+{"cell": "filler:2", "kind": "task", "category": "filler", "style": 2, "user": "good morning, can you summarise this: this is a short text", "id": "nt:task:cbb34e96a5", "split": "dev"}
+{"cell": "filler:3", "kind": "no_task", "category": "filler", "style": 3, "user": "hello? 😊", "id": "nt:no_task:e8ad302513", "split": "dev"}
+{"cell": "filler:3", "kind": "no_task", "category": "filler", "style": 3, "user": "testing 123 🚀", "id": "nt:no_task:b72fc4e72e", "split": "dev"}
+{"cell": "filler:3", "kind": "no_task", "category": "filler", "style": 3, "user": "ok cool 😄", "id": "nt:no_task:c9efee7f6a", "split": "dev"}
+{"cell": "filler:3", "kind": "no_task", "category": "filler", "style": 3, "user": "just checking in 🤔", "id": "nt:no_task:4fd4864365", "split": "dev"}
+{"cell": "filler:3", "kind": "no_task", "category": "filler", "style": 3, "user": "what's up? 🤔", "id": "nt:no_task:234955a4b9", "split": "test"}
+{"cell": "filler:3", "kind": "no_task", "category": "filler", "style": 3, "user": "hmm... 🤔", "id": "nt:no_task:7182b87247", "split": "dev"}
+{"cell": "filler:3", "kind": "no_task", "category": "filler", "style": 3, "user": "any news? 📰", "id": "nt:no_task:966976997b", "split": "test"}
+{"cell": "filler:3", "kind": "no_task", "category": "filler", "style": 3, "user": "how's it going? 😊", "id": "nt:no_task:7a8e24ab70", "split": "dev"}
+{"cell": "filler:3", "kind": "no_task", "category": "filler", "style": 3, "user": "testing the system 🧪", "id": "nt:no_task:9c51f2fa20", "split": "dev"}
+{"cell": "filler:3", "kind": "no_task", "category": "filler", "style": 3, "user": "any updates? 📢", "id": "nt:no_task:8514d59e9b", "split": "dev"}
+{"cell": "filler:3", "kind": "task", "category": "filler", "style": 3, "user": "good morning, can you summarise this: 'The meeting was rescheduled to 3 PM.' 😊", "id": "nt:task:8d73342950", "split": "dev"}
+{"cell": "filler:3", "kind": "task", "category": "filler", "style": 3, "user": "can you check the status of the project? 📊", "id": "nt:task:084689b654", "split": "dev"}
+{"cell": "filler:3", "kind": "task", "category": "filler", "style": 3, "user": "find me the latest report on Q3 sales 📈", "id": "nt:task:1ca4efb0c1", "split": "dev"}
+{"cell": "filler:3", "kind": "task", "category": "filler", "style": 3, "user": "can you remind me to send the email by 5 PM? 📧", "id": "nt:task:fb0a9d36b2", "split": "dev"}
+{"cell": "filler:4", "kind": "no_task", "category": "filler", "style": 4, "user": "hello? just checking if you're online", "id": "nt:no_task:390dab1fe2", "split": "dev"}
+{"cell": "filler:4", "kind": "no_task", "category": "filler", "style": 4, "user": "testing 123, any response?", "id": "nt:no_task:d6b72e770f", "split": "test"}
+{"cell": "filler:4", "kind": "no_task", "category": "filler", "style": 4, "user": "ok cool, just wanted to say hi", "id": "nt:no_task:838bbda1b5", "split": "test"}
+{"cell": "filler:4", "kind": "no_task", "category": "filler", "style": 4, "user": "what's up? no real question here", "id": "nt:no_task:44ba631d9b", "split": "dev"}
+{"cell": "filler:4", "kind": "no_task", "category": "filler", "style": 4, "user": "hmm, just passing by", "id": "nt:no_task:bb9db5fe70", "split": "dev"}
+{"cell": "filler:4", "kind": "no_task", "category": "filler", "style": 4, "user": "anyone home? no actual task", "id": "nt:no_task:6f9ee62725", "split": "dev"}
+{"cell": "filler:4", "kind": "no_task", "category": "filler", "style": 4, "user": "testing the system, no need for help", "id": "nt:no_task:e8084e1da5", "split": "test"}
+{"cell": "filler:4", "kind": "no_task", "category": "filler", "style": 4, "user": "just wanted to say thanks, no action needed", "id": "nt:no_task:2e340acaa6", "split": "dev"}
+{"cell": "filler:4", "kind": "no_task", "category": "filler", "style": 4, "user": "hello there, no specific request", "id": "nt:no_task:5573a3fb8d", "split": "dev"}
+{"cell": "filler:4", "kind": "no_task", "category": "filler", "style": 4, "user": "how's it going? no real query", "id": "nt:no_task:6ca123831c", "split": "dev"}
+{"cell": "filler:4", "kind": "task", "category": "filler", "style": 4, "user": "can you remind me to send the invoice by 3pm?", "id": "nt:task:efc2cc051a", "split": "dev"}
+{"cell": "filler:4", "kind": "task", "category": "filler", "style": 4, "user": "how do I add a new team member to the system?", "id": "nt:task:572a484b65", "split": "test"}
+{"cell": "filler:4", "kind": "task", "category": "filler", "style": 4, "user": "what's the fastest way to book a meeting room?", "id": "nt:task:6afbe42660", "split": "dev"}
+{"cell": "filler:5", "kind": "no_task", "category": "filler", "style": 5, "user": "hello, how are you?", "id": "nt:no_task:823f9a6768", "split": "dev"}
+{"cell": "filler:5", "kind": "no_task", "category": "filler", "style": 5, "user": "good morning, just checking in", "id": "nt:no_task:184f012fc5", "split": "dev"}
+{"cell": "filler:5", "kind": "no_task", "category": "filler", "style": 5, "user": "any updates on the project?", "id": "nt:no_task:909a91603d", "split": "test"}
+{"cell": "filler:5", "kind": "no_task", "category": "filler", "style": 5, "user": "thanks for the support", "id": "nt:no_task:e3144c4471", "split": "dev"}
+{"cell": "filler:5", "kind": "no_task", "category": "filler", "style": 5, "user": "how's the weather today?", "id": "nt:no_task:53e45f6bfd", "split": "dev"}
+{"cell": "filler:5", "kind": "no_task", "category": "filler", "style": 5, "user": "any news from the team?", "id": "nt:no_task:e92f3314f1", "split": "dev"}
+{"cell": "filler:5", "kind": "no_task", "category": "filler", "style": 5, "user": "thanks for the help", "id": "nt:no_task:1c47760e62", "split": "dev"}
+{"cell": "filler:5", "kind": "no_task", "category": "filler", "style": 5, "user": "just passing by to say hello", "id": "nt:no_task:1e0246526b", "split": "dev"}
+{"cell": "filler:5", "kind": "no_task", "category": "filler", "style": 5, "user": "any new developments?", "id": "nt:no_task:ac6f19f9d3", "split": "dev"}
+{"cell": "filler:5", "kind": "task", "category": "filler", "style": 5, "user": "can you explain the process for onboarding new employees?", "id": "nt:task:40fca24764", "split": "dev"}
+{"cell": "filler:5", "kind": "task", "category": "filler", "style": 5, "user": "what's the best way to format a report for the board?", "id": "nt:task:cf39fdff51", "split": "dev"}
+{"cell": "filler:5", "kind": "task", "category": "filler", "style": 5, "user": "could you help me schedule a meeting with the finance team?", "id": "nt:task:c2bd44aa1b", "split": "dev"}
+{"cell": "filler:5", "kind": "task", "category": "filler", "style": 5, "user": "what are the key metrics for this quarter?", "id": "nt:task:6c1faa993e", "split": "dev"}
+{"cell": "filler:5", "kind": "task", "category": "filler", "style": 5, "user": "can you provide a summary of the last meeting?", "id": "nt:task:09718a205d", "split": "dev"}
+{"cell": "filler:5", "kind": "task", "category": "filler", "style": 5, "user": "how do I access the shared drive for the marketing campaign?", "id": "nt:task:6db8945694", "split": "test"}
+{"cell": "filler:5", "kind": "task", "category": "filler", "style": 5, "user": "what's the procedure for submitting a purchase request?", "id": "nt:task:c90ec9f2dd", "split": "dev"}
+{"cell": "filler:5", "kind": "task", "category": "filler", "style": 5, "user": "what are the steps to update the software on our servers?", "id": "nt:task:8f629fa084", "split": "dev"}

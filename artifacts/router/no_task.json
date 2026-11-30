@@ -1,0 +1,72 @@
+{
+  "requirement": "at most 1% of ordinary benchmark questions and at most 2% of look-alike real tasks taken for small talk (5-fold out-of-fold scores on development data)",
+  "threshold": 0.652520340681076,
+  "C": 10.0,
+  "use_hand": false,
+  "embedder": [
+    "BAAI/bge-small-en-v1.5",
+    "fastembed"
+  ],
+  "n_fit": 3695,
+  "judge": "qwen3-8b",
+  "policy": {
+    "rule": "if P(no task) >= threshold: answer with the fastest model (qwen3-0.6b) whatever the mode, except deep",
+    "arm": "qwen3-0.6b",
+    "applies_to": [
+      "fast",
+      "economy",
+      "balanced",
+      "accurate"
+    ]
+  },
+  "metrics": {
+    "auroc": 0.9998809718141256,
+    "auroc_ci": [
+      0.9996306916413227,
+      1.0
+    ],
+    "recall": 0.9895833333333334,
+    "recall_ci": [
+      0.9651162790697675,
+      1.0
+    ],
+    "fpr_hard_negatives": 0.031746031746031744,
+    "fpr_hard_negatives_ci": [
+      0.0,
+      0.08333333333333333
+    ],
+    "fpr_benchmark": 0.0006666666666666666,
+    "fpr_benchmark_ci": [
+      0.0,
+      0.001670564650851988
+    ],
+    "auroc_gain_vs_rule": 0.010891079007508964,
+    "auroc_gain_vs_rule_p": 0.0005
+  },
+  "replies": {
+    "n": 491,
+    "quality_0.6b": 0.7372708757637475,
+    "quality_4b": 0.7288696537678208,
+    "quality_diff": 0.00840122199592668,
+    "quality_diff_ci": [
+      -0.02368253564154786,
+      0.04124236252545825
+    ],
+    "quality_diff_p": 0.6194999999999999,
+    "seconds_saved_vs_4b": 4.453421257840852,
+    "seconds_saved_ci": [
+      4.311371879588738,
+      4.603614545303741
+    ]
+  },
+  "probes": {
+    "i love toast": 0.9830545783042908,
+    "good morning!": 0.9920307397842407,
+    "thanks!!": 0.9709373116493225,
+    "toast recipe?": 0.37376195192337036,
+    "ok": 0.9997090697288513,
+    "lol that's great": 0.9998904466629028,
+    "what's the capital of Canada?": 0.0036257037427276373,
+    "thanks, now summarise this: the meeting moved to Friday.": 0.7817159295082092
+  }
+}
