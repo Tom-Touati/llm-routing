@@ -159,6 +159,59 @@ class NoTaskGate:
         return p >= self.detector.threshold and mode in self.applies_to
 
 
+class SimpleRequestGate:
+    """Very simple requests ("create a list of 1-5 in python", "reverse a string", "what is 12*7?"): a judge-trained
+    detector; a flagged request goes to the cheapest model whose judged quality on very simple requests of its use case
+    is within `close` of the best model's (use case = nearest centroid of the development requests), in the modes listed
+    (fast and balanced only, whatever the json lists). Built by scripts/simple_round.py; evidence
+    reports/simple_requests/results.md."""
+
+    MODES = {"fast", "balanced"}
+
+    def __init__(self, detector, policy, cfg: dict):
+        self.detector, self.policy = detector, policy
+        self.applies_to = set(policy.applies_to) & self.MODES
+        self.n = int(cfg.get("n_simple", 0))
+        self.close = float(cfg.get("close", 0.05))
+        self.reference = cfg.get("reference_arm", "qwen3-4b")
+        self.evidence = cfg.get("evidence_by_use_case", {})
+
+    @classmethod
+    def load(cls, art: Path) -> "SimpleRequestGate | None":
+        if not ((art / "simple.pkl").exists() and (art / "simple.json").exists()):
+            return None
+        from .routers.simple import SimpleRequestDetector, SimpleRequestPolicy
+
+        cfg = json.loads((art / "simple.json").read_text())
+        if not cfg.get("wired", True):
+            return None
+        pol = cfg.get("policy", {})
+        return cls(SimpleRequestDetector.load(art / "simple.pkl"), SimpleRequestPolicy(pol), pol)
+
+    def probability(self, x: RouterData) -> np.ndarray:
+        return self.detector.score(x.emb, list(x.texts))
+
+    def flags(self, p: float, mode: str) -> bool:
+        return p >= self.detector.threshold and mode in self.applies_to
+
+    def choose(self, x: RouterData) -> tuple[str | None, str]:
+        """(use case, model) for the first row of x."""
+        return self.policy.use_case(x.emb)[0], self.policy.arm(x.emb)[0]
+
+    def note(self, p: float, use_case: str | None, arm: str) -> str:
+        head = f"very simple request (P = {p:.0%})"
+        ev = self.evidence.get(use_case or "", {})
+        q, s, ref = ev.get("quality", {}), ev.get("seconds", {}), self.reference
+        uc = (use_case or "").replace("_", " ")
+        if arm in q and ref in q and arm != ref:
+            return (f"{head}, {uc}: judged on {self.n} very simple requests, {arm} scores {q[arm]:.2f} on such requests "
+                    f"vs {q[ref]:.2f} for {ref}, {s[ref] - s[arm]:.1f} s sooner")
+        if arm in q:
+            return (f"{head}, {uc}: judged on {self.n} very simple requests, {arm} scores {q[arm]:.2f} on such requests, "
+                    f"the cheapest within {self.close:g} of the best")
+        return f"{head}: judged on {self.n} very simple requests, sent to {arm}"
+
+
 @dataclass
 class Scored:
     """What a mode decides on, per question (rows) and model (columns)."""
@@ -184,6 +237,7 @@ class RoutingSystem:
     difficulty_head: object | None = None     # routers.irt.DifficultyHead: P(right) per model for economy mode
     no_task: NoTaskGate | None = None
     short_rule: ShortPromptRule | None = None
+    simple: SimpleRequestGate | None = None
 
     @classmethod
     def load(cls, art: str | Path, pool: Pool) -> "RoutingSystem":
@@ -196,7 +250,7 @@ class RoutingSystem:
                 head = pickle.load(fh)
         return cls(QualityRouter.load(art / "router.pkl"), pool, basic, HallucinationRisk.load(art, meta),
                    NoveltyGate.load(art, meta), StakesGate.load(art), head, NoTaskGate.load(art),
-                   ShortPromptRule.load(meta))
+                   ShortPromptRule.load(meta), SimpleRequestGate.load(art))
 
     def latency(self, x: RouterData, tokens: np.ndarray) -> np.ndarray:
         return predicted_latency(self.pool, x.arm_ids, x.prompt_tokens, tokens)

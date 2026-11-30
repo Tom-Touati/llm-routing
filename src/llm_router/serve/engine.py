@@ -89,9 +89,20 @@ class RouterEngine:
                 choice = self.arm_ids.index(system.no_task.arm)
                 notes.append(f"no task detected (P = {p_none:.0%}); judged on 491 such messages, Qwen3-0.6B replies as "
                              f"well as Qwen3-4B, 4.5 s sooner")
+        very_simple = False
+        if system.simple is not None and not small_talk and mode == requested:
+            p_simple = float(system.simple.probability(x)[0])
+            if system.simple.flags(p_simple, mode):
+                use_case, arm = system.simple.choose(x)
+                k = self.arm_ids.index(arm) if arm in self.arm_ids else -1
+                # only ever a cheaper answer: the policy's model must be allowed and predicted no slower than the choice
+                if k >= 0 and mask[k] and s.latency[0, k] <= s.latency[0, choice] + 1e-9:
+                    very_simple = True
+                    choice = self.arm_ids.index(arm)
+                    notes.append(system.simple.note(p_simple, use_case, arm))
         rule = system.short_rule
         rule_hit = None
-        if (rule is not None and not small_talk and mode == requested and mode in rule.applies_to
+        if (rule is not None and not small_talk and not very_simple and mode == requested and mode in rule.applies_to
                 and rule.arm in self.arm_ids):
             rule_hit = rule.matches(text, float(approx_tokens(text)))
             if rule_hit:
@@ -105,6 +116,8 @@ class RouterEngine:
                       time_offset=self.timing.offset_row(self.arm_ids))
         if small_talk:
             exp.reason = "a message with no task in it: the fastest model replies as well as the largest"
+        elif very_simple:
+            exp.reason = "a very simple request: the cheapest model that answers such requests about as well as the best"
         elif rule_hit:
             exp.reason = "short-prompt rule"
         if s.difficulty10 is not None:
@@ -112,7 +125,7 @@ class RouterEngine:
             notes.append(f"difficulty {s.difficulty10[0]:.1f}/10 (0 = the easiest questions seen, 10 = the hardest)")
         if s.similarity is not None:
             exp.extras.update(similarity_to_labelled=float(s.similarity[0]), remoteness=float(s.remoteness[0]))
-        if s.unfamiliar[0] and not small_talk:
+        if s.unfamiliar[0] and not small_talk and not very_simple:
             exp.extras["remote"] = True
             notes.append(f"unfamiliar kind of question (remoteness {s.remoteness[0]:.2f} > {system.gate.threshold:.2f}): "
                          f"{system.gate.describe()}; logged for labelling")

@@ -1,0 +1,118 @@
+{"cell": "nt:greeting", "kind": "no_task", "category": "greeting", "user": "Heya! 🌞", "id": "nt2:79347278cb", "split": "dev"}
+{"cell": "nt:greeting", "kind": "no_task", "category": "greeting", "user": "Good mornin' everyone!", "id": "nt2:b63963ca4c", "split": "dev"}
+{"cell": "nt:greeting", "kind": "no_task", "category": "greeting", "user": "Hey there, what's the vibe?", "id": "nt2:eff829bf72", "split": "test"}
+{"cell": "nt:greeting", "kind": "no_task", "category": "greeting", "user": "Morning, team! ☀️", "id": "nt2:2ddad2f35c", "split": "test"}
+{"cell": "nt:greeting", "kind": "no_task", "category": "greeting", "user": "Hiya! Just checking in.", "id": "nt2:675213bdb5", "split": "dev"}
+{"cell": "nt:greeting", "kind": "no_task", "category": "greeting", "user": "Hey, how's the day treating you?", "id": "nt2:2cf8ce9bee", "split": "dev"}
+{"cell": "nt:greeting", "kind": "no_task", "category": "greeting", "user": "Hey there, anyone up?", "id": "nt2:3550700346", "split": "dev"}
+{"cell": "nt:greeting", "kind": "no_task", "category": "greeting", "user": "Morning, folks! ☕", "id": "nt2:c5ccddf29a", "split": "test"}
+{"cell": "nt:greeting", "kind": "no_task", "category": "greeting", "user": "Hi! Just a quick hello.", "id": "nt2:c570d78bd2", "split": "dev"}
+{"cell": "nt:greeting", "kind": "no_task", "category": "greeting", "user": "Hey, what's the weather like out there?", "id": "nt2:a40433d0bb", "split": "dev"}
+{"cell": "nt:greeting", "kind": "no_task", "category": "greeting", "user": "Good day, everyone! 🌤️", "id": "nt2:0328bf3613", "split": "dev"}
+{"cell": "nt:reaction", "kind": "no_task", "category": "reaction", "user": "lol, that's a wild idea", "id": "nt2:016d25fac6", "split": "dev"}
+{"cell": "nt:reaction", "kind": "no_task", "category": "reaction", "user": "haha that's funny, really", "id": "nt2:df266a933e", "split": "dev"}
+{"cell": "nt:reaction", "kind": "no_task", "category": "reaction", "user": "cool, i didn't know that", "id": "nt2:9996bd557a", "split": "test"}
+{"cell": "nt:reaction", "kind": "no_task", "category": "reaction", "user": "oh no, did you see that?", "id": "nt2:417afa2ab4", "split": "dev"}
+{"cell": "nt:reaction", "kind": "no_task", "category": "reaction", "user": "nice! that's a good catch", "id": "nt2:bfb6ca5ba1", "split": "dev"}
+{"cell": "nt:reaction", "kind": "no_task", "category": "reaction", "user": "wtf, did you just say that?", "id": "nt2:210a20e247", "split": "dev"}
+{"cell": "nt:reaction", "kind": "no_task", "category": "reaction", "user": "haha, i can't stop laughing", "id": "nt2:a885e6ece8", "split": "test"}
+{"cell": "nt:reaction", "kind": "no_task", "category": "reaction", "user": "cool, i'm gonna try that", "id": "nt2:a16c0f8f55", "split": "dev"}
+{"cell": "nt:reaction", "kind": "no_task", "category": "reaction", "user": "oh no, i think i broke it", "id": "nt2:7f82c87479", "split": "dev"}
+{"cell": "nt:reaction", "kind": "no_task", "category": "reaction", "user": "lol, that's so random", "id": "nt2:1ccb1bc560", "split": "dev"}
+{"cell": "nt:reaction", "kind": "no_task", "category": "reaction", "user": "nice, i love that vibe", "id": "nt2:290fedb13d", "split": "test"}
+{"cell": "nt:reaction", "kind": "no_task", "category": "reaction", "user": "haha, that's a funny way to put it", "id": "nt2:96636f6914", "split": "dev"}
+{"cell": "nt:thanks", "kind": "no_task", "category": "thanks", "user": "Thanks for the heads up! 🙌", "id": "nt2:cfc2aa3052", "split": "dev"}
+{"cell": "nt:thanks", "kind": "no_task", "category": "thanks", "user": "Got it, thanks for the reminder!", "id": "nt2:e4ec3cb3a8", "split": "dev"}
+{"cell": "nt:thanks", "kind": "no_task", "category": "thanks", "user": "Ok, noted. Appreciate the update.", "id": "nt2:264a5981f2", "split": "dev"}
+{"cell": "nt:thanks", "kind": "no_task", "category": "thanks", "user": "That worked, thanks for the help!", "id": "nt2:1b66127081", "split": "test"}
+{"cell": "nt:thanks", "kind": "no_task", "category": "thanks", "user": "Thanks for the quick response!", "id": "nt2:00052ba2c1", "split": "dev"}
+{"cell": "nt:thanks", "kind": "no_task", "category": "thanks", "user": "Noted, thanks for the info!", "id": "nt2:cc6dd7e364", "split": "test"}
+{"cell": "nt:thanks", "kind": "no_task", "category": "thanks", "user": "Thanks for the support, really appreciate it!", "id": "nt2:40d274f88d", "split": "dev"}
+{"cell": "nt:thanks", "kind": "no_task", "category": "thanks", "user": "Thanks for the heads up, much appreciated!", "id": "nt2:bb54e6ccb0", "split": "dev"}
+{"cell": "nt:thanks", "kind": "no_task", "category": "thanks", "user": "Thanks for the update, all good to go!", "id": "nt2:41278a4328", "split": "dev"}
+{"cell": "nt:thanks", "kind": "no_task", "category": "thanks", "user": "Thanks for the heads up, I got it!", "id": "nt2:9533fad39f", "split": "dev"}
+{"cell": "nt:thanks", "kind": "no_task", "category": "thanks", "user": "Thanks for the quick fix, everything’s good now!", "id": "nt2:998549f1a8", "split": "test"}
+{"cell": "nt:thanks", "kind": "no_task", "category": "thanks", "user": "Thanks for the heads up, I’m all set!", "id": "nt2:4bb3f852e0", "split": "test"}
+{"cell": "nt:farewell", "kind": "no_task", "category": "farewell", "user": "See you later, mate! 👋", "id": "nt2:5b83557583", "split": "dev"}
+{"cell": "nt:farewell", "kind": "no_task", "category": "farewell", "user": "Wishing you a stellar day, no further action required.", "id": "nt2:8d751317ad", "split": "dev"}
+{"cell": "nt:farewell", "kind": "no_task", "category": "farewell", "user": "That’s all, folks. Have a great one!", "id": "nt2:f27f154c57", "split": "dev"}
+{"cell": "nt:farewell", "kind": "no_task", "category": "farewell", "user": "Signing off here. Talk soon!", "id": "nt2:7a7320a837", "split": "dev"}
+{"cell": "nt:farewell", "kind": "no_task", "category": "farewell", "user": "No more to do. Have a lovely weekend!", "id": "nt2:05c9cfccfe", "split": "dev"}
+{"cell": "nt:farewell", "kind": "no_task", "category": "farewell", "user": "All set. Catch you on the flip side!", "id": "nt2:e9dbaa36cb", "split": "dev"}
+{"cell": "nt:farewell", "kind": "no_task", "category": "farewell", "user": "Nothing more to add. Have a great day!", "id": "nt2:b9f542298a", "split": "dev"}
+{"cell": "nt:farewell", "kind": "no_task", "category": "farewell", "user": "Closing this thread. Talk to you soon!", "id": "nt2:3cd1060317", "split": "dev"}
+{"cell": "nt:farewell", "kind": "no_task", "category": "farewell", "user": "No further steps. Have a great week ahead!", "id": "nt2:d57fcede7b", "split": "test"}
+{"cell": "nt:farewell", "kind": "no_task", "category": "farewell", "user": "That’s it for now. Take care and stay awesome!", "id": "nt2:351570b2ea", "split": "dev"}
+{"cell": "nt:farewell", "kind": "no_task", "category": "farewell", "user": "No action needed. Have a wonderful time!", "id": "nt2:cce3cb0fc2", "split": "dev"}
+{"cell": "nt:farewell", "kind": "no_task", "category": "farewell", "user": "All done. See you tomorrow, or whenever!", "id": "nt2:a492c745e9", "split": "test"}
+{"cell": "nt:feeling", "kind": "no_task", "category": "feeling", "user": "feeling like a zombie today, anyone else?", "id": "nt2:e93fce0812", "split": "dev"}
+{"cell": "nt:feeling", "kind": "no_task", "category": "feeling", "user": "can someone please just let me breathe? 😩", "id": "nt2:b488e3ac5d", "split": "test"}
+{"cell": "nt:feeling", "kind": "no_task", "category": "feeling", "user": "this week has been a rollercoaster of emotions", "id": "nt2:ab8b18b474", "split": "dev"}
+{"cell": "nt:feeling", "kind": "no_task", "category": "feeling", "user": "i think i need a vacation, but not the kind with a passport", "id": "nt2:6fbf4023aa", "split": "dev"}
+{"cell": "nt:feeling", "kind": "no_task", "category": "feeling", "user": "i’m so tired today, finally friday! 🎉", "id": "nt2:7a6dc1d4fb", "split": "dev"}
+{"cell": "nt:feeling", "kind": "no_task", "category": "feeling", "user": "stressed about the deadline, but not in a good way", "id": "nt2:c311834901", "split": "dev"}
+{"cell": "nt:feeling", "kind": "no_task", "category": "feeling", "user": "i feel like i’m drowning in emails", "id": "nt2:bdd4d52051", "split": "dev"}
+{"cell": "nt:feeling", "kind": "no_task", "category": "feeling", "user": "i just want to scream into the void", "id": "nt2:b259863acc", "split": "test"}
+{"cell": "nt:feeling", "kind": "no_task", "category": "feeling", "user": "i’m so over this meeting schedule", "id": "nt2:7f8ab24e20", "split": "dev"}
+{"cell": "nt:feeling", "kind": "no_task", "category": "feeling", "user": "i think i need a hug, but not from a robot", "id": "nt2:5c5735ee4e", "split": "dev"}
+{"cell": "nt:feeling", "kind": "no_task", "category": "feeling", "user": "i’m feeling so low today, anyone else?", "id": "nt2:89892c20af", "split": "dev"}
+{"cell": "nt:feeling", "kind": "no_task", "category": "feeling", "user": "i’m just here for the coffee, not the work", "id": "nt2:0977beca32", "split": "dev"}
+{"cell": "nt:opinion", "kind": "no_task", "category": "opinion", "user": "i love toast, it’s like a hug for my breakfast", "id": "nt2:439aa44615", "split": "test"}
+{"cell": "nt:opinion", "kind": "no_task", "category": "opinion", "user": "this coffee is great, but only if it’s not too bitter", "id": "nt2:5372af7640", "split": "dev"}
+{"cell": "nt:opinion", "kind": "no_task", "category": "opinion", "user": "mondays are the worst, but tuesdays are just sad", "id": "nt2:ed2e2b3b32", "split": "test"}
+{"cell": "nt:opinion", "kind": "no_task", "category": "opinion", "user": "i feel like i’m living in a dream, but it’s a good one", "id": "nt2:9ad5227178", "split": "dev"}
+{"cell": "nt:opinion", "kind": "no_task", "category": "opinion", "user": "the weather today is so nice, i could just sit outside all day", "id": "nt2:059159e773", "split": "test"}
+{"cell": "nt:opinion", "kind": "no_task", "category": "opinion", "user": "i think the moon is made of cheese, but i’m not sure", "id": "nt2:4550891328", "split": "dev"}
+{"cell": "nt:opinion", "kind": "no_task", "category": "opinion", "user": "yesterday was amazing, but today is just another day", "id": "nt2:b684d06b4b", "split": "dev"}
+{"cell": "nt:opinion", "kind": "no_task", "category": "opinion", "user": "i don’t know why i even bother with work sometimes", "id": "nt2:a24f37dd49", "split": "test"}
+{"cell": "nt:opinion", "kind": "no_task", "category": "opinion", "user": "the sun is shining, and i’m feeling really happy", "id": "nt2:c15118d805", "split": "dev"}
+{"cell": "nt:opinion", "kind": "no_task", "category": "opinion", "user": "i just wanted to say that i love my job, even though it’s not perfect", "id": "nt2:c4eb55e813", "split": "test"}
+{"cell": "nt:opinion", "kind": "no_task", "category": "opinion", "user": "i think the world is a beautiful place, even with all the problems", "id": "nt2:cc698d6c77", "split": "dev"}
+{"cell": "nt:opinion", "kind": "no_task", "category": "opinion", "user": "i feel like i’m on a rollercoaster, but i don’t want to get off", "id": "nt2:baaa3d4651", "split": "test"}
+{"cell": "nt:chitchat", "kind": "no_task", "category": "chitchat", "user": "Hey there, what's up?", "id": "nt2:0b751c9ace", "split": "dev"}
+{"cell": "nt:chitchat", "kind": "no_task", "category": "chitchat", "user": "Is anyone else feeling like a robot today?", "id": "nt2:dfd0ad2107", "split": "dev"}
+{"cell": "nt:chitchat", "kind": "no_task", "category": "chitchat", "user": "Just checking in to see if you're still alive 😄", "id": "nt2:3e5a58765a", "split": "test"}
+{"cell": "nt:chitchat", "kind": "no_task", "category": "chitchat", "user": "Any plans for the weekend? 🎉", "id": "nt2:5a0190cae4", "split": "dev"}
+{"cell": "nt:chitchat", "kind": "no_task", "category": "chitchat", "user": "How's the weather where you are?", "id": "nt2:b4677b2790", "split": "dev"}
+{"cell": "nt:chitchat", "kind": "no_task", "category": "chitchat", "user": "Do you ever get tired of being an AI?", "id": "nt2:89bbbeeefc", "split": "dev"}
+{"cell": "nt:chitchat", "kind": "no_task", "category": "chitchat", "user": "What's your favorite color? 🎨", "id": "nt2:1e90e3a4c8", "split": "dev"}
+{"cell": "nt:chitchat", "kind": "no_task", "category": "chitchat", "user": "Have you ever been to a concert?", "id": "nt2:9257474efc", "split": "dev"}
+{"cell": "nt:chitchat", "kind": "no_task", "category": "chitchat", "user": "Do you like coffee or tea?", "id": "nt2:d107479af5", "split": "dev"}
+{"cell": "nt:chitchat", "kind": "no_task", "category": "chitchat", "user": "What's something you're really good at?", "id": "nt2:6da384ac86", "split": "dev"}
+{"cell": "nt:chitchat", "kind": "no_task", "category": "chitchat", "user": "Do you have any hobbies?", "id": "nt2:2523669e02", "split": "dev"}
+{"cell": "nt:chitchat", "kind": "no_task", "category": "chitchat", "user": "What's the best part of your day?", "id": "nt2:864f55d550", "split": "dev"}
+{"cell": "nt:filler", "kind": "no_task", "category": "filler", "user": "just checking if the system is alive 🤖", "id": "nt2:4d18e4ec56", "split": "dev"}
+{"cell": "nt:filler", "kind": "no_task", "category": "filler", "user": "random thought: why is the sky blue?", "id": "nt2:0a051d9055", "split": "dev"}
+{"cell": "nt:filler", "kind": "no_task", "category": "filler", "user": "testing the waters... no actual question here", "id": "nt2:044e297291", "split": "test"}
+{"cell": "nt:filler", "kind": "no_task", "category": "filler", "user": "hmm... anything new happening today?", "id": "nt2:a570a2062a", "split": "dev"}
+{"cell": "nt:filler", "kind": "no_task", "category": "filler", "user": "is this thing on? 🤔", "id": "nt2:487cbf47c3", "split": "dev"}
+{"cell": "nt:filler", "kind": "no_task", "category": "filler", "user": "randomly typing for no reason", "id": "nt2:5edca4b951", "split": "dev"}
+{"cell": "nt:filler", "kind": "no_task", "category": "filler", "user": "what's the deal with the weather today?", "id": "nt2:8ea548360a", "split": "dev"}
+{"cell": "nt:filler", "kind": "no_task", "category": "filler", "user": "just passing through... no real intent", "id": "nt2:da14008958", "split": "dev"}
+{"cell": "nt:filler", "kind": "no_task", "category": "filler", "user": "anyone else feel like this?", "id": "nt2:e6351d464d", "split": "dev"}
+{"cell": "nt:filler", "kind": "no_task", "category": "filler", "user": "randomly hitting the send button", "id": "nt2:aec5c7ca24", "split": "dev"}
+{"cell": "nt:filler", "kind": "no_task", "category": "filler", "user": "testing 123... 456... 789", "id": "nt2:297f76ab8f", "split": "dev"}
+{"cell": "nt:smalltalk_work", "kind": "no_task", "category": "smalltalk_work", "user": "Hey, anyone else feeling like time is flying today?", "id": "nt2:78ecf3ac61", "split": "dev"}
+{"cell": "nt:smalltalk_work", "kind": "no_task", "category": "smalltalk_work", "user": "Is it just me or is the coffee machine acting up again?", "id": "nt2:a8a159eb39", "split": "test"}
+{"cell": "nt:smalltalk_work", "kind": "no_task", "category": "smalltalk_work", "user": "Wish it was summer, but I guess we're stuck with this weather.", "id": "nt2:477167a7b3", "split": "dev"}
+{"cell": "nt:smalltalk_work", "kind": "no_task", "category": "smalltalk_work", "user": "Does anyone else feel like they're working 10 hours but still not done?", "id": "nt2:0e328816fc", "split": "dev"}
+{"cell": "nt:smalltalk_work", "kind": "no_task", "category": "smalltalk_work", "user": "Ugh, the printer's broken again. Who's going to fix it?", "id": "nt2:77bef3f66f", "split": "test"}
+{"cell": "nt:smalltalk_work", "kind": "no_task", "category": "smalltalk_work", "user": "Has anyone seen the new intern? They seem super nervous.", "id": "nt2:6de0d0d6d2", "split": "test"}
+{"cell": "nt:smalltalk_work", "kind": "no_task", "category": "smalltalk_work", "user": "I swear the office thermostat is broken. It's freezing in here.", "id": "nt2:ce9ae7036c", "split": "dev"}
+{"cell": "nt:smalltalk_work", "kind": "no_task", "category": "smalltalk_work", "user": "Hey, anyone else just want to take a break and not work?", "id": "nt2:9776835411", "split": "dev"}
+{"cell": "nt:smalltalk_work", "kind": "no_task", "category": "smalltalk_work", "user": "This meeting was so long, I feel like I've been here forever.", "id": "nt2:d3c794f255", "split": "dev"}
+{"cell": "nt:smalltalk_work", "kind": "no_task", "category": "smalltalk_work", "user": "I think the dog in the lobby is watching us. Creepy.", "id": "nt2:e423fc46bf", "split": "test"}
+{"cell": "nt:smalltalk_work", "kind": "no_task", "category": "smalltalk_work", "user": "Why is the elevator always broken? It's like it's on strike.", "id": "nt2:b4b03335a0", "split": "test"}
+{"cell": "nt:smalltalk_work", "kind": "no_task", "category": "smalltalk_work", "user": "I just want to take a walk, but I can't leave my desk.", "id": "nt2:d2e5217c40", "split": "dev"}
+{"cell": "nt:compliment", "kind": "no_task", "category": "compliment", "user": "you're like a warm cup of coffee on a cold day ☕", "id": "nt2:42c9281fa5", "split": "test"}
+{"cell": "nt:compliment", "kind": "no_task", "category": "compliment", "user": "just wanted to say thanks for being so chill", "id": "nt2:c789da1339", "split": "dev"}
+{"cell": "nt:compliment", "kind": "no_task", "category": "compliment", "user": "this bot is so good, it’s like magic 🧙‍♂️", "id": "nt2:bbcbe2b061", "split": "test"}
+{"cell": "nt:compliment", "kind": "no_task", "category": "compliment", "user": "i don’t know why i even use this, but it’s kinda fun", "id": "nt2:d25d78f368", "split": "dev"}
+{"cell": "nt:compliment", "kind": "no_task", "category": "compliment", "user": "you’re the best, even though you’re just a bot", "id": "nt2:bd7b9fac1d", "split": "test"}
+{"cell": "nt:compliment", "kind": "no_task", "category": "compliment", "user": "i feel like you’re trying too hard, but it’s kinda cute", "id": "nt2:fcddfcdad8", "split": "dev"}
+{"cell": "nt:compliment", "kind": "no_task", "category": "compliment", "user": "you’re so helpful, even when you’re not doing anything", "id": "nt2:75d5253209", "split": "dev"}
+{"cell": "nt:compliment", "kind": "no_task", "category": "compliment", "user": "i just wanted to say you’re not useless, you’re actually great", "id": "nt2:65b49de489", "split": "dev"}
+{"cell": "nt:compliment", "kind": "no_task", "category": "compliment", "user": "you’re like a superhero, but with less cape and more patience", "id": "nt2:d461e73e50", "split": "dev"}
+{"cell": "nt:compliment", "kind": "no_task", "category": "compliment", "user": "i don’t know why i’m typing this, but it feels good", "id": "nt2:1ef64abf73", "split": "dev"}
+{"cell": "nt:compliment", "kind": "no_task", "category": "compliment", "user": "you’re the reason i don’t hate my job today", "id": "nt2:86d4c8e048", "split": "dev"}
+{"cell": "nt:compliment", "kind": "no_task", "category": "compliment", "user": "you’re so good, i almost feel bad for the real people", "id": "nt2:8b4ea1c09f", "split": "test"}
