@@ -28,6 +28,13 @@ class Corpus:
     waves: dict[str, RouterData]
     split: dict[str, str]          # second/third-wave id -> "train" | "fresh_test"
 
+    @staticmethod
+    def reserve_ood(pool: Pool, arm_ids: list[str], embedder: tuple[str, str]) -> RouterData:
+        """The seven never-used public datasets (data/reserve/reserve_ood.jsonl, reports/prereg_ood.md)."""
+        d, _ = build_router_data(pool, arm_ids, bench=str(repo_path("data", "reserve", "reserve_ood.jsonl")),
+                                 label_dir=str(repo_path("runs", "labels_ood")), quality_source="auto_only", embedder=embedder)
+        return d
+
     @classmethod
     def load(cls, pool: Pool, arm_ids: list[str], embedder: tuple[str, str]) -> "Corpus":
         more = str(repo_path("data", "benchmark_more.jsonl"))

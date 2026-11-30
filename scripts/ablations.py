@@ -60,7 +60,12 @@ class Variant:
 class AblationStudy:
     def __init__(self, corpus: Corpus, pool, test: str = "fresh3", smoke: bool = False):
         self.pool, self.test_name = pool, test
-        train, test = corpus.holdout(test)
+        if test == "ood":       # the seven never-used datasets; trained on waves 1-2 (prereg_ood amendment 1)
+            train = concat([corpus.waves["wave 1"], corpus.waves["wave 2"]])
+            test = Corpus.reserve_ood(pool, ARMS, (EMBEDDER["name"], EMBEDDER["backend"]))
+            test = replace(test, use_case=np.asarray(test.source))   # bootstrap strata: the seven datasets
+        else:
+            train, test = corpus.holdout(test)
         if smoke:                                   # plumbing check: small subsamples
             rng = np.random.default_rng(0)
             train = train.subset(np.sort(rng.choice(len(train), 3000, replace=False)))
@@ -242,12 +247,12 @@ class AblationStudy:
                 "latency_range_s": [lo, hi], "rows": rows, "curves": plots}
 
 
-def write_report(res: dict) -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "results.json").write_text(json.dumps(res, indent=2))
+def write_report(res: dict, out=OUT) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "results.json").write_text(json.dumps(res, indent=2))
     L = ["# Ablations: every moving part of the shipped system", "",
          f"Trained as the shipped artifact but without the test set ({res['n_train']:,} questions), scored on "
-         f"{'fresh test 3' if res.get('test', 'fresh3') == 'fresh3' else 'the second-wave fresh test'} "
+         f"{dict(fresh3='fresh test 3', fresh='the second-wave fresh test', ood='the seven never-used datasets').get(res.get('test', 'fresh3'))} "
          f"({res['n_test']:,} questions never used for training or tuning). Router: {res['cluster_config']}. "
          f"Paired stratified bootstrap, B = {res['B']}; differences are variant minus shipped; * p < 0.05, ** p < 0.01.", "",
          "Path AUC = mean quality over every latency budget between the fastest and the slowest single model (higher is "
@@ -263,23 +268,27 @@ def write_report(res: dict) -> None:
     L += ["", "Model usage in balanced mode:", "", "| variant | " + " | ".join(ARMS) + " |", "|---|" + "---|" * len(ARMS)]
     for r in res["rows"]:
         L.append(f"| {r['name']} | " + " | ".join(f"{r['usage'][a]:.0%}" for a in ARMS) + " |")
-    (OUT / "results.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (out / "results.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--B", type=int, default=1000)
     ap.add_argument("--smoke", action="store_true", help="small subsamples, B=20, nothing written")
-    ap.add_argument("--test", choices=["fresh3", "fresh"], default="fresh3",
-                    help="fresh3: third-wave fresh test; fresh: the second-wave fresh test (waves 1-2 only)")
+    ap.add_argument("--test", choices=["fresh3", "fresh", "ood"], default="fresh3",
+                    help="fresh3: third-wave fresh test; fresh: the second-wave fresh test (waves 1-2 only); "
+                         "ood: the seven never-used datasets (trained on waves 1-2)")
+    ap.add_argument("--out", default=None, help="report folder (default reports/ablations, or reports/ablations_ood)")
     a = ap.parse_args()
     t0 = time.time()
     pool = load_pool(arm_ids=ARMS)
     corpus = Corpus.load(pool, ARMS, (EMBEDDER["name"], EMBEDDER["backend"]))
     res = AblationStudy(corpus, pool, a.test, smoke=a.smoke).run(20 if a.smoke else a.B)
     if not a.smoke:
-        write_report(res)
-    print(f"done in {time.time() - t0:.0f}s -> {OUT}")
+        out = repo_path("reports", a.out or ("ablations_ood" if a.test == "ood" else "ablations"))
+        write_report(res, out)
+        print(f"-> {out}")
+    print(f"done in {time.time() - t0:.0f}s")
 
 
 if __name__ == "__main__":
