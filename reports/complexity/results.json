@@ -1,0 +1,174 @@
+{
+  "coverage": 1.0,
+  "correlation": {
+    "waves 1-2": {
+      "creativity_scope": 0.04358968655412961,
+      "reasoning": 0.15310798581994656,
+      "contextual_knowledge": -0.07338899708645213,
+      "number_of_few_shots": -0.01667138603866782,
+      "domain_knowledge": 0.002699036503539395,
+      "constraint_ct": 0.02934608336172067,
+      "prompt_complexity_score": 0.10633778472514634,
+      "task_type_prob": -0.11818251063052125
+    },
+    "fresh test": {
+      "creativity_scope": 0.015115354082377706,
+      "reasoning": 0.13151920119987828,
+      "contextual_knowledge": -0.07458580950760847,
+      "number_of_few_shots": 0.008914399185250476,
+      "domain_knowledge": 0.06422473941168187,
+      "constraint_ct": 0.022171090691933612,
+      "prompt_complexity_score": 0.1248981048135406,
+      "task_type_prob": -0.1477882096304115
+    },
+    "never-used datasets": {
+      "creativity_scope": 0.005411213711610703,
+      "reasoning": 0.1448310802132083,
+      "contextual_knowledge": -0.28830747335625734,
+      "number_of_few_shots": 0.02470092785044817,
+      "domain_knowledge": 0.1656800625915694,
+      "constraint_ct": -0.0157023858318709,
+      "prompt_complexity_score": 0.16242046573927113,
+      "task_type_prob": -0.048593137320857994
+    }
+  },
+  "heads": {
+    "embedding": {
+      "fresh test": {
+        "corr_difficulty_share_solved": -0.29262521959037957,
+        "path_auc_head": 0.6055293610862453,
+        "path_auc_router": 0.6095201462072901
+      },
+      "economy": {
+        "margin": 0.1,
+        "quality": [
+          0.6079866456109891,
+          0.5506320991792483
+        ],
+        "seconds": [
+          26.139153546909455,
+          10.466138313079531
+        ],
+        "d_quality_ci": [
+          0.03496990142317336,
+          0.08046584506848514
+        ],
+        "d_seconds_ci": [
+          14.710493747431428,
+          16.70141064746777
+        ]
+      },
+      "never-used datasets": {
+        "corr_difficulty_share_solved": -0.2304300645936358,
+        "path_auc_head": 0.7666884345459064,
+        "path_auc_router": 0.7406208835614154
+      }
+    },
+    "nv": {
+      "fresh test": {
+        "corr_difficulty_share_solved": -0.25817344177616325,
+        "path_auc_head": 0.6060861172497457,
+        "path_auc_router": 0.6095201462072901
+      },
+      "economy": {
+        "margin": 0.1,
+        "quality": [
+          0.6237694738938174,
+          0.5506320991792483
+        ],
+        "seconds": [
+          28.370370492618008,
+          10.466138313079531
+        ],
+        "d_quality_ci": [
+          0.051073559951890675,
+          0.09675626320953515
+        ],
+        "d_seconds_ci": [
+          16.94799042696303,
+          18.892602252154234
+        ]
+      },
+      "never-used datasets": {
+        "corr_difficulty_share_solved": -0.25387208405689626,
+        "path_auc_head": 0.7650561294127836,
+        "path_auc_router": 0.7406208835614154
+      }
+    },
+    "both": {
+      "fresh test": {
+        "corr_difficulty_share_solved": -0.3113960135111576,
+        "path_auc_head": 0.6048011005957892,
+        "path_auc_router": 0.6095201462072901
+      },
+      "economy": {
+        "margin": 0.1,
+        "quality": [
+          0.6092492718736154,
+          0.5506320991792483
+        ],
+        "seconds": [
+          26.25786788202405,
+          10.466138313079531
+        ],
+        "d_quality_ci": [
+          0.03662930868566154,
+          0.08202685389867011
+        ],
+        "d_seconds_ci": [
+          14.870013537943535,
+          16.809083734817342
+        ]
+      },
+      "never-used datasets": {
+        "corr_difficulty_share_solved": -0.22865119529007294,
+        "path_auc_head": 0.765834630217918,
+        "path_auc_router": 0.7406208835614154
+      }
+    }
+  },
+  "probes": {
+    "probe:0": {
+      "complexity": 0.1884,
+      "reasoning": 0.0226,
+      "constraints": 0.1769,
+      "task": "Code Generation"
+    },
+    "probe:1": {
+      "complexity": 0.1801,
+      "reasoning": 0.0134,
+      "constraints": 0.0488,
+      "task": "Code Generation"
+    },
+    "probe:2": {
+      "complexity": 0.1554,
+      "reasoning": 0.0155,
+      "constraints": 0.0364,
+      "task": "Open QA"
+    },
+    "probe:3": {
+      "complexity": 0.1769,
+      "reasoning": 0.0111,
+      "constraints": 0.0858,
+      "task": "Code Generation"
+    },
+    "probe:4": {
+      "complexity": 0.2507,
+      "reasoning": 0.0956,
+      "constraints": 0.4321,
+      "task": "Code Generation"
+    },
+    "probe:5": {
+      "complexity": 0.1157,
+      "reasoning": 0.0352,
+      "constraints": 0.0275,
+      "task": "Open QA"
+    },
+    "probe:6": {
+      "complexity": 0.061,
+      "reasoning": 0.0062,
+      "constraints": 0.0091,
+      "task": "Open QA"
+    }
+  }
+}
