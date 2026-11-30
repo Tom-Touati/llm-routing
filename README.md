@@ -211,8 +211,17 @@ labels was reclaimed mid-test and the raw labels were lost with it.
   | … the same with Qwen3-4B counted ×1.15 (shipped) | balanced: 0.559 at 14.9 s, against 0.554 at 14.4 s (router alone) and 0.541 at 13.8 s (topic routing) |
   | … with unfamiliar questions sent to Qwen3-4B (heavy fallback, 20% flagged) | +0.0136\*\* [+0.0072, +0.0194] |
   | a whole use case (leave one out, first test) | −0.007 overall (−0.032 to +0.011) |
-  | 7 public datasets never used (pre-registered) | runs after the label cutoff |
+  | 7 public datasets never used, router alone (pre-registered: **hurts**) | −0.0273\*\* [−0.0342, −0.0218] |
+  | … the shipped system, with the unfamiliar-question gate | −0.0139\*\* (without the gate −0.046: the gate recovers 70%) |
+  | … with the gate flagging 20% of familiar questions instead of 10% | −0.0064 (the next change: +0.0076\*\* here, +0.0011 in distribution) |
 
+  Out of distribution ([reports/ood_test/results.md](reports/ood_test/results.md), pre-registered;
+  [reports/ablations_ood/results.md](reports/ablations_ood/results.md), the shipped system part by part):
+  on seven public datasets never used anywhere, learned routing loses to topic routing. Most of
+  the loss is the kNN answer-length predictor (with the same length model on both sides the
+  clusters lose only −0.008), and the unfamiliar-question gate is what keeps the shipped system
+  close: switching it off costs −0.032\*\*. On new kinds of questions, topic routing is the safer
+  choice; the gate is the mechanism that hands them to it, and a stricter gate would hand over more.
   The shipped gate flags questions above the threshold that marks 10% of familiar questions. On
   familiar questions it is neutral: 0.577 at 12.0 s, against 0.575 at 11.8 s without it. The
   all-speeds AUC of the ×1.15 variant reads −0.004 because the weight also pushes the 4B at the
