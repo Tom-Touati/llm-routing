@@ -68,16 +68,21 @@ llm-router run questions.txt --route-only --compare-modes         # decisions on
 
 ## What the demo shows
 
-For every question: the mode, the chosen model and why, a table of every model's predicted
-quality and latency, the routing time (35–160 ms; under a second for the first question while the embedder loads), then the streamed answer with its real
-wall-clock time. A real transcript of the sample file, produced by the commands above on a clean
-CPU-only machine, is in [reports/demo/](reports/demo/).
+For every question: a table of every model's predicted quality, time and hallucination risk, then
+short `-` lines: the mode, the chosen model and why, any warning (unfamiliar question, high
+hallucination risk, high-stakes request), what topic routing would pick (`--vs-basic`) and the
+routing time (35–160 ms; under a second for the first question while the embedder loads). Then the
+streamed answer, its real time against the prediction, and the answer checks: every answer is checked
+without a reference (empty, cut off, not one of the listed options, unknown function or argument,
+invalid JSON, SQL against the given schema, Python syntax, not found in the given passage), and a
+failed check retries once with the next-best model (`--no-check` turns this off).
 
-Since then the demo also shows each model's predicted **hallucination risk** and warns when the chosen model's
-risk is high ("high hallucination risk for this question: verify the answer against a source"). It runs
-**reference-free checks** on every answer and retries once with the next-best model when one fails (`--no-check`
-turns this off). Earlier rehearsal with these features: [reports/demo/wave1_artifact/with_checks/](reports/demo/wave1_artifact/with_checks/). For
-example, "Who was the 14th person to walk on the Moon?" is warned, and Qwen3-4B indeed invents an answer.
+Rehearsal transcripts with the shipped artifact: [reports/demo/](reports/demo/); an earlier one with
+the first-wave artifact: [reports/demo/wave1_artifact/](reports/demo/wave1_artifact/).
+
+Known gap: on a CPU the real time to the first token is longer than predicted for short prompts
+(roughly 1.5-3x in the rehearsals), because the speed profile has no fixed per-call cost. Every model
+pays it, so the choices are unaffected, but the predicted seconds are best read as a ranking.
 
 ## Models
 
