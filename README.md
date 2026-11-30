@@ -14,22 +14,19 @@ locally on CPU through llama.cpp. For every model it predicts **how good the ans
 Every answer shows the selected model, the predicted quality and latency of every model, a one-line
 reason, and (with `--vs-basic`) what plain topic routing would have chosen.
 
-**How balanced prices waiting.** Balanced charges a fixed amount of quality per second
-(q − λ·t, λ = 0.017 at the knee). The alternative tested: charging per *doubling* of the wait against the fastest
-model, q − κ·log₂(t / t_fastest), which makes the same choices on any machine speed, optionally plus a
-per-second cost beyond a threshold (`build.Recipe.balanced`). On 4,479 validation questions
-(`reports/balanced_tradeoff/`, ** p < 0.01):
+**How balanced prices waiting.** Balanced charges a fixed 0.017 of quality per second of predicted wait.
+The alternatives were compared by leaving one of the 20 benchmark datasets out at a time, under a rule written
+down beforehand ([reports/balanced_tradeoff/decision.md](reports/balanced_tradeoff/decision.md)). None was both
+as good and as fast (\*\* p < 0.01):
 
-| balanced setting | quality vs shipped | mean / p90 / geometric-mean s | Qwen3-4B / 0.6B share |
-|---|---|---|---|
-| shipped: λ = 0.017 per second | 0.566 | 10.4 / 18.5 / 7.9 | 18% / 18% |
-| κ = 0.11 per doubling | −0.038\*\* | 10.1 / 24.4 / 5.7 | 9% / 32% |
-| κ = 0.10 per doubling | +0.007 | 12.3 / 28.8 / 7.2 | 16% / 20% |
-| κ = 0.08 + 0.02 per second beyond 15 s | −0.007 | 10.0 / 17.7 / 7.4 | 16% / 22% |
-| κ = 0.10 + 0.01 per second beyond 15 s | −0.030\*\* | 9.0 / 18.1 / 6.1 | 5% / 28% |
+| alternative to the shipped rule (quality 0.552 at 12.6 s) | quality | seconds |
+|---|---|---|
+| a quality floor: never a model predicted more than 0.10 below the best | +0.087\*\* | 24.0 |
+| a price per doubling of the wait, plus that floor | +0.083\*\* | 24.0 |
+| no hallucination penalty | −0.014\*\* | 11.5 |
+| accuracy scaled by a time score, ×(1 ± 28%) (validation only) | −0.004 (n.s.) | 16% slower |
 
-Each rule wins on its own yardstick: per doubling is about 0.02 better at equal geometric-mean time,
-per second about 0.035 better at equal mean time and with shorter long waits. The hybrid (0.08 per doubling + 0.02 per second beyond 15 s) shipped briefly; it lost −0.011\*\* on the never-used datasets. A pre-declared re-selection by leaving one of the 20 benchmark datasets out at a time (`reports/balanced_tradeoff/lodo2.md`) kept the per-second rule with the hallucination penalty: a quality guard (never a model predicted more than 0.10 below the best) adds +0.08\*\* quality but doubles the wait (24 s vs 12.6 s, 70% of answers on Qwen3-4B); dropping the hallucination penalty loses −0.014\*\*. The guard stays in the code, off (`max_gap`).
+The floor and the per-doubling price stay in the code, switched off (`max_gap`, `time_curve`).
 
 Everything runs locally: no paid APIs, no cloud services, no keys. Larger models were used only
 offline, to grade the training data.
@@ -232,8 +229,11 @@ shipped recipe trained on 16,168 questions and scored on 5,731 never seen (path 
 
 This is the strongest evidence that the router beats topic routing (the earlier second-wave fresh test,
 below, gave +0.0048 with p = 0.06). The ridge length model passes the pre-stated adoption rule; its candidate
-artifact is built (`runs/artifact_candidate`) but not shipped today: it is the next step. The pre-registered
-scale test is still running.
+artifact is built (`runs/artifact_candidate`) but not shipped today: it is the next step. The **pre-registered scale test** on the same 5,731 questions is met
+([reports/scale_test/results.md](reports/scale_test/results.md)): the pre-registered router (finer topics + neighbours)
+beats topic routing by **+0.0085 [+0.0053, +0.0117]**, and by +0.0109 with ridge lengths; the shipped cluster family by
++0.0049 [+0.0026, +0.0071]. The gain grows with training data, as predicted: −0.0056 with 2,886 questions, +0.0062
+with 6,886, +0.0085 with 15,628. Switching the shipped router to that family is the next step.
 
 History, the second-wave fresh test. [reports/ablations/results.md](reports/ablations/results.md): the recipe of `src/llm_router/build.py`, trained
 without the fresh test (5,405 questions), scored on its 1,584 held-out questions. Each ablation changes one part:
@@ -258,8 +258,8 @@ penalty lowers hallucinations; the gate removes the loss on unseen datasets, bel
 mode the shipped recipe matches topic routing's quality (0.542 vs 0.548, not significant) while
 answering 1.6 s faster per question (\*\*). The shipped artifact applies this recipe to all 24,879
 labelled questions. The third-wave raw labels, lost when a GPU box was reclaimed, were recovered from
-its disk: the fresh-test-3 ablations above ran on them, and the pre-registered scale test
-([reports/prereg_scale.md](reports/prereg_scale.md)) was still running when this was packaged.
+its disk: the fresh-test-3 ablations above ran on them, and so did the pre-registered scale test
+([reports/prereg_scale.md](reports/prereg_scale.md)), which was met.
 
 ### Pre-registered tests
 
@@ -408,20 +408,27 @@ checks passed; it now goes to the coder model, and the risk of a made-up answer 
 term → ask what is meant" path. (2) The simple-request gate flags short out-of-distribution inputs at P ≈ 100%
 ("taverna", "toaster oven"), so the demo sends them to qwen2.5-coder-1.5b even at the stricter 0.985 threshold (which
 no longer takes "explain how transformers use attention" or "capital of Canada?" for simple). The detector was checked on benchmark questions (0.4% false
-alarms) and matched medium requests (0/17), not on real chat traffic; the realistic-conversations round, still
-running, is that check. (3) A quality guard on the simple-request gate (never a model predicted more than 0.10 below the best) would keep
+alarms) and matched medium requests (0/17), not on real chat traffic; the real-conversations round below is the start of that check. (3) A quality guard on the simple-request gate (never a model predicted more than 0.10 below the best) would keep
 "taverna" and "toaster oven" on balanced's choice, but "capital of Canada?" still went to Qwen3-4B under it; the guard
 is in the code, off (`simple.json` "max_gap"). The per-doubling price of waiting was withdrawn: it cost −0.011\*\* on the
 never-used datasets and lost the leave-one-dataset-out re-selection
 ([reports/balanced_tradeoff/decision.md](reports/balanced_tradeoff/decision.md)). (The demo's first-letter glitch, a stray ESC
 from the Windows terminal after Enter, is fixed: the CLI strips it.)
 
-**Still running when this was packaged (no results claimed):** a probe on Qwen3-0.6B's internal states
-and its own yes/no "can I answer this?" probability, as signals for questions the smallest model
-handles; a round of real first-turn conversation messages (OpenAssistant) answered by all five models
-and judge-graded, to recheck the balanced setting on realistic traffic; and a write-up of the decision
-algorithm (how quality, waiting, hallucination risk and stakes should combine). The calibration survey
-is done: [docs/tradeoff_calibration.md](docs/tradeoff_calibration.md).
+**Finished last (exploratory):**
+
+* **A probe inside Qwen3-0.6B** ([reports/hidden_probe/results.md](reports/hidden_probe/results.md)). A logistic probe
+  on its layer-16 activations, read before it answers, predicts whether it will be right with AUROC 0.71 on the fresh
+  test and on the never-used datasets (+0.09\*\* over the embedding classifier). It is the best difficulty signal found,
+  but at a quality loss of at most 0.01 it moves only 2% more questions to the 0.6B, so it is not wired in. Asking the
+  0.6B "can you answer this?" does not work (it says yes to almost everything: AUROC 0.53 and 0.37), and neither does
+  similarity to an "easy prompt" anchor (0.42–0.56).
+* **Real conversations** ([reports/conversations/](reports/conversations/)): 590 real first messages from OpenAssistant
+  and WildChat, answered by all five models and judge-graded (partial: 334 fully graded). Qwen3-4B scores 0.872 and
+  Granite 0.875, against 0.625 (0.6B), 0.708 (1.7B) and 0.606 (coder). Balanced sends 54% of these messages to the 4B
+  (0.805 at 19.1 s); always using the 4B is +0.068\*\* for 4 s more. On real messages the 4B's share is mostly earned.
+* **Calibrating the quality–time trade-off:** a survey of how routers and user studies set it,
+  [docs/tradeoff_calibration.md](docs/tradeoff_calibration.md).
 
 Full gap analysis against the routing literature: [docs/gap_analysis.md](docs/gap_analysis.md).
 
