@@ -1,0 +1,252 @@
+ - router cluster[k=64,s=20.0], trained on 24879 labelled questions; models: 
+qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, granite-4.2-3b
+ - timing: absolute (choices follow this machine's own model speeds)
+16 questions from samples/sample_inputs.txt
+
+╭─ Q1 ─────────────────────────────────────────────────────────────────────────╮
+│ What is the capital of Canada?                                               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model       quality  time   why                                      
+ fast      qwen3-0.6b  0.32     3.5s   best predicted quality within the 3.5s   
+                                       planning budget                          
+ balanced  qwen3-4b    0.58     15.0s  highest predicted quality (0.58), worth  
+                                       the extra time in balanced mode          
+ accurate  qwen3-4b    0.58     15.0s  highest predicted quality (0.58), worth  
+                                       the extra time in accurate mode          
+ deep      qwen3-4b    0.58     15.0s  highest predicted quality (0.58), worth  
+                                       the extra time in deep mode              
+                                       (depth-weighted)                         
+╭─ Q2 ─────────────────────────────────────────────────────────────────────────╮
+│ Classify the intent of this customer message as one of: card_lost,           │
+│ refund_request, billing_question, account_access. Message: "I was charged    │
+│ twice for the same subscription this month, can you help?"                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model       quality  time   why                                      
+ fast      qwen3-0.6b  0.26     5.5s   no model fits the budget, so the fastest 
+                                       one                                      
+ balanced  qwen3-4b    0.53     42.7s  highest predicted quality (0.53), worth  
+                                       the extra time in balanced mode          
+ accurate  qwen3-4b    0.53     42.7s  highest predicted quality (0.53), worth  
+                                       the extra time in accurate mode          
+ deep      qwen3-4b    0.53     42.7s  highest predicted quality (0.53), worth  
+                                       the extra time in deep mode              
+                                       (depth-weighted)                         
+╭─ Q3 ─────────────────────────────────────────────────────────────────────────╮
+│ Which gas do plants absorb from the air for photosynthesis? Answer with one  │
+│ of: oxygen, nitrogen, carbon dioxide, hydrogen.                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model       quality  time   why                                      
+ fast      qwen3-0.6b  0.42     3.9s   no model fits the budget, so the fastest 
+                                       one                                      
+ balanced  qwen3-1.7b  0.63     7.0s   best quality-for-time trade-off in       
+                                       balanced mode                            
+ accurate  qwen3-4b    0.72     49.0s  highest predicted quality (0.72), worth  
+                                       the extra time in accurate mode          
+ deep      qwen3-4b    0.72     49.0s  highest predicted quality (0.72), worth  
+                                       the extra time in deep mode              
+                                       (depth-weighted)                         
+╭─ Q4 ─────────────────────────────────────────────────────────────────────────╮
+│ Extract the invoice number, the total amount and the due date from this text │
+│ as JSON: "Invoice INV-20931 from Northwind Ltd. Amount due: $4,812.50.       │
+│ Please pay by 15 January 2027."                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model       quality  time    why                                     
+ fast      qwen3-0.6b  0.45     18.3s   no model fits the budget, so the        
+                                        fastest one                             
+ balanced  qwen3-1.7b  0.58     27.3s   best quality-for-time trade-off in      
+                                        balanced mode                           
+ accurate  qwen3-4b    0.68     110.4s  highest predicted quality (0.68), worth 
+                                        the extra time in accurate mode         
+ deep      qwen3-4b    0.68     110.4s  highest predicted quality (0.68), worth 
+                                        the extra time in deep mode             
+                                        (depth-weighted)                        
+╭─ Q5 ─────────────────────────────────────────────────────────────────────────╮
+│ Rewrite this email to sound more professional: "hey, the report is late      │
+│ again, need it by tomorrow or we're in trouble."                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model       quality  time   why                                      
+ fast      qwen3-0.6b  0.54     9.8s   no model fits the budget, so the fastest 
+                                       one                                      
+ balanced  qwen3-1.7b  0.66     16.1s  best quality-for-time trade-off in       
+                                       balanced mode                            
+ accurate  qwen3-4b    0.75     63.2s  highest predicted quality (0.75), worth  
+                                       the extra time in accurate mode          
+ deep      qwen3-4b    0.75     63.2s  highest predicted quality (0.75), worth  
+                                       the extra time in deep mode              
+                                       (depth-weighted)                         
+╭─ Q6 ─────────────────────────────────────────────────────────────────────────╮
+│ Summarize this conversation in two sentences:                                │
+│ Dana: Hi Mark, the vendor says the server migration slips to next Friday.    │
+│ Mark: That clashes with the quarter-end freeze. Can they do Wednesday?       │
+│ Dana: I asked. Wednesday works if we approve overtime for their team.        │
+│ Mark: Fine, approve it, but cap it at 10 hours. Please tell finance.         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model       quality  time   why                                      
+ fast      qwen3-0.6b  0.42     6.4s   no model fits the budget, so the fastest 
+                                       one                                      
+ balanced  qwen3-4b    0.77     46.7s  highest predicted quality (0.77), worth  
+                                       the extra time in balanced mode          
+ accurate  qwen3-4b    0.77     46.7s  highest predicted quality (0.77), worth  
+                                       the extra time in accurate mode          
+ deep      qwen3-4b    0.77     46.7s  highest predicted quality (0.77), worth  
+                                       the extra time in deep mode              
+                                       (depth-weighted)                         
+╭─ Q7 ─────────────────────────────────────────────────────────────────────────╮
+│ Answer the question using only the passage. Passage: "Employees may carry    │
+│ over up to five unused vacation days into the next calendar year.            │
+│ Carried-over days must be used by 31 March, after which they expire.         │
+│ Employees in their first year of service may not carry over any days."       │
+│ Question: An employee who joined two years ago has eight unused days at the  │
+│ end of December. How many can they still use on 15 April?                    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model       quality  time   why                                      
+ fast      qwen3-0.6b  0.39     6.9s   no model fits the budget, so the fastest 
+                                       one                                      
+ balanced  qwen3-4b    0.73     49.2s  highest predicted quality (0.73), worth  
+                                       the extra time in balanced mode          
+ accurate  qwen3-4b    0.73     49.2s  highest predicted quality (0.73), worth  
+                                       the extra time in accurate mode          
+ deep      qwen3-4b    0.73     49.2s  highest predicted quality (0.73), worth  
+                                       the extra time in deep mode              
+                                       (depth-weighted)                         
+╭─ Q8 ─────────────────────────────────────────────────────────────────────────╮
+│ You have these functions: [{"name": "get_weather", "description": "Current   │
+│ weather for a city", "parameters": {"type": "object", "properties": {"city": │
+│ {"type": "string"}, "unit": {"type": "string", "enum": ["celsius",           │
+│ "fahrenheit"]}}, "required": ["city"]}}, {"name": "book_meeting_room",       │
+│ "description": "Book a room", "parameters": {"type": "object", "properties": │
+│ {"room": {"type": "string"}, "date": {"type": "string"}, "start": {"type":   │
+│ "string"}, "hours": {"type": "number"}}, "required": ["room", "date",        │
+│ "start"]}}]. Reply with the function call as JSON. Request: "Book the Orion  │
+│ room on 2027-02-03 from 14:00 for two hours."                                │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model           quality  time    why                                 
+ fast      qwen3-0.6b      0.47     11.5s   no model fits the budget, so the    
+                                            fastest one                         
+ balanced  qwen3-1.7b      0.54     19.5s   best quality-for-time trade-off in  
+                                            balanced mode                       
+ accurate  qwen3-4b        0.61     66.2s   highest predicted quality (0.61),   
+                                            worth the extra time in accurate    
+                                            mode                                
+ deep      granite-4.2-3b  0.53     104.4s  best quality-for-time trade-off in  
+                                            deep mode (depth-weighted)          
+╭─ Q9 ─────────────────────────────────────────────────────────────────────────╮
+│ Write a Python function that returns the n-th Fibonacci number using         │
+│ memoization.                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model           quality  time   why                                  
+ fast      qwen3-0.6b      0.36     7.4s   no model fits the budget, so the     
+                                           fastest one                          
+ balanced  qwen3-1.7b      0.51     11.3s  best quality-for-time trade-off in   
+                                           balanced mode                        
+ accurate  qwen3-4b        0.61     48.9s  highest predicted quality (0.61),    
+                                           worth the extra time in accurate     
+                                           mode                                 
+ deep      granite-4.2-3b  0.55     79.6s  best quality-for-time trade-off in   
+                                           deep mode (depth-weighted)           
+╭─ Q10 ────────────────────────────────────────────────────────────────────────╮
+│ Given the tables CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT,  │
+│ country TEXT); CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id      │
+│ INTEGER, amount REAL, created_at TEXT); write a SQL query that returns the   │
+│ three countries with the highest total order amount in 2026, with their      │
+│ totals, highest first.                                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model           quality  time   why                                  
+ fast      qwen3-0.6b      0.45     9.1s   no model fits the budget, so the     
+                                           fastest one                          
+ balanced  qwen3-1.7b      0.61     16.2s  best quality-for-time trade-off in   
+                                           balanced mode                        
+ accurate  qwen3-4b        0.68     54.6s  highest predicted quality (0.68),    
+                                           worth the extra time in accurate     
+                                           mode                                 
+ deep      granite-4.2-3b  0.64     98.4s  best quality-for-time trade-off in   
+                                           deep mode (depth-weighted)           
+╭─ Q11 ────────────────────────────────────────────────────────────────────────╮
+│ This Python code is meant to remove duplicates from a list while keeping the │
+│ order, but it returns the wrong result. Explain the bug and fix it: def      │
+│ dedupe(xs): seen = set(); return [x for x in xs if x not in seen or          │
+│ seen.add(x)]                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model       quality  time   why                                      
+ fast      qwen3-0.6b  0.32     13.2s  no model fits the budget, so the fastest 
+                                       one                                      
+ balanced  qwen3-4b    0.62     49.0s  highest predicted quality (0.62), worth  
+                                       the extra time in balanced mode          
+ accurate  qwen3-4b    0.62     49.0s  highest predicted quality (0.62), worth  
+                                       the extra time in accurate mode          
+ deep      qwen3-4b    0.62     49.0s  highest predicted quality (0.62), worth  
+                                       the extra time in deep mode              
+                                       (depth-weighted)                         
+╭─ Q12 ────────────────────────────────────────────────────────────────────────╮
+│ Our team had 1,240 support tickets in March and 1,550 in April. By what      │
+│ percentage did the ticket volume grow, and if growth continues at the same   │
+│ rate, roughly how many tickets should we expect in May?                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model       quality  time   why                                      
+ fast      qwen3-0.6b  0.43     5.5s   no model fits the budget, so the fastest 
+                                       one                                      
+ balanced  qwen3-4b    0.73     42.7s  highest predicted quality (0.73), worth  
+                                       the extra time in balanced mode          
+ accurate  qwen3-4b    0.73     42.7s  highest predicted quality (0.73), worth  
+                                       the extra time in accurate mode          
+ deep      qwen3-4b    0.73     42.7s  highest predicted quality (0.73), worth  
+                                       the extra time in deep mode              
+                                       (depth-weighted)                         
+╭─ Q13 ────────────────────────────────────────────────────────────────────────╮
+│ A warehouse ships 3 kinds of boxes: small boxes weigh 2 kg, medium 5 kg and  │
+│ large 9 kg. A truck carries 14 small, 9 medium and 6 large boxes. What is    │
+│ the total weight, and how many more medium boxes could it take before        │
+│ reaching 200 kg?                                                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model       quality  time   why                                      
+ fast      qwen3-0.6b  0.41     7.7s   no model fits the budget, so the fastest 
+                                       one                                      
+ balanced  qwen3-1.7b  0.62     14.3s  best quality-for-time trade-off in       
+                                       balanced mode                            
+ accurate  qwen3-4b    0.74     58.9s  highest predicted quality (0.74), worth  
+                                       the extra time in accurate mode          
+ deep      qwen3-4b    0.74     58.9s  highest predicted quality (0.74), worth  
+                                       the extra time in deep mode              
+                                       (depth-weighted)                         
+╭─ Q14 ────────────────────────────────────────────────────────────────────────╮
+│ Explain the difference between a process and a thread, and when you would    │
+│ use each.                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model       quality  time   why                                      
+ fast      qwen3-0.6b  0.42     4.0s   no model fits the budget, so the fastest 
+                                       one                                      
+ balanced  qwen3-4b    0.73     37.8s  highest predicted quality (0.73), worth  
+                                       the extra time in balanced mode          
+ accurate  qwen3-4b    0.73     37.8s  highest predicted quality (0.73), worth  
+                                       the extra time in accurate mode          
+ deep      qwen3-4b    0.73     37.8s  highest predicted quality (0.73), worth  
+                                       the extra time in deep mode              
+                                       (depth-weighted)                         
+╭─ Q15 ────────────────────────────────────────────────────────────────────────╮
+│ Prove that the square root of 2 is irrational.                               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model       quality  time   why                                      
+ fast      qwen3-0.6b  0.41     6.0s   no model fits the budget, so the fastest 
+                                       one                                      
+ balanced  qwen3-1.7b  0.55     17.3s  best quality-for-time trade-off in       
+                                       balanced mode                            
+ accurate  qwen3-4b    0.65     68.7s  highest predicted quality (0.65), worth  
+                                       the extra time in accurate mode          
+ deep      qwen3-4b    0.65     68.7s  highest predicted quality (0.65), worth  
+                                       the extra time in deep mode              
+                                       (depth-weighted)                         
+╭─ Q16 ────────────────────────────────────────────────────────────────────────╮
+│ Draft a short, friendly Slack announcement in Hebrew telling the team that   │
+│ the office will be closed next Thursday for maintenance and that everyone    │
+│ should work from home.                                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model       quality  time   why                                      
+ fast      qwen3-0.6b  0.49     5.3s   no model fits the budget, so the fastest 
+                                       one                                      
+ balanced  qwen3-4b    0.71     41.9s  highest predicted quality (0.71), worth  
+                                       the extra time in balanced mode          
+ accurate  qwen3-4b    0.71     41.9s  highest predicted quality (0.71), worth  
+                                       the extra time in accurate mode          
+ deep      qwen3-4b    0.71     41.9s  highest predicted quality (0.71), worth  
+                                       the extra time in deep mode              
+                                       (depth-weighted)                         

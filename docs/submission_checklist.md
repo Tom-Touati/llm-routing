@@ -13,7 +13,7 @@ with the GPU hidden, following the README word for word: [reports/demo/](../repo
 | Choose one and implement a working router | done | cluster router, selected on validation data and pre-registered ([reports/prereg.md](../reports/prereg.md)); shipped in `artifacts/router/`; code in `src/llm_router/routers/` |
 | At least two small open models from Hugging Face | done | five GGUF models (0.6B–4B, Qwen3, Qwen2.5-Coder, Granite 4.2), all Apache-2.0, downloaded by `scripts/download_models.py` ([configs/models.yaml](../configs/models.yaml)) |
 | Runs locally; no paid APIs, cloud services, credits or subscriptions | done | inference by llama.cpp (`llama-cpp-python`) on CPU; embeddings by fastembed (ONNX, CPU); no API key anywhere in the demo path. The GPU servers were only used offline to build training labels |
-| Small models that run comfortably on a laptop | done | largest is 4B at 4-bit (2.5 GB); measured peak memory on the sample file: 7.5 GB with `--max-resident 2`, 14.6 GB with all five preloaded, same total time ([reports/demo/SUMMARY.txt](../reports/demo/SUMMARY.txt)) |
+| Small models that run comfortably on a laptop | done | largest is 4B at 4-bit (2.5 GB); measured peak memory on the sample file: 7.5 GB with `--max-resident 2`, 14.6 GB with all five preloaded, same total time ([reports/demo/SUMMARY.txt](../reports/demo/wave1_artifact/SUMMARY.txt)) |
 
 ## 1. Build
 
@@ -28,8 +28,8 @@ with the GPU hidden, following the README word for word: [reports/demo/](../repo
 
 | requirement | status | evidence |
 |---|---|---|
-| Router works with the separate sample-input file | done | `llm-router run samples/sample_inputs.txt --vs-basic`: all 10 questions answered, three different models chosen (Qwen3-4B 7, Qwen3-1.7B 2, Qwen2.5-Coder 1), routing 36–69 ms ([reports/demo/sample_run.txt](../reports/demo/sample_run.txt), [sample_transcript.jsonl](../reports/demo/sample_transcript.jsonl)). Any file of questions works (`.txt`, `.jsonl`, `.json`, `.csv`) |
-| 3 additional questions given in the interview | ready | `llm-router chat --max-resident 2` (interactive) or `llm-router ask "..."`; rehearsed with three unseen questions and the interactive mode ([unseen_1.txt](../reports/demo/unseen_1.txt), [unseen_2.txt](../reports/demo/unseen_2.txt), [unseen_3.txt](../reports/demo/unseen_3.txt), [chat.txt](../reports/demo/chat.txt)) |
+| Router works with the separate sample-input file | done | `llm-router run samples/sample_inputs.txt --vs-basic`: 16 questions over all eight use cases; with the full-data artifact balanced mode picks Qwen3-4B 8, Qwen3-1.7B 5, Qwen2.5-Coder 3 (fast mode: four models), routing 35–160 ms on a busy 2-core box ([reports/demo/sample_run.txt](../reports/demo/sample_run.txt), [sample_transcript.jsonl](../reports/demo/sample_transcript.jsonl)). Any file of questions works (`.txt`, `.jsonl`, `.json`, `.csv`) |
+| 3 additional questions given in the interview | ready | `llm-router chat --max-resident 2` (interactive) or `llm-router ask "..."`; rehearsed with three unseen questions and the interactive mode ([unseen_1.txt](../reports/demo/wave1_artifact/unseen_1.txt), [unseen_2.txt](../reports/demo/wave1_artifact/unseen_2.txt), [unseen_3.txt](../reports/demo/wave1_artifact/unseen_3.txt), [chat.txt](../reports/demo/wave1_artifact/chat.txt), [ask.txt](../reports/demo/ask.txt)) |
 | Selected model and generated output for every question | done | same transcripts: model, reason, then the full streamed answer |
 | Runs live on the presenter's machine | to do on the day | run `llm-router bench` once on the laptop (measures its CPU speed), then the sample file. Validated on a CPU-only machine; the laptop itself is not available to this check |
 

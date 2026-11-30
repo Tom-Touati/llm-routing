@@ -1,208 +1,181 @@
-router: cluster | arms: qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, 
-granite-4.2-3b | trained on 3426 labelled prompts
-10 questions from samples/sample_inputs.txt
+ - router cluster[k=64,s=20.0], trained on 24879 labelled questions; models: 
+qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, granite-4.2-3b
+ - timing: relative (same choices as the evaluation; this machine is 3.5x slower
+than the reference)
+6 questions from runs/demo_t4/six.txt
 
-╭─ Q1 question ────────────────────────────────────────────────────────────────╮
+╭─ Q1 ─────────────────────────────────────────────────────────────────────────╮
 │ What is the capital of Canada?                                               │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-arm                   pred. quality  pred. latency
-  qwen3-0.6b                   0.38           1.7s
-  qwen3-1.7b                   0.50           2.4s
-→ qwen3-4b                     0.60           5.2s
-  qwen2.5-coder-1.5b           0.44           1.4s
-  granite-4.2-3b               0.53           5.5s
-mode=balanced  selected=qwen3-4b  (highest predicted quality (0.60); worth the 
-extra latency in 'balanced' mode)  routing 564 ms
-basic router (topic) would pick qwen3-4b (same)
-qwen3-4b answering…
+model                 quality   time  halluc. risk
+  qwen3-0.6b             0.32   3.1s           42%
+  qwen3-1.7b             0.46   6.3s           37%
+→ qwen3-4b               0.58  15.3s           30%
+  qwen2.5-coder-1.5b     0.39   5.2s           38%
+  granite-4.2-3b         0.50  13.5s           32%
+ - balanced → qwen3-4b: highest predicted quality (0.58), worth the extra time 
+in balanced mode
+ - hallucination risk counted against each model's predicted quality
+ - high hallucination risk (30%): verify the answer against a source
+ - topic routing would pick qwen3-4b (same)
+ - routed in 2629 ms
+ - loaded qwen3-4b in 7.9s (--preload loads every model up front)
+qwen3-4b ›
 Ottawa. The capital of Canada is Ottawa, which is also the seat of government and home to the Parliament of Canada.
-latency 13.2s (predicted 5.2s), first token 10.9s
+ - 44.7s (predicted 15.3s), first token 12.9s · answer checks ok
 
-╭─ Q2 question ────────────────────────────────────────────────────────────────╮
-│ Write a Python function that returns the n-th Fibonacci number using         │
-│ memoization.                                                                 │
-╰──────────────────────────────────────────────────────────────────────────────╯
-arm                   pred. quality  pred. latency
-  qwen3-0.6b                   0.28           4.9s
-  qwen3-1.7b                   0.44           5.9s
-→ qwen3-4b                     0.55          12.0s
-  qwen2.5-coder-1.5b           0.40           3.5s
-  granite-4.2-3b               0.47          18.4s
-mode=balanced  selected=qwen3-4b  (highest predicted quality (0.55); worth the 
-extra latency in 'balanced' mode)  routing 43 ms
-basic router (topic) would pick qwen2.5-coder-1.5b (differs)
-qwen3-4b answering…
-def fib(n, memo={}):
-    if n in memo:
-        return memo[n]
-    if n <= 1:
-        return n
-    memo[n] = fib(n-1, memo) + fib(n-2, memo)
-    return memo[n]
-latency 14.8s (predicted 12.0s), first token 10.0s
-
-╭─ Q3 question ────────────────────────────────────────────────────────────────╮
-│ Our team had 1,240 support tickets in March and 1,550 in April. By what      │
-│ percentage did the ticket volume grow, and if growth continues at the same   │
-│ rate, roughly how many tickets should we expect in May?                      │
-╰──────────────────────────────────────────────────────────────────────────────╯
-arm                   pred. quality  pred. latency
-  qwen3-0.6b                   0.42           4.0s
-  qwen3-1.7b                   0.61           6.8s
-→ qwen3-4b                     0.71          13.1s
-  qwen2.5-coder-1.5b           0.48           3.1s
-  granite-4.2-3b               0.64          31.8s
-mode=balanced  selected=qwen3-4b  (highest predicted quality (0.71); worth the 
-extra latency in 'balanced' mode)  routing 46 ms
-basic router (topic) would pick qwen3-1.7b (differs)
-qwen3-4b answering…
-The ticket volume grew by 24.92%, and if growth continues at the same rate, we should expect approximately 1,937 tickets in May.  
-The growth rate is calculated as (1550 - 1240)/1240 = 0.2492 or 24.92%. Using this rate, 1240 * 1.2492 ≈ 1550, so 1550 * 1.2492 ≈ 1937.
-latency 20.9s (predicted 13.1s), first token 10.2s
-
-╭─ Q4 question ────────────────────────────────────────────────────────────────╮
-│ Summarize this conversation in two sentences:                                │
-│ Dana: Hi Mark, the vendor says the server migration slips to next Friday.    │
-│ Mark: That clashes with the quarter-end freeze. Can they do Wednesday?       │
-│ Dana: I asked. Wednesday works if we approve overtime for their team.        │
-│ Mark: Fine, approve it, but cap it at 10 hours. Please tell finance.         │
-╰──────────────────────────────────────────────────────────────────────────────╯
-arm                   pred. quality  pred. latency
-  qwen3-0.6b                   0.42           4.6s
-  qwen3-1.7b                   0.57           7.9s
-→ qwen3-4b                     0.69          15.3s
-  qwen2.5-coder-1.5b           0.44           3.6s
-  granite-4.2-3b               0.68          17.5s
-mode=balanced  selected=qwen3-4b  (highest predicted quality (0.69); worth the 
-extra latency in 'balanced' mode)  routing 69 ms
-basic router (topic) would pick qwen3-1.7b (differs)
-qwen3-4b answering…
-The vendor's server migration is scheduled for next Friday but can be moved to Wednesday with overtime approval. Mark requests the overtime be capped at 10 hours and informs finance.
-latency 14.2s (predicted 15.3s), first token 11.1s
-
-╭─ Q5 question ────────────────────────────────────────────────────────────────╮
+╭─ Q2 ─────────────────────────────────────────────────────────────────────────╮
 │ Classify the intent of this customer message as one of: card_lost,           │
 │ refund_request, billing_question, account_access. Message: "I was charged    │
 │ twice for the same subscription this month, can you help?"                   │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-arm                   pred. quality  pred. latency
-  qwen3-0.6b                   0.30           2.1s
-  qwen3-1.7b                   0.48           3.2s
-→ qwen3-4b                     0.60           6.9s
-  qwen2.5-coder-1.5b           0.41           1.9s
-  granite-4.2-3b               0.56           7.8s
-mode=balanced  selected=qwen3-4b  (highest predicted quality (0.60); worth the 
-extra latency in 'balanced' mode)  routing 63 ms
-basic router (topic) would pick qwen3-4b (same)
-qwen3-4b answering…
+model                 quality   time  halluc. risk
+  qwen3-0.6b             0.26   4.8s           14%
+  qwen3-1.7b             0.40  14.3s           19%
+→ qwen3-4b               0.53  37.9s            6%
+  qwen2.5-coder-1.5b     0.39   8.9s           16%
+  granite-4.2-3b         0.51  43.9s            4%
+ - balanced → qwen3-4b: highest predicted quality (0.53), worth the extra time 
+in balanced mode
+ - unfamiliar kind of question (remoteness 3.95 > 1.99): routed by topic and 
+difficulty instead of by similar questions, qwen3-4b counted x1.15; logged for 
+labelling
+ - topic routing would pick qwen3-4b (same)
+ - routed in 543 ms
+qwen3-4b ›
 billing_question
-latency 10.6s (predicted 6.9s), first token 10.5s
+ - 15.6s (predicted 37.9s), first token 9.5s · answer checks ok
 
-╭─ Q6 question ────────────────────────────────────────────────────────────────╮
-│ Rewrite this email to sound more professional: "hey, the report is late      │
-│ again, need it by tomorrow or we're in trouble."                             │
+╭─ Q3 ─────────────────────────────────────────────────────────────────────────╮
+│ Answer the question using only the passage. Passage: "Employees may carry    │
+│ over up to five unused vacation days into the next calendar year.            │
+│ Carried-over days must be used by 31 March, after which they expire.         │
+│ Employees in their first year of service may not carry over any days."       │
+│ Question: An employee who joined two years ago has eight unused days at the  │
+│ end of December. How many can they still use on 15 April?                    │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-arm                   pred. quality  pred. latency
-  qwen3-0.6b                   0.54           5.1s
-→ qwen3-1.7b                   0.66           7.9s
-  qwen3-4b                     0.76          14.8s
-  qwen2.5-coder-1.5b           0.50           3.0s
-  granite-4.2-3b               0.67          18.4s
-mode=balanced  selected=qwen3-1.7b  (best quality/latency trade-off under 
-'balanced')  routing 43 ms
-basic router (topic) would pick qwen3-1.7b (same)
-qwen3-1.7b answering…
-Subject: Report Deadline Reminder
+model                 quality   time  halluc. risk
+  qwen3-0.6b             0.39   5.9s            4%
+  qwen3-1.7b             0.61  17.3s            4%
+→ qwen3-4b               0.73  45.5s            3%
+  qwen2.5-coder-1.5b     0.46  11.6s            4%
+  granite-4.2-3b         0.64  50.4s            3%
+ - balanced → qwen3-4b: highest predicted quality (0.73), worth the extra time 
+in balanced mode
+ - unfamiliar kind of question (remoteness 2.13 > 1.99): routed by topic and 
+difficulty instead of by similar questions, qwen3-4b counted x1.15; logged for 
+labelling
+ - topic routing would pick qwen3-1.7b (differs)
+ - routed in 621 ms
+qwen3-4b ›
+3 days  
+Explanation: The employee has been with the company for two years, so they can carry over unused vacation days. They have 8 unused days, and 5 can be carried over. Since 15 April is before 31 March, all 5 carried-over days can be used. Thus, 5 days can be used, but since the question asks how many can be used on 15 April, the answer is 5.
+ - 120.6s (predicted 45.5s), first token 15.3s · answer checks ok
 
-Dear [Recipient's Name],
-
-I hope this message finds you well. I wanted to kindly remind you that the report is overdue again, and we need it by tomorrow to avoid any further delays.
-
-Best regards,  
-[Your Name]
-
-Explanation: The original email was informal and lacked professionalism. The revised version uses a more formal tone, includes a subject line, and clearly states the deadline to ensure clarity and professionalism.
-latency 9.4s (predicted 7.9s), first token 5.8s
-
-╭─ Q7 question ────────────────────────────────────────────────────────────────╮
-│ Explain the difference between a process and a thread, and when you would    │
-│ use each.                                                                    │
+╭─ Q4 ─────────────────────────────────────────────────────────────────────────╮
+│ You have these functions: [{"name": "get_weather", "description": "Current   │
+│ weather for a city", "parameters": {"type": "object", "properties": {"city": │
+│ {"type": "string"}, "unit": {"type": "string", "enum": ["celsius",           │
+│ "fahrenheit"]}}, "required": ["city"]}}, {"name": "book_meeting_room",       │
+│ "description": "Book a room", "parameters": {"type": "object", "properties": │
+│ {"room": {"type": "string"}, "date": {"type": "string"}, "start": {"type":   │
+│ "string"}, "hours": {"type": "number"}}, "required": ["room", "date",        │
+│ "start"]}}]. Reply with the function call as JSON. Request: "Book the Orion  │
+│ room on 2027-02-03 from 14:00 for two hours."                                │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-arm                   pred. quality  pred. latency
-  qwen3-0.6b                   0.40           1.8s
-  qwen3-1.7b                   0.60           3.0s
-→ qwen3-4b                     0.69           6.6s
-  qwen2.5-coder-1.5b           0.50           1.6s
-  granite-4.2-3b               0.62           7.5s
-mode=balanced  selected=qwen3-4b  (highest predicted quality (0.69); worth the 
-extra latency in 'balanced' mode)  routing 41 ms
-basic router (topic) would pick qwen3-4b (same)
-qwen3-4b answering…
-A process is an independent program execution, while a thread is a lightweight sub-process within a process. Processes have separate memory spaces, while threads share the same memory. Use processes for isolation and security, and threads for concurrent execution within the same program.
-latency 13.7s (predicted 6.6s), first token 9.2s
-
-╭─ Q8 question ────────────────────────────────────────────────────────────────╮
-│ A warehouse ships 3 kinds of boxes: small boxes weigh 2 kg, medium 5 kg and  │
-│ large 9 kg. A truck carries 14 small, 9 medium and 6 large boxes. What is    │
-│ the total weight, and how many more medium boxes could it take before        │
-│ reaching 200 kg?                                                             │
-╰──────────────────────────────────────────────────────────────────────────────╯
-arm                   pred. quality  pred. latency
-  qwen3-0.6b                   0.45           7.4s
-→ qwen3-1.7b                   0.63          12.0s
-  qwen3-4b                     0.75          20.7s
-  qwen2.5-coder-1.5b           0.53           7.8s
-  granite-4.2-3b               0.67          36.8s
-mode=balanced  selected=qwen3-1.7b  (best quality/latency trade-off under 
-'balanced')  routing 48 ms
-basic router (topic) would pick qwen3-1.7b (same)
-qwen3-1.7b answering…
-Total weight = (14 × 2) + (9 × 5) + (6 × 9) = 28 + 45 + 54 = 127 kg.
-
-The truck can carry 200 kg - 127 kg = 73 kg more. Since each medium box weighs 5 kg, the number of additional medium boxes is 73 ÷ 5 = 14.6, which means it can take 14 more medium boxes before reaching 200 kg.
-
-Total weight: 127 kg  
-Number of additional medium boxes: 14
-latency 10.9s (predicted 12.0s), first token 5.5s
-
-╭─ Q9 question ────────────────────────────────────────────────────────────────╮
-│ Extract the invoice number, the total amount and the due date from this text │
-│ as JSON: "Invoice INV-20931 from Northwind Ltd. Amount due: $4,812.50.       │
-│ Please pay by 15 January 2027."                                              │
-╰──────────────────────────────────────────────────────────────────────────────╯
-arm                   pred. quality  pred. latency
-  qwen3-0.6b                   0.44           8.4s
-  qwen3-1.7b                   0.61          13.7s
-  qwen3-4b                     0.71          24.3s
-→ qwen2.5-coder-1.5b           0.57           6.3s
-  granite-4.2-3b               0.70          31.9s
-mode=balanced  selected=qwen2.5-coder-1.5b  (fastest; the best arm (qwen3-4b) is
-only +0.14 better for 18.0s more)  routing 54 ms
-basic router (topic) would pick qwen2.5-coder-1.5b (same)
-qwen2.5-coder-1.5b answering…
-```json
+model                 quality   time  halluc. risk
+  qwen3-0.6b             0.47  10.1s           14%
+→ qwen3-1.7b             0.54  24.7s           13%
+  qwen3-4b               0.61  60.9s           10%
+  qwen2.5-coder-1.5b     0.51  20.2s           17%
+  granite-4.2-3b         0.53  62.1s           11%
+ - balanced → qwen3-1.7b: best quality-for-time trade-off in balanced mode
+ - hallucination risk counted against each model's predicted quality
+ - topic routing would pick qwen2.5-coder-1.5b (differs)
+ - routed in 652 ms
+ - loaded qwen3-1.7b in 8.4s (--preload loads every model up front)
+qwen3-1.7b ›
 {
-  "invoice_number": "INV-20931",
-  "total_amount": 4812.50,
-  "due_date": "15 January 2027"
+  "name": "book_meeting_room",
+  "parameters": {
+    "room": "Orion",
+    "date": "2027-02-03",
+    "start": "14:00",
+    "hours": 2
+  }
 }
-```
-Explanation: The text contains the invoice number, total amount, and due date in a clear and structured format. The invoice number is extracted using the string "INV-20931", the total amount is extracted using the string "4,812.50", and the due date is extracted using the string "15 January 2027". These values are then formatted as a JSON object to make them easy to read and use in a programming context.
-latency 10.4s (predicted 6.3s), first token 5.1s
+ - 79.2s (predicted 24.7s), first token 13.4s · answer checks ok
 
-╭─ Q10 question ───────────────────────────────────────────────────────────────╮
-│ Prove that the square root of 2 is irrational.                               │
+╭─ Q5 ─────────────────────────────────────────────────────────────────────────╮
+│ Given the tables CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT,  │
+│ country TEXT); CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id      │
+│ INTEGER, amount REAL, created_at TEXT); write a SQL query that returns the   │
+│ three countries with the highest total order amount in 2026, with their      │
+│ totals, highest first.                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-arm                   pred. quality  pred. latency
-  qwen3-0.6b                   0.31           4.3s
-  qwen3-1.7b                   0.47           6.4s
-→ qwen3-4b                     0.58          12.3s
-  qwen2.5-coder-1.5b           0.40           3.7s
-  granite-4.2-3b               0.48          28.4s
-mode=balanced  selected=qwen3-4b  (highest predicted quality (0.58); worth the 
-extra latency in 'balanced' mode)  routing 36 ms
-basic router (topic) would pick qwen3-1.7b (differs)
-qwen3-4b answering…
-The square root of 2 is irrational. Assume $\sqrt{2} = \frac{a}{b}$ where $a$ and $b$ are integers with no common factors. Then $2b^2 = a^2$. This implies $a^2$ is even, so $a$ is even. Let $a = 2k$, then $a^2 = 4k^2$, so $2b^2 = 4k^2$ implies $b^2 = 2k^2$, so $b$ is even. But this contradicts the assumption that $a$ and $b$ have no common factors. Hence, $\sqrt{2}$ is irrational.
-latency 22.1s (predicted 12.3s), first token 9.5s
+model                 quality   time  halluc. risk
+  qwen3-0.6b             0.45   8.2s           11%
+  qwen3-1.7b             0.61  21.3s            6%
+  qwen3-4b               0.68  48.2s            3%
+→ qwen2.5-coder-1.5b     0.60  16.9s            5%
+  granite-4.2-3b         0.64  53.6s            3%
+ - balanced → qwen2.5-coder-1.5b: best quality-for-time trade-off in balanced 
+mode
+ - hallucination risk counted against each model's predicted quality
+ - topic routing would pick qwen2.5-coder-1.5b (same)
+ - routed in 369 ms
+ - loaded qwen2.5-coder-1.5b in 3.1s (--preload loads every model up front)
+qwen2.5-coder-1.5b ›
+```sql
+SELECT country, SUM(amount) AS total_amount
+FROM orders
+WHERE YEAR(created_at) = 2026
+GROUP BY country
+ORDER BY total_amount DESC
+LIMIT 3;
+```
+Explanation:
+- `SELECT country, SUM(amount) AS total_amount`: Selects the country and calculates the total order amount for each country.
+- `FROM orders WHERE YEAR(created_at) = 2026`: Filters the orders to only include those from 2026.
+- `GROUP BY country`: Groups the results by country to calculate the total order amount for each country.
+- `ORDER BY total_amount DESC`: Orders the results by total order amount in descending order.
+- `LIMIT 3`: Limits the results to the top three countries with the highest total order amount.
+ - 70.8s (predicted 16.9s), first token 6.7s · check failed: query uses 
+something that does not exist (no such column: country)
+
+ - retrying once with qwen3-1.7b
+qwen3-1.7b ›
+SELECT country, SUM(amount) AS total_amount
+FROM orders
+WHERE created_at = '2026-01-01'  -- Assuming created_at is in 'YYYY-MM-DD' format
+GROUP BY country
+ORDER BY total_amount DESC
+LIMIT 3;
+
+Explanation: The query selects the country and total order amount from the orders table where the created_at is '2026-01-01' (assuming the date format is correct). It groups the results by country, sums the amounts, and orders the results in descending order of total amount to get the top three countries with the highest total order amount in 2026.
+ - 64.4s (predicted 21.3s), first token 4.4s · answer checks ok
+
+╭─ Q6 ─────────────────────────────────────────────────────────────────────────╮
+│ Draft a short, friendly Slack announcement in Hebrew telling the team that   │
+│ the office will be closed next Thursday for maintenance and that everyone    │
+│ should work from home.                                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+model                 quality   time  halluc. risk
+  qwen3-0.6b             0.49   4.6s            8%
+  qwen3-1.7b             0.62  13.9s            8%
+→ qwen3-4b               0.71  36.8s            6%
+  qwen2.5-coder-1.5b     0.47   8.5s            9%
+  granite-4.2-3b         0.63  43.0s            6%
+ - balanced → qwen3-4b: highest predicted quality (0.71), worth the extra time 
+in balanced mode
+ - unfamiliar kind of question (remoteness 2.43 > 1.99): routed by topic and 
+difficulty instead of by similar questions, qwen3-4b counted x1.15; logged for 
+labelling
+ - topic routing would pick qwen3-1.7b (differs)
+ - routed in 265 ms
+ - loaded qwen3-4b in 5.5s (--preload loads every model up front)
+qwen3-4b ›
+היום שישי, הオフィス יסגור למחזור שיקום וכולם יעבדו מהבית.  
+השיקום יתבצע במחזור שיקום, וכולם יעבדו מהבית.
+ - 71.5s (predicted 36.8s), first token 12.1s · answer checks ok
 

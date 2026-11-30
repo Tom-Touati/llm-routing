@@ -1,0 +1,219 @@
+router: cluster | arms: qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, 
+granite-4.2-3b | trained on 3426 labelled prompts
+10 questions from samples/sample_inputs.txt
+
+╭─ Q1 question ────────────────────────────────────────────────────────────────╮
+│ What is the capital of Canada?                                               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      selected arm    pred. quality  pred. latency  why                    
+ fast      qwen3-1.7b      0.50           2.4s           best predicted quality 
+                                                         within the 4.7s budget 
+ balanced  qwen3-4b        0.60           5.2s           highest predicted      
+                                                         quality (0.60); worth  
+                                                         the extra latency in   
+                                                         'balanced' mode        
+ accurate  qwen3-4b        0.60           5.2s           highest predicted      
+                                                         quality (0.60); worth  
+                                                         the extra latency in   
+                                                         'accurate' mode        
+ deep      granite-4.2-3b  0.53           5.5s           best quality/latency   
+                                                         trade-off under 'deep' 
+                                                         (depth-weighted)       
+╭─ Q2 question ────────────────────────────────────────────────────────────────╮
+│ Write a Python function that returns the n-th Fibonacci number using         │
+│ memoization.                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      selected arm        pred. quality  pred. latency  why                
+ fast      qwen2.5-coder-1.5b  0.40           3.5s           best predicted     
+                                                             quality within the 
+                                                             4.7s budget        
+ balanced  qwen3-4b            0.55           12.0s          highest predicted  
+                                                             quality (0.55);    
+                                                             worth the extra    
+                                                             latency in         
+                                                             'balanced' mode    
+ accurate  qwen3-4b            0.55           12.0s          highest predicted  
+                                                             quality (0.55);    
+                                                             worth the extra    
+                                                             latency in         
+                                                             'accurate' mode    
+ deep      granite-4.2-3b      0.47           18.4s          best               
+                                                             quality/latency    
+                                                             trade-off under    
+                                                             'deep'             
+                                                             (depth-weighted)   
+╭─ Q3 question ────────────────────────────────────────────────────────────────╮
+│ Our team had 1,240 support tickets in March and 1,550 in April. By what      │
+│ percentage did the ticket volume grow, and if growth continues at the same   │
+│ rate, roughly how many tickets should we expect in May?                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      selected arm        pred. quality  pred. latency  why                
+ fast      qwen2.5-coder-1.5b  0.48           3.1s           best predicted     
+                                                             quality within the 
+                                                             4.7s budget        
+ balanced  qwen3-4b            0.71           13.1s          highest predicted  
+                                                             quality (0.71);    
+                                                             worth the extra    
+                                                             latency in         
+                                                             'balanced' mode    
+ accurate  qwen3-4b            0.71           13.1s          highest predicted  
+                                                             quality (0.71);    
+                                                             worth the extra    
+                                                             latency in         
+                                                             'accurate' mode    
+ deep      granite-4.2-3b      0.64           31.8s          best               
+                                                             quality/latency    
+                                                             trade-off under    
+                                                             'deep'             
+                                                             (depth-weighted)   
+╭─ Q4 question ────────────────────────────────────────────────────────────────╮
+│ Summarize this conversation in two sentences:                                │
+│ Dana: Hi Mark, the vendor says the server migration slips to next Friday.    │
+│ Mark: That clashes with the quarter-end freeze. Can they do Wednesday?       │
+│ Dana: I asked. Wednesday works if we approve overtime for their team.        │
+│ Mark: Fine, approve it, but cap it at 10 hours. Please tell finance.         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      selected arm        pred. quality  pred. latency  why                
+ fast      qwen2.5-coder-1.5b  0.44           3.6s           best predicted     
+                                                             quality within the 
+                                                             4.7s budget        
+ balanced  qwen3-4b            0.69           15.3s          highest predicted  
+                                                             quality (0.69);    
+                                                             worth the extra    
+                                                             latency in         
+                                                             'balanced' mode    
+ accurate  qwen3-4b            0.69           15.3s          highest predicted  
+                                                             quality (0.69);    
+                                                             worth the extra    
+                                                             latency in         
+                                                             'accurate' mode    
+ deep      granite-4.2-3b      0.68           17.5s          best               
+                                                             quality/latency    
+                                                             trade-off under    
+                                                             'deep'             
+                                                             (depth-weighted)   
+╭─ Q5 question ────────────────────────────────────────────────────────────────╮
+│ Classify the intent of this customer message as one of: card_lost,           │
+│ refund_request, billing_question, account_access. Message: "I was charged    │
+│ twice for the same subscription this month, can you help?"                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      selected arm    pred. quality  pred. latency  why                    
+ fast      qwen3-1.7b      0.48           3.2s           best predicted quality 
+                                                         within the 4.7s budget 
+ balanced  qwen3-4b        0.60           6.9s           highest predicted      
+                                                         quality (0.60); worth  
+                                                         the extra latency in   
+                                                         'balanced' mode        
+ accurate  qwen3-4b        0.60           6.9s           highest predicted      
+                                                         quality (0.60); worth  
+                                                         the extra latency in   
+                                                         'accurate' mode        
+ deep      granite-4.2-3b  0.56           7.8s           best quality/latency   
+                                                         trade-off under 'deep' 
+                                                         (depth-weighted)       
+╭─ Q6 question ────────────────────────────────────────────────────────────────╮
+│ Rewrite this email to sound more professional: "hey, the report is late      │
+│ again, need it by tomorrow or we're in trouble."                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      selected arm        pred. quality  pred. latency  why                
+ fast      qwen2.5-coder-1.5b  0.50           3.0s           best predicted     
+                                                             quality within the 
+                                                             4.7s budget        
+ balanced  qwen3-1.7b          0.66           7.9s           best               
+                                                             quality/latency    
+                                                             trade-off under    
+                                                             'balanced'         
+ accurate  qwen3-4b            0.76           14.8s          highest predicted  
+                                                             quality (0.76);    
+                                                             worth the extra    
+                                                             latency in         
+                                                             'accurate' mode    
+ deep      granite-4.2-3b      0.67           18.4s          best               
+                                                             quality/latency    
+                                                             trade-off under    
+                                                             'deep'             
+                                                             (depth-weighted)   
+╭─ Q7 question ────────────────────────────────────────────────────────────────╮
+│ Explain the difference between a process and a thread, and when you would    │
+│ use each.                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      selected arm    pred. quality  pred. latency  why                    
+ fast      qwen3-1.7b      0.60           3.0s           best predicted quality 
+                                                         within the 4.7s budget 
+ balanced  qwen3-4b        0.69           6.6s           highest predicted      
+                                                         quality (0.69); worth  
+                                                         the extra latency in   
+                                                         'balanced' mode        
+ accurate  qwen3-4b        0.69           6.6s           highest predicted      
+                                                         quality (0.69); worth  
+                                                         the extra latency in   
+                                                         'accurate' mode        
+ deep      granite-4.2-3b  0.62           7.5s           best quality/latency   
+                                                         trade-off under 'deep' 
+                                                         (depth-weighted)       
+╭─ Q8 question ────────────────────────────────────────────────────────────────╮
+│ A warehouse ships 3 kinds of boxes: small boxes weigh 2 kg, medium 5 kg and  │
+│ large 9 kg. A truck carries 14 small, 9 medium and 6 large boxes. What is    │
+│ the total weight, and how many more medium boxes could it take before        │
+│ reaching 200 kg?                                                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      selected arm  pred. quality  pred. latency  why                      
+ fast      qwen3-0.6b    0.45           7.4s           no arm fits the budget,  
+                                                       so the fastest one       
+ balanced  qwen3-1.7b    0.63           12.0s          best quality/latency     
+                                                       trade-off under          
+                                                       'balanced'               
+ accurate  qwen3-4b      0.75           20.7s          highest predicted        
+                                                       quality (0.75); worth    
+                                                       the extra latency in     
+                                                       'accurate' mode          
+ deep      qwen3-4b      0.75           20.7s          highest predicted        
+                                                       quality (0.75); worth    
+                                                       the extra latency in     
+                                                       'deep' mode              
+                                                       (depth-weighted)         
+╭─ Q9 question ────────────────────────────────────────────────────────────────╮
+│ Extract the invoice number, the total amount and the due date from this text │
+│ as JSON: "Invoice INV-20931 from Northwind Ltd. Amount due: $4,812.50.       │
+│ Please pay by 15 January 2027."                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      selected arm        pred. quality  pred. latency  why                
+ fast      qwen2.5-coder-1.5b  0.57           6.3s           no arm fits the    
+                                                             budget, so the     
+                                                             fastest one        
+ balanced  qwen2.5-coder-1.5b  0.57           6.3s           fastest; the best  
+                                                             arm (qwen3-4b) is  
+                                                             only +0.14 better  
+                                                             for 18.0s more     
+ accurate  qwen3-4b            0.71           24.3s          highest predicted  
+                                                             quality (0.71);    
+                                                             worth the extra    
+                                                             latency in         
+                                                             'accurate' mode    
+ deep      granite-4.2-3b      0.70           31.9s          best               
+                                                             quality/latency    
+                                                             trade-off under    
+                                                             'deep'             
+                                                             (depth-weighted)   
+╭─ Q10 question ───────────────────────────────────────────────────────────────╮
+│ Prove that the square root of 2 is irrational.                               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      selected arm        pred. quality  pred. latency  why                
+ fast      qwen2.5-coder-1.5b  0.40           3.7s           best predicted     
+                                                             quality within the 
+                                                             4.7s budget        
+ balanced  qwen3-4b            0.58           12.3s          highest predicted  
+                                                             quality (0.58);    
+                                                             worth the extra    
+                                                             latency in         
+                                                             'balanced' mode    
+ accurate  qwen3-4b            0.58           12.3s          highest predicted  
+                                                             quality (0.58);    
+                                                             worth the extra    
+                                                             latency in         
+                                                             'accurate' mode    
+ deep      granite-4.2-3b      0.48           28.4s          best               
+                                                             quality/latency    
+                                                             trade-off under    
+                                                             'deep'             
+                                                             (depth-weighted)   

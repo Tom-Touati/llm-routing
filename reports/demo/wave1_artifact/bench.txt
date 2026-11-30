@@ -1,0 +1,8 @@
+qwen3-0.6b             prefill    75.9 tok/s  decode   16.9 tok/s  load 0.7s
+qwen3-1.7b             prefill    49.9 tok/s  decode   10.6 tok/s  load 1.2s
+qwen3-4b               prefill    21.5 tok/s  decode    6.4 tok/s  load 2.4s
+qwen2.5-coder-1.5b     prefill    80.0 tok/s  decode   27.9 tok/s  load 0.9s
+granite-4.2-3b         prefill    20.5 tok/s  decode    5.2 tok/s  load 2.0s
+skip phi-4-mini: /home/ubuntu/llm_routing/models/phi-4-mini.gguf missing
+skip llama-3.2-1b: /home/ubuntu/llm_routing/models/llama-3.2-1b.gguf missing
+wrote /home/ubuntu/llm_routing/artifacts/cpu_profile.json

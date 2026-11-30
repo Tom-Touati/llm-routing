@@ -1,0 +1,45 @@
+ - router cluster[k=64,s=20.0], trained on 24879 labelled questions; models: 
+qwen3-0.6b, qwen3-1.7b, qwen3-4b, qwen2.5-coder-1.5b, granite-4.2-3b
+ - timing: relative (same choices as the evaluation; this machine is 3.5x slower
+than the reference)
+╭─ question ───────────────────────────────────────────────────────────────────╮
+│ Our API returns HTTP 429 for some clients after a deploy. List three likely  │
+│ causes and how to check each.                                                │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ mode      model           quality  time   why                                  
+ fast      qwen3-1.7b      0.54     14.2s  best predicted quality within the    
+                                           20.8s planning budget                
+ balanced  qwen3-1.7b      0.54     14.2s  best quality-for-time trade-off in   
+                                           balanced mode                        
+ accurate  qwen3-4b        0.63     38.7s  highest predicted quality (0.63),    
+                                           worth the extra time in accurate     
+                                           mode                                 
+ deep      granite-4.2-3b  0.53     55.0s  best quality-for-time trade-off in   
+                                           deep mode (depth-weighted)           
+ - loaded qwen3-1.7b in 3.2s (--preload loads every model up front)
+qwen3-1.7b ›
+**Likely Causes and Checks:**
+
+1. **Rate Limiting Configuration:**  
+   - **Check:** Verify the API's rate limiting settings in the configuration file or dashboard. Ensure the limit is appropriate for the client's usage pattern.
+
+2. **Throttling Rules:**  
+   - **Check:** Review the throttling rules applied to the API endpoint. Confirm that the rules are not overly restrictive and that the client is not exceeding the allowed rate.
+
+3. **Client-Side Rate Limiting:**  
+   - **Check:** Analyze the client's code to see if it's implementing rate limiting or retry logic. Ensure the client is not sending requests too frequently.
+
+**Code Example (if applicable):**  
+```python
+# Example of checking rate limiting in a Python client
+import requests
+
+def check_rate_limit():
+    response = requests.get("https://api.example.com/data")
+    if response.status_code == 429:
+        print("Rate limit exceeded. Check API configuration and client behavior.")
+    else:
+        print("No rate limit issue detected.")
+```
+ - 170.8s (predicted 14.2s), first token 5.2s · answer checks ok
+

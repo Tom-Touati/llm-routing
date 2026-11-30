@@ -69,14 +69,14 @@ llm-router run questions.txt --route-only --compare-modes         # decisions on
 ## What the demo shows
 
 For every question: the mode, the chosen model and why, a table of every model's predicted
-quality and latency, the routing time (35–70 ms; about 0.5 s for the first question while the embedder loads), then the streamed answer with its real
+quality and latency, the routing time (35–160 ms; under a second for the first question while the embedder loads), then the streamed answer with its real
 wall-clock time. A real transcript of the sample file, produced by the commands above on a clean
 CPU-only machine, is in [reports/demo/](reports/demo/).
 
 Since then the demo also shows each model's predicted **hallucination risk** and warns when the chosen model's
 risk is high ("high hallucination risk for this question: verify the answer against a source"). It runs
 **reference-free checks** on every answer and retries once with the next-best model when one fails (`--no-check`
-turns this off). Rehearsal with these features: [reports/demo/with_checks/](reports/demo/with_checks/). For
+turns this off). Earlier rehearsal with these features: [reports/demo/wave1_artifact/with_checks/](reports/demo/wave1_artifact/with_checks/). For
 example, "Who was the 14th person to walk on the Moon?" is warned, and Qwen3-4B indeed invents an answer.
 
 ## Models
@@ -139,9 +139,40 @@ question ─► embed (bge-small, ONNX, CPU) ─► cluster router: graded past 
 The rival is **trained topic routing** (a classifier picks the task type, then the best model for
 that type), the strong baseline used in practice. Scores are path AUC: the area under the
 quality–latency curve traced by each router across operating points fixed before testing.
+Significance: \* p < 0.05, \*\* p < 0.01 (paired bootstrap over questions, two-sided).
 
-* **Fresh held-out test (1,584 new questions, never used in development):** the shipped cluster
-  router beats topic routing by **+0.0072 AUC, 95% CI +0.0029 to +0.0113**
+### The shipped recipe, its ablations and the baselines
+
+[reports/ablations/results.md](reports/ablations/results.md): the recipe of `src/llm_router/build.py`, trained
+without the fresh test (5,405 questions), scored on its 1,584 held-out questions. Each ablation changes one part:
+
+| | system | path AUC | vs shipped |
+|---|---|---|---|
+| **ours** | **shipped recipe** (clusters + kNN lengths + hallucination penalty + unfamiliar-question gate) | **0.6077** | |
+| ablation | topic table instead of clusters | 0.6048 | −0.0030\* |
+| ablation | unfamiliar questions sent straight to Qwen3-4B | 0.6052 | −0.0026\* |
+| ablation | per-model median answer length instead of kNN | 0.6057 | −0.0021\* |
+| ablation | router trained on wave 1 only | 0.6068 | −0.0010 |
+| ablation | no hallucination penalty / no unfamiliar gate / no difficulty measure | 0.607–0.608 | within ±0.0006 |
+| ablation | ridge answer-length model instead of kNN | 0.6100 | **+0.0023\*** (the next change) |
+| baseline | topic routing | 0.6029 | −0.0048 (p = 0.06) |
+| baseline | no routing (best single model per budget) | 0.6043 | −0.0034 |
+| ceiling | oracle (hindsight) | 0.7779 | +0.1702\*\* |
+
+What carries the gain: the clusters (−0.0030\* without them) and the predicted answer lengths
+(−0.0021\* without kNN lengths). The hallucination penalty, the unfamiliar-question gate and the
+difficulty measure change little across all speeds; they matter for the cases they target (the
+penalty lowers hallucinations; the gate removes the loss on unseen datasets, below). In balanced
+mode the shipped recipe matches topic routing's quality (0.542 vs 0.548, not significant) while
+answering 1.6 s faster per question (\*\*). The shipped artifact applies this recipe to all 24,879
+labelled questions. Its own held-out test (fresh test 3, pre-registered in
+[reports/prereg_scale.md](reports/prereg_scale.md)) could not run: the GPU box holding the third-wave
+labels was reclaimed mid-test and the raw labels were lost with it.
+
+### Pre-registered tests
+
+* **Fresh held-out test (1,584 new questions, never used in development):** the cluster router
+  (trained on the first wave) beats topic routing by **+0.0072 AUC (95% CI +0.0029 to +0.0113, p < 0.01)**
   ([reports/fresh_test/results.md](reports/fresh_test/results.md)). That test's pre-registered
   primary, a finer-topic + neighbours router, was **not** confirmed (+0.0030, CI −0.0037 to
   +0.0094); the cluster router was a declared secondary.
@@ -151,8 +182,8 @@ quality–latency curve traced by each router across operating points fixed befo
 
   | mode | ours: quality / latency | topic routing | quality gain (95% CI) |
   |---|---|---|---|
-  | fast | 0.460 / 6.3 s, **91% within budget** | 0.430 / 6.5 s, 85% within budget | +0.030 [+0.013, +0.049] |
-  | balanced | 0.558 / 11.1 s | 0.521 / 8.7 s | +0.036 [+0.023, +0.051] (and 2.4 s slower) |
+  | fast | 0.460 / 6.3 s, **91% within budget** | 0.430 / 6.5 s, 85% within budget | +0.030\*\* [+0.013, +0.049] |
+  | balanced | 0.558 / 11.1 s | 0.521 / 8.7 s | +0.036\*\* [+0.023, +0.051] (and 2.4 s slower) |
   | accurate | 0.658 / 25.4 s | 0.653 / 25.1 s | +0.005 [−0.002, +0.011] |
 
   Always using Qwen3-4B gives 0.657 at 25.5 s. Fast mode reaches 70% of its quality at a quarter
@@ -169,11 +200,11 @@ quality–latency curve traced by each router across operating points fixed befo
 
   | held out from training | vs topic routing (AUC) |
   |---|---|
-  | new questions from known datasets (fresh test) | +0.0072 [+0.0029, +0.0113] |
-  | a whole dataset (leave one out, 16 folds) | −0.0030 [−0.0054, −0.0008] |
+  | new questions from known datasets (fresh test) | +0.0072\*\* [+0.0029, +0.0113] |
+  | a whole dataset (leave one out, 16 folds) | −0.0030\* [−0.0054, −0.0008] |
   | … with unfamiliar questions routed by topic + difficulty | +0.0008 [−0.0014, +0.0029] |
   | … the same with Qwen3-4B counted ×1.15 (shipped) | balanced: 0.559 at 14.9 s, against 0.554 at 14.4 s (router alone) and 0.541 at 13.8 s (topic routing) |
-  | … with unfamiliar questions sent to Qwen3-4B (`--fallback heavy`, 20% flagged) | +0.0136 [+0.0072, +0.0194] |
+  | … with unfamiliar questions sent to Qwen3-4B (heavy fallback, 20% flagged) | +0.0136\*\* [+0.0072, +0.0194] |
   | a whole use case (leave one out, first test) | −0.007 overall (−0.032 to +0.011) |
   | 7 public datasets never used (pre-registered) | runs after the label cutoff |
 

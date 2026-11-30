@@ -16,3 +16,6 @@ runs/labels_snapshot/
 # machine-local timing calibration (llm-router bench)
 artifacts/cpu_profile.local.json
 artifacts/router/local_calibration.json
+
+# the submission package is built from HEAD (scripts/package_submission.sh), not committed
+reports/submission/

@@ -1,8 +1,18 @@
-qwen3-0.6b             prefill    75.9 tok/s  decode   16.9 tok/s  load 0.7s
-qwen3-1.7b             prefill    49.9 tok/s  decode   10.6 tok/s  load 1.2s
-qwen3-4b               prefill    21.5 tok/s  decode    6.4 tok/s  load 2.4s
-qwen2.5-coder-1.5b     prefill    80.0 tok/s  decode   27.9 tok/s  load 0.9s
-granite-4.2-3b         prefill    20.5 tok/s  decode    5.2 tok/s  load 2.0s
+qwen3-0.6b             prefill    39.9 tok/s  decode    6.5 tok/s  load 3.5s
+qwen3-1.7b             prefill    21.8 tok/s  decode    4.7 tok/s  load 10.2s
+qwen3-4b               prefill     9.1 tok/s  decode    1.1 tok/s  load 23.2s
+qwen2.5-coder-1.5b     prefill    24.2 tok/s  decode    2.6 tok/s  load 9.4s
+granite-4.2-3b         prefill     9.8 tok/s  decode    0.8 tok/s  load 20.8s
 skip phi-4-mini: /home/ubuntu/llm_routing/models/phi-4-mini.gguf missing
 skip llama-3.2-1b: /home/ubuntu/llm_routing/models/llama-3.2-1b.gguf missing
-wrote /home/ubuntu/llm_routing/artifacts/cpu_profile.json
+wrote /home/ubuntu/llm_routing/artifacts/cpu_profile.local.json
+calibrated on 4479 labelled questions
+ - this machine is 3.5x slower than the reference machine the router was 
+evaluated on
+ - relative timing (default): the same choices as the evaluation (balanced: 
+qwen3-1.7b 42%, qwen3-4b 18%, qwen3-0.6b 18%, granite-4.2-3b 12%, 
+qwen2.5-coder-1.5b 10%); times shown in this machine's seconds; fast mode keeps 
+91% of answers within 11.8s on the reference, 41.7s here
+ - absolute timing (--timing absolute): choices follow this machine's speeds 
+(balanced: qwen3-1.7b 61%, qwen3-4b 27%, granite-4.2-3b 7%, qwen2.5-coder-1.5b 
+3%, qwen3-0.6b 2%); fast mode: 52% within 11.8s here
