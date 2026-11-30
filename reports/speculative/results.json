@@ -1,0 +1,164 @@
+{
+  "fresh test": {
+    "n": 1584,
+    "small_right_share": 0.38825757575757575,
+    "auroc_small_right": {
+      "acceptor": 0.6821834596054939,
+      "mean_logprob_alone": 0.6701787946672038,
+      "router_prediction_alone": 0.6085957361121599
+    },
+    "corr_confidence_share_solved": 0.2696538610701397,
+    "path_auc": {
+      "speculative (parallel)": 0.5372582887573947,
+      "cascade (sequential)": 0.5264096255775532,
+      "router": 0.6095201462072901
+    },
+    "speculative (parallel) vs router": {
+      "gain": -0.07226185744989544,
+      "ci": [
+        -0.08498130639735846,
+        -0.060549591136762254
+      ],
+      "p": 0.0
+    },
+    "cascade (sequential) vs router": {
+      "gain": -0.0831105206297369,
+      "ci": [
+        -0.09569575123499499,
+        -0.07151047468404939
+      ],
+      "p": 0.0
+    },
+    "at_balanced_quality": {
+      "balanced": {
+        "quality": 0.5506320991792483,
+        "seconds": 10.466138313079531
+      },
+      "speculative": {
+        "quality": 0.5506320991792483,
+        "seconds": 10.437893313351791,
+        "accepted_small": 0.0006313131313131314,
+        "wasted_heavy_seconds_per_question": 0.0024588862671819857
+      }
+    },
+    "matched_speed": [
+      {
+        "accept_share": 0.75,
+        "seconds": 5.309652628283205,
+        "quality": 0.44235854808771474,
+        "router_quality_same_seconds": 0.4511055114977959,
+        "gain": -0.008746963410081132,
+        "ci": [
+          -0.028813090598134448,
+          0.012155948128301123
+        ],
+        "p": 0.428
+      },
+      {
+        "accept_share": 0.5,
+        "seconds": 6.419097514639428,
+        "quality": 0.4787724708652739,
+        "router_quality_same_seconds": 0.47767108009633846,
+        "gain": 0.0011013907689354507,
+        "ci": [
+          -0.019608047568038682,
+          0.021367368555695227
+        ],
+        "p": 0.94
+      },
+      {
+        "accept_share": 0.25,
+        "seconds": 7.6030036530742136,
+        "quality": 0.5020209880681372,
+        "router_quality_same_seconds": 0.5031942381985729,
+        "gain": -0.0011732501304356768,
+        "ci": [
+          -0.019958022098098105,
+          0.01732424087954417
+        ],
+        "p": 0.86
+      }
+    ]
+  },
+  "never-used datasets": {
+    "n": 3355,
+    "small_right_share": 0.5487332339791356,
+    "auroc_small_right": {
+      "acceptor": 0.6377439031828231,
+      "mean_logprob_alone": 0.5963722978078223,
+      "router_prediction_alone": 0.6120542867332024
+    },
+    "corr_confidence_share_solved": 0.24837608503169434,
+    "path_auc": {
+      "speculative (parallel)": 0.7112500998392841,
+      "cascade (sequential)": 0.7028695404833957,
+      "router": 0.7406208835614154
+    },
+    "speculative (parallel) vs router": {
+      "gain": -0.02937078372213131,
+      "ci": [
+        -0.04312917576552061,
+        -0.021693951966347845
+      ],
+      "p": 0.0
+    },
+    "cascade (sequential) vs router": {
+      "gain": -0.03775134307801975,
+      "ci": [
+        -0.05125935241965591,
+        -0.030178766074945896
+      ],
+      "p": 0.0
+    },
+    "at_balanced_quality": {
+      "balanced": {
+        "quality": 0.7305514157973174,
+        "seconds": 8.6896301341697
+      },
+      "speculative": {
+        "quality": 0.7305514157973174,
+        "seconds": 8.686150682143248,
+        "accepted_small": 0.00029806259314456036,
+        "wasted_heavy_seconds_per_question": 0.0005938792124996352
+      }
+    },
+    "matched_speed": [
+      {
+        "accept_share": 0.7499254843517139,
+        "seconds": 3.28159091112026,
+        "quality": 0.5889716840536513,
+        "router_quality_same_seconds": 0.6274915711772154,
+        "gain": -0.038519887123564134,
+        "ci": [
+          -0.05417761241813708,
+          -0.021857858668152062
+        ],
+        "p": 0.0
+      },
+      {
+        "accept_share": 0.5001490312965723,
+        "seconds": 4.834093378480927,
+        "quality": 0.6387481371087929,
+        "router_quality_same_seconds": 0.6579835400438029,
+        "gain": -0.019235402935010026,
+        "ci": [
+          -0.033393410872932294,
+          -0.0037253641179667246
+        ],
+        "p": 0.008
+      },
+      {
+        "accept_share": 0.25007451564828614,
+        "seconds": 6.840225625087989,
+        "quality": 0.6870342771982116,
+        "router_quality_same_seconds": 0.6971550018567947,
+        "gain": -0.010120724658583047,
+        "ci": [
+          -0.02076247695080584,
+          0.0014016406638698283
+        ],
+        "p": 0.092
+      }
+    ]
+  }
+}
