@@ -26,12 +26,15 @@
     "balanced": {
       "name": "balanced",
       "kind": "tradeoff",
-      "lam": 0.017282428307108643,
+      "lam": 0.02,
       "budget_s": 5.0,
       "beta": 1.0,
       "w_depth": 0.5,
       "allowed_arms": null,
-      "notes": "knee of validation curve"
+      "notes": "user's choice: give up at most 0.08 quality per doubling of the wait + 0.02 per reference second beyond 15 s (chosen on validation, held-out confirmation pending; replaced the knee in seconds lam = 0.0173; halluc_warn not recomputed)",
+      "time_curve": "log_ratio",
+      "per_doubling": 0.08,
+      "beyond_s": 15.0
     },
     "accurate": {
       "name": "accurate",
@@ -68,12 +71,15 @@
     "balanced": {
       "name": "balanced",
       "kind": "tradeoff",
-      "lam": 0.02052067250647603,
+      "lam": 0.02,
       "budget_s": 5.0,
       "beta": 1.0,
       "w_depth": 0.5,
       "allowed_arms": null,
-      "notes": "knee of validation curve"
+      "notes": "user's choice: give up at most 0.08 quality per doubling of the wait + 0.02 per reference second beyond 15 s (chosen on validation, held-out confirmation pending; replaced the knee in seconds lam = 0.0173; halluc_warn not recomputed)",
+      "time_curve": "log_ratio",
+      "per_doubling": 0.08,
+      "beyond_s": 15.0
     },
     "accurate": {
       "name": "accurate",
@@ -112,11 +118,11 @@
       "granite-4.2-3b": 0.014735432016075016
     },
     "balanced": {
-      "qwen3-0.6b": 0.18106720250055816,
-      "qwen3-1.7b": 0.4212993971868721,
-      "qwen3-4b": 0.18240678722929227,
-      "qwen2.5-coder-1.5b": 0.09845947756195579,
-      "granite-4.2-3b": 0.11676713552132173
+      "qwen3-0.6b": 0.21611966956910025,
+      "qwen3-1.7b": 0.353203840142889,
+      "qwen3-4b": 0.15628488501897744,
+      "qwen2.5-coder-1.5b": 0.13931681178834562,
+      "granite-4.2-3b": 0.13507479348068765
     },
     "accurate": {
       "qwen3-0.6b": 0.0,

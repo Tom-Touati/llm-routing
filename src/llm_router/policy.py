@@ -144,8 +144,8 @@ def explain(mode: ModeConfig, arm_ids: list[str], pred_row: Prediction, lat_row:
         sd = slowdown(np.asarray(lat_row, float)[0, idx])
         x = {arm_ids[i]: float(v) for i, v in zip(idx, sd)}
         k = mode.per_doubling
-        rate = f"{k:.2f} per doubling of the wait" + (f" + {mode.lam:.2f} per second beyond {mode.beyond_s * time_scale:.0f}s"
-                                                      if mode.lam > 0 else "")
+        rate = f"{k:.2f} per doubling of the wait" + (f" + {mode.lam / time_scale:.3f} per second beyond "
+                                                      f"{mode.beyond_s * time_scale:.0f}s" if mode.lam > 0 else "")
         if chosen == best_q:
             reason = (f"highest predicted quality ({q[chosen]:.2f}) at {x[chosen]:.1f}x the fastest model's time; "
                       f"worth it: {mode.name} gives up to {rate} in quality")

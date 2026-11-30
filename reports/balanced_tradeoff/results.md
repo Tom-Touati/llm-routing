@@ -1,6 +1,6 @@
 # Balanced mode: seconds vs normalised time
 
-Validation predictions of the shipped artifact (n = 4,479; router trained on the inner training split). Normalised time: each model's time over the fastest model's time for the same question; balanced gives up at most k quality for each doubling of it (q - k log2 slowdown), which makes the same choices on any machine speed. Realised quality and reference-CPU seconds; differences against the shipped setting with 95% paired bootstrap intervals (* p < 0.05, ** p < 0.01). Without the hallucination penalty (not stored with the validation predictions).
+Validation predictions of the shipped artifact (n = 4,479; router trained on the inner training split). Normalised time: each model's time over the fastest model's time for the same question; balanced gives up at most k quality for each doubling of it (q - k log2 slowdown), which makes the same choices on any machine speed. Realised quality and reference-CPU seconds; differences against the shipped setting with 95% paired bootstrap intervals (* p < 0.05, ** p < 0.01). Without the hallucination penalty (not stored with the validation predictions). Held-out check on the never-used datasets: results_heldout.md.
 
 Rule stated before looking: k = 0.11 (from the user's demo judgment: +0.10 quality and 5 points less hallucination risk are not worth 2.66x the wait).
 

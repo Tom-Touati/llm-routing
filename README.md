@@ -7,15 +7,15 @@ locally on CPU through llama.cpp. For every model it predicts **how good the ans
 | mode | what it optimises |
 |---|---|
 | `fast` | best predicted quality within a latency budget (promise: 90% of answers within 11.8 s) |
-| `balanced` (default) | the knee of the quality–latency curve, fitted on validation data |
+| `balanced` (default) | predicted quality minus 0.08 per doubling of the wait against the fastest model, minus 0.02 per reference second beyond 15 s |
 | `accurate` | highest predicted correctness, penalising uncertain predictions |
 | `deep` | completeness and reasoning depth: Qwen3-4B with thinking on |
 
 Every answer shows the selected model, the predicted quality and latency of every model, a one-line
 reason, and (with `--vs-basic`) what plain topic routing would have chosen.
 
-**How balanced prices waiting.** The shipped rule charges a fixed amount of quality per second
-(q − λ·t, λ = 0.017 at the knee). It can instead charge per *doubling* of the wait against the fastest
+**How balanced prices waiting.** Balanced used to charge a fixed amount of quality per second
+(q − λ·t, λ = 0.017 at the knee). It now charges per *doubling* of the wait against the fastest
 model, q − κ·log₂(t / t_fastest), which makes the same choices on any machine speed, optionally plus a
 per-second cost beyond a threshold (`build.Recipe.balanced`). On 4,479 validation questions
 (`reports/balanced_tradeoff/`, ** p < 0.01):
@@ -29,7 +29,7 @@ per-second cost beyond a threshold (`build.Recipe.balanced`). On 4,479 validatio
 | κ = 0.10 + 0.01 per second beyond 15 s | −0.030\*\* | 9.0 / 18.1 / 6.1 | 5% / 28% |
 
 Each rule wins on its own yardstick: per doubling is about 0.02 better at equal geometric-mean time,
-per second about 0.035 better at equal mean time and with shorter long waits.
+per second about 0.035 better at equal mean time and with shorter long waits. **Shipped (the user's choice):** κ = 0.08 per doubling + 0.02 per second beyond 15 s, picked after looking at validation (13 settings); on the never-used datasets (held out, 3,335 questions) it is −0.011\*\* [−0.017, −0.006] against the old rule, 0.4 s faster on average, same p90, Qwen3-4B 28% → 24% (`reports/balanced_tradeoff/decision.md`).
 
 Everything runs locally: no paid APIs, no cloud services, no keys. Larger models were used only
 offline, to grade the training data.

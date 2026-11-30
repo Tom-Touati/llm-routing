@@ -50,8 +50,9 @@ class Recipe:
     gate_modes: tuple = ("fast", "balanced", "accurate", "deep")
     inner_seed: int = 14
     val_share: float = 0.18
-    balanced: dict | None = None                  # None: knee in seconds (shipped); {"time_curve": "log_ratio",
-                                                  # "per_doubling": k[, "lam": l, "beyond_s": s]}: a stated rule
+    # balanced: q - 0.08 log2(t / t_fastest) - 0.02 per reference second beyond 15 s (None: the knee in seconds)
+    balanced: dict | None = field(default_factory=lambda: {"time_curve": "log_ratio", "per_doubling": 0.08,
+                                                           "lam": 0.02, "beyond_s": 15.0})
 
 
 def risk_model(router: QualityRouter) -> QualityRouter:

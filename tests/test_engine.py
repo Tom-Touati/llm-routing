@@ -76,7 +76,10 @@ def test_relative_timing_keeps_choices_on_a_slower_machine(artifact, tmp_path):
     absolute = engine(timing="absolute")
     bal = absolute.modes["balanced"]
     if bal.time_curve == "log_ratio":          # scale-free: the same per-doubling setting on any machine
-        assert bal.per_doubling == relative.modes["balanced"].per_doubling and "lam" not in cal["absolute_modes"]["balanced"]
+        ref = relative.modes["balanced"]
+        assert bal.per_doubling == ref.per_doubling
+        if ref.lam > 0:                         # the seconds part moves to this machine's seconds
+            assert abs(bal.lam - ref.lam / cal["speed_factor"]) < 1e-9 and abs(bal.beyond_s - ref.beyond_s * cal["speed_factor"]) < 1e-9
     else:
         assert bal.lam == cal["absolute_modes"]["balanced"]["lam"]
 
