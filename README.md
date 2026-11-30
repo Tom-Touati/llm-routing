@@ -400,11 +400,14 @@ its disk: the fresh-test-3 ablations above ran on them, and the pre-registered s
   matched speed it only equals the router on the fresh test and loses on unseen datasets.
 
 **Known gaps from the last demo runs:** (1) a bare unknown term such as "taverna" is answered rather than
-questioned: before the simple-request gate it went to Qwen3-4B through the unfamiliar fallback (×1.15) and the 4B made
-up an answer ("Taverna is a data integration platform…") that the answer checks passed; it now goes to the coder
-model, and the risk of a made-up answer remains. Next: a "short unknown term → ask what is meant" path and the
-fallback weight (×1.0 / ×1.05). (2) The simple-request gate takes some medium explanations for very simple
-("explain how transformers use attention"). (3) The per-doubling price of waiting can be too time-averse when the
+questioned: before the simple-request gate it went to Qwen3-4B because the router predicted a quality gap (it was
+not flagged as unfamiliar), and the 4B made up an answer ("Taverna is a data integration platform…") that the answer
+checks passed; it now goes to the coder model, and the risk of a made-up answer remains. Next: a "short unknown
+term → ask what is meant" path. (2) The simple-request gate flags short out-of-distribution inputs at P ≈ 100%
+("taverna", "toaster oven") and some medium explanations ("explain how transformers use attention"), so the demo
+now sends most short messages to qwen2.5-coder-1.5b. The detector was checked on benchmark questions (0.4% false
+alarms) and matched medium requests (0/17), not on real chat traffic; the realistic-conversations round, still
+running, is that check. (3) The per-doubling price of waiting can be too time-averse when the
 0.6B's answer is very short: the √2 proof goes to the 0.6B at a predicted −0.25; overall the new rule costs
 −0.011\*\* on the held-out never-used datasets ([reports/balanced_tradeoff/decision.md](reports/balanced_tradeoff/decision.md)). (The demo's first-letter glitch, a stray ESC
 from the Windows terminal after Enter, is fixed: the CLI strips it.)
