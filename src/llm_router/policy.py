@@ -31,6 +31,7 @@ class ModeConfig:
                                    # log2(seconds / fastest model's seconds): the same choices on any machine speed)
     per_doubling: float = 0.0      # log_ratio: quality given up at most for each doubling of the wait
     beyond_s: float = 0.0          # log_ratio: plus lam per second of the wait beyond this many seconds (lam = 0: none)
+    max_gap: float | None = None   # quality guard: never a model predicted more than this below the best allowed one
     allowed_arms: list[str] | None = None   # None = all non-deep arms (deep mode: all arms)
     notes: str = ""
 
@@ -93,12 +94,23 @@ def utility(mode: ModeConfig, pred: Prediction, lat: np.ndarray) -> np.ndarray:
     raise ValueError(mode.kind)
 
 
+def within_gap(mode: ModeConfig, q: np.ndarray, mask: np.ndarray | None = None) -> np.ndarray:
+    """(n, A) True where a model passes the quality guard (predicted within max_gap of the best allowed model)."""
+    q = np.asarray(q, float)
+    if mode.max_gap is None:
+        return np.ones(q.shape, bool)
+    allowed = q if mask is None else np.where(np.asarray(mask, bool)[None, :], q, -np.inf)
+    return q >= allowed.max(axis=1, keepdims=True) - mode.max_gap - 1e-12
+
+
 def decide(mode: ModeConfig, pred: Prediction, lat: np.ndarray, mask: np.ndarray | None = None) -> np.ndarray:
     if mode.kind == "economy" and mask is not None:     # "the best model" means the best allowed one
         pred = replace(pred, q=np.where(mask[None, :], pred.q, -np.inf))
     u = utility(mode, pred, lat)
     if mask is not None:
         u = np.where(mask[None, :], u, -np.inf)
+    if mode.max_gap is not None:
+        u = np.where(within_gap(mode, pred.q, mask), u, -np.inf)
     # Ties (common for table-based routers) go to the faster arm.
     u = u - 1e-9 * lat
     return np.argmax(u, axis=1)

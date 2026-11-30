@@ -70,10 +70,12 @@ def fit_modes(router: QualityRouter, val: RouterData, pool: Pool, fast_budget_s:
         k, lam, beyond = float(balanced["per_doubling"]), float(balanced.get("lam", 0.0)), float(balanced.get("beyond_s", 0.0))
         extra = f" + {lam:.2f} per second beyond {beyond:.0f}s" if lam > 0 else ""
         balanced = ModeConfig("balanced", "tradeoff", time_curve="log_ratio", per_doubling=k, lam=lam, beyond_s=beyond,
+                              max_gap=balanced.get("max_gap"),
                               notes=f"stated rule: give up at most {k:.2f} quality per doubling of the wait{extra} "
                                     f"(knee in seconds would be lam = {lam_bal:.4f})")
     else:
-        balanced = ModeConfig("balanced", "tradeoff", lam=lam_bal, notes="knee of validation curve")
+        balanced = ModeConfig("balanced", "tradeoff", lam=lam_bal, max_gap=(balanced or {}).get("max_gap"),
+                              notes="knee of validation curve")
     return {"fast": fast, "balanced": balanced, "accurate": accurate, "deep": deep}, {"fast_budget_s": budget}
 
 

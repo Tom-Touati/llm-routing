@@ -190,3 +190,30 @@ def test_hybrid_adds_a_seconds_cost_only_beyond_its_threshold():
     q, lat = np.array([[0.4, 0.5, 0.6]]), np.array([[3.0, 12.0, 40.0]])
     want = q - 0.08 * np.log2(slowdown(lat)) - 0.02 * np.array([[0.0, 0.0, 25.0]])
     assert np.allclose(utility(cfg, Prediction(q=q, tokens=np.zeros_like(q)), lat), want)
+
+
+def test_quality_guard_never_picks_a_model_far_below_the_best():
+    from llm_router.policy import ModeConfig, Prediction, decide, within_gap
+    rng = np.random.default_rng(1)
+    q, lat = rng.uniform(0.2, 0.8, (400, 5)), rng.uniform(1, 60, (400, 5))
+    pred = Prediction(q=q, tokens=np.zeros_like(q))
+    cfg = ModeConfig("balanced", "tradeoff", time_curve="log_ratio", per_doubling=0.08, lam=0.02, beyond_s=15.0, max_gap=0.10)
+    c = np.asarray(decide(cfg, pred, lat))
+    assert (q[np.arange(400), c] >= q.max(1) - 0.10 - 1e-9).all()
+    free = np.asarray(decide(ModeConfig("balanced", "tradeoff", time_curve="log_ratio", per_doubling=0.08, lam=0.02,
+                                        beyond_s=15.0), pred, lat))
+    assert (free != c).any() and (q[np.arange(400), free] < q.max(1) - 0.10).any()
+    mask = np.array([True, True, True, True, False])          # the best is taken over allowed models only (masking is separate)
+    assert within_gap(cfg, np.array([[0.5, 0.45, 0.3, 0.2, 0.9]]), mask).tolist() == [[True, True, False, False, True]]
+
+
+def test_engine_explains_when_the_quality_guard_binds(artifact):
+    out, pool, engine = artifact
+    eng = engine()
+    eng.modes["balanced"] = replace(eng.modes["balanced"], max_gap=0.0)        # only the best predicted model is allowed
+    for text in ["write a python function to parse a csv file", "summarise this meeting", "what is 12*7?"]:
+        rq = eng.route(text, "balanced")
+        q = rq.explanation.q
+        assert q[rq.arm] >= max(q[a] for a in q if a in pool.arm_ids) - 1e-9 or rq.explanation.reason.startswith("a message")
+        if any("quality guard" in n for n in rq.notes):
+            assert "not considered" in next(n for n in rq.notes if "quality guard" in n)

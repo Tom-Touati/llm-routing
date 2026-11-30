@@ -20,7 +20,7 @@ import numpy as np
 from ..arms import load_pool
 from ..features import approx_tokens, get_embedder, hand_features
 from ..io_utils import repo_path
-from ..policy import ModeConfig, RouteExplanation, arm_mask, decide, explain, utility
+from ..policy import ModeConfig, RouteExplanation, arm_mask, decide, explain, utility, within_gap
 from ..routers.base import RouterData
 from ..system import RoutingSystem
 from .runner import SYSTEM, ModelRunner
@@ -80,7 +80,15 @@ class RouterEngine:
         mask = arm_mask(cfg, self.arm_ids, self.deep_capable)
         s = system.score(x, mode)
         decision = replace(s.pred, q=s.q)
-        choice = int(s.forced[0]) if s.forced is not None and s.forced[0] >= 0 else int(decide(cfg, decision, s.latency, mask)[0])
+        forced = s.forced is not None and s.forced[0] >= 0
+        choice = int(s.forced[0]) if forced else int(decide(cfg, decision, s.latency, mask)[0])
+        guard_note = None
+        if cfg.max_gap is not None and not forced:
+            free = int(decide(replace(cfg, max_gap=None), decision, s.latency, mask)[0])
+            if free != choice:
+                best = int(np.argmax(np.where(np.asarray(mask, bool), s.q[0], -np.inf)))
+                guard_note = (f"quality guard: {self.arm_ids[free]} (predicted {s.q[0, free]:.2f}) is more than "
+                              f"{cfg.max_gap:.2f} below the best ({self.arm_ids[best]}, {s.q[0, best]:.2f}), so not considered")
         small_talk = False
         if system.no_task is not None and mode == requested and system.no_task.arm in self.arm_ids:
             p_none = float(system.no_task.probability(x)[0])
@@ -97,9 +105,16 @@ class RouterEngine:
                 k = self.arm_ids.index(arm) if arm in self.arm_ids else -1
                 # only ever a cheaper answer: the policy's model must be allowed and predicted no slower than the choice
                 if k >= 0 and mask[k] and s.latency[0, k] <= s.latency[0, choice] + 1e-9:
-                    very_simple = True
-                    choice = self.arm_ids.index(arm)
-                    notes.append(system.simple.note(p_simple, use_case, arm))
+                    gap = cfg.max_gap if cfg.max_gap is not None else system.simple.max_gap
+                    if gap is None or within_gap(replace(cfg, max_gap=gap), s.q, mask)[0, k]:
+                        very_simple = True
+                        choice = self.arm_ids.index(arm)
+                        notes.append(system.simple.note(p_simple, use_case, arm))
+                    elif k != choice:
+                        notes.append(f"very simple request (P = {p_simple:.0%}), but {arm}'s predicted quality is more than "
+                                     f"{gap:.2f} below the best: {mode}'s own choice stands")
+        if guard_note and not small_talk and not very_simple:
+            notes.append(guard_note)
         rule = system.short_rule
         rule_hit = None
         if (rule is not None and not small_talk and not very_simple and mode == requested and mode in rule.applies_to

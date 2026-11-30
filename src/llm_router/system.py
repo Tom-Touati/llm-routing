@@ -175,6 +175,9 @@ class SimpleRequestGate:
         self.close = float(cfg.get("close", 0.05))
         self.reference = cfg.get("reference_arm", "qwen3-4b")
         self.evidence = cfg.get("evidence_by_use_case", {})
+        # optional quality guard on the override (simple.json "max_gap"; None = off): its model must be predicted within
+        # max_gap of the best allowed model; the mode's own max_gap, when set, takes precedence
+        self.max_gap = None if cfg.get("max_gap") is None else float(cfg["max_gap"])
 
     @classmethod
     def load(cls, art: Path) -> "SimpleRequestGate | None":
