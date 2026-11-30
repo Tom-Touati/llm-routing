@@ -79,16 +79,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=["scale", "ood"])
     ap.add_argument("--B", type=int, default=2000)
+    ap.add_argument("--no-wave3", action="store_true", help="ood only: prereg_ood amendment 1 (third-wave labels lost)")
     a = ap.parse_args()
+    if a.no_wave3 and a.what != "ood":
+        sys.exit("--no-wave3 applies to the ood test only (reports/prereg_ood.md, amendment 1)")
     prereg = {"scale": "reports/prereg_scale.md", "ood": "reports/prereg_ood.md"}[a.what]
     guard(prereg)
     t0 = time.time()
     pool = load_pool(arm_ids=MAIN)
     d1, d2, s2 = FT.load_all(pool)
     split = json.loads((ROOT / "data" / "more_split.json").read_text())
-    w3ids, chunks = wave3_ids()
-    d3 = load_set(pool, ROOT / "data" / "benchmark_more.jsonl", ROOT / "runs" / "labels_wave3", w3ids)
-    s3 = np.array([split[i] for i in d3.ids])
+    if a.no_wave3:
+        w3ids, chunks, d3, s3 = [], [], None, None
+    else:
+        w3ids, chunks = wave3_ids()
+        d3 = load_set(pool, ROOT / "data" / "benchmark_more.jsonl", ROOT / "runs" / "labels_wave3", w3ids)
+        s3 = np.array([split[i] for i in d3.ids])
     if a.what == "scale":
         if len(w3ids) < 4000:
             sys.exit(f"only {len(w3ids)} third-wave prompts complete by {CUTOFF}: the test is not run (prereg_scale.md)")
@@ -96,7 +102,7 @@ def main():
         test = d3.subset(np.flatnonzero(s3 == "fresh_test"))
         strata_name = "use_case"
     else:
-        train = concat_data(concat_data(d1, d2), d3.subset(np.flatnonzero(s3 == "train")))
+        train = concat_data(d1, d2) if a.no_wave3 else concat_data(concat_data(d1, d2), d3.subset(np.flatnonzero(s3 == "train")))
         test = load_set(pool, ROOT / "data" / "reserve" / "reserve_ood.jsonl", ROOT / "runs" / "labels_ood")
         strata_name = "source"
     keep = ~FT.near_dup_to(train.emb, test.emb)

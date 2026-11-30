@@ -34,11 +34,12 @@ class Corpus:
         w1, _ = build_router_data(pool, arm_ids, embedder=embedder)
         w2, _ = build_router_data(pool, arm_ids, bench=more, label_dir=str(repo_path("runs", "labels_more")),
                                   quality_source="auto_only", embedder=embedder)
-        w3, _ = build_router_data(pool, arm_ids, bench=more, label_dir=str(repo_path("runs", "labels_wave3")),
-                                  quality_source="auto_only", embedder=embedder)
-        w3 = w3.subset(np.flatnonzero(~np.isin(w3.ids, w2.ids)))
-        return cls({"wave 1": w1, "wave 2": w2, "wave 3": w3},
-                   json.loads(repo_path("data", "more_split.json").read_text()))
+        waves = {"wave 1": w1, "wave 2": w2}
+        if (repo_path("runs", "labels_wave3") / f"{arm_ids[0]}.jsonl").exists():
+            w3, _ = build_router_data(pool, arm_ids, bench=more, label_dir=str(repo_path("runs", "labels_wave3")),
+                                      quality_source="auto_only", embedder=embedder)
+            waves["wave 3"] = w3.subset(np.flatnonzero(~np.isin(w3.ids, w2.ids)))
+        return cls(waves, json.loads(repo_path("data", "more_split.json").read_text()))
 
     def part(self, wave: str, part: str) -> RouterData:
         d = self.waves[wave]
@@ -47,10 +48,13 @@ class Corpus:
     def all(self) -> RouterData:
         return concat(list(self.waves.values()))
 
-    def holdout(self) -> tuple[RouterData, RouterData]:
-        """(everything except fresh test 3, fresh test 3)"""
-        return (concat([self.waves["wave 1"], self.waves["wave 2"], self.part("wave 3", "train")]),
-                self.part("wave 3", "fresh_test"))
+    def holdout(self, test: str = "fresh3") -> tuple[RouterData, RouterData]:
+        """(training data, test) for fresh test 3 (third-wave fresh_test; trained on everything else) or the
+        original fresh test (second-wave fresh_test; trained on wave 1 and second-wave train)."""
+        if test == "fresh3":
+            return (concat([self.waves["wave 1"], self.waves["wave 2"], self.part("wave 3", "train")]),
+                    self.part("wave 3", "fresh_test"))
+        return concat([self.waves["wave 1"], self.part("wave 2", "train")]), self.part("wave 2", "fresh_test")
 
 
 def concat(parts: list[RouterData]) -> RouterData:

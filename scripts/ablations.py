@@ -2,8 +2,9 @@
 
   python scripts/ablations.py [--B 1000]   -> reports/ablations/results.{md,json}
 
-Everything is trained exactly as scripts/build_artifact.py builds the shipped artifact, but without fresh test 3,
-and scored on fresh test 3 (third-wave questions never used for training or tuning; near-duplicates of training
+Everything is trained exactly as scripts/build_artifact.py builds the shipped artifact, but without the test set,
+and scored on it: fresh test 3 by default, or with --test fresh the second-wave fresh test (trained on wave 1 and
+second-wave train). Test questions are never used for training or tuning; near-duplicates of training
 questions removed). Each variant is a RoutingSystem (llm_router/system.py), the same object the demo routes with.
 
 Metrics: path AUC (mean quality over every latency budget between the fastest and the slowest single model), and
@@ -57,9 +58,9 @@ class Variant:
 
 
 class AblationStudy:
-    def __init__(self, corpus: Corpus, pool, smoke: bool = False):
-        self.pool = pool
-        train, test = corpus.holdout()
+    def __init__(self, corpus: Corpus, pool, test: str = "fresh3", smoke: bool = False):
+        self.pool, self.test_name = pool, test
+        train, test = corpus.holdout(test)
         if smoke:                                   # plumbing check: small subsamples
             rng = np.random.default_rng(0)
             train = train.subset(np.sort(rng.choice(len(train), 3000, replace=False)))
@@ -157,8 +158,10 @@ class AblationStudy:
             ("gate: send flagged questions to Qwen3-4B", "gate fallback", dict(fallback="heavy")),
             ("gate flags 20% of familiar questions", "gate threshold", dict(flag_familiar=0.20)),
             ("router trained on wave 1 only", "training data", dict(router=subset_router([waves["wave 1"]]))),
-            ("router trained on waves 1-2", "training data", dict(router=subset_router([waves["wave 1"], waves["wave 2"]]))),
         ]
+        if "wave 3" in waves:
+            spec.append(("router trained on waves 1-2", "training data",
+                         dict(router=subset_router([waves["wave 1"], waves["wave 2"]]))))
         for sp in ("va", "test"):
             c = self.fit[sp]
             b = c["basic"].clone()
@@ -235,7 +238,7 @@ class AblationStudy:
                 r[f"d_{key}_p"] = p_two_sided(d) if r["name"] != "shipped system" else 1.0
         singles = C.single_arm_policies(t.Q, t.L, t.arm_ids).means()
         plots["single models"] = {a: [float(singles[0][k]), float(singles[1][k])] for k, a in enumerate(t.arm_ids)}
-        return {"n_train": len(self.train), "n_test": len(t), "B": B, "cluster_config": self.ours_cfg.name,
+        return {"test": self.test_name, "n_train": len(self.train), "n_test": len(t), "B": B, "cluster_config": self.ours_cfg.name,
                 "latency_range_s": [lo, hi], "rows": rows, "curves": plots}
 
 
@@ -243,7 +246,8 @@ def write_report(res: dict) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(res, indent=2))
     L = ["# Ablations: every moving part of the shipped system", "",
-         f"Trained as the shipped artifact but without fresh test 3 ({res['n_train']:,} questions), scored on fresh test 3 "
+         f"Trained as the shipped artifact but without the test set ({res['n_train']:,} questions), scored on "
+         f"{'fresh test 3' if res.get('test', 'fresh3') == 'fresh3' else 'the second-wave fresh test'} "
          f"({res['n_test']:,} questions never used for training or tuning). Router: {res['cluster_config']}. "
          f"Paired stratified bootstrap, B = {res['B']}; differences are variant minus shipped; * p < 0.05, ** p < 0.01.", "",
          "Path AUC = mean quality over every latency budget between the fastest and the slowest single model (higher is "
@@ -266,11 +270,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--B", type=int, default=1000)
     ap.add_argument("--smoke", action="store_true", help="small subsamples, B=20, nothing written")
+    ap.add_argument("--test", choices=["fresh3", "fresh"], default="fresh3",
+                    help="fresh3: third-wave fresh test; fresh: the second-wave fresh test (waves 1-2 only)")
     a = ap.parse_args()
     t0 = time.time()
     pool = load_pool(arm_ids=ARMS)
     corpus = Corpus.load(pool, ARMS, (EMBEDDER["name"], EMBEDDER["backend"]))
-    res = AblationStudy(corpus, pool, smoke=a.smoke).run(20 if a.smoke else a.B)
+    res = AblationStudy(corpus, pool, a.test, smoke=a.smoke).run(20 if a.smoke else a.B)
     if not a.smoke:
         write_report(res)
     print(f"done in {time.time() - t0:.0f}s -> {OUT}")

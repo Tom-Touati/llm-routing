@@ -41,3 +41,10 @@ RouteLLM found routers near random outside their training distribution. This tes
 
 ## Expected
 Smaller gains than in distribution, possibly none. A null or negative result is informative, and will be reported.
+
+## Amendment 1 (2026-11-30, about 04:05 UTC; the test has not been run and no analysis has read a reserve label)
+The GPU box that held the third-wave labels was reclaimed (spot instance) at about 03:28 UTC, before this test ran;
+those labels were never copied anywhere else. Independently of any result, the training set becomes every first-wave
+and second-wave labelled prompt (no third-wave prompt). Everything else is unchanged: candidate `fine_resid_knn`,
+rival `topic_trained`, metric, statistic, decision rule and secondaries. The run is `scripts/heldout_test.py ood
+--no-wave3`.
