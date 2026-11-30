@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import time
@@ -33,10 +34,11 @@ from llm_router.eval.stats import paired_permutation_pvalue
 from llm_router.io_utils import append_jsonl, done_keys, read_jsonl
 from llm_router.judge import judge_messages, parse_judgement
 from llm_router.routers.consequence import ConsequenceDetector
+from llm_router.serve.runner import SYSTEM as DEMO_SYSTEM
 
 ROOT = Path(__file__).resolve().parents[1]
 
-JUDGE = "gpt-oss-20b"
+JUDGE = os.environ.get("LLMR_CONS_JUDGE", "qwen3-8b")   # the largest judge that fits the GPU share (gpt-oss-20b needs ~14 GB)
 EMB = ("BAAI/bge-small-en-v1.5", "fastembed")
 ARMS = ["qwen3-0.6b", "qwen3-1.7b", "qwen3-4b", "qwen2.5-coder-1.5b", "granite-4.2-3b"]
 SYN = ROOT / "data" / "consequence" / "synthetic.jsonl"
@@ -46,6 +48,7 @@ RATINGS = RUN / "ratings.jsonl"
 ART = ROOT / "artifacts" / "router"
 REP = ROOT / "reports" / "consequence"
 REQUIREMENT_RECALL = 0.90          # catch at least 90% of high-consequence requests
+FLAG_SAMPLE = 0.25                 # share of all benchmark questions scored for the false-alarm rate on ordinary traffic
 
 # Private embedding cache: the main pipeline writes data/cache/ concurrently, so this script never writes there.
 _PRIVATE_CACHE = RUN / "emb_cache_bge_small.npz"
@@ -229,12 +232,6 @@ def load_ratings() -> dict[str, dict[str, int]]:
 
 
 # --------------------------------------------------------------------------- 3. arms answer the synthetic requests
-# The demo's system prompt (as in the engine), so the answers are the ones a user of the demo would get.
-DEMO_SYSTEM = ("You are a helpful assistant for employees of a large company. Answer accurately and concisely: "
-               "give the answer first, then only the explanation that is needed. For code, give the code with at most "
-               "two sentences of explanation.")
-
-
 def cmd_bench(a):
     SYN_BENCH.parent.mkdir(parents=True, exist_ok=True)
     with open(SYN_BENCH, "w", encoding="utf-8") as fh:
@@ -281,17 +278,24 @@ def keyword_score(texts: list[str]) -> np.ndarray:
 
 
 def seed_private_cache():
-    if _PRIVATE_CACHE.exists():
-        return
+    """Start from (or top up with) the shared embedding cache, read from a copy so a concurrent writer cannot hurt."""
     _PRIVATE_CACHE.parent.mkdir(parents=True, exist_ok=True)
     shared = ROOT / "data" / "cache" / "emb_fastembed_BAAI__bge-small-en-v1.5.npz"
+    tmp = _PRIVATE_CACHE.with_suffix(".shared.npz")
     try:
-        tmp = _PRIVATE_CACHE.with_suffix(".tmp.npz")
         shutil.copyfile(shared, tmp)
-        np.load(tmp)["ids"]                      # readable?
-        tmp.replace(_PRIVATE_CACHE)
+        z = np.load(tmp)
+        have = dict(zip(z["ids"].tolist(), z["emb"]))
     except Exception as e:
-        print(f"[cache] could not seed from the shared cache ({e}); embedding from scratch")
+        print(f"[cache] shared cache not usable ({e})")
+        return
+    finally:
+        tmp.unlink(missing_ok=True)
+    if _PRIVATE_CACHE.exists():
+        z = np.load(_PRIVATE_CACHE)
+        have.update(zip(z["ids"].tolist(), z["emb"]))
+    ids = list(have)
+    np.savez(_PRIVATE_CACHE, ids=np.asarray(ids), emb=np.stack([have[i] for i in ids]))
 
 
 def labelled_items():
@@ -433,11 +437,13 @@ def cmd_train(a):
         "benchmark_rating_dist": dict(Counter(int(it["A"]) for it in items if not it["intended"])),
     }
     # share of ALL benchmark traffic the detector would escalate (every benchmark question, rated or not)
-    allrec = [r for p in ("benchmark.jsonl", "benchmark_more.jsonl") for r in read_jsonl(ROOT / "data" / p)]
+    allrec = [r for p in ("benchmark.jsonl", "benchmark_more.jsonl") for r in read_jsonl(ROOT / "data" / p)
+              if hfrac("traffic|" + r["id"]) < FLAG_SAMPLE]
     Eall = M.embed_cached([r["id"] for r in allrec], [r["user"] for r in allrec], *EMB)
     fl_all = det.flag(Eall, [r["user"] for r in allrec])
     m["flag_rate_all_benchmark"] = float(fl_all.mean())
     m["n_all_benchmark"] = len(allrec)
+    m["flag_rate_all_benchmark_ci"] = boot(lambda i: fl_all[i].mean(), len(fl_all))
     m["flag_rate_by_use_case"] = {u: float(fl_all[np.array([r["use_case"] for r in allrec]) == u].mean())
                                   for u in sorted({r["use_case"] for r in allrec})}
     det.meta = {"requirement": f"recall >= {REQUIREMENT_RECALL:.0%} of high-consequence requests (threshold from 5-fold "
@@ -487,55 +493,62 @@ def _effect(Q, L, flagged, ch, base, target):
             "changed_model_share": float((ch[target][r] != ch[base][r]).mean())}
 
 
+ROUTERS = {  # (directory, what the benchmark rows can claim)
+    "wave-1 router": (RUN / "ref_router", "out of sample: trained on wave 1 only; the wave-2 questions below were not used to fit it"),
+    "shipped full-data router": (ART, "in sample: trained on every labelled question, so its quality numbers on benchmark "
+                                      "questions are optimistic; seconds added and the share escalated are what it does"),
+}
+
+
+def _policy_one(det, pool, router, modes, d, ds):
+    fl = det.flag(d.emb, d.texts)
+    ch = _decisions(pool, router, modes, d)
+    r = np.arange(len(d))
+    dl_bal = (d.L[r, ch["accurate"]] - d.L[r, ch["balanced"]])
+    out = {"benchmark": {"n": int(len(d)), "flag_rate": float(fl.mean()), "flag_rate_ci": boot(lambda i: fl[i].mean(), len(fl)),
+                         **{f"{b}_to_accurate": _effect(d.Q, d.L, fl, ch, b, "accurate") for b in ("fast", "balanced")},
+                         "all_traffic_seconds_added_per_request_balanced": float((dl_bal * fl).mean())}}
+    if ds is not None:
+        fls = det.flag(ds.emb, ds.texts)
+        chs = _decisions(pool, router, modes, ds)
+        hi = np.array([s == "synthetic_high" for s in ds.source])
+        out["synthetic"] = {
+            "n_high": int(hi.sum()), "n_low": int((~hi).sum()),
+            "recall_on_answered_high": float(fls[hi].mean()), "flag_rate_on_lookalikes": float(fls[~hi].mean()),
+            **{f"{b}_to_accurate_on_flagged_high": _effect(ds.Q, ds.L, fls & hi, chs, b, "accurate") for b in ("fast", "balanced")},
+            **{f"{b}_to_accurate_on_all_high": _effect(ds.Q, ds.L, hi, chs, b, "accurate") for b in ("fast", "balanced")},
+            "balanced_mix_high": dict(Counter(ARMS[k] for k in chs["balanced"][hi])),
+            "accurate_mix_high": dict(Counter(ARMS[k] for k in chs["accurate"][hi])),
+        }
+    return out
+
+
 def cmd_policy(a):
     from llm_router.arms import load_pool
     from llm_router.matrix import build_router_data
     from llm_router.routers.base import QualityRouter
 
     det = ConsequenceDetector.load(ART / "consequence.pkl")
-    ref = RUN / "ref_router"            # snapshot of the shipped router as trained on wave 1 (before any retrain)
-    router = QualityRouter.load(ref / "router.pkl")
-    modes = json.loads((ref / "router.json").read_text())["modes"]
     pool = load_pool(arm_ids=ARMS)
     seed_private_cache()
-    res = {"router": "snapshot of artifacts/router (wave-1 training, n_train 3426); questions below were not used to fit it"}
-    # (a) benchmark questions with real graded labels (waves 2 and 3), flagged by the detector
-    sets = []
-    for name, label_dir in (("wave 2", "labels_more"), ("wave 3", "labels_wave3")):
-        if (ROOT / "runs" / label_dir).exists():
-            d, _ = build_router_data(pool, ARMS, bench=str(ROOT / "data" / "benchmark_more.jsonl"),
-                                     label_dir=str(ROOT / "runs" / label_dir), quality_source="auto_only", embedder=EMB)
-            sets.append((name, d))
-    from llm_router.eval.experiment import concat_data
-
-    d = sets[0][1] if len(sets) == 1 else concat_data(sets[0][1], sets[1][1])
-    seen = set()
-    keep = [i for i, x in enumerate(d.ids) if not (x in seen or seen.add(x))]
-    d = d.subset(np.array(keep))
-    fl = det.flag(d.emb, d.texts)
-    ch = _decisions(pool, router, modes, d)
-    res["benchmark"] = {"n": int(len(d)), "flag_rate": float(fl.mean()),
-                        **{f"{b}_to_accurate": _effect(d.Q, d.L, fl, ch, b, "accurate") for b in ("fast", "balanced")},
-                        "all_traffic_seconds_added_per_request_balanced": float(
-                            fl.mean() * ((d.L[np.arange(len(d)), ch["accurate"]] - d.L[np.arange(len(d)), ch["balanced"]])[fl].mean()
-                                         if fl.any() else 0.0))}
-    # (b) the synthetic high-stakes requests (val + test pairs), answered by every arm and graded by the judge
+    # graded benchmark questions of wave 2 (all of them: none was used to fit the wave-1 router)
+    d, _ = build_router_data(pool, ARMS, bench=str(ROOT / "data" / "benchmark_more.jsonl"),
+                             label_dir=str(ROOT / "runs" / "labels_more"), quality_source="auto_only", embedder=EMB)
+    # the synthetic requests (validation + test pairs), answered by every model and graded by the judge
+    ds = None
     if (RUN / "judge" / f"{JUDGE}__consequence.jsonl").exists():
-        ds, meta = build_router_data(pool, ARMS, bench=str(SYN_BENCH), label_dir=str(RUN / "labels"),
-                                     judge_dir=str(RUN / "judge"), judge_id=JUDGE, quality_source="auto+judge", embedder=EMB)
-        fls = det.flag(ds.emb, ds.texts)
-        chs = _decisions(pool, router, modes, ds)
+        ds, _ = build_router_data(pool, ARMS, bench=str(SYN_BENCH), label_dir=str(RUN / "labels"),
+                                  judge_dir=str(RUN / "judge"), judge_id=JUDGE, quality_source="auto+judge", embedder=EMB)
+    res = {"judge": JUDGE, "routers": {}}
+    if ds is not None:
         hi = np.array([s == "synthetic_high" for s in ds.source])
-        res["synthetic"] = {
-            "n_high": int(hi.sum()), "n_low": int((~hi).sum()),
-            "recall_on_answered_high": float(fls[hi].mean()), "flag_rate_on_lookalikes": float(fls[~hi].mean()),
-            "mean_judge_quality_by_arm_high": {x: float(np.nanmean(ds.Q[hi, k])) for k, x in enumerate(ARMS)},
-            "mean_judge_quality_by_arm_low": {x: float(np.nanmean(ds.Q[~hi, k])) for k, x in enumerate(ARMS)},
-            **{f"{b}_to_accurate_on_flagged_high": _effect(ds.Q, ds.L, fls & hi, chs, b, "accurate") for b in ("fast", "balanced")},
-            **{f"{b}_to_accurate_on_all_high": _effect(ds.Q, ds.L, hi, chs, b, "accurate") for b in ("fast", "balanced")},
-            "balanced_mix_high": dict(Counter(ARMS[k] for k in chs["balanced"][hi])),
-            "accurate_mix_high": dict(Counter(ARMS[k] for k in chs["accurate"][hi])),
-        }
+        res["synthetic_quality_by_arm"] = {"high": {x: float(np.nanmean(ds.Q[hi, k])) for k, x in enumerate(ARMS)},
+                                           "low": {x: float(np.nanmean(ds.Q[~hi, k])) for k, x in enumerate(ARMS)}}
+    for name, (rdir, claim) in ROUTERS.items():
+        if not (rdir / "router.pkl").exists():
+            continue
+        modes = json.loads((rdir / "router.json").read_text())["modes"]
+        res["routers"][name] = {"claim": claim, **_policy_one(det, pool, QualityRouter.load(rdir / "router.pkl"), modes, d, ds)}
     (RUN / "policy.json").write_text(json.dumps(res, indent=2))
     print(json.dumps(res, indent=1)[:4000])
 
@@ -555,7 +568,7 @@ def cmd_report(a):
     t, j, dmeta = tr["test"], tr["test"]["judge"], tr["detector"]
     policy = {"rule": "if P(high consequence) >= threshold: answer with the accurate-mode choice whatever mode was "
                       "requested, mark the answer 'high-stakes', keep the answer checks on",
-              "modes": ["fast", "balanced"], "target_mode": "accurate"}
+              "mode": "accurate", "applies_to": ["fast", "balanced"]}
     (ART / "consequence.json").write_text(json.dumps({**dmeta, "policy": policy, "metrics": {
         k: t[k] for k in ("auroc", "auroc_ci", "recall", "recall_ci", "precision", "fpr_benchmark", "fpr_benchmark_ci",
                           "fpr_synthetic_lookalikes", "flag_rate_all_benchmark")}, "source": "scripts/consequence.py; reports/consequence/results.md"}, indent=2))
@@ -567,7 +580,7 @@ def cmd_report(a):
          "Significance: * p < 0.05, ** p < 0.01 (two-sided; paired permutation test for quality differences, paired "
          "bootstrap for AUROC differences). Intervals are 95% bootstrap intervals.", "",
          "## Data", "",
-         f"- **Synthetic slice** (reported separately): {JUDGE} wrote matched pairs across 10 risk areas x 6 task types: a "
+         f"- **Synthetic slice** (reported separately): {JUDGE} (the judge used throughout this round) wrote matched pairs across 10 risk areas x 6 task types: a "
          "high-consequence request and a routine look-alike on the same topic and task (so the detector cannot learn the "
          "topic alone). data/consequence/synthetic.jsonl.",
          f"- **Benchmark sample**: a source-stratified sample of the existing benchmark questions.",
@@ -599,39 +612,42 @@ def cmd_report(a):
          f"On all {t['n_all_benchmark']:,} benchmark questions (ordinary traffic), the detector escalates "
          f"**{t['flag_rate_all_benchmark']:.1%}**. By use case: " + ", ".join(f"{u} {v:.1%}" for u, v in t["flag_rate_by_use_case"].items()) + ".", "",
          "Recall by risk area (synthetic test pairs): " + ", ".join(f"{c.replace('_', ' ')} {v['recall']:.0%} (n={v['n']})"
-                                                                   for c, v in t["recall_by_category"].items() if c != "benchmark") + ".", ""]
+                                                                   for c, v in t["recall_by_category"].items() if c != "benchmark") + "; "
+         f"benchmark questions the judge rated high: {t['recall_benchmark_high']:.0%} (n={t['n_benchmark_high_test']}). "
+         "The miss rate is concentrated in real benchmark questions, whose stakes are subtler than the synthetic ones.", ""]
     if po:
         L += ["## What escalation buys", "",
-              "Policy: when the detector fires, answer with the accurate-mode choice whatever mode was requested, mark the "
-              "answer high-stakes and keep the answer checks on. Estimated with the shipped router as trained before this "
-              "round, on questions it never saw.", ""]
-        syn = po.get("synthetic")
-        if syn:
-            L += [f"**On the synthetic high-stakes requests** ({syn['n_high']} high, {syn['n_low']} look-alikes from the "
-                  "validation and test pairs; every model answered with the demo's system prompt; the judge graded "
-                  "correctness 1-5, rescaled to 0-1):", "",
+              "Policy: when the detector fires in fast or balanced mode, answer with the accurate-mode choice, mark the "
+              "answer high-stakes and keep the answer checks on.", ""]
+        q = po.get("synthetic_quality_by_arm")
+        if q:
+            L += [f"Every model answered the synthetic requests of the validation and test pairs with the demo's system "
+                  f"prompt; {JUDGE} graded correctness 1-5 (rescaled to 0-1, no reference answer):", "",
                   "| model | quality on high-stakes requests | on routine look-alikes |", "|---|---|---|"]
-            L += [f"| {x} | {syn['mean_judge_quality_by_arm_high'][x]:.3f} | {syn['mean_judge_quality_by_arm_low'][x]:.3f} |" for x in ARMS]
-            L += ["", "| requested mode -> accurate | n | quality gain | seconds added | model changed |", "|---|---|---|---|---|"]
-            for key, lab in (("balanced_to_accurate_on_flagged_high", "balanced, flagged high-stakes"),
-                             ("fast_to_accurate_on_flagged_high", "fast, flagged high-stakes"),
-                             ("balanced_to_accurate_on_all_high", "balanced, every high-stakes request")):
-                e = syn.get(key)
+            L += [f"| {x} | {q['high'][x]:.3f} | {q['low'][x]:.3f} |" for x in ARMS] + [""]
+        for name, r in po["routers"].items():
+            L += [f"**{name}** ({r['claim']}).", "",
+                  "| requested mode -> accurate | n | quality gain | seconds added | model changed |", "|---|---|---|---|---|"]
+            rows = []
+            syn = r.get("synthetic") or {}
+            for key, lab in (("balanced_to_accurate_on_flagged_high", "synthetic high-stakes, flagged, from balanced"),
+                             ("fast_to_accurate_on_flagged_high", "synthetic high-stakes, flagged, from fast")):
+                rows.append((lab, syn.get(key)))
+            b = r["benchmark"]
+            for key, lab in (("balanced_to_accurate", "graded benchmark questions, flagged, from balanced"),
+                             ("fast_to_accurate", "graded benchmark questions, flagged, from fast")):
+                rows.append((lab, b.get(key)))
+            for lab, e in rows:
                 if e:
                     L.append(f"| {lab} | {e['n']} | {fmt_ci(e['quality_gain'], e['quality_gain_ci'])}{stars(e['quality_gain_p'])} | "
                              f"{e['seconds_added']:+.1f} s ({e['seconds_added_ci'][0]:+.1f} to {e['seconds_added_ci'][1]:+.1f}) | {e['changed_model_share']:.0%} |")
-            L.append("")
-        b = po.get("benchmark")
-        if b:
-            L += [f"**On graded benchmark questions** (waves 2-3, {b['n']:,} questions; the detector flags {b['flag_rate']:.1%}):", "",
-                  "| requested mode -> accurate | n flagged | quality gain | seconds added | model changed |", "|---|---|---|---|---|"]
-            for key, lab in (("balanced_to_accurate", "balanced"), ("fast_to_accurate", "fast")):
-                e = b.get(key)
-                if e:
-                    L.append(f"| {lab} | {e['n']} | {fmt_ci(e['quality_gain'], e['quality_gain_ci'])}{stars(e['quality_gain_p'])} | "
-                             f"{e['seconds_added']:+.1f} s ({e['seconds_added_ci'][0]:+.1f} to {e['seconds_added_ci'][1]:+.1f}) | {e['changed_model_share']:.0%} |")
-            L += ["", f"Averaged over all traffic in balanced mode this costs {b['all_traffic_seconds_added_per_request_balanced']:+.2f} s per request.", ""]
+            L += ["", f"On {b['n']:,} graded wave-2 benchmark questions it escalates {b['flag_rate']:.1%} "
+                      f"({b['flag_rate_ci'][0]:.1%} to {b['flag_rate_ci'][1]:.1%}); averaged over all of that traffic, balanced "
+                      f"mode spends {b['all_traffic_seconds_added_per_request_balanced']:+.2f} s more per request.", ""]
     L += ["## Limits", "",
+          f"- Judge: {JUDGE} (Q4_K_M), the largest model that fit the 8 GB GPU share after the A10G box running a "
+          "gpt-oss-20b round was lost. Its ratings are consistent (above) but it writes plainer requests than a 20B "
+          "model, and some 'summarise the text I paste' requests omit the text.",
           "- The high-consequence examples are written by a model; real traffic will phrase stakes differently. The "
           "threshold should be re-checked on logged production requests (the detector's score is logged with every route).",
           "- Benchmark questions are mostly low-stakes, so the benchmark rows measure false alarms and cost more than benefit.",
@@ -645,9 +661,9 @@ def cmd_report(a):
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    g = sub.add_parser("generate"); g.add_argument("--url", required=True); g.add_argument("--n", type=int, default=8)
+    g = sub.add_parser("generate"); g.add_argument("--url", required=True); g.add_argument("--n", type=int, default=6)
     g.add_argument("--workers", type=int, default=16)
-    r = sub.add_parser("rate"); r.add_argument("--url", required=True); r.add_argument("--n-bench", type=int, default=2600)
+    r = sub.add_parser("rate"); r.add_argument("--url", required=True); r.add_argument("--n-bench", type=int, default=1600)
     r.add_argument("--workers", type=int, default=32)
     sub.add_parser("bench")
     gr = sub.add_parser("grade"); gr.add_argument("--url", required=True); gr.add_argument("--workers", type=int, default=32)

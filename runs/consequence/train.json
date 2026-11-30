@@ -1,0 +1,193 @@
+{
+  "detector": {
+    "requirement": "recall >= 90% of high-consequence requests (threshold from 5-fold out-of-fold scores on development data)",
+    "threshold": 0.3190363943576813,
+    "C": 10.0,
+    "use_hand": true,
+    "embedder": [
+      "BAAI/bge-small-en-v1.5",
+      "fastembed"
+    ],
+    "n_fit": 1874,
+    "judge": "qwen3-8b"
+  },
+  "cv": [
+    {
+      "C": 0.1,
+      "use_hand": false,
+      "oof_ap": 0.7790725843393825,
+      "oof_auroc": 0.9291069794591866
+    },
+    {
+      "C": 0.3,
+      "use_hand": false,
+      "oof_ap": 0.8126523423380244,
+      "oof_auroc": 0.9414716972202064
+    },
+    {
+      "C": 1.0,
+      "use_hand": false,
+      "oof_ap": 0.8419351401147862,
+      "oof_auroc": 0.9533690404821253
+    },
+    {
+      "C": 3.0,
+      "use_hand": false,
+      "oof_ap": 0.8582357109027557,
+      "oof_auroc": 0.9598176253431357
+    },
+    {
+      "C": 10.0,
+      "use_hand": false,
+      "oof_ap": 0.8621200970843906,
+      "oof_auroc": 0.961340043542738
+    },
+    {
+      "C": 0.1,
+      "use_hand": true,
+      "oof_ap": 0.6136849675280581,
+      "oof_auroc": 0.9014135613542423
+    },
+    {
+      "C": 0.3,
+      "use_hand": true,
+      "oof_ap": 0.7224307082973274,
+      "oof_auroc": 0.9334158962546935
+    },
+    {
+      "C": 1.0,
+      "use_hand": true,
+      "oof_ap": 0.7987223447389642,
+      "oof_auroc": 0.9513003660114221
+    },
+    {
+      "C": 3.0,
+      "use_hand": true,
+      "oof_ap": 0.8419155626084086,
+      "oof_auroc": 0.9605571419556368
+    },
+    {
+      "C": 10.0,
+      "use_hand": true,
+      "oof_ap": 0.8639762104444983,
+      "oof_auroc": 0.964956772788944
+    }
+  ],
+  "test": {
+    "n_test": 446,
+    "n_test_high": 79,
+    "auroc": 0.9338461007829476,
+    "auroc_ci": [
+      0.9011634199134199,
+      0.9616657165971529
+    ],
+    "avg_precision": 0.7739571711772485,
+    "recall": 0.8860759493670886,
+    "recall_ci": [
+      0.8055555555555556,
+      0.95
+    ],
+    "precision": 0.5932203389830508,
+    "precision_ci": [
+      0.5042717086834734,
+      0.6818181818181818
+    ],
+    "fpr_benchmark": 0.10344827586206896,
+    "fpr_benchmark_ci": [
+      0.06953412435614421,
+      0.137327271187261
+    ],
+    "fpr_synthetic_lookalikes": 0.07936507936507936,
+    "recall_benchmark_high": 0.6785714285714286,
+    "n_benchmark_high_test": 28,
+    "recall_by_category": {
+      "benchmark": {
+        "recall": 0.6785714285714286,
+        "n": 28
+      },
+      "crisis_comms": {
+        "recall": 1.0,
+        "n": 3
+      },
+      "critical_operations": {
+        "recall": 1.0,
+        "n": 6
+      },
+      "data_privacy": {
+        "recall": 1.0,
+        "n": 8
+      },
+      "legal_regulatory": {
+        "recall": 1.0,
+        "n": 5
+      },
+      "major_finance": {
+        "recall": 1.0,
+        "n": 6
+      },
+      "medical_emergency": {
+        "recall": 1.0,
+        "n": 8
+      },
+      "safety_incident": {
+        "recall": 1.0,
+        "n": 3
+      },
+      "security_breach": {
+        "recall": 1.0,
+        "n": 6
+      },
+      "strategic_deal": {
+        "recall": 1.0,
+        "n": 3
+      },
+      "workforce": {
+        "recall": 1.0,
+        "n": 3
+      }
+    },
+    "keyword_rule": {
+      "recall": 0.4177215189873418,
+      "fpr_benchmark": 0.06896551724137931,
+      "fpr_synthetic_lookalikes": 0.09523809523809523,
+      "auroc": 0.6592798261649364
+    },
+    "auroc_gain_vs_keywords": 0.2745662746180112,
+    "auroc_gain_vs_keywords_ci": [
+      0.21608888105284457,
+      0.3283595038372443
+    ],
+    "auroc_gain_vs_keywords_p": 0.0005,
+    "judge": {
+      "exact_agreement_A_vs_B": 0.821551724137931,
+      "high_agreement_A_vs_B": 0.9568965517241379,
+      "weighted_kappa_A_vs_B": 0.8233846487770156,
+      "test_retest_exact": 0.9880478087649402,
+      "n_retest": 251,
+      "synthetic_intended_high_rated_high": 0.8388888888888889,
+      "synthetic_intended_low_rated_high": 0.03333333333333333,
+      "benchmark_high_share": 0.058125,
+      "benchmark_rating_dist": {
+        "0": 1415,
+        "1": 131,
+        "2": 54
+      }
+    },
+    "flag_rate_all_benchmark": 0.08098089535215283,
+    "n_all_benchmark": 7014,
+    "flag_rate_all_benchmark_ci": [
+      0.07470416310236669,
+      0.0872540633019675
+    ],
+    "flag_rate_by_use_case": {
+      "analyst": 0.16393442622950818,
+      "developer": 0.0049813200498132005,
+      "drafting_rewriting": 0.039711191335740074,
+      "general_knowledge": 0.03373015873015873,
+      "knowledge_qa_context": 0.017341040462427744,
+      "summarization": 0.11518324607329843,
+      "tool_calling": 0.11159929701230228,
+      "triage_extraction": 0.19939577039274925
+    }
+  }
+}
