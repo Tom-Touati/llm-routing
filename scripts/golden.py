@@ -9,18 +9,17 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+from llm_router.answer_space import NEEDS_GOLDEN
+from llm_router.backends import ServerBackend
+from llm_router.data.graders import grade, strip_thinking
+from llm_router.io_utils import append_jsonl, done_keys, read_jsonl
+from llm_router.labelling.run_generation import messages_for
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from llm_router.answer_space import NEEDS_GOLDEN  # noqa: E402
-from llm_router.backends import ServerBackend  # noqa: E402
-from llm_router.data.graders import grade, strip_thinking  # noqa: E402
-from llm_router.io_utils import append_jsonl, done_keys, read_jsonl  # noqa: E402
-from llm_router.labelling.run_generation import messages_for  # noqa: E402
 
 
 def targets():

@@ -16,17 +16,15 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
 
-import cv_lab  # noqa: E402
-from llm_router.eval import curves as C  # noqa: E402
+import cv_lab
+from llm_router.eval import curves as C
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def auc_of(q, lat, Q, L, lo, hi, w=None):

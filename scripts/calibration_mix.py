@@ -12,18 +12,16 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 from sklearn.isotonic import IsotonicRegression
 
+import cv_lab
+from llm_router.eval import curves as C
+from llm_router.io_utils import read_jsonl
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
-import cv_lab  # noqa: E402
-from llm_router.eval import curves as C  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
 
 FAMS = ["topic_trained", "fine_topic", "fine_resid_knn", "fine_resid_knn_ridgelen", "topic_trained_ridgelen"]
 SCENARIOS = {

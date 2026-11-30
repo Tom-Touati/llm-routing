@@ -18,16 +18,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.io_utils import read_jsonl, write_jsonl  # noqa: E402
+from llm_router.io_utils import read_jsonl, write_jsonl
+
+ROOT = Path(__file__).resolve().parents[1]
 
 D = ROOT / "reports" / "eval_framework" / "demo"
 ARMS = ["qwen3-0.6b", "qwen3-1.7b", "qwen3-4b", "qwen2.5-coder-1.5b", "granite-4.2-3b"]

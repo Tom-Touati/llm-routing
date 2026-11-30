@@ -16,21 +16,19 @@ from __future__ import annotations
 import ast
 import json
 import re
-import sys
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
 
+from llm_router.arms import load_pool
+from llm_router.io_utils import read_jsonl
+from llm_router.matrix import build_router_data
+from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency, utility
+from llm_router.routers.base import QualityRouter
+from llm_router.hallucination import ABSTAIN, calls_of, content_tokens, tools_of
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
-from llm_router.matrix import build_router_data  # noqa: E402
-from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency, utility  # noqa: E402
-from llm_router.routers.base import QualityRouter  # noqa: E402
-sys.path.insert(0, str(ROOT / "scripts"))
-from hallucination import ABSTAIN, calls_of, content_tokens, tools_of  # noqa: E402
 
 ART = ROOT / "artifacts" / "router"
 OUT = ROOT / "reports" / "error_analysis"

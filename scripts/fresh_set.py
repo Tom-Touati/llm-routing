@@ -14,15 +14,14 @@ import argparse
 import hashlib
 import json
 import re
-import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.backends import ServerBackend  # noqa: E402
-from llm_router.io_utils import load_yaml, read_jsonl, write_jsonl  # noqa: E402
+from llm_router.backends import ServerBackend
+from llm_router.io_utils import load_yaml, read_jsonl, write_jsonl
+
+ROOT = Path(__file__).resolve().parents[1]
 
 FRESH_PROMPT = """You are building a test set for an internal AI assistant used by employees of a large company.
 Use case: {desc}

@@ -15,18 +15,15 @@ questions x 4 samples at temperature 0.7 x 5 arms) next to the greedy labels (ru
 from __future__ import annotations
 
 import json
-import sys
-from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 
+import cv_lab
+from llm_router.eval import curves as C
+from llm_router.io_utils import read_jsonl
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
-import cv_lab  # noqa: E402
-from llm_router.eval import curves as C  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
 
 
 def main():

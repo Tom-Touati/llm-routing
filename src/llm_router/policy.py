@@ -97,26 +97,28 @@ class RouteExplanation:
 
 
 def explain(mode: ModeConfig, arm_ids: list[str], pred_row: Prediction, lat_row: np.ndarray, choice: int,
-            mask: np.ndarray | None = None) -> RouteExplanation:
+            mask: np.ndarray | None = None, time_scale: float = 1.0) -> RouteExplanation:
+    """time_scale converts the decision's seconds into the seconds shown (serve/timing.py, relative timing)."""
     q = {a: float(pred_row.q[0, i]) for i, a in enumerate(arm_ids)}
-    lat = {a: float(lat_row[0, i]) for i, a in enumerate(arm_ids)}
+    lat = {a: float(lat_row[0, i]) * time_scale for i, a in enumerate(arm_ids)}
     depth = None if pred_row.depth is None else {a: float(pred_row.depth[0, i]) for i, a in enumerate(arm_ids)}
     chosen = arm_ids[choice]
     allowed = [a for i, a in enumerate(arm_ids) if mask is None or mask[i]]
     best_q = max(allowed, key=lambda a: q[a])
     fastest = min(allowed, key=lambda a: lat[a])
     if mode.kind == "budget":
-        reason = (f"best predicted quality within the {mode.budget_s:.1f}s budget"
-                  if lat[chosen] <= mode.budget_s else "no arm fits the budget, so the fastest one")
+        budget = mode.budget_s * time_scale
+        reason = (f"best predicted quality within the {budget:.1f}s planning budget"
+                  if lat[chosen] <= budget + 1e-9 else "no model fits the budget, so the fastest one")
     elif chosen == best_q and chosen == fastest:
         reason = "highest predicted quality and also the fastest"
     elif chosen == best_q:
-        reason = f"highest predicted quality ({q[chosen]:.2f}); worth the extra latency in '{mode.name}' mode"
+        reason = f"highest predicted quality ({q[chosen]:.2f}), worth the extra time in {mode.name} mode"
     elif chosen == fastest:
         gain = q[best_q] - q[chosen]
-        reason = f"fastest; the best arm ({best_q}) is only {gain:+.2f} better for {lat[best_q] - lat[chosen]:.1f}s more"
+        reason = f"fastest; the best model ({best_q}) is only {gain:+.2f} better for {lat[best_q] - lat[chosen]:.1f}s more"
     else:
-        reason = f"best quality/latency trade-off under '{mode.name}'"
+        reason = f"best quality-for-time trade-off in {mode.name} mode"
     if mode.kind == "depth":
         reason += " (depth-weighted)"
     return RouteExplanation(mode.name, chosen, q, lat, depth, reason)

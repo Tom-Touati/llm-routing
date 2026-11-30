@@ -12,7 +12,7 @@ from __future__ import annotations
 import numpy as np
 from sklearn.neural_network import MLPRegressor
 
-from .base import QualityRouter, RouterData, nan_col_mean
+from .base import QualityRouter, nan_col_mean
 from .baselines import TopicModel, topic_table
 from .tokens import TokenModel
 

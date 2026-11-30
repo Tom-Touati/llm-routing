@@ -31,13 +31,13 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval.experiment import default_specs, run_comparison  # noqa: E402
-from llm_router.matrix import _emb_cache_path, build_router_data  # noqa: E402
-from llm_router.splits import near_duplicates, split_assign  # noqa: E402
+from llm_router.arms import load_pool
+from llm_router.eval.experiment import default_specs, run_comparison
+from llm_router.matrix import _emb_cache_path, build_router_data
+from llm_router.splits import near_duplicates, split_assign
+
+ROOT = Path(__file__).resolve().parents[1]
 
 MAIN_ARMS = ["qwen3-0.6b", "qwen3-1.7b", "qwen3-4b", "qwen2.5-coder-1.5b", "granite-4.2-3b"]
 FAMILIES = ["no_routing", "topic_trained", "topic_gold", "knn", "mf", "mlp", "logreg_emb"]

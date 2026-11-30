@@ -10,11 +10,11 @@ from pathlib import Path
 
 import numpy as np
 
+from llm_router.arms import load_pool
+from llm_router.eval.ratios import default_tau, ratios
+from llm_router.io_utils import read_jsonl
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval.ratios import default_tau, ratios  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
 
 
 def main(path: str):

@@ -13,19 +13,17 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
 
-from llm_router.io_utils import write_jsonl  # noqa: E402
-from llm_router.policy import ModeConfig, arm_mask, decide  # noqa: E402
-from llm_router.routers.base import Prediction  # noqa: E402
+from llm_router.io_utils import write_jsonl
+from llm_router.policy import ModeConfig, arm_mask, decide
+from llm_router.routers.base import Prediction
+
+ROOT = Path(__file__).resolve().parents[1]
 
 OUT = ROOT / "reports" / "eval_framework"
 

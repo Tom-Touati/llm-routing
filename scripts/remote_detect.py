@@ -16,19 +16,18 @@ remote questions caught at p = 5%, 10%, 20%, with the familiar share actually fl
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 from sklearn.covariance import LedoitWolf
 from sklearn.metrics import roc_auc_score
 
+from llm_router.arms import load_pool
+from llm_router.eval.experiment import concat_data
+from llm_router.matrix import build_router_data
+from llm_router.splits import split_assign
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval.experiment import concat_data  # noqa: E402
-from llm_router.matrix import build_router_data  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
 
 OUT = ROOT / "reports" / "remote"
 P = [0.05, 0.10, 0.20]

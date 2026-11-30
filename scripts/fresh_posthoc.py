@@ -12,21 +12,19 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
 
-import fresh_test as FT  # noqa: E402
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval.experiment import concat_data, default_specs, run_comparison  # noqa: E402
-from llm_router.routers.residual import residual_specs  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
+import fresh_test as FT
+from llm_router.arms import load_pool
+from llm_router.eval.experiment import concat_data, default_specs, run_comparison
+from llm_router.routers.residual import residual_specs
+from llm_router.splits import split_assign
+
+ROOT = Path(__file__).resolve().parents[1]
 
 FAMS = ["no_routing", "topic_trained", "topic_trained_knnlen", "topic_trained_ridgelen", "fine_topic",
         "fine_resid_knn", "fine_resid_knn_ridgelen", "cluster", "fine_resid_ridge"]

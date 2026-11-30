@@ -9,15 +9,14 @@ Per dataset (all models pooled): where memorisation concentrates. Bootstrap CI o
 from __future__ import annotations
 
 import json
-import sys
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 
+from llm_router.io_utils import read_jsonl
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from llm_router.io_utils import read_jsonl  # noqa: E402
 
 
 def ci_diff(a, b, B=2000, seed=0):

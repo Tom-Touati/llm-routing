@@ -24,18 +24,17 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import sys
 import time
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.eval.ratios import default_tau, ratios, target_arm  # noqa: E402
-from llm_router.io_utils import read_jsonl, write_jsonl  # noqa: E402
+from llm_router.eval.ratios import default_tau, ratios, target_arm
+from llm_router.io_utils import read_jsonl, write_jsonl
+
+ROOT = Path(__file__).resolve().parents[1]
 
 OUT_ROOT = ROOT / "reports" / "eval_framework"
 MODE_ORDER = [("fast", "economic"), ("balanced",), ("accurate", "performance")]

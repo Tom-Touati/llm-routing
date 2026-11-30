@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -19,8 +18,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def export():
-    sys.path.insert(0, str(ROOT / "src"))
-    sys.path.insert(0, str(ROOT / "scripts"))
     import cv_lab
     from llm_router.routers.routellm_local import strong_wins
 

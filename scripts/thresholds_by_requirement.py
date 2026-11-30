@@ -20,24 +20,22 @@ budget", budget fitted on validation with a safety factor).
 from __future__ import annotations
 
 import json
-import sys
 from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
+from llm_router.hallucination import h_matrix
+from llm_router.arms import load_pool
+from llm_router.eval.experiment import concat_data
+from llm_router.eval.ratios import default_tau
+from llm_router.io_utils import read_jsonl
+from llm_router.matrix import build_router_data
+from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency
+from llm_router.routers.base import QualityRouter
+from llm_router.splits import split_assign
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
-from hallucination import h_matrix  # noqa: E402
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval.experiment import concat_data  # noqa: E402
-from llm_router.eval.ratios import default_tau  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
-from llm_router.matrix import build_router_data  # noqa: E402
-from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency  # noqa: E402
-from llm_router.routers.base import QualityRouter  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
 
 ART = ROOT / "artifacts" / "router"
 OUT = ROOT / "reports" / "thresholds"
@@ -162,7 +160,7 @@ def main():
     for k, v in res["A_small_model_margin"].items():
         md.append(f"| {k} of questions | {v['margin']:.2f} | {v['val_rate']:.1%} | {v['test_rate']:.1%} | "
                   f"{'yes' if v['met_on_test'] else 'no'} | {v['test_quality']:.3f} · {v['test_latency_s']:.1f} |")
-    md += [f"", f"No margin: {res['A_small_model_margin']['<= 10%']['no_margin_test']['rate']:.1%} downgrade errors on the held-out test.", "",
+    md += ["", f"No margin: {res['A_small_model_margin']['<= 10%']['no_margin_test']['rate']:.1%} downgrade errors on the held-out test.", "",
            "## B. Hallucination warning: hallucinations among answers shown without a warning", "",
            "| accepted hallucination rate | risk threshold | warned (validation / held-out) | unwarned hallucination (validation / held-out) | met? | held-out accuracy of unwarned answers |",
            "|---|---|---|---|---|---|"]

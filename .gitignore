@@ -12,3 +12,7 @@ runs/tmp/
 *.pem
 runs/labels_snapshot/
 .hf_cache/
+
+# machine-local timing calibration (llm-router bench)
+artifacts/cpu_profile.local.json
+artifacts/router/local_calibration.json

@@ -8,23 +8,21 @@ Writes reports/eval_framework/decisions/fresh__<family>.jsonl and reports/eval_f
 from __future__ import annotations
 
 import argparse
-import sys
 from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
 
-import fresh_test as FT  # noqa: E402
-from make_decisions import rows_for, shipped_modes  # noqa: E402
-from llm_router.eval.experiment import concat_data, default_specs, tune_family  # noqa: E402
-from llm_router.io_utils import write_jsonl  # noqa: E402
-from llm_router.routers.residual import residual_specs  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
-from llm_router.arms import load_pool  # noqa: E402
+import fresh_test as FT
+from make_decisions import rows_for, shipped_modes
+from llm_router.eval.experiment import concat_data, default_specs, tune_family
+from llm_router.io_utils import write_jsonl
+from llm_router.routers.residual import residual_specs
+from llm_router.splits import split_assign
+from llm_router.arms import load_pool
+
+ROOT = Path(__file__).resolve().parents[1]
 
 OUT = ROOT / "reports" / "eval_framework" / "decisions"
 

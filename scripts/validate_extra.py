@@ -15,26 +15,25 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval import curves as C  # noqa: E402
-from llm_router.eval.stats import ci, stratified_bootstrap_weights  # noqa: E402
-from llm_router.features import Embedder, hand_features  # noqa: E402
-from llm_router.io_utils import read_jsonl, write_jsonl  # noqa: E402
-from llm_router.matrix import build_router_data  # noqa: E402
-from llm_router.modes_fit import evaluate_modes  # noqa: E402
-from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency  # noqa: E402
-from llm_router.routers import ArmMeanRouter  # noqa: E402
-from llm_router.routers.base import QualityRouter, RouterData  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
+from llm_router.arms import load_pool
+from llm_router.eval import curves as C
+from llm_router.eval.stats import ci, stratified_bootstrap_weights
+from llm_router.features import Embedder, hand_features
+from llm_router.io_utils import read_jsonl, write_jsonl
+from llm_router.matrix import build_router_data
+from llm_router.modes_fit import evaluate_modes
+from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency
+from llm_router.routers import ArmMeanRouter
+from llm_router.routers.base import QualityRouter, RouterData
+from llm_router.splits import split_assign
+
+ROOT = Path(__file__).resolve().parents[1]
 
 ART = ROOT / "artifacts" / "router"
 

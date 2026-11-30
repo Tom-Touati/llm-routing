@@ -12,14 +12,13 @@ import argparse
 import json
 import platform
 import subprocess
-import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.arms import load_pool  # noqa: E402
+from llm_router.arms import load_pool
+
+ROOT = Path(__file__).resolve().parents[1]
 
 FILLER = ("The quarterly operations review covered supplier delays, the migration of the billing service, "
           "hiring for the support team, and a proposal to consolidate the analytics dashboards. ") * 40

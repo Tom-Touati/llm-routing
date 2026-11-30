@@ -18,16 +18,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
 
-from llm_router.data import build_benchmark as BB  # noqa: E402
-from llm_router.io_utils import load_yaml, read_jsonl, write_jsonl  # noqa: E402
+from llm_router.data import build_benchmark as BB
+from llm_router.io_utils import load_yaml, read_jsonl, write_jsonl
+
+ROOT = Path(__file__).resolve().parents[1]
 
 AUTO_SOURCES = ["arc_challenge", "banking77", "bfcl_v3_ast", "finqa", "gretel_text_to_sql", "gsm8k", "hotpotqa_distractor",
                 "ifeval", "liquid_structured_extraction", "mbpp", "mmlu", "squad_v1", "squad_v2", "triviaqa_nocontext",

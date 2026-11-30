@@ -23,26 +23,24 @@ shipped mode plus the AUC over all speeds; paired bootstrap CI of the gain over 
 from __future__ import annotations
 
 import json
-import sys
 from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
+from llm_router.arms import load_pool
+from llm_router.eval import curves as C
+from llm_router.eval.experiment import concat_data
+from llm_router.matrix import build_router_data
+from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency
+from llm_router.routers.base import QualityRouter
+from llm_router.splits import split_assign
+from llm_router.eval.ratios import default_tau
+from llm_router.io_utils import read_jsonl
+from llm_router.routers.difficulty import TopicDifficulty
+from remote_detect import Detectors
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval import curves as C  # noqa: E402
-from llm_router.eval.experiment import concat_data  # noqa: E402
-from llm_router.matrix import build_router_data  # noqa: E402
-from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency  # noqa: E402
-from llm_router.routers.base import QualityRouter  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
-from llm_router.eval.ratios import default_tau  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
-from llm_router.routers.difficulty import TopicDifficulty  # noqa: E402
-sys.path.insert(0, str(ROOT / "scripts"))
-from remote_detect import Detectors  # noqa: E402
 
 ART = ROOT / "artifacts" / "router"
 OUT = ROOT / "reports" / "remote"

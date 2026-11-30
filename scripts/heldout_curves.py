@@ -10,19 +10,17 @@ AUC averages over, and each family's AUC: everything measured on the held-out qu
 from __future__ import annotations
 
 import json
-import sys
 from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
+import fresh_test as FT
+from llm_router.arms import load_pool
+from llm_router.eval.experiment import concat_data, default_specs, run_comparison
+from llm_router.splits import split_assign
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
-import fresh_test as FT  # noqa: E402
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval.experiment import concat_data, default_specs, run_comparison  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
 
 
 def main():

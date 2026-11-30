@@ -13,15 +13,14 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
 
+from llm_router.io_utils import read_jsonl
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from llm_router.io_utils import read_jsonl  # noqa: E402
 
 
 def words(t):

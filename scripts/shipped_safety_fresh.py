@@ -15,21 +15,19 @@ from __future__ import annotations
 
 import json
 import os
-import sys
 from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
+from llm_router.hallucination import h_matrix
+from llm_router.arms import load_pool
+from llm_router.io_utils import read_jsonl
+from llm_router.matrix import build_router_data
+from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency
+from llm_router.routers.base import QualityRouter
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
-from hallucination import h_matrix  # noqa: E402
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
-from llm_router.matrix import build_router_data  # noqa: E402
-from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency  # noqa: E402
-from llm_router.routers.base import QualityRouter  # noqa: E402
 
 ART = ROOT / "artifacts" / "router"
 OUT = ROOT / "reports" / "hallucination"

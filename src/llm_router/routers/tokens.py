@@ -19,7 +19,8 @@ class TokenModel:
         with np.errstate(all="ignore"):
             self.global_ = np.nanmedian(self.logT, axis=0)
         self.global_ = np.where(np.isfinite(self.global_), self.global_, np.log1p(200))
-        self.emb = data.emb if self.kind in ("knn", "blend") else None
+        # unit-norm embeddings stored in half precision (the artifact ships them); similarities computed in float32
+        self.emb = data.emb.astype(np.float16) if self.kind in ("knn", "blend") else None
         if self.kind in ("ridge", "blend"):
             from sklearn.linear_model import Ridge
 
@@ -36,7 +37,7 @@ class TokenModel:
         return np.hstack([data.emb, 0.3 * (H - self.hmu_) / self.hsd_, pt])
 
     def _knn_log(self, data):
-        sims = data.emb @ self.emb.T
+        sims = data.emb @ self.emb.T.astype(np.float32)
         k = min(self.k, sims.shape[1])
         nn = np.argpartition(-sims, k - 1, axis=1)[:, :k]
         out = np.empty((len(data), self.logT.shape[1]))
@@ -54,7 +55,7 @@ class TokenModel:
             return np.expm1(np.clip(0.5 * self.ridge_.predict(self._X(data)) + 0.5 * self._knn_log(data), 0, None))
         if self.kind == "mean" or getattr(self, "emb", None) is None:
             return np.tile(np.expm1(self.global_), (n, 1))
-        sims = data.emb @ self.emb.T
+        sims = data.emb @ self.emb.T.astype(np.float32)
         k = min(self.k, sims.shape[1])
         nn = np.argpartition(-sims, k - 1, axis=1)[:, :k]
         out = np.empty((n, self.logT.shape[1]))

@@ -12,19 +12,18 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import sys
 import time
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.data.graders import grade  # noqa: E402
-from llm_router.io_utils import read_jsonl, write_jsonl  # noqa: E402
-from llm_router.serve.engine import RouterEngine  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
+from llm_router.data.graders import grade
+from llm_router.io_utils import read_jsonl, write_jsonl
+from llm_router.serve.engine import RouterEngine
+from llm_router.splits import split_assign
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
@@ -51,7 +50,7 @@ def main():
         rq = eng.route(r["user"], a.mode)
         arm = eng.pool.arm(rq.arm)
         msgs = ([{"role": "system", "content": r["system"]}] if r["system"] else []) + [{"role": "user", "content": r["user"]}]
-        be = eng._backend_for(rq.arm)
+        be = eng.runner.backend(rq.arm)
         t0 = time.time()
         g = be.generate(msgs, max_tokens=arm.max_tokens, temperature=0.0, thinking=arm.thinking)
         wall = time.time() - t0

@@ -14,20 +14,18 @@ bootstrap CI (prompts resampled within use case) of each APGR minus topic_traine
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 
+import cv_lab
+from llm_router.eval.experiment import default_specs, tune_family
+from llm_router.routers.external import load_scores
+from llm_router.routers.residual import residual_specs
+from llm_router.routers.routellm_local import MFRouteLLM, SWRankingRouter, strong_wins
+from llm_router.splits import split_assign
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
-import cv_lab  # noqa: E402
-from llm_router.eval.experiment import default_specs, tune_family  # noqa: E402
-from llm_router.routers.external import load_scores  # noqa: E402
-from llm_router.routers.residual import residual_specs  # noqa: E402
-from llm_router.routers.routellm_local import MFRouteLLM, SWRankingRouter, strong_wins  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
 
 WEAK, STRONG = "qwen3-0.6b", "qwen3-4b"
 GRID = np.linspace(0, 1, 101)

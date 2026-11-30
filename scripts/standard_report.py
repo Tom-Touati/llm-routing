@@ -7,18 +7,16 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 
+import cv_lab
+from llm_router.eval.ratios import default_tau
+from llm_router.eval.standard import report
+from llm_router.io_utils import read_jsonl
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
-import cv_lab  # noqa: E402
-from llm_router.eval.ratios import default_tau  # noqa: E402
-from llm_router.eval.standard import report  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
 
 KEEP = ["no_routing", "topic_trained", "topic_trained_knnlen", "topic_trained_ridgelen", "fine_topic", "fine_resid_knn",
         "fine_resid_knn_ridgelen", "success_add_asym", "success_concat_asym", "qa_resid_aw1_nodens"]

@@ -46,16 +46,11 @@ def fit_modes(router: QualityRouter, val: RouterData, pool: Pool, fast_budget_s:
     # fast: budget with a safety factor on predicted latency
     single_lat = np.nanmean(val.L, axis=0)
     budget = fast_budget_s or float(np.median(single_lat[std_mask]))
-    best_s, best_q = 1.0, -1
-    for s in (1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4):
-        cfg = ModeConfig("fast", "budget", budget_s=budget * s, lam=1e-3)
-        ch = decide(cfg, pred, lat, std_mask)
-        q, l = _realised(ch, val)
-        share = float((l <= budget).mean())
-        if share >= target_share:
-            best_s, best_q = s, q.mean()
+    best_s = 1.0
+    for best_s in (1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4):     # the largest safety factor that keeps the promise
+        ch = decide(ModeConfig("fast", "budget", budget_s=budget * best_s, lam=1e-3), pred, lat, std_mask)
+        if float((_realised(ch, val)[1] <= budget).mean()) >= target_share:
             break
-        best_s = s
     fast = ModeConfig("fast", "budget", budget_s=budget * best_s, lam=1e-3,
                       notes=f"product budget {budget:.2f}s; safety factor {best_s} on predicted latency; target {target_share:.0%} within budget")
 

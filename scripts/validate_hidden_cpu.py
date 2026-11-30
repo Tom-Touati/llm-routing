@@ -9,18 +9,17 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import time
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.features import Embedder  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
-from llm_router.matrix import _emb_cache_path  # noqa: E402
+from llm_router.features import Embedder
+from llm_router.io_utils import read_jsonl
+from llm_router.matrix import _emb_cache_path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def unit(X):

@@ -11,18 +11,16 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import re
-import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+from llm_router.backends import ServerBackend
+from llm_router.data.graders import strip_thinking
+from llm_router.io_utils import append_jsonl, done_keys, read_jsonl
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from llm_router.backends import ServerBackend  # noqa: E402
-from llm_router.data.graders import strip_thinking  # noqa: E402
-from llm_router.io_utils import append_jsonl, done_keys, read_jsonl  # noqa: E402
 
 SYSTEM = ("You compare answers written by different assistants to the same request. Judge which answer best does what "
           "the request asks: correct, complete, and following every format instruction. Ignore length and style unless "

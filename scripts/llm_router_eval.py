@@ -22,20 +22,19 @@ from pathlib import Path
 
 import numpy as np
 
+
+from llm_router.arms import load_pool
+from llm_router.eval import curves as C
+from llm_router.eval.experiment import _path_auc, concat_data, default_specs, router_policies, tune_family
+from llm_router.eval.ratios import default_tau, target_arm
+from llm_router.eval.stats import ci, stratified_bootstrap_weights
+from llm_router.io_utils import read_jsonl
+from llm_router.routers.llm_router import LETTER_ARM, LETTERS, LLMPickRawRouter, llm_specs, load_llm_labels
+from llm_router.splits import split_assign
+
+from fresh_test import MAIN_ARMS, load_all, near_dup_to
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
-
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval import curves as C  # noqa: E402
-from llm_router.eval.experiment import _path_auc, concat_data, default_specs, router_policies, tune_family  # noqa: E402
-from llm_router.eval.ratios import default_tau, target_arm  # noqa: E402
-from llm_router.eval.stats import ci, stratified_bootstrap_weights  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
-from llm_router.routers.llm_router import LETTER_ARM, LETTERS, LLMPickRawRouter, llm_specs, load_llm_labels  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
-
-from fresh_test import MAIN_ARMS, load_all, near_dup_to  # noqa: E402
 
 RIVALS = ["no_routing", "topic_trained", "cluster", "topic_trained_knnlen"]
 # Tokens of the system turn (system prompt via the server's /tokenize + 5 chat-template tokens), the

@@ -10,23 +10,23 @@
     "qwen2.5-coder-1.5b",
     "granite-4.2-3b"
   ],
-  "n_train": 3426,
-  "data_hash": "2321d80fba3c",
+  "n_train": 24879,
+  "data_hash": "2bf2966c380c",
   "modes": {
     "fast": {
       "name": "fast",
       "kind": "budget",
       "lam": 0.001,
-      "budget_s": 4.723122891107882,
+      "budget_s": 5.903903613884852,
       "beta": 1.0,
       "w_depth": 0.5,
       "allowed_arms": null,
-      "notes": "product budget 11.81s; safety factor 0.4 on predicted latency; target 90% within budget"
+      "notes": "product budget 11.81s; safety factor 0.5 on predicted latency; target 90% within budget"
     },
     "balanced": {
       "name": "balanced",
       "kind": "tradeoff",
-      "lam": 0.014555191994613722,
+      "lam": 0.017282428307108643,
       "budget_s": 5.0,
       "beta": 1.0,
       "w_depth": 0.5,
@@ -68,7 +68,7 @@
     "balanced": {
       "name": "balanced",
       "kind": "tradeoff",
-      "lam": 0.014555191994613722,
+      "lam": 0.02052067250647603,
       "budget_s": 5.0,
       "beta": 1.0,
       "w_depth": 0.5,
@@ -103,37 +103,66 @@
     "name": "BAAI/bge-small-en-v1.5",
     "backend": "fastembed"
   },
+  "mode_usage_validation": {
+    "fast": {
+      "qwen3-0.6b": 0.4768921634293369,
+      "qwen3-1.7b": 0.30698816700156284,
+      "qwen3-4b": 0.09979906229068988,
+      "qwen2.5-coder-1.5b": 0.10158517526233535,
+      "granite-4.2-3b": 0.014735432016075016
+    },
+    "balanced": {
+      "qwen3-0.6b": 0.18106720250055816,
+      "qwen3-1.7b": 0.4212993971868721,
+      "qwen3-4b": 0.18240678722929227,
+      "qwen2.5-coder-1.5b": 0.09845947756195579,
+      "granite-4.2-3b": 0.11676713552132173
+    },
+    "accurate": {
+      "qwen3-0.6b": 0.0,
+      "qwen3-1.7b": 0.002455905336012503,
+      "qwen3-4b": 0.8874748827863362,
+      "qwen2.5-coder-1.5b": 0.0,
+      "granite-4.2-3b": 0.11006921187765126
+    },
+    "deep": {
+      "qwen3-0.6b": 0.0,
+      "qwen3-1.7b": 0.0,
+      "qwen3-4b": 0.608841259209645,
+      "qwen2.5-coder-1.5b": 0.0,
+      "granite-4.2-3b": 0.391158740790355
+    }
+  },
+  "source": "scripts/build_artifact.py (waves 1-3)",
   "halluc_penalty": {
     "balanced": 1.0
   },
+  "halluc_warn": 0.18819028305746505,
   "halluc_model": {
-    "n_train": 4865,
-    "n_checkable": 3012,
+    "n_train": 24879,
+    "n_checkable": 15699,
     "rate_by_model": {
-      "qwen3-0.6b": 0.21027560394692071,
-      "qwen3-1.7b": 0.21426146010186758,
-      "qwen3-4b": 0.14711864406779662,
-      "qwen2.5-coder-1.5b": 0.2168796234028245,
-      "granite-4.2-3b": 0.12957046503372383
-    },
-    "source": "scripts/package_halluc.py; label: scripts/hallucination.py"
+      "qwen3-0.6b": 0.20919900692538873,
+      "qwen3-1.7b": 0.20875552091452326,
+      "qwen3-4b": 0.1441400403461964,
+      "qwen2.5-coder-1.5b": 0.2282349913133003,
+      "granite-4.2-3b": 0.13722021906252127
+    }
   },
-  "halluc_warn": 0.18146372698970045,
   "remote": {
     "detector": "local_knn5",
-    "threshold": 2.0432318108100667,
-    "k": 5,
+    "threshold": 1.9935623874520052,
     "flag_familiar": 0.1,
     "heavy_arm": "qwen3-4b",
-    "fallback": "topic_difficulty",
     "heavy_weight": 1.15,
+    "fallback": "topic_difficulty",
+    "k": 5,
     "modes": [
       "fast",
       "balanced",
       "accurate",
       "deep"
     ],
-    "n_reference": 5405,
-    "source": "scripts/package_remote.py; evidence reports/remote/results.md, detectors.md"
+    "n_reference": 24879
   }
 }

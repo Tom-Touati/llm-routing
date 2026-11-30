@@ -28,11 +28,11 @@ from pathlib import Path
 
 import requests
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.io_utils import read_jsonl  # noqa: E402
-from llm_router.routers.llm_router import DIFF_SYSTEM, DIGITS, LETTERS, PICK_SYSTEM, diff_user, pick_user  # noqa: E402
+from llm_router.io_utils import read_jsonl
+from llm_router.routers.llm_router import DIFF_SYSTEM, DIGITS, LETTERS, PICK_SYSTEM, diff_user, pick_user
+
+ROOT = Path(__file__).resolve().parents[1]
 
 PORT = 8095
 IMAGE = "ghcr.io/ggml-org/llama.cpp:server-cuda"

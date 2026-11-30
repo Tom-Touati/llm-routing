@@ -10,18 +10,17 @@ artifact). Deep mode is left out: its thinking arm was not labelled on the fresh
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 
+from llm_router.arms import load_pool
+from llm_router.io_utils import write_jsonl
+from llm_router.matrix import build_router_data
+from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency
+from llm_router.routers.base import QualityRouter
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.io_utils import write_jsonl  # noqa: E402
-from llm_router.matrix import build_router_data  # noqa: E402
-from llm_router.policy import ModeConfig, arm_mask, decide, predicted_latency  # noqa: E402
-from llm_router.routers.base import QualityRouter  # noqa: E402
 
 ART = ROOT / "artifacts" / "router"
 OUT = ROOT / "reports" / "shipped" / "fresh"

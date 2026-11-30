@@ -4,7 +4,7 @@ import json
 import numpy as np
 
 from llm_router.routers.skills import SKILL_TYPES, SkillProfileRouter, load_decomp
-from llm_router.synthetic import USE_CASES, make_synthetic, split_indices
+from llm_router.synthetic import make_synthetic, split_indices
 
 UC_SKILLS = {"developer": ["code"], "analyst": ["arithmetic", "reasoning"], "summarization": ["summary_coverage"],
              "triage_extraction": ["classification", "extraction"], "general_knowledge": ["factual_recall"],

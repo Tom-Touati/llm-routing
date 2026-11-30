@@ -91,12 +91,14 @@ class QualityRouter:
     def fit(self, data: RouterData) -> "QualityRouter":
         self.arm_ids = list(data.arm_ids)
         self._fit_target(data, data.Q)
+        if data.D is not None and np.isfinite(data.D).any():
+            from .tokens import TokenModel
+
+            self._depth_router = self.clone()            # predicts depth only: no lengths, no guard of its own
+            self._depth_router._depth_router, self._depth_router.token_model = None, TokenModel("mean")
+            self._depth_router._fit_target(data, data.D)
         if data.T is not None:
             self.token_model.fit(data)
-        if data.D is not None and np.isfinite(data.D).any():
-            self._depth_router = self.clone()
-            self._depth_router._depth_router = None
-            self._depth_router._fit_target(data, data.D)
         if self.ood_guard:
             self._fit_ood(data)
         return self
@@ -109,9 +111,10 @@ class QualityRouter:
     def _fit_ood(self, data: RouterData, max_ref: int = 20000, seed: int = 0):
         rng = np.random.default_rng(seed)
         idx = rng.choice(len(data), min(len(data), max_ref), replace=False)
-        self.ood_ref_ = data.emb[idx]
-        probe = self.ood_ref_[: min(2000, len(idx))]
-        sims = probe @ self.ood_ref_.T
+        self.ood_ref_ = data.emb[idx].astype(np.float16)   # unit-norm embeddings: half precision is plenty
+        ref = self.ood_ref_.astype(np.float32)
+        probe = ref[: min(2000, len(idx))]
+        sims = probe @ ref.T
         sims[np.arange(len(probe)), np.arange(len(probe))] = -np.inf
         nn = sims.max(axis=1)
         self.ood_s0_ = float(np.quantile(nn, 0.02))
@@ -122,7 +125,7 @@ class QualityRouter:
     def ood_gate(self, data: RouterData) -> np.ndarray | None:
         if not self.ood_guard or not hasattr(self, "ood_ref_"):
             return None
-        maxsim = (data.emb @ self.ood_ref_.T).max(axis=1)
+        maxsim = (data.emb @ self.ood_ref_.T.astype(np.float32)).max(axis=1)
         return 1 / (1 + np.exp(-(maxsim - self.ood_s0_) / self.ood_tau_))
 
     def _ood_fallback(self, data: RouterData) -> np.ndarray:

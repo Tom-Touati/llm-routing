@@ -12,14 +12,13 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
-import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.arms import load_pool  # noqa: E402
+from llm_router.arms import load_pool
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():

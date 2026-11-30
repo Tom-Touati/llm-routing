@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import numpy as np
 from sklearn.cluster import KMeans
-from sklearn.preprocessing import StandardScaler
 
 from .base import QualityRouter, RouterData
 from .baselines import TopicModel, _predict_soft, _soft_logistic, topic_table

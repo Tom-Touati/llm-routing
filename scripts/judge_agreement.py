@@ -11,16 +11,15 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 from scipy.stats import spearmanr
 from sklearn.metrics import cohen_kappa_score, roc_auc_score
 
+from llm_router.io_utils import read_jsonl
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from llm_router.io_utils import read_jsonl  # noqa: E402
 
 JUDGES = ["gpt-oss-20b", "phi-4"]
 DIMS = ["correctness", "completeness", "concision"]

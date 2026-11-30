@@ -26,7 +26,7 @@ git clone <this repo> llm_routing; cd llm_routing
 python -m venv .venv; .\.venv\Scripts\Activate.ps1      # macOS/Linux: source .venv/bin/activate
 pip install -e ".[demo]"
 python scripts/download_models.py        # 5 GGUF files from Hugging Face into models/ (about 7 GB, one-off)
-llm-router bench                         # measures this machine's speed per model (a few minutes)
+llm-router bench                         # this machine's speed per model + timing calibration (a few minutes)
 llm-router run samples/sample_inputs.txt --vs-basic --max-resident 2
 ```
 
@@ -49,15 +49,19 @@ llm-router run questions.txt --route-only --compare-modes         # decisions on
 * Memory, measured on the sample file: `--max-resident 2` (models load on demand, 1–2 s each)
   peaks at **7.5 GB** and took the same total time as `--preload`, which keeps all five models
   loaded and peaks at **14.6 GB**. Use `--max-resident 2` unless the laptop has 24 GB or more.
-* **Calibrate on the machine that runs the demo.** `llm-router bench` measures each model's speed
-  here, writes `artifacts/cpu_profile.json` (used for every latency prediction), then refits the two
-  speed-dependent mode settings on a calibration set shipped in the artifact (`calib.npz`: 1,979
-  labelled questions the router was not trained on): the balanced quality-per-second rate at the
-  knee of this machine's quality-latency curve, and the fast-mode planning budget that keeps "90% of
-  answers within 11.8 s". The quality predictions do not change; only time does. It prints the
-  before and after, and how many answers fit the fast promise here (on a slow machine that can be
-  below 90%; the promise is in seconds, so it is reported, not hidden). `--no-recalibrate` measures
-  speed only. Without `bench`, the shipped settings (fitted on a 3-thread server CPU) are used.
+* **Timing on any laptop.** `llm-router bench` (a few minutes, once per machine) measures each model's
+  speed here and calibrates on a set shipped in the artifact (`calib.npz`: labelled questions the
+  router did not train on). Two timings, chosen per run with `--timing`:
+  - `relative` (default): routing decisions use the reference speed profile the router was evaluated
+    on (`artifacts/cpu_profile.json`), so any laptop, fast or slow, makes the **same choices as the
+    evaluation and uses the models in the same proportions**. `bench` stores one speed factor, and the
+    predicted seconds are shown in this machine's time.
+  - `absolute`: decisions use this machine's own measured speeds, with the two speed-dependent mode
+    settings refitted (balanced: the knee of this machine's quality-time curve; fast: the planning
+    budget for "90% within 11.8 s"). A model that is relatively fast here is used more.
+  `bench` prints the speed factor and the model usage under both timings. It writes only
+  machine-local files (`artifacts/cpu_profile.local.json`, `artifacts/router/local_calibration.json`).
+  Without `bench`, decisions are the same and times are shown in the reference machine's seconds.
 * The prebuilt `llama-cpp-python` CPU wheel needs AVX2. On an older CPU, build it from source
   (`pip install llama-cpp-python --no-binary :all:`), or run llama.cpp's `llama-server` per model
   and pass `--backend server --server-urls urls.json` (`{"model-id": "http://127.0.0.1:8081"}`).
@@ -95,7 +99,7 @@ summaries and classification.
 question ─► embed (bge-small, ONNX, CPU) ─► cluster router: graded past questions near this one
                                              → expected quality and answer length per model
                                                          │
-     CPU speed profile of this machine (llm-router bench)┼─► predicted latency per model
+   CPU speed profile (reference; bench rescales to here)┼─► predicted latency per model
                                                          ▼
                                      routing mode (utility) ─► chosen model ─► llama.cpp on CPU
 ```
@@ -121,7 +125,7 @@ question ─► embed (bge-small, ONNX, CPU) ─► cluster router: graded past 
   a tenth of familiar questions are flagged, the clusters are not trusted: the question is
   routed by the topic table, shifted by a general difficulty measure, with Qwen3-4B's predicted
   quality counted ×1.15 as a caution premium, and marked for labelling.
-  `scripts/package_remote.py --fallback heavy` sends such questions to Qwen3-4B instead.
+  Setting the gate's `fallback` to `heavy` in `src/llm_router/build.py` sends such questions to Qwen3-4B instead.
 * **Thresholds from an accepted error rate.** Every threshold is set from a stated error budget:
   fast mode's time budget, the hallucination warning, the small-model margin, and the
   unfamiliar-question gate. Each is the least restrictive setting that meets the budget on
@@ -289,7 +293,9 @@ bash scripts/label_all.sh data/benchmark.jsonl           # every model answers e
 python scripts/run_experiments.py --stage dev            # choices made on development data only
 python scripts/run_experiments.py --stage test           # after reports/prereg.md is committed
 python scripts/fresh_test.py --candidate fine_resid_knn  # second held-out test (reports/prereg_fresh.md)
-python scripts/shipped_modes_fresh.py                    # the shipped artifact on the fresh test
+python scripts/heldout_test.py scale                     # fresh test 3 (reports/prereg_scale.md)
+python scripts/build_artifact.py                         # the shipped artifact, from every labelled question
+python scripts/ablations.py                              # the ablation appendix (reports/ablations/)
 ```
 
 Protocol: rivals get the same data, tuning budget and decision rule; claims are written down and
@@ -299,12 +305,21 @@ bootstrap intervals; a shuffled-label control must show no gain.
 ## Repository map
 
 ```
-configs/          models & arms, datasets, use-case exemplars
-src/llm_router/   graders, benchmark builder, labelling, judge, routers, modes, evaluation, CLI
-artifacts/router/ the shipped router (cluster) + topic-routing baseline + mode settings
-scripts/          remote setup, model download, labelling, CPU benchmark, experiments, reports
+src/llm_router/
+  serve/          the demo: cli.py (commands, output), engine.py (one question -> decision), runner.py (generation),
+                  timing.py (relative / absolute timing, `bench` calibration), checks.py (reference-free answer checks)
+  system.py       the shipped routing system as one vectorised object: router + hallucination penalty +
+                  unfamiliar-question gate + high-stakes gate (the demo and every evaluation use it)
+  build.py        the artifact recipe (ArtifactBuilder); corpus.py: the three labelled waves
+  routers/        every router family that was compared (cluster, topic, kNN, MF, MLP, LLM-as-router, RouteLLM, ...)
+  policy.py       routing modes; modes_fit.py fits them on validation data
+  eval/           curves, path AUC, bootstrap, literature metrics, routing ratios
+  novelty.py, hallucination.py   the unfamiliar-question score and the automatic hallucination label
+  data/, labelling/, judge.py    benchmark builder, graders, labelling, judge
+artifacts/router/ the shipped artifact (built by scripts/build_artifact.py)
+scripts/          entry points, indexed in scripts/README.md
+configs/          models and arms, datasets, use-case exemplars
 docs/             literature review, gap analysis, production design, submission checklist
-reports/          pre-registrations, results, demo transcript
-samples/          sample input file
-tests/            unit tests (pytest)
+reports/          pre-registrations, results, ablations, demo transcripts
+samples/          sample input file;  tests/  unit tests (pytest)
 ```

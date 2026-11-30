@@ -17,14 +17,13 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.io_utils import append_jsonl, done_keys, load_yaml, read_jsonl  # noqa: E402
+from llm_router.io_utils import append_jsonl, done_keys, load_yaml, read_jsonl
+
+ROOT = Path(__file__).resolve().parents[1]
 
 OUT = ROOT / "data" / "external"
 

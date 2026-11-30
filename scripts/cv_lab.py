@@ -17,22 +17,21 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import sys
 import time
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval import curves as C  # noqa: E402
-from llm_router.eval.experiment import concat_data, default_specs, tune_family  # noqa: E402
-from llm_router.eval.stats import ci, stratified_bootstrap_weights  # noqa: E402
-from llm_router.matrix import build_router_data  # noqa: E402
-from llm_router.policy import predicted_latency  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
+from llm_router.arms import load_pool
+from llm_router.eval import curves as C
+from llm_router.eval.experiment import default_specs, tune_family
+from llm_router.eval.stats import ci, stratified_bootstrap_weights
+from llm_router.matrix import build_router_data
+from llm_router.policy import predicted_latency
+from llm_router.splits import split_assign
+
+ROOT = Path(__file__).resolve().parents[1]
 
 MAIN_ARMS = ["qwen3-0.6b", "qwen3-1.7b", "qwen3-4b", "qwen2.5-coder-1.5b", "granite-4.2-3b"]
 DEFAULT_FAMILIES = ["no_routing", "topic_trained", "topic_gold", "knn", "cluster", "topic_plus", "mlp"]

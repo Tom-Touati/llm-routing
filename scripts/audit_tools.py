@@ -16,13 +16,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from llm_router.io_utils import read_jsonl, write_jsonl
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from llm_router.io_utils import read_jsonl, write_jsonl  # noqa: E402
 
 AUDIT = ROOT / "reports" / "audit"
 

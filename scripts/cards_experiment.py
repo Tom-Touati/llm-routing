@@ -29,23 +29,22 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import sys
 import time
 from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval.experiment import default_specs, run_comparison  # noqa: E402
-from llm_router.features import Embedder  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
-from llm_router.matrix import build_router_data  # noqa: E402
-from llm_router.routers.skills import SKILL_TYPES  # noqa: E402
-from llm_router.splits import near_duplicates, split_assign  # noqa: E402
+from llm_router.arms import load_pool
+from llm_router.eval.experiment import default_specs, run_comparison
+from llm_router.features import Embedder
+from llm_router.io_utils import read_jsonl
+from llm_router.matrix import build_router_data
+from llm_router.routers.skills import SKILL_TYPES
+from llm_router.splits import near_duplicates, split_assign
+
+ROOT = Path(__file__).resolve().parents[1]
 
 try:
     from llm_router.facets import ANSWER_TYPES

@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import time
 from collections import Counter
 from pathlib import Path
@@ -19,18 +18,17 @@ from types import SimpleNamespace
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
 
-import cv_lab  # noqa: E402
-from llm_router.answer_space import AnswerStore, answer_embeddings, load_golden  # noqa: E402
-from llm_router.eval.experiment import default_specs  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
-from llm_router.routers.answer_space import answer_space_specs  # noqa: E402
-from llm_router.routers.residual import residual_specs  # noqa: E402
-from llm_router.routers.additive_space import additive_specs  # noqa: E402
-from llm_router.routers.profile_space import profile_specs  # noqa: E402
+import cv_lab
+from llm_router.answer_space import AnswerStore, answer_embeddings, load_golden
+from llm_router.eval.experiment import default_specs
+from llm_router.io_utils import read_jsonl
+from llm_router.routers.answer_space import answer_space_specs
+from llm_router.routers.residual import residual_specs
+from llm_router.routers.additive_space import additive_specs
+from llm_router.routers.profile_space import profile_specs
+
+ROOT = Path(__file__).resolve().parents[1]
 
 RIVALS = ["no_routing", "topic_trained", "fine_topic", "fine_resid_knn"]
 

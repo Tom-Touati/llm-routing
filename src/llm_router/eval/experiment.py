@@ -17,7 +17,7 @@ import numpy as np
 
 from ..arms import Pool
 from ..policy import predicted_latency
-from ..routers import (AbilityKNNRouter, ArmMeanRouter, CategoryTableRouter, EnsembleRouter, FeatureLogisticRouter, KNNRouter,
+from ..routers import (AbilityKNNRouter, ArmMeanRouter, EnsembleRouter, FeatureLogisticRouter, KNNRouter,
                        MFRouter, MLPRouter, QualityRouter, RouterData)
 from . import curves as C
 from .cascade import CascadeModel

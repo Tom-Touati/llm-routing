@@ -13,21 +13,20 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import time
 from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval.experiment import default_specs, run_comparison  # noqa: E402
-from llm_router.matrix import build_router_data  # noqa: E402
-from llm_router.routers.skills import SKILL_TYPES, SkillProfileRouter, load_decomp  # noqa: E402
-from llm_router.splits import near_duplicates, split_assign  # noqa: E402
+from llm_router.arms import load_pool
+from llm_router.eval.experiment import default_specs, run_comparison
+from llm_router.matrix import build_router_data
+from llm_router.routers.skills import SKILL_TYPES, SkillProfileRouter, load_decomp
+from llm_router.splits import near_duplicates, split_assign
+
+ROOT = Path(__file__).resolve().parents[1]
 
 MAIN_ARMS = ["qwen3-0.6b", "qwen3-1.7b", "qwen3-4b", "qwen2.5-coder-1.5b", "granite-4.2-3b"]
 

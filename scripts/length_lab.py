@@ -6,18 +6,16 @@ arm, and path AUC when combined with the quality predictions of topic routing an
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 
+import cv_lab
+from llm_router.eval import curves as C
+from llm_router.policy import predicted_latency
+from llm_router.routers.tokens import TokenModel
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
-import cv_lab  # noqa: E402
-from llm_router.eval import curves as C  # noqa: E402
-from llm_router.policy import predicted_latency  # noqa: E402
-from llm_router.routers.tokens import TokenModel  # noqa: E402
 
 pool, data = cv_lab.load("auto_only")
 z = np.load(ROOT / "reports" / "cv" / "qa_dev" / "oof.npz", allow_pickle=False)

@@ -19,20 +19,19 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
 
-import fresh_test as FT  # noqa: E402
-from llm_router.answer_space import AnswerStore, answer_embeddings, load_golden  # noqa: E402
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval.experiment import RouterSpec, concat_data, default_specs, run_comparison, tune_family  # noqa: E402
-from llm_router.io_utils import read_jsonl, write_jsonl  # noqa: E402
-from llm_router.modes_density import decide_density, fit_modes, realised  # noqa: E402
-from llm_router.policy import predicted_latency  # noqa: E402
-from llm_router.routers.answer_space import QADensityRouter, answer_space_specs  # noqa: E402
-from llm_router.routers.residual import residual_specs  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
+import fresh_test as FT
+from llm_router.answer_space import AnswerStore, answer_embeddings, load_golden
+from llm_router.arms import load_pool
+from llm_router.eval.experiment import RouterSpec, concat_data, default_specs, run_comparison, tune_family
+from llm_router.io_utils import read_jsonl, write_jsonl
+from llm_router.modes_density import decide_density, fit_modes, realised
+from llm_router.policy import predicted_latency
+from llm_router.routers.answer_space import QADensityRouter, answer_space_specs
+from llm_router.routers.residual import residual_specs
+from llm_router.splits import split_assign
+
+ROOT = Path(__file__).resolve().parents[1]
 
 OUT = ROOT / "reports" / "answer_space" / "fresh"
 LARGE = ("qwen3-4b", "granite-4.2-3b")

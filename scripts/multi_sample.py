@@ -9,19 +9,18 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import sys
 import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+from llm_router.arms import load_pool
+from llm_router.backends import ServerBackend
+from llm_router.data.graders import grade
+from llm_router.io_utils import append_jsonl, done_keys, read_jsonl
+from llm_router.labelling.run_generation import messages_for
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.backends import ServerBackend  # noqa: E402
-from llm_router.data.graders import grade  # noqa: E402
-from llm_router.io_utils import append_jsonl, done_keys, read_jsonl  # noqa: E402
-from llm_router.labelling.run_generation import messages_for  # noqa: E402
 
 
 def subset(n: int) -> list[str]:

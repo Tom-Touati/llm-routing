@@ -8,20 +8,19 @@ Inputs: runs/facets/decomp.jsonl (question -> typed requirements), runs/facets/g
 from __future__ import annotations
 
 import json
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+
+from llm_router.facets import REQUIREMENT_TYPES
+from llm_router.io_utils import read_jsonl
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-from llm_router.facets import REQUIREMENT_TYPES  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
 
 INK, INK2, MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#fcfcfb"
 BLUE_RAMP = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
@@ -47,7 +46,7 @@ def main():
         for r in d["requirements"]:
             mix[d["use_case"]][r["type"]] += 1
     nreq = Counter(d["n_requirements"] for d in decomp)
-    L += ["## What questions ask for", "", f"Requirements per question: " + ", ".join(f"{k}: {v}" for k, v in sorted(nreq.items())), "",
+    L += ["## What questions ask for", "", "Requirements per question: " + ", ".join(f"{k}: {v}" for k, v in sorted(nreq.items())), "",
           "| use case | " + " | ".join(t for t in types if any(mix[u][t] for u in mix)) + " |",
           "|---|" + "---|" * sum(1 for t in types if any(mix[u][t] for u in mix))]
     used = [t for t in types if any(mix[u][t] for u in mix)]

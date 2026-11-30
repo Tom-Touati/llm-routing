@@ -23,16 +23,15 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval import curves as C  # noqa: E402
-from llm_router.eval.experiment import concat_data, default_specs, run_comparison  # noqa: E402
-from llm_router.eval.stats import ci  # noqa: E402
-from llm_router.modes_fit import evaluate_modes, fit_modes  # noqa: E402
-from llm_router.policy import ModeConfig, decide, predicted_latency  # noqa: E402
-from llm_router.splits import leave_one_group_out, near_duplicates, split_assign  # noqa: E402
+from llm_router.arms import load_pool
+from llm_router.eval import curves as C
+from llm_router.eval.experiment import concat_data, default_specs, run_comparison
+from llm_router.modes_fit import evaluate_modes, fit_modes
+from llm_router.policy import ModeConfig, decide, predicted_latency
+from llm_router.splits import leave_one_group_out, near_duplicates, split_assign
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def jsonable(o):

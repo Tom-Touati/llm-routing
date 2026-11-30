@@ -22,20 +22,19 @@ from pathlib import Path
 
 import numpy as np
 
+import fresh_test as FT
+from llm_router.answer_space import AnswerStore, answer_embeddings, load_golden
+from llm_router.arms import load_pool
+from llm_router.eval import curves as C
+from llm_router.eval.experiment import concat_data, default_specs, run_comparison
+from llm_router.eval.ratios import default_tau, ratios
+from llm_router.eval.standard import report as std_report
+from llm_router.io_utils import read_jsonl
+from llm_router.matrix import build_router_data
+from llm_router.routers.residual import residual_specs
+from llm_router.splits import split_assign
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
-import fresh_test as FT  # noqa: E402
-from llm_router.answer_space import AnswerStore, answer_embeddings, load_golden  # noqa: E402
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval import curves as C  # noqa: E402
-from llm_router.eval.experiment import concat_data, default_specs, run_comparison  # noqa: E402
-from llm_router.eval.ratios import default_tau, ratios  # noqa: E402
-from llm_router.eval.standard import report as std_report  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
-from llm_router.matrix import build_router_data  # noqa: E402
-from llm_router.routers.residual import residual_specs  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
 
 MAIN = FT.MAIN_ARMS
 EMB = FT.EMB

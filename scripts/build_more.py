@@ -19,12 +19,10 @@ import argparse
 import hashlib
 import json
 import os
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
 AUTO_SOURCES = ["arc_challenge", "banking77", "bfcl_v3_ast", "finqa", "gretel_text_to_sql", "gsm8k", "hotpotqa_distractor",
                 "ifeval", "liquid_structured_extraction", "mbpp", "mmlu", "squad_v1", "squad_v2", "triviaqa_nocontext",

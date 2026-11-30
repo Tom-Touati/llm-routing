@@ -6,16 +6,15 @@ plus per-dataset score, empty-output and truncation rates. Read this before the 
 from __future__ import annotations
 
 import argparse
-import sys
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.data.graders import grade  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
+from llm_router.arms import load_pool
+from llm_router.data.graders import grade
+from llm_router.io_utils import read_jsonl
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():

@@ -19,13 +19,13 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.arms import load_pool  # noqa: E402
-from llm_router.eval.experiment import concat_data, default_specs, run_comparison  # noqa: E402
-from llm_router.matrix import build_router_data  # noqa: E402
-from llm_router.splits import split_assign  # noqa: E402
+from llm_router.arms import load_pool
+from llm_router.eval.experiment import concat_data, default_specs, run_comparison
+from llm_router.matrix import build_router_data
+from llm_router.splits import split_assign
+
+ROOT = Path(__file__).resolve().parents[1]
 
 MAIN_ARMS = ["qwen3-0.6b", "qwen3-1.7b", "qwen3-4b", "qwen2.5-coder-1.5b", "granite-4.2-3b"]
 EMB = ("BAAI/bge-small-en-v1.5", "fastembed")
@@ -35,7 +35,7 @@ def guard(candidate: str):
     decl = ROOT / "reports" / "prereg_fresh.md"
     log = subprocess.run(["git", "-C", str(ROOT), "log", "--format=%H", "--", "reports/prereg_fresh.md"],
                          capture_output=True, text=True).stdout.split()
-    committed = subprocess.run(["git", "-C", str(ROOT), "show", f"HEAD:reports/prereg_fresh.md"],
+    committed = subprocess.run(["git", "-C", str(ROOT), "show", "HEAD:reports/prereg_fresh.md"],
                                capture_output=True, text=True).stdout
     if not log or "CANDIDATE" in committed or f"`{candidate}`" not in committed:
         sys.exit("reports/prereg_fresh.md must be committed with the candidate named (as `family`) before the fresh test")
@@ -144,7 +144,7 @@ def main():
     dest = ROOT / "reports" / "fresh_test"
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "results.json").write_text(json.dumps(out, indent=1, default=float))
-    L = [f"# Fresh held-out test (reports/prereg_fresh.md)", "",
+    L = ["# Fresh held-out test (reports/prereg_fresh.md)", "",
          f"Train {len(train)} prompts (wave 1 + wave-2 train), fresh test {len(test)}; quality auto_only; B={a.B}.", "",
          f"**Primary: {a.candidate} vs topic_trained: {c['gain_vs_rival']:+.4f} AUC, 95% CI [{c['ci'][0]:+.4f}, {c['ci'][1]:+.4f}] "
          f"-> {out['decision']}.**", "", "Pre-declared secondaries (amendment 1):", ""]

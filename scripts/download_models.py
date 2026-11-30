@@ -13,10 +13,10 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.io_utils import load_yaml  # noqa: E402
+from llm_router.io_utils import load_yaml
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def resolve_file(repo: str, pattern: str) -> str:

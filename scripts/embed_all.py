@@ -8,16 +8,15 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-from llm_router.features import Embedder  # noqa: E402
-from llm_router.io_utils import read_jsonl  # noqa: E402
-from llm_router.matrix import embed_cached  # noqa: E402
+from llm_router.features import Embedder
+from llm_router.io_utils import read_jsonl
+from llm_router.matrix import embed_cached
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
