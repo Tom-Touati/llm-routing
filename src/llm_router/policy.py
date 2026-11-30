@@ -10,7 +10,7 @@ One trained predictor serves every mode; the mode only changes the objective.
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 
 import numpy as np
 
@@ -21,11 +21,12 @@ from .routers.base import Prediction
 @dataclass
 class ModeConfig:
     name: str
-    kind: str                      # budget | tradeoff | conservative | depth
+    kind: str                      # budget | tradeoff | conservative | depth | economy
     lam: float = 0.0               # quality points (0-1 scale) traded per second of latency
     budget_s: float = 5.0
     beta: float = 1.0
     w_depth: float = 0.5
+    margin: float = 0.1            # economy: accept any model within this chance of being right of the best one
     allowed_arms: list[str] | None = None   # None = all non-deep arms (deep mode: all arms)
     notes: str = ""
 
@@ -73,10 +74,16 @@ def utility(mode: ModeConfig, pred: Prediction, lat: np.ndarray) -> np.ndarray:
     if mode.kind == "depth":
         d = pred.depth if pred.depth is not None else q
         return mode.w_depth * d + (1 - mode.w_depth) * q - mode.lam * lat
+    if mode.kind == "economy":
+        # the cheapest model whose chance of being right is within `margin` of the best model's
+        good = q >= np.max(q, axis=1, keepdims=True) - mode.margin
+        return np.where(good, -lat, -1e3 - lat)
     raise ValueError(mode.kind)
 
 
 def decide(mode: ModeConfig, pred: Prediction, lat: np.ndarray, mask: np.ndarray | None = None) -> np.ndarray:
+    if mode.kind == "economy" and mask is not None:     # "the best model" means the best allowed one
+        pred = replace(pred, q=np.where(mask[None, :], pred.q, -np.inf))
     u = utility(mode, pred, lat)
     if mask is not None:
         u = np.where(mask[None, :], u, -np.inf)
@@ -109,6 +116,11 @@ def explain(mode: ModeConfig, arm_ids: list[str], pred_row: Prediction, lat_row:
     allowed = [a for i, a in enumerate(arm_ids) if mask is None or mask[i]]
     best_q = max(allowed, key=lambda a: q[a])
     fastest = min(allowed, key=lambda a: lat[a])
+    if mode.kind == "economy":
+        best_q = max(allowed, key=lambda a: q[a])
+        reason = (f"the cheapest model whose chance of being right ({q[chosen]:.2f}) is within {mode.margin:.2f} of the "
+                  f"best ({best_q}, {q[best_q]:.2f})")
+        return RouteExplanation(mode.name, chosen, q, lat, None, reason)
     if mode.kind == "budget":
         budget = mode.budget_s * time_scale
         reason = (f"best predicted quality within the {budget:.1f}s planning budget"

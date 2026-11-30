@@ -84,8 +84,12 @@ class RouterEngine:
         u = np.where(np.asarray(mask, bool), utility(cfg, decision, s.latency)[0] - 1e-9 * s.latency[0], -np.inf)
         ranking = [self.arm_ids[choice]] + [self.arm_ids[k] for k in np.argsort(-u) if np.isfinite(u[k]) and k != choice]
 
-        exp = explain(cfg, self.arm_ids, s.pred, s.latency, choice, mask, time_scale=self.timing.scale,
+        shown = replace(s.pred, q=s.q) if s.difficulty10 is not None else s.pred
+        exp = explain(cfg, self.arm_ids, shown, s.latency, choice, mask, time_scale=self.timing.scale,
                       time_offset=self.timing.offset_row(self.arm_ids))
+        if s.difficulty10 is not None:
+            exp.extras["difficulty"] = float(s.difficulty10[0])
+            notes.append(f"difficulty {s.difficulty10[0]:.1f}/10 (0 = the easiest questions seen, 10 = the hardest)")
         if s.similarity is not None:
             exp.extras.update(similarity_to_labelled=float(s.similarity[0]), remoteness=float(s.remoteness[0]))
         if s.unfamiliar[0]:

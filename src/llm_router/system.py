@@ -123,6 +123,7 @@ class Scored:
     similarity: np.ndarray | None
     remoteness: np.ndarray | None
     forced: np.ndarray | None = None   # model index forced by the "heavy" fallback, -1 elsewhere
+    difficulty10: np.ndarray | None = None   # the difficulty head's 0-10 score (economy mode)
 
 
 @dataclass
@@ -133,14 +134,19 @@ class RoutingSystem:
     halluc: HallucinationRisk | None = None
     gate: NoveltyGate | None = None
     stakes: StakesGate | None = None
+    difficulty_head: object | None = None     # routers.irt.DifficultyHead: P(right) per model for economy mode
 
     @classmethod
     def load(cls, art: str | Path, pool: Pool) -> "RoutingSystem":
         art = Path(art)
         meta = json.loads((art / "router.json").read_text())
         basic = QualityRouter.load(art / "basic.pkl") if (art / "basic.pkl").exists() else None
+        head = None
+        if (art / "difficulty_head.pkl").exists():
+            with open(art / "difficulty_head.pkl", "rb") as fh:
+                head = pickle.load(fh)
         return cls(QualityRouter.load(art / "router.pkl"), pool, basic, HallucinationRisk.load(art, meta),
-                   NoveltyGate.load(art, meta), StakesGate.load(art))
+                   NoveltyGate.load(art, meta), StakesGate.load(art), head)
 
     def latency(self, x: RouterData, tokens: np.ndarray) -> np.ndarray:
         return predicted_latency(self.pool, x.arm_ids, x.prompt_tokens, tokens)
@@ -149,6 +155,9 @@ class RoutingSystem:
         arms = list(x.arm_ids)
         pred = self.router.predict(x)
         q, tokens = pred.q, pred.tokens
+        if mode == "economy" and self.difficulty_head is not None:      # chance of being right from the difficulty head
+            return Scored(pred, self.difficulty_head.proba(x), self.latency(x, tokens), None, np.zeros(len(x), bool),
+                          None, None, None, self.difficulty_head.score10(x))
         risk = self.halluc.risk(x) if self.halluc else None
         if risk is not None and self.halluc.weight(mode) > 0:
             q = q - self.halluc.weight(mode) * risk

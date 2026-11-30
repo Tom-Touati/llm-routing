@@ -25,7 +25,7 @@ from .checks import check_answer
 from .timing import LOCAL_PROFILE, TIMINGS, MachineCalibration
 
 ROOT = Path(__file__).resolve().parents[3]
-MODES = ["fast", "balanced", "accurate", "deep"]
+MODES = ["fast", "economy", "balanced", "accurate", "deep"]
 
 
 def read_questions(path: str) -> list[str]:

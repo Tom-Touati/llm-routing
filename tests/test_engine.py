@@ -2,6 +2,7 @@
 import json
 from dataclasses import replace
 
+import numpy as np
 import pytest
 
 from llm_router.arms import Pool
@@ -91,3 +92,25 @@ def test_fixed_cost_per_call_is_shown_not_scaled(artifact, tmp_path, monkeypatch
         a, b = shown.route("summarise this meeting", mode), reference.route("summarise this meeting", mode)
         assert a.arm == b.arm
         assert abs(a.explanation.latency_s[a.arm] - (b.explanation.latency_s[b.arm] + 1.0)) < 1e-6
+
+
+def test_economy_takes_the_cheapest_model_close_enough_to_the_best():
+    from llm_router.policy import ModeConfig, decide
+    from llm_router.routers.base import Prediction
+
+    q = np.array([[0.95, 0.97, 0.99], [0.30, 0.55, 0.80]])      # an easy and a medium question; models small -> big
+    lat = np.array([[2.0, 5.0, 12.0], [2.0, 5.0, 12.0]])
+    ch = decide(ModeConfig("economy", "economy", margin=0.1), Prediction(q=q, tokens=lat), lat)
+    assert list(ch) == [0, 2]                                     # easy: the small model; medium: only the big one is close
+
+
+def test_difficulty_head_orders_questions_by_how_many_models_solve_them():
+    from llm_router.routers.irt import DifficultyHead
+
+    data, _ = make_synthetic(n=1500, seed=9)
+    head = DifficultyHead(epochs=300).fit(data, tau=0.5)
+    solved = np.nanmean(data.Q >= 0.5, axis=1)
+    d = head.difficulty(data)
+    assert np.corrcoef(d, solved)[0, 1] < -0.3
+    p = head.proba(data)
+    assert p.shape == data.Q.shape and np.all((p >= 0) & (p <= 1))
