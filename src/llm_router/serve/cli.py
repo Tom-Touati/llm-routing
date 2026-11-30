@@ -48,6 +48,52 @@ def read_questions(path: str) -> list[str]:
     return [q for q in map(pick, items) if q and q.strip()]
 
 
+class Terminal:
+    """Reads interactive questions without stray terminal bytes. Some terminals (seen over Windows OpenSSH) send an ESC
+    after Enter: the terminal echoed it as '^[' in the middle of the output, it became the first character of the next
+    question, and the terminal then took ESC + the first letter as an escape sequence ('how much' shown as 'ow much').
+    While a question is being handled, echo is off; pending bytes are discarded before the prompt; escape sequences
+    and control characters are removed from what was read."""
+
+    CONTROL = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b|[\x00-\x08\x0b-\x1f\x7f]")
+
+    def __init__(self, stream=None):
+        self.fd, self.tio = None, None
+        stream = stream or sys.stdin
+        try:
+            import termios
+            if stream.isatty():
+                self.fd, self.tio = stream.fileno(), termios
+        except (ImportError, AttributeError, ValueError, OSError):
+            pass
+
+    @classmethod
+    def clean(cls, text: str) -> str:
+        return cls.CONTROL.sub("", text).strip()
+
+    def echo(self, on: bool) -> None:
+        if self.fd is None:
+            return
+        try:
+            attrs = self.tio.tcgetattr(self.fd)
+            attrs[3] = (attrs[3] | self.tio.ECHO) if on else (attrs[3] & ~self.tio.ECHO)
+            self.tio.tcsetattr(self.fd, self.tio.TCSANOW, attrs)
+        except self.tio.error:
+            pass
+
+    def read(self, console: Console, prompt: str) -> str:
+        if self.fd is not None:
+            try:
+                self.tio.tcflush(self.fd, self.tio.TCIFLUSH)
+            except self.tio.error:
+                pass
+        self.echo(True)
+        try:
+            return self.clean(console.input(prompt))
+        finally:
+            self.echo(False)
+
+
 class View:
     """Everything the demo prints. Notes and metadata are short '-' lines so the answer stands out."""
 
@@ -170,23 +216,26 @@ class Demo:
     def chat(self) -> list[dict]:
         names = "|".join(self.engine.mode_names)
         self.view.c.print(f"[bold]interactive[/bold]: type a question; ':mode <{names}>', ':compare', ':q'")
-        records = []
-        while True:
-            try:
-                q = self.view.c.input(f"[bold cyan]{self.args.mode}>[/bold cyan] ").strip()
-            except (EOFError, KeyboardInterrupt):
-                break
-            if q in (":q", ":quit", "exit"):
-                break
-            if q.startswith(":mode"):
-                m = q.split()[-1]
-                if m in self.engine.mode_names:
-                    self.args.mode = m
-            elif q == ":compare":
-                self.args.compare_modes = not self.args.compare_modes
-                self.view.note(f"compare modes: {self.args.compare_modes}")
-            elif q:
-                records += self.handle(q)
+        records, term = [], Terminal()
+        try:
+            while True:
+                try:
+                    q = term.read(self.view.c, f"[bold cyan]{self.args.mode}>[/bold cyan] ")
+                except (EOFError, KeyboardInterrupt):
+                    break
+                if q in (":q", ":quit", "exit"):
+                    break
+                if q.startswith(":mode"):
+                    m = q.split()[-1]
+                    if m in self.engine.mode_names:
+                        self.args.mode = m
+                elif q == ":compare":
+                    self.args.compare_modes = not self.args.compare_modes
+                    self.view.note(f"compare modes: {self.args.compare_modes}")
+                elif q:
+                    records += self.handle(q)
+        finally:
+            term.echo(True)                      # never leave the user's shell without echo
         return records
 
 
