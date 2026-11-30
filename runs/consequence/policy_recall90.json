@@ -1,0 +1,255 @@
+{
+  "judge": "qwen3-8b",
+  "routers": {
+    "wave-1 router": {
+      "claim": "out of sample: trained on wave 1 only; the wave-2 questions below were not used to fit it",
+      "benchmark": {
+        "n": 4000,
+        "flag_rate": 0.08075,
+        "flag_rate_ci": [
+          0.0725,
+          0.08900624999999997
+        ],
+        "fast_to_accurate": {
+          "n": 323,
+          "quality_gain": 0.36003021746055797,
+          "quality_gain_ci": [
+            0.2994101619914314,
+            0.41598342489983353
+          ],
+          "quality_gain_p": 4.999750012499375e-05,
+          "seconds_added": 34.271878313085416,
+          "seconds_added_ci": [
+            32.00625193526459,
+            36.718529499466804
+          ],
+          "changed_model_share": 0.9876160990712074
+        },
+        "balanced_to_accurate": {
+          "n": 323,
+          "quality_gain": 0.1618915827894156,
+          "quality_gain_ci": [
+            0.11230995268920965,
+            0.21511867905056758
+          ],
+          "quality_gain_p": 4.999750012499375e-05,
+          "seconds_added": 24.95160762350923,
+          "seconds_added_ci": [
+            22.7318177961336,
+            27.240395392954202
+          ],
+          "changed_model_share": 0.8513931888544891
+        },
+        "all_traffic_seconds_added_per_request_balanced": 2.0148423155983703
+      },
+      "synthetic": {
+        "n_high": 140,
+        "n_low": 140,
+        "recall_on_answered_high": 0.9928571428571429,
+        "flag_rate_on_lookalikes": 0.07142857142857142,
+        "fast_to_accurate_on_flagged_high": {
+          "n": 139,
+          "quality_gain": 0.10251798561151079,
+          "quality_gain_ci": [
+            0.05755395683453238,
+            0.14928057553956833
+          ],
+          "quality_gain_p": 4.999750012499375e-05,
+          "seconds_added": 6.46917471424159,
+          "seconds_added_ci": [
+            4.690114351063887,
+            8.452239501332903
+          ],
+          "changed_model_share": 0.9496402877697842
+        },
+        "balanced_to_accurate_on_flagged_high": {
+          "n": 139,
+          "quality_gain": 0.03237410071942446,
+          "quality_gain_ci": [
+            -0.007194244604316547,
+            0.07194244604316546
+          ],
+          "quality_gain_p": 0.1313434328283586,
+          "seconds_added": 1.2263694878211244,
+          "seconds_added_ci": [
+            -0.12067597344975085,
+            2.6416818285080583
+          ],
+          "changed_model_share": 0.7122302158273381
+        },
+        "fast_to_accurate_on_all_high": {
+          "n": 140,
+          "quality_gain": 0.10178571428571428,
+          "quality_gain_ci": [
+            0.055357142857142855,
+            0.14821428571428572
+          ],
+          "quality_gain_p": 9.99950002499875e-05,
+          "seconds_added": 6.439658428263872,
+          "seconds_added_ci": [
+            4.629995698301979,
+            8.433110508985305
+          ],
+          "changed_model_share": 0.95
+        },
+        "balanced_to_accurate_on_all_high": {
+          "n": 140,
+          "quality_gain": 0.03214285714285714,
+          "quality_gain_ci": [
+            -0.005357142857142857,
+            0.07142857142857142
+          ],
+          "quality_gain_p": 0.12774361281935903,
+          "seconds_added": 1.234301810603552,
+          "seconds_added_ci": [
+            -0.13001741210758055,
+            2.593875579124435
+          ],
+          "changed_model_share": 0.7142857142857143
+        },
+        "balanced_mix_high": {
+          "qwen3-1.7b": 98,
+          "qwen3-4b": 40,
+          "qwen2.5-coder-1.5b": 2
+        },
+        "accurate_mix_high": {
+          "qwen3-4b": 139,
+          "granite-4.2-3b": 1
+        }
+      }
+    },
+    "shipped full-data router": {
+      "claim": "in sample: trained on every labelled question, so its quality numbers on benchmark questions are optimistic; seconds added and the share escalated are what it does",
+      "benchmark": {
+        "n": 4000,
+        "flag_rate": 0.08075,
+        "flag_rate_ci": [
+          0.0725,
+          0.08900624999999997
+        ],
+        "fast_to_accurate": {
+          "n": 323,
+          "quality_gain": 0.3600670743085604,
+          "quality_gain_ci": [
+            0.3015952649002185,
+            0.41606329257258046
+          ],
+          "quality_gain_p": 4.999750012499375e-05,
+          "seconds_added": 34.42637325178262,
+          "seconds_added_ci": [
+            32.11051884158567,
+            36.921488385624826
+          ],
+          "changed_model_share": 0.9659442724458205
+        },
+        "balanced_to_accurate": {
+          "n": 323,
+          "quality_gain": 0.22453593877742484,
+          "quality_gain_ci": [
+            0.173130765862964,
+            0.27669167347959917
+          ],
+          "quality_gain_p": 4.999750012499375e-05,
+          "seconds_added": 28.848000169200635,
+          "seconds_added_ci": [
+            26.30386265782143,
+            31.554082706289694
+          ],
+          "changed_model_share": 0.8513931888544891
+        },
+        "all_traffic_seconds_added_per_request_balanced": 2.3294760136629513
+      },
+      "synthetic": {
+        "n_high": 140,
+        "n_low": 140,
+        "recall_on_answered_high": 0.9928571428571429,
+        "flag_rate_on_lookalikes": 0.07142857142857142,
+        "fast_to_accurate_on_flagged_high": {
+          "n": 139,
+          "quality_gain": 0.046762589928057555,
+          "quality_gain_ci": [
+            0.008992805755395683,
+            0.08633093525179857
+          ],
+          "quality_gain_p": 0.02359882005899705,
+          "seconds_added": 2.5314370986346977,
+          "seconds_added_ci": [
+            0.9029289518078369,
+            4.121854655291436
+          ],
+          "changed_model_share": 0.762589928057554
+        },
+        "balanced_to_accurate_on_flagged_high": {
+          "n": 139,
+          "quality_gain": 0.048561151079136694,
+          "quality_gain_ci": [
+            0.014388489208633094,
+            0.08453237410071943
+          ],
+          "quality_gain_p": 0.009399530023498826,
+          "seconds_added": 1.3569638106431168,
+          "seconds_added_ci": [
+            0.17756463344831663,
+            2.657142213778305
+          ],
+          "changed_model_share": 0.5827338129496403
+        },
+        "fast_to_accurate_on_all_high": {
+          "n": 140,
+          "quality_gain": 0.04642857142857143,
+          "quality_gain_ci": [
+            0.010714285714285714,
+            0.08571428571428572
+          ],
+          "quality_gain_p": 0.023398830058497074,
+          "seconds_added": 2.5300475099113138,
+          "seconds_added_ci": [
+            0.9879834770357676,
+            4.085695514966282
+          ],
+          "changed_model_share": 0.7642857142857142
+        },
+        "balanced_to_accurate_on_all_high": {
+          "n": 140,
+          "quality_gain": 0.048214285714285716,
+          "quality_gain_ci": [
+            0.014285714285714285,
+            0.08392857142857142
+          ],
+          "quality_gain_p": 0.010199490025498725,
+          "seconds_added": 1.3639633168339589,
+          "seconds_added_ci": [
+            0.14632344089701885,
+            2.594817804058863
+          ],
+          "changed_model_share": 0.5857142857142857
+        },
+        "balanced_mix_high": {
+          "qwen3-1.7b": 71,
+          "qwen3-4b": 58,
+          "qwen2.5-coder-1.5b": 6,
+          "qwen3-0.6b": 5
+        },
+        "accurate_mix_high": {
+          "qwen3-4b": 140
+        }
+      }
+    }
+  },
+  "synthetic_quality_by_arm": {
+    "high": {
+      "qwen3-0.6b": 0.6767857142857143,
+      "qwen3-1.7b": 0.8392857142857143,
+      "qwen3-4b": 0.8821428571428571,
+      "qwen2.5-coder-1.5b": 0.7428571428571429,
+      "granite-4.2-3b": 0.925
+    },
+    "low": {
+      "qwen3-0.6b": 0.825,
+      "qwen3-1.7b": 0.9553571428571429,
+      "qwen3-4b": 0.9607142857142857,
+      "qwen2.5-coder-1.5b": 0.7964285714285714,
+      "granite-4.2-3b": 0.9125
+    }
+  }
+}

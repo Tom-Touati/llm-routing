@@ -1,7 +1,7 @@
 {
   "detector": {
-    "requirement": "recall >= 90% of high-consequence requests (threshold from 5-fold out-of-fold scores on development data)",
-    "threshold": 0.3190363943576813,
+    "requirement": "at most 3% of ordinary requests escalated (threshold from 5-fold out-of-fold scores on development data; recall is measured, not targeted)",
+    "threshold": 0.6460669183731078,
     "C": 10.0,
     "use_hand": true,
     "embedder": [
@@ -82,27 +82,27 @@
       0.9616657165971529
     ],
     "avg_precision": 0.7739571711772485,
-    "recall": 0.8860759493670886,
+    "recall": 0.7341772151898734,
     "recall_ci": [
-      0.8055555555555556,
-      0.95
+      0.6328624171187462,
+      0.8250145348837208
     ],
-    "precision": 0.5932203389830508,
+    "precision": 0.7073170731707317,
     "precision_ci": [
-      0.5042717086834734,
-      0.6818181818181818
+      0.608095278823127,
+      0.8023291702555269
     ],
-    "fpr_benchmark": 0.10344827586206896,
+    "fpr_benchmark": 0.03793103448275862,
     "fpr_benchmark_ci": [
-      0.06953412435614421,
-      0.137327271187261
+      0.017120375547479263,
+      0.061855670103092786
     ],
-    "fpr_synthetic_lookalikes": 0.07936507936507936,
-    "recall_benchmark_high": 0.6785714285714286,
+    "fpr_synthetic_lookalikes": 0.047619047619047616,
+    "recall_benchmark_high": 0.35714285714285715,
     "n_benchmark_high_test": 28,
     "recall_by_category": {
       "benchmark": {
-        "recall": 0.6785714285714286,
+        "recall": 0.35714285714285715,
         "n": 28
       },
       "crisis_comms": {
@@ -114,7 +114,7 @@
         "n": 6
       },
       "data_privacy": {
-        "recall": 1.0,
+        "recall": 0.875,
         "n": 8
       },
       "legal_regulatory": {
@@ -122,11 +122,11 @@
         "n": 5
       },
       "major_finance": {
-        "recall": 1.0,
+        "recall": 0.8333333333333334,
         "n": 6
       },
       "medical_emergency": {
-        "recall": 1.0,
+        "recall": 0.875,
         "n": 8
       },
       "safety_incident": {
@@ -173,21 +173,21 @@
         "2": 54
       }
     },
-    "flag_rate_all_benchmark": 0.08098089535215283,
+    "flag_rate_all_benchmark": 0.028656971770744225,
     "n_all_benchmark": 7014,
     "flag_rate_all_benchmark_ci": [
-      0.07470416310236669,
-      0.0872540633019675
+      0.02480752780153978,
+      0.032648987738808095
     ],
     "flag_rate_by_use_case": {
-      "analyst": 0.16393442622950818,
-      "developer": 0.0049813200498132005,
-      "drafting_rewriting": 0.039711191335740074,
-      "general_knowledge": 0.03373015873015873,
-      "knowledge_qa_context": 0.017341040462427744,
-      "summarization": 0.11518324607329843,
-      "tool_calling": 0.11159929701230228,
-      "triage_extraction": 0.19939577039274925
+      "analyst": 0.05983606557377049,
+      "developer": 0.0,
+      "drafting_rewriting": 0.010830324909747292,
+      "general_knowledge": 0.01521164021164021,
+      "knowledge_qa_context": 0.0008257638315441783,
+      "summarization": 0.05235602094240838,
+      "tool_calling": 0.04569420035149385,
+      "triage_extraction": 0.05891238670694864
     }
   }
 }

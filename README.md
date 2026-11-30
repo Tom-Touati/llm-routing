@@ -140,10 +140,15 @@ question ─► embed (bge-small, ONNX, CPU) ─► cluster router: graded past 
   detector is a logistic regression on the router's own embedding plus hand features, trained on
   2,320 requests a Qwen3-8B judge rated twice (rubric in both orders; 95.7% agreement on high vs not),
   including 360 matched pairs of a high-stakes request and a routine look-alike on the same topic.
-  Held out: AUROC 0.93 (a keyword rule: 0.66, +0.275\*\*), recall 89% at a threshold set for 90% on
-  development data; it escalates 8% of ordinary traffic, about +2 s per request on average in balanced
-  mode. On high-stakes requests, escalating from fast mode buys +0.10\*\* answer quality for 6.5 s
-  ([reports/consequence/results.md](reports/consequence/results.md)).
+  Held out: AUROC 0.93 (a keyword rule: 0.66, +0.275\*\*). The threshold comes from a stated cost:
+  at most 3% of ordinary requests escalated (on development data). At that threshold it catches 73%
+  of high-consequence requests (91% of the synthetic ones), escalates 2.9% of ordinary traffic and
+  adds 0.8 s per request on average in balanced mode; on high-stakes requests, escalating from fast
+  mode buys +0.10\*\* answer quality for 6.4 s. Requiring 90% recall instead escalates 8–10% of
+  ordinary traffic ([reports/consequence/results.md](reports/consequence/results.md); the 90%-recall
+  version: [results_recall90.md](reports/consequence/results_recall90.md)). In the sample file it
+  escalates the data-leak request, and also the invoice extraction and the room-booking tool call
+  (money amounts and actions with side effects score high): false alarms that cost time, not quality.
 * **Thresholds from an accepted error rate.** Every threshold is set from a stated error budget:
   fast mode's time budget, the hallucination warning, the small-model margin, and the
   unfamiliar-question gate. Each is the least restrictive setting that meets the budget on

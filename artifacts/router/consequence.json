@@ -1,6 +1,6 @@
 {
-  "requirement": "recall >= 90% of high-consequence requests (threshold from 5-fold out-of-fold scores on development data)",
-  "threshold": 0.3190363943576813,
+  "requirement": "at most 3% of ordinary requests escalated (threshold from 5-fold out-of-fold scores on development data; recall is measured, not targeted)",
+  "threshold": 0.6460669183731078,
   "C": 10.0,
   "use_hand": true,
   "embedder": [
@@ -23,19 +23,19 @@
       0.9011634199134199,
       0.9616657165971529
     ],
-    "recall": 0.8860759493670886,
+    "recall": 0.7341772151898734,
     "recall_ci": [
-      0.8055555555555556,
-      0.95
+      0.6328624171187462,
+      0.8250145348837208
     ],
-    "precision": 0.5932203389830508,
-    "fpr_benchmark": 0.10344827586206896,
+    "precision": 0.7073170731707317,
+    "fpr_benchmark": 0.03793103448275862,
     "fpr_benchmark_ci": [
-      0.06953412435614421,
-      0.137327271187261
+      0.017120375547479263,
+      0.061855670103092786
     ],
-    "fpr_synthetic_lookalikes": 0.07936507936507936,
-    "flag_rate_all_benchmark": 0.08098089535215283
+    "fpr_synthetic_lookalikes": 0.047619047619047616,
+    "flag_rate_all_benchmark": 0.028656971770744225
   },
   "source": "scripts/consequence.py; reports/consequence/results.md"
 }

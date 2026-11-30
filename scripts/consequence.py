@@ -385,7 +385,15 @@ def cmd_train(a):
         cv.append({**kw, "oof_ap": avg_prec(s, y[dev]), "oof_auroc": auroc(s, y[dev]), "_s": s})
         print(f"  C={kw['C']:<5} hand={kw['use_hand']!s:5} AP {cv[-1]['oof_ap']:.3f} AUROC {cv[-1]['oof_auroc']:.3f}", flush=True)
     best = max(cv, key=lambda r: r["oof_ap"])
-    thr = recall_threshold(best["_s"][y[dev] == 1], REQUIREMENT_RECALL)
+    if getattr(a, "max_false_alarm", None):      # requirement on the cost side: escalate few ordinary requests
+        ordinary = (y[dev] == 0) & (np.array([items[i]["source"] for i in dev]) != "synthetic")
+        thr = float(np.quantile(best["_s"][ordinary], 1 - a.max_false_alarm))
+        requirement = (f"at most {a.max_false_alarm:.0%} of ordinary requests escalated (threshold from 5-fold out-of-fold "
+                       f"scores on development data; recall is measured, not targeted)")
+    else:
+        thr = recall_threshold(best["_s"][y[dev] == 1], REQUIREMENT_RECALL)
+        requirement = (f"recall >= {REQUIREMENT_RECALL:.0%} of high-consequence requests (threshold from 5-fold "
+                       f"out-of-fold scores on development data)")
     det = ConsequenceDetector(C=best["C"], use_hand=best["use_hand"]).fit(E[dev], y[dev], [texts[i] for i in dev])
     det.threshold = thr
 
@@ -446,8 +454,7 @@ def cmd_train(a):
     m["flag_rate_all_benchmark_ci"] = boot(lambda i: fl_all[i].mean(), len(fl_all))
     m["flag_rate_by_use_case"] = {u: float(fl_all[np.array([r["use_case"] for r in allrec]) == u].mean())
                                   for u in sorted({r["use_case"] for r in allrec})}
-    det.meta = {"requirement": f"recall >= {REQUIREMENT_RECALL:.0%} of high-consequence requests (threshold from 5-fold "
-                               f"out-of-fold scores on development data)", "threshold": thr, "C": best["C"],
+    det.meta = {"requirement": requirement, "threshold": thr, "C": best["C"],
                 "use_hand": best["use_hand"], "embedder": list(EMB), "n_fit": int(len(dev)), "judge": JUDGE}
     ART.mkdir(parents=True, exist_ok=True)
     det.save(ART / "consequence.pkl")
@@ -597,8 +604,7 @@ def cmd_report(a):
          "## Detector", "",
          f"Logistic regression on the router's own question embedding (bge-small){' plus the hand features' if dmeta['use_hand'] else ''}, "
          f"C = {dmeta['C']}, chosen by 5-fold out-of-fold average precision on development data (folds grouped by pair). "
-         f"**Requirement: catch at least {REQUIREMENT_RECALL:.0%} of high-consequence requests**; the threshold "
-         f"({dmeta['threshold']:.3f}) is the largest that meets it on out-of-fold development scores. Checked once on a "
+         f"**Requirement: {dmeta['requirement']}**; threshold {dmeta['threshold']:.3f}. Checked once on a "
          f"held-out test split ({t['n_test']} items, {t['n_test_high']} high; pairs never split across sets).", "",
          "| held-out test | detector | keyword rule (>= 1 alarm word) |", "|---|---|---|",
          f"| AUROC | {t['auroc']:.3f} ({t['auroc_ci'][0]:.3f} to {t['auroc_ci'][1]:.3f}) | {t['keyword_rule']['auroc']:.3f} |",
@@ -667,7 +673,10 @@ def main():
     r.add_argument("--workers", type=int, default=32)
     sub.add_parser("bench")
     gr = sub.add_parser("grade"); gr.add_argument("--url", required=True); gr.add_argument("--workers", type=int, default=32)
-    sub.add_parser("train"); sub.add_parser("policy"); sub.add_parser("report")
+    t = sub.add_parser("train")
+    t.add_argument("--max-false-alarm", type=float, help="set the threshold for at most this share of ordinary requests "
+                                                          "escalated, instead of the 90%% recall requirement")
+    sub.add_parser("policy"); sub.add_parser("report")
     a = ap.parse_args()
     {"generate": cmd_generate, "rate": cmd_rate, "bench": cmd_bench, "grade": cmd_grade, "train": cmd_train,
      "policy": cmd_policy, "report": cmd_report}[a.cmd](a)

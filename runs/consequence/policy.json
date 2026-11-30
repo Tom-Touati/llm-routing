@@ -5,77 +5,77 @@
       "claim": "out of sample: trained on wave 1 only; the wave-2 questions below were not used to fit it",
       "benchmark": {
         "n": 4000,
-        "flag_rate": 0.08075,
+        "flag_rate": 0.0295,
         "flag_rate_ci": [
-          0.0725,
-          0.08900624999999997
+          0.02425,
+          0.03475624999999997
         ],
         "fast_to_accurate": {
-          "n": 323,
-          "quality_gain": 0.36003021746055797,
+          "n": 118,
+          "quality_gain": 0.35787964389659305,
           "quality_gain_ci": [
-            0.2994101619914314,
-            0.41598342489983353
+            0.2645951035781544,
+            0.45033117188837524
           ],
           "quality_gain_p": 4.999750012499375e-05,
-          "seconds_added": 34.271878313085416,
+          "seconds_added": 38.056282442255544,
           "seconds_added_ci": [
-            32.00625193526459,
-            36.718529499466804
+            34.27486635867789,
+            41.9778881652558
           ],
-          "changed_model_share": 0.9876160990712074
+          "changed_model_share": 0.9915254237288136
         },
         "balanced_to_accurate": {
-          "n": 323,
-          "quality_gain": 0.1618915827894156,
+          "n": 118,
+          "quality_gain": 0.2062788906009245,
           "quality_gain_ci": [
-            0.11230995268920965,
-            0.21511867905056758
+            0.12724704673857218,
+            0.28672316384180785
           ],
           "quality_gain_p": 4.999750012499375e-05,
-          "seconds_added": 24.95160762350923,
+          "seconds_added": 28.515751640118893,
           "seconds_added_ci": [
-            22.7318177961336,
-            27.240395392954202
+            24.851355364751957,
+            32.25151480664045
           ],
-          "changed_model_share": 0.8513931888544891
+          "changed_model_share": 0.8898305084745762
         },
-        "all_traffic_seconds_added_per_request_balanced": 2.0148423155983703
+        "all_traffic_seconds_added_per_request_balanced": 0.8412146733835075
       },
       "synthetic": {
         "n_high": 140,
         "n_low": 140,
-        "recall_on_answered_high": 0.9928571428571429,
-        "flag_rate_on_lookalikes": 0.07142857142857142,
+        "recall_on_answered_high": 0.9142857142857143,
+        "flag_rate_on_lookalikes": 0.03571428571428571,
         "fast_to_accurate_on_flagged_high": {
-          "n": 139,
-          "quality_gain": 0.10251798561151079,
+          "n": 128,
+          "quality_gain": 0.099609375,
           "quality_gain_ci": [
-            0.05755395683453238,
-            0.14928057553956833
+            0.050732421875,
+            0.1484375
           ],
-          "quality_gain_p": 4.999750012499375e-05,
-          "seconds_added": 6.46917471424159,
+          "quality_gain_p": 0.000199990000499975,
+          "seconds_added": 6.435986557688151,
           "seconds_added_ci": [
-            4.690114351063887,
-            8.452239501332903
+            4.501498241157667,
+            8.403986390355104
           ],
-          "changed_model_share": 0.9496402877697842
+          "changed_model_share": 0.9453125
         },
         "balanced_to_accurate_on_flagged_high": {
-          "n": 139,
-          "quality_gain": 0.03237410071942446,
+          "n": 128,
+          "quality_gain": 0.03125,
           "quality_gain_ci": [
-            -0.007194244604316547,
-            0.07194244604316546
+            -0.009765625,
+            0.076171875
           ],
-          "quality_gain_p": 0.1313434328283586,
-          "seconds_added": 1.2263694878211244,
+          "quality_gain_p": 0.17314134293285335,
+          "seconds_added": 1.3151170950905111,
           "seconds_added_ci": [
-            -0.12067597344975085,
-            2.6416818285080583
+            -0.11695962237352799,
+            2.7526983265323013
           ],
-          "changed_model_share": 0.7122302158273381
+          "changed_model_share": 0.71875
         },
         "fast_to_accurate_on_all_high": {
           "n": 140,
@@ -122,77 +122,77 @@
       "claim": "in sample: trained on every labelled question, so its quality numbers on benchmark questions are optimistic; seconds added and the share escalated are what it does",
       "benchmark": {
         "n": 4000,
-        "flag_rate": 0.08075,
+        "flag_rate": 0.0295,
         "flag_rate_ci": [
-          0.0725,
-          0.08900624999999997
+          0.02425,
+          0.03475624999999997
         ],
         "fast_to_accurate": {
-          "n": 323,
-          "quality_gain": 0.3600670743085604,
+          "n": 118,
+          "quality_gain": 0.34916966272898475,
           "quality_gain_ci": [
-            0.3015952649002185,
-            0.41606329257258046
+            0.2559493237459339,
+            0.4423942818010615
           ],
           "quality_gain_p": 4.999750012499375e-05,
-          "seconds_added": 34.42637325178262,
+          "seconds_added": 38.247218747519256,
           "seconds_added_ci": [
-            32.11051884158567,
-            36.921488385624826
+            34.439845035567025,
+            42.265524173447055
           ],
-          "changed_model_share": 0.9659442724458205
+          "changed_model_share": 0.9830508474576272
         },
         "balanced_to_accurate": {
-          "n": 323,
-          "quality_gain": 0.22453593877742484,
+          "n": 118,
+          "quality_gain": 0.2559493237459339,
           "quality_gain_ci": [
-            0.173130765862964,
-            0.27669167347959917
+            0.1704331450094162,
+            0.3405238828967642
           ],
           "quality_gain_p": 4.999750012499375e-05,
-          "seconds_added": 28.848000169200635,
+          "seconds_added": 32.76113542511477,
           "seconds_added_ci": [
-            26.30386265782143,
-            31.554082706289694
+            28.44848457223566,
+            37.12384044282541
           ],
-          "changed_model_share": 0.8513931888544891
+          "changed_model_share": 0.8898305084745762
         },
-        "all_traffic_seconds_added_per_request_balanced": 2.3294760136629513
+        "all_traffic_seconds_added_per_request_balanced": 0.966453495040886
       },
       "synthetic": {
         "n_high": 140,
         "n_low": 140,
-        "recall_on_answered_high": 0.9928571428571429,
-        "flag_rate_on_lookalikes": 0.07142857142857142,
+        "recall_on_answered_high": 0.9142857142857143,
+        "flag_rate_on_lookalikes": 0.03571428571428571,
         "fast_to_accurate_on_flagged_high": {
-          "n": 139,
-          "quality_gain": 0.046762589928057555,
+          "n": 128,
+          "quality_gain": 0.04296875,
           "quality_gain_ci": [
-            0.008992805755395683,
-            0.08633093525179857
+            0.0038574218750000028,
+            0.087890625
           ],
-          "quality_gain_p": 0.02359882005899705,
-          "seconds_added": 2.5314370986346977,
+          "quality_gain_p": 0.051697415129243536,
+          "seconds_added": 2.3933210676300796,
           "seconds_added_ci": [
-            0.9029289518078369,
-            4.121854655291436
+            0.7223150218710427,
+            4.047280135121829
           ],
-          "changed_model_share": 0.762589928057554
+          "changed_model_share": 0.75
         },
         "balanced_to_accurate_on_flagged_high": {
-          "n": 139,
-          "quality_gain": 0.048561151079136694,
+          "n": 128,
+          "quality_gain": 0.048828125,
           "quality_gain_ci": [
-            0.014388489208633094,
-            0.08453237410071943
+            0.01171875,
+            0.08984375
           ],
-          "quality_gain_p": 0.009399530023498826,
-          "seconds_added": 1.3569638106431168,
+          "quality_gain_p": 0.01574921253937303,
+          "seconds_added": 1.4199824597354296,
           "seconds_added_ci": [
-            0.17756463344831663,
-            2.657142213778305
+            0.16390903505588447,
+            2.737148974612684
           ],
-          "changed_model_share": 0.5827338129496403
+          "changed_model_share": 0.578125
         },
         "fast_to_accurate_on_all_high": {
           "n": 140,
